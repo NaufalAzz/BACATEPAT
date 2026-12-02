@@ -1,0 +1,429 @@
+{
+  "provider": "Libra-TTS",
+  "voice": "sofia",
+  "plays": [
+    {
+      "id": "c-revision-1",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "c-revision-1",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "c-revision-2",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "c-revision-2",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "c-revision-3",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "c-revision-3",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "e-revision-1",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "e-revision-1",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "e-revision-2",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "e-revision-2",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "e-revision-3",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "e-revision-3",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "m-revision-2",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "m-revision-2",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "m-revision-3",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "m-revision-3",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "x-revision-1",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "x-revision-1",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "x-revision-2",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "x-revision-2",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "x-revision-3",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "x-revision-3",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "y-revision-1",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "y-revision-1",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "y-revision-2",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "y-revision-2",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "y-revision-3",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "y-revision-3",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "d",
+      "format": "installed-production",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "f",
+      "format": "installed-production",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "g",
+      "format": "installed-production",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "i",
+      "format": "installed-production",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "j",
+      "format": "installed-production",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "l",
+      "format": "installed-production",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "n",
+      "format": "installed-production",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "o",
+      "format": "installed-production",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "p",
+      "format": "installed-production",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "q",
+      "format": "installed-production",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "r",
+      "format": "installed-production",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "s",
+      "format": "installed-production",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "t",
+      "format": "installed-production",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "u",
+      "format": "installed-production",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "v",
+      "format": "installed-production",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "z",
+      "format": "installed-production",
+      "mode": "app",
+      "completed": true
+    }
+  ],
+  "decoder": {
+    "c-revision-1-path": {
+      "seconds": 0.88,
+      "peak": 0.5156787037849426,
+      "rmsDbfs": -24.65503388910865
+    },
+    "c-revision-1-wavPath": {
+      "seconds": 0.88,
+      "peak": 0.515678882598877,
+      "rmsDbfs": -24.655033541178813
+    },
+    "c-revision-2-path": {
+      "seconds": 0.88,
+      "peak": 0.4361923038959503,
+      "rmsDbfs": -26.735043790306754
+    },
+    "c-revision-2-wavPath": {
+      "seconds": 0.88,
+      "peak": 0.43619245290756226,
+      "rmsDbfs": -26.735043391628388
+    },
+    "c-revision-3-path": {
+      "seconds": 1.04,
+      "peak": 0.580207109451294,
+      "rmsDbfs": -25.59023069864862
+    },
+    "c-revision-3-wavPath": {
+      "seconds": 1.04,
+      "peak": 0.580207347869873,
+      "rmsDbfs": -25.59023092630023
+    },
+    "e-revision-1-path": {
+      "seconds": 0.88,
+      "peak": 0.2880174517631531,
+      "rmsDbfs": -27.09195220216159
+    },
+    "e-revision-1-wavPath": {
+      "seconds": 0.88,
+      "peak": 0.2880173623561859,
+      "rmsDbfs": -27.09195310177882
+    },
+    "e-revision-2-path": {
+      "seconds": 1.04,
+      "peak": 0.3301199972629547,
+      "rmsDbfs": -27.813938968555263
+    },
+    "e-revision-2-wavPath": {
+      "seconds": 1.04,
+      "peak": 0.3301199674606323,
+      "rmsDbfs": -27.813939284019202
+    },
+    "e-revision-3-path": {
+      "seconds": 1.2,
+      "peak": 0.3161866366863251,
+      "rmsDbfs": -27.761606344631645
+    },
+    "e-revision-3-wavPath": {
+      "seconds": 1.2,
+      "peak": 0.3161868155002594,
+      "rmsDbfs": -27.76160658834407
+    },
+    "m-revision-2-path": {
+      "seconds": 0.8,
+      "peak": 0.32568466663360596,
+      "rmsDbfs": -26.00385575397479
+    },
+    "m-revision-2-wavPath": {
+      "seconds": 0.8,
+      "peak": 0.32568463683128357,
+      "rmsDbfs": -26.003856897630236
+    },
+    "m-revision-3-path": {
+      "seconds": 0.96,
+      "peak": 0.28714850544929504,
+      "rmsDbfs": -23.94731881315737
+    },
+    "m-revision-3-wavPath": {
+      "seconds": 0.96,
+      "peak": 0.2871484160423279,
+      "rmsDbfs": -23.947320179849896
+    },
+    "x-revision-1-path": {
+      "seconds": 1.36,
+      "peak": 0.6042059063911438,
+      "rmsDbfs": -24.336940655576434
+    },
+    "x-revision-1-wavPath": {
+      "seconds": 1.36,
+      "peak": 0.6042059659957886,
+      "rmsDbfs": -24.336940452266322
+    },
+    "x-revision-2-path": {
+      "seconds": 1.04,
+      "peak": 0.5031208992004395,
+      "rmsDbfs": -26.053914945352435
+    },
+    "x-revision-2-wavPath": {
+      "seconds": 1.04,
+      "peak": 0.5031208992004395,
+      "rmsDbfs": -26.053915632834705
+    },
+    "x-revision-3-path": {
+      "seconds": 1.2,
+      "peak": 0.4648832082748413,
+      "rmsDbfs": -26.214445658911107
+    },
+    "x-revision-3-wavPath": {
+      "seconds": 1.2,
+      "peak": 0.46488314867019653,
+      "rmsDbfs": -26.214446280253366
+    },
+    "y-revision-1-path": {
+      "seconds": 0.88,
+      "peak": 0.2617855370044708,
+      "rmsDbfs": -25.09403079765822
+    },
+    "y-revision-1-wavPath": {
+      "seconds": 0.88,
+      "peak": 0.2617854177951813,
+      "rmsDbfs": -25.09403076004319
+    },
+    "y-revision-2-path": {
+      "seconds": 1.04,
+      "peak": 0.37913626432418823,
+      "rmsDbfs": -24.134795926793284
+    },
+    "y-revision-2-wavPath": {
+      "seconds": 1.04,
+      "peak": 0.3791363835334778,
+      "rmsDbfs": -24.134796491720913
+    },
+    "y-revision-3-path": {
+      "seconds": 0.88,
+      "peak": 0.3507000803947449,
+      "rmsDbfs": -25.327257453296962
+    },
+    "y-revision-3-wavPath": {
+      "seconds": 0.88,
+      "peak": 0.35070013999938965,
+      "rmsDbfs": -25.327257997833314
+    }
+  },
+  "maximumConcurrent": 1,
+  "rapidReplayStopped": true,
+  "mismatchedHashRejected": true,
+  "pageExitCleanup": true,
+  "approvalWithoutListenerRejected": true,
+  "productionMedia": [
+    {
+      "src": "http://127.0.0.1:8767/assets/review/letter-endings/20261202T121454839217Z-revisions/c-revision-1.mp3?v=c87add6066f479fe627d5eba0328b34057673d97601fef34fae6d895fea6543e",
+      "rate": 1,
+      "volume": 1
+    }
+  ],
+  "reviewLayoutNoOverflow": {
+    "390": true,
+    "1280": true
+  },
+  "humanListeningReview": false
+}

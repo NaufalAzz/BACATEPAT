@@ -47,6 +47,14 @@ class PreloadSpy extends FakeLocal implements PreloadingAlphabetPlayer {
   }
 }
 
+class RevisionSpy extends FakeLocal implements VersionedAlphabetPlayer {
+  final revisions = <String, String>{};
+  @override
+  void setAssetRevision(String path, String revision) {
+    revisions[path] = revision;
+  }
+}
+
 class MemoryCatalogBundle extends CachingAssetBundle {
   bool reviewed = true;
   bool missing = false;
@@ -80,10 +88,13 @@ class ReviewedCatalog implements AlphabetAudioCatalog {
 }
 
 class OfficialCatalogBundle extends CachingAssetBundle {
-  String voice = 'id-ID-GadisNeural';
+  String sha256 = List.filled(64, 'a').join();
+  String voice = 'sofia';
+  String provider = 'Libra-TTS';
+  String modelLanguage = 'id';
   String locale = 'id-ID';
   String gender = 'Female';
-  String rate = '-10%';
+  String rate = '+0%';
   @override
   Future<ByteData> load(String key) async {
     if (key.endsWith('catalog.json')) {
@@ -99,10 +110,14 @@ class OfficialCatalogBundle extends CachingAssetBundle {
                         'assets/audio/alphabet/${example ? 'words' : 'letters'}/a.mp3',
                     'text': example ? 'Apel' : 'A',
                     'voice': voice,
+                    'provider': provider,
+                    'model': 'Ekam/Libra-TTS',
+                    'modelLanguage': modelLanguage,
                     'locale': locale,
                     'gender': gender,
                     'rate': rate,
                     'pitch': 'default',
+                    'sha256': sha256,
                   },
               },
             }),
@@ -153,11 +168,86 @@ class ContentSpeech extends FakeSpeech {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test('shipped Sofia catalog exposes all 52 local clips and fingerprints', () async {
+    final catalog = BundledAlphabetAudioCatalog();
+    final fingerprints = <String>{};
+    for (final letter in alphabetLetters) {
+      for (final example in [false, true]) {
+        final recordings = await catalog.recordingsFor(
+          letter,
+          example: example,
+        );
+        expect(recordings, hasLength(1));
+        final recording = recordings.single;
+        expect(recording.teacher, isFalse);
+        expect(recording.revision, matches(RegExp(r'^[a-f0-9]{64}$')));
+        expect(
+          recording.path,
+          'assets/audio/alphabet/${example ? 'words' : 'letters'}/${letter.id}.mp3',
+        );
+        fingerprints.add(recording.revision!);
+      }
+    }
+    expect(fingerprints, hasLength(52));
+  });
+
+  test(
+    'production catalog passes asset fingerprints to versioned playback',
+    () async {
+      final local = RevisionSpy();
+      final audio = AlphabetAudioController(
+        engine: FakeSpeech(),
+        localPlayer: local,
+      );
+      await audio.play(alphabetLetters[1]);
+      final path = alphabetLetters[1].audioPath!;
+      expect(local.revisions[path], matches(RegExp(r'^[a-f0-9]{64}$')));
+      expect(local.paths.single, path);
+      audio.dispose();
+    },
+  );
+
+  test('rapid local selection keeps only the latest letter; replay and cleanup cancel stale events', () async {
+    final speech = FakeSpeech()..available = false;
+    final local = FakeLocal();
+    final audio = AlphabetAudioController(engine: speech, localPlayer: local);
+    await Future.wait([
+      audio.play(alphabetLetters[0]),
+      audio.play(alphabetLetters[4], example: true),
+      audio.play(alphabetLetters[25]),
+    ]);
+    expect(local.paths, ['assets/audio/alphabet/letters/z.mp3']);
+    expect(audio.source, AlphabetAudioSource.bundled);
+    await audio.play(alphabetLetters[25]);
+    await audio.play(alphabetLetters[25], example: true);
+    expect(local.paths.last, 'assets/audio/alphabet/words/z.mp3');
+    expect(local.paths.length, 3);
+    final staleCompletion = local.onComplete;
+    await audio.stop();
+    staleCompletion?.call();
+    expect(audio.state, AlphabetAudioState.idle);
+    expect(speech.spoken, isEmpty);
+    audio.dispose();
+    await Future<void>.delayed(Duration.zero);
+    expect(local.disposed, isTrue);
+  });
 
   test('official letter and word paths require the exact female Indonesian profile', () async {
-    for (final variant in ['ready', 'voice', 'locale', 'gender', 'rate']) {
+    for (final variant in [
+      'ready',
+      'voice',
+      'legacy',
+      'provider',
+      'language',
+      'locale',
+      'gender',
+      'rate',
+    ]) {
       final bundle = OfficialCatalogBundle();
       if (variant == 'voice') bundle.voice = 'en-US-JennyNeural';
+      if (variant == 'legacy') bundle.voice = 'id-ID-GadisNeural';
+      if (variant == 'provider') bundle.provider = 'Other TTS';
+      if (variant == 'language') bundle.modelLanguage = 'en';
       if (variant == 'locale') bundle.locale = 'en-US';
       if (variant == 'gender') bundle.gender = 'Male';
       if (variant == 'rate') bundle.rate = '-15%';

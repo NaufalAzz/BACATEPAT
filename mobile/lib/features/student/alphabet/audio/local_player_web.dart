@@ -16,6 +16,9 @@ extension type _Audio._(JSObject _) implements JSObject {
   external set onended(JSFunction? callback);
   external set onerror(JSFunction? callback);
   external set preload(String value);
+  external set playbackRate(double value);
+  external set volume(double value);
+  external void removeAttribute(String name);
   external _MediaError? get error;
   external void load();
 }
@@ -31,6 +34,7 @@ class WebAlphabetPlayer
     implements
         LocalAlphabetPlayer,
         PlaybackDiagnostics,
+        VersionedAlphabetPlayer,
         PreloadingAlphabetPlayer {
   WebAlphabetPlayer({Uri? baseUri}) : _baseUri = baseUri ?? Uri.base;
   final Uri _baseUri;
@@ -38,6 +42,11 @@ class WebAlphabetPlayer
   String? _activePath;
   final _preloaded = <String, _Audio>{};
   static WebAlphabetPlayer? _owner;
+  static int _playSerial = 0;
+  int _request = 0;
+  bool _disposed = false;
+  final _revisions = <String, String>{};
+  Uri? lastPlayedUri;
   @override
   PlaybackFailure? lastFailure;
   @override
@@ -52,12 +61,33 @@ class WebAlphabetPlayer
     audio.onended = null;
     audio.onerror = null;
     audio.pause();
-    audio.src = '';
+    audio.removeAttribute('src');
     audio.load();
   }
 
   @override
+  void setAssetRevision(String assetPath, String sha256) {
+    if (_disposed) return;
+    if (!RegExp(r'^[a-f0-9]{64}$').hasMatch(sha256)) {
+      throw ArgumentError.value(sha256, 'sha256', 'Expected a SHA-256 digest');
+    }
+    if (_revisions[assetPath] == sha256) return;
+    _revisions[assetPath] = sha256;
+    final cached = _preloaded.remove(assetPath);
+    if (cached != null) _release(cached);
+  }
+
+  Uri _uri(String assetPath) {
+    final uri = _baseUri.resolve('assets/$assetPath');
+    final revision = _revisions[assetPath];
+    return revision == null
+        ? uri
+        : uri.replace(queryParameters: {'v': revision});
+  }
+
+  @override
   Future<void> preload(Iterable<String> assetPaths) async {
+    if (_disposed) return;
     final wanted = assetPaths.take(3).toSet();
     for (final path in _preloaded.keys.toList()) {
       if (!wanted.contains(path)) {
@@ -66,7 +96,7 @@ class WebAlphabetPlayer
     }
     for (final path in wanted) {
       if (path == _activePath || _preloaded.containsKey(path)) continue;
-      final audio = _Audio(_baseUri.resolve('assets/$path').toString());
+      final audio = _Audio(_uri(path).toString());
       audio.preload = 'auto';
       _preloaded[path] = audio;
       audio.load();
@@ -75,13 +105,20 @@ class WebAlphabetPlayer
 
   @override
   Future<void> play(String assetPath) async {
-    await stop();
-    await _owner?.stop();
+    if (_disposed) return;
+    final request = ++_request;
+    final serial = ++_playSerial;
+    _stopCurrent();
+    final owner = _owner;
+    if (owner != null && !identical(owner, this)) await owner.stop();
+    if (_disposed || request != _request || serial != _playSerial) return;
     _owner = this;
     lastFailure = null;
+    lastPlayedUri = _uri(assetPath);
     final audio =
-        _preloaded.remove(assetPath) ??
-        _Audio(_baseUri.resolve('assets/$assetPath').toString());
+        _preloaded.remove(assetPath) ?? _Audio(lastPlayedUri.toString());
+    audio.playbackRate = 1;
+    audio.volume = 1;
     _activePath = assetPath;
     _audio = audio;
     audio.onplaying = (() {
@@ -119,6 +156,11 @@ class WebAlphabetPlayer
 
   @override
   Future<void> stop() async {
+    ++_request;
+    _stopCurrent();
+  }
+
+  void _stopCurrent() {
     final audio = _audio;
     _audio = null;
     _activePath = null;
@@ -129,6 +171,7 @@ class WebAlphabetPlayer
 
   @override
   void dispose() {
+    _disposed = true;
     stop();
     for (final audio in _preloaded.values) {
       _release(audio);

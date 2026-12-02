@@ -9,9 +9,10 @@ abstract interface class AlphabetAudioCatalog {
 }
 
 class AlphabetRecording {
-  const AlphabetRecording(this.path, {required this.teacher});
+  const AlphabetRecording(this.path, {required this.teacher, this.revision});
   final String path;
   final bool teacher;
+  final String? revision;
 }
 
 abstract interface class TieredAlphabetAudioCatalog
@@ -67,10 +68,15 @@ class BundledAlphabetAudioCatalog implements TieredAlphabetAudioCatalog {
       final consistentProfile =
           bundled is Map &&
           bundled['path'] == neuralPath &&
-          bundled['voice'] == 'id-ID-GadisNeural' &&
+          bundled['voice'] == 'sofia' &&
+          bundled['provider'] == 'Libra-TTS' &&
+          bundled['model'] == 'Ekam/Libra-TTS' &&
+          bundled['modelLanguage'] == 'id' &&
           bundled['gender'] == 'Female' &&
           bundled['locale'] == 'id-ID' &&
-          bundled['rate'] == '-10%' &&
+          bundled['rate'] == '+0%' &&
+          bundled['sha256'] is String &&
+          RegExp(r'^[a-f0-9]{64}$').hasMatch(bundled['sha256'] as String) &&
           bundled['pitch'] == 'default';
       if (catalog['locale'] == 'id-ID' &&
           bundled is Map &&
@@ -88,7 +94,11 @@ class BundledAlphabetAudioCatalog implements TieredAlphabetAudioCatalog {
                   (data[0] == 0xff && data[1] & 0xe0 == 0xe0));
           if (isMp3) {
             recordings.add(
-              AlphabetRecording(bundled['path'] as String, teacher: false),
+              AlphabetRecording(
+                bundled['path'] as String,
+                teacher: false,
+                revision: bundled['sha256'] as String,
+              ),
             );
           }
         } catch (_) {

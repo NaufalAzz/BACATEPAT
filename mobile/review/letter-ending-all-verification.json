@@ -1,0 +1,13 @@
+{
+  "candidateCount": 26,
+  "changedProductionIds": [
+    "a",
+    "b",
+    "h",
+    "k",
+    "w"
+  ],
+  "pendingCount": 21,
+  "unchangedWordCount": 26,
+  "applicationBundleMatches": true
+}

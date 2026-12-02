@@ -60,17 +60,20 @@ class GenerationTests(unittest.IsolatedAsyncioTestCase):
                     catalog = json.loads((assets / 'catalog.json').read_text(encoding='utf-8'))
                     self.assertEqual(len(catalog['clips']), 52)
                     self.assertEqual(len(calls), 52)
-                    self.assertEqual({c[0] for c in calls},
-                                     {text.lower() + '.' for text in generator.NAMES + generator.WORDS})
-                    for _, voice, options in calls:
+                    expected = {generator.speech_input(chr(97 + i) + suffix, text):
+                                generator.speech_rate(chr(97 + i) + suffix)
+                                for i, pair in enumerate(zip(generator.NAMES, generator.WORDS))
+                                for text, suffix in [(pair[0], ''), (pair[1], '-word')]}
+                    self.assertEqual({c[0] for c in calls}, set(expected))
+                    for text, voice, options in calls:
                         self.assertEqual(voice, 'id-ID-GadisNeural')
-                        self.assertEqual(options, {'rate': '-10%', 'pitch': '+0Hz', 'volume': '+0%'})
+                        self.assertEqual(options, {'rate': expected[text], 'pitch': '+0Hz', 'volume': '+0%'})
                     for key, clip in catalog['clips'].items():
                         folder = 'words' if key.endswith('-word') else 'letters'
                         self.assertEqual(clip['path'], f'assets/audio/alphabet/{folder}/{key[0]}.mp3')
                         self.assertTrue((root / clip['path']).is_file())
                         self.assertEqual(clip['voice'], generator.VOICE)
-                        self.assertEqual(clip['rate'], '-10%')
+                        self.assertEqual(clip['rate'], generator.speech_rate(key))
                         self.assertFalse(clip['humanListeningReview'])
                     self.assertEqual(list(assets.glob('*.mp3')), [])
 

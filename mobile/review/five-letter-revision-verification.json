@@ -1,0 +1,473 @@
+{
+  "approvedInstalled": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h",
+    "i",
+    "j",
+    "k",
+    "l",
+    "m",
+    "n",
+    "o",
+    "p",
+    "q",
+    "r",
+    "s",
+    "t",
+    "u",
+    "v",
+    "w",
+    "x",
+    "y",
+    "z"
+  ],
+  "pending": [],
+  "productionUnchangedDuringGeneration": true,
+  "wordAssetsUnchanged": 26,
+  "productionBundleFingerprintsVerified": 52,
+  "candidateActiveRmsRangeDbfs": [
+    -21.45,
+    -21.44
+  ],
+  "candidates": {
+    "c-revision-1": {
+      "mp3": {
+        "seconds": 0.88,
+        "peakDbfs": -5.75,
+        "rmsDbfs": -24.66,
+        "activeRmsDbfs": -21.44,
+        "clippedSamples": 0,
+        "largeJumps": 0,
+        "leadingSilenceSeconds": 0.0,
+        "trailingSilenceSeconds": 0.46,
+        "dcOffset": 1.2,
+        "flags": [
+          "edge-cut-review"
+        ],
+        "sha256": "c87add6066f479fe627d5eba0328b34057673d97601fef34fae6d895fea6543e"
+      },
+      "raw": {
+        "seconds": 0.88,
+        "peakDbfs": -6.93,
+        "rmsDbfs": -25.85,
+        "activeRmsDbfs": -22.64,
+        "clippedSamples": 0,
+        "largeJumps": 0,
+        "leadingSilenceSeconds": 0.0,
+        "trailingSilenceSeconds": 0.46,
+        "dcOffset": 1.08,
+        "flags": [
+          "edge-cut-review"
+        ],
+        "sha256": "4faa2af9dd6d6009a25cc4d0f99fbd21004fceed69448e941d19012eddd3f490"
+      },
+      "gainDb": 1.6400000000000006
+    },
+    "c-revision-2": {
+      "mp3": {
+        "seconds": 0.88,
+        "peakDbfs": -7.21,
+        "rmsDbfs": -26.74,
+        "activeRmsDbfs": -21.44,
+        "clippedSamples": 0,
+        "largeJumps": 0,
+        "leadingSilenceSeconds": 0.28,
+        "trailingSilenceSeconds": 0.34,
+        "dcOffset": 0.6,
+        "flags": [],
+        "sha256": "0a46444fa9ef07d9fbb2b6846b7975ff25f6cc1b47b318b503d392e3975dd495"
+      },
+      "raw": {
+        "seconds": 0.88,
+        "peakDbfs": -5.51,
+        "rmsDbfs": -25.05,
+        "activeRmsDbfs": -19.76,
+        "clippedSamples": 0,
+        "largeJumps": 0,
+        "leadingSilenceSeconds": 0.28,
+        "trailingSilenceSeconds": 0.34,
+        "dcOffset": 0.73,
+        "flags": [],
+        "sha256": "7c22e2b7d146a4d1ba68f3c3c0f047ff0105df3c577c8d70c623903cc14c2c9f"
+      },
+      "gainDb": -1.2399999999999984
+    },
+    "c-revision-3": {
+      "mp3": {
+        "seconds": 1.04,
+        "peakDbfs": -4.73,
+        "rmsDbfs": -25.59,
+        "activeRmsDbfs": -21.44,
+        "clippedSamples": 0,
+        "largeJumps": 0,
+        "leadingSilenceSeconds": 0.06,
+        "trailingSilenceSeconds": 0.58,
+        "dcOffset": 0.51,
+        "flags": [],
+        "sha256": "753bc2b7a84b39572a6ea6806eb5b09068e7a98bc6dcd3c8497494ea2516b48e"
+      },
+      "raw": {
+        "seconds": 1.04,
+        "peakDbfs": -7.2,
+        "rmsDbfs": -28.06,
+        "activeRmsDbfs": -23.92,
+        "clippedSamples": 0,
+        "largeJumps": 0,
+        "leadingSilenceSeconds": 0.06,
+        "trailingSilenceSeconds": 0.58,
+        "dcOffset": 0.34,
+        "flags": [],
+        "sha256": "89e229e287774cdec9d53524f6a9763f5c9881a2d8f6a259fc0284ec0d012944"
+      },
+      "gainDb": 2.9200000000000017
+    },
+    "e-revision-1": {
+      "mp3": {
+        "seconds": 0.88,
+        "peakDbfs": -10.81,
+        "rmsDbfs": -27.09,
+        "activeRmsDbfs": -21.45,
+        "clippedSamples": 0,
+        "largeJumps": 0,
+        "leadingSilenceSeconds": 0.26,
+        "trailingSilenceSeconds": 0.38,
+        "dcOffset": -0.36,
+        "flags": [],
+        "sha256": "96411aa612ff875fa4f4e3a89e331edaf2c82d1d8dc1154b3b41cc6d6bdde38f"
+      },
+      "raw": {
+        "seconds": 0.88,
+        "peakDbfs": -6.24,
+        "rmsDbfs": -22.53,
+        "activeRmsDbfs": -16.88,
+        "clippedSamples": 0,
+        "largeJumps": 0,
+        "leadingSilenceSeconds": 0.26,
+        "trailingSilenceSeconds": 0.38,
+        "dcOffset": -0.64,
+        "flags": [],
+        "sha256": "6e67f1f761363ef3050177b7f68e0b40b2622ddc5e734febbe46e33dca5ac814"
+      },
+      "gainDb": -4.120000000000001
+    },
+    "e-revision-2": {
+      "mp3": {
+        "seconds": 1.04,
+        "peakDbfs": -9.63,
+        "rmsDbfs": -27.81,
+        "activeRmsDbfs": -21.45,
+        "clippedSamples": 0,
+        "largeJumps": 0,
+        "leadingSilenceSeconds": 0.26,
+        "trailingSilenceSeconds": 0.54,
+        "dcOffset": 1.2,
+        "flags": [],
+        "sha256": "7cf0b46b85bc63ff9165c9a28839327e41d1c2a9fef541076793c36b168639d1"
+      },
+      "raw": {
+        "seconds": 1.04,
+        "peakDbfs": -5.27,
+        "rmsDbfs": -23.49,
+        "activeRmsDbfs": -17.12,
+        "clippedSamples": 0,
+        "largeJumps": 0,
+        "leadingSilenceSeconds": 0.26,
+        "trailingSilenceSeconds": 0.54,
+        "dcOffset": 2.01,
+        "flags": [],
+        "sha256": "1ea974791870da2ce8e077e5a2e18cdf5a3ea3d473f02cba982ca83bea8fca39"
+      },
+      "gainDb": -3.879999999999999
+    },
+    "e-revision-3": {
+      "mp3": {
+        "seconds": 1.2,
+        "peakDbfs": -10.0,
+        "rmsDbfs": -27.76,
+        "activeRmsDbfs": -21.44,
+        "clippedSamples": 0,
+        "largeJumps": 0,
+        "leadingSilenceSeconds": 0.3,
+        "trailingSilenceSeconds": 0.62,
+        "dcOffset": 0.34,
+        "flags": [],
+        "sha256": "4949db44840f0ea9d67338b4ac445f88d3e11f002b069707251d6f6876c45107"
+      },
+      "raw": {
+        "seconds": 1.2,
+        "peakDbfs": -4.52,
+        "rmsDbfs": -22.29,
+        "activeRmsDbfs": -15.97,
+        "clippedSamples": 0,
+        "largeJumps": 0,
+        "leadingSilenceSeconds": 0.3,
+        "trailingSilenceSeconds": 0.62,
+        "dcOffset": 0.67,
+        "flags": [],
+        "sha256": "bfee1300ea066745a2b8f47a9d14c9a415c89b9720c741157c3e428d5da2b68c"
+      },
+      "gainDb": -5.029999999999999
+    },
+    "m-revision-2": {
+      "mp3": {
+        "seconds": 0.8,
+        "peakDbfs": -9.74,
+        "rmsDbfs": -26.0,
+        "activeRmsDbfs": -21.45,
+        "clippedSamples": 0,
+        "largeJumps": 0,
+        "leadingSilenceSeconds": 0.04,
+        "trailingSilenceSeconds": 0.48,
+        "dcOffset": 0.72,
+        "flags": [],
+        "sha256": "bcbbc85841f4d93a9eb100691e792c4d7bc8e6cfcde2df5ad18b1311b58fac2e"
+      },
+      "raw": {
+        "seconds": 0.8,
+        "peakDbfs": -7.3,
+        "rmsDbfs": -23.55,
+        "activeRmsDbfs": -18.99,
+        "clippedSamples": 0,
+        "largeJumps": 0,
+        "leadingSilenceSeconds": 0.04,
+        "trailingSilenceSeconds": 0.48,
+        "dcOffset": 0.96,
+        "flags": [],
+        "sha256": "dc54bfce75f080a6ac4b0d49511cfb1d67a827d8fce88f88114cffb7720a6935"
+      },
+      "gainDb": -2.0100000000000016
+    },
+    "m-revision-3": {
+      "mp3": {
+        "seconds": 0.96,
+        "peakDbfs": -10.84,
+        "rmsDbfs": -23.95,
+        "activeRmsDbfs": -21.45,
+        "clippedSamples": 0,
+        "largeJumps": 0,
+        "leadingSilenceSeconds": 0.02,
+        "trailingSilenceSeconds": 0.4,
+        "dcOffset": 0.09,
+        "flags": [],
+        "sha256": "8047ea559aee35723c08e637379334553996d1dafc17e3f40e2a3c7f01bc24bd"
+      },
+      "raw": {
+        "seconds": 0.96,
+        "peakDbfs": -7.68,
+        "rmsDbfs": -20.8,
+        "activeRmsDbfs": -18.3,
+        "clippedSamples": 0,
+        "largeJumps": 0,
+        "leadingSilenceSeconds": 0.02,
+        "trailingSilenceSeconds": 0.4,
+        "dcOffset": 0.14,
+        "flags": [],
+        "sha256": "116481cedd4cd767da33140006d9fbe70bff5ebb2ebad8e6da01d3f43534b077"
+      },
+      "gainDb": -2.6999999999999993
+    },
+    "x-revision-1": {
+      "mp3": {
+        "seconds": 1.36,
+        "peakDbfs": -4.38,
+        "rmsDbfs": -24.34,
+        "activeRmsDbfs": -21.45,
+        "clippedSamples": 0,
+        "largeJumps": 0,
+        "leadingSilenceSeconds": 0.04,
+        "trailingSilenceSeconds": 0.42,
+        "dcOffset": 3.23,
+        "flags": [],
+        "sha256": "fb7444d71d261734d6fa39d0c724823bf8b1945c658f7eb0585299c3ed6ebeb7"
+      },
+      "raw": {
+        "seconds": 1.36,
+        "peakDbfs": -7.87,
+        "rmsDbfs": -27.83,
+        "activeRmsDbfs": -24.94,
+        "clippedSamples": 0,
+        "largeJumps": 0,
+        "leadingSilenceSeconds": 0.04,
+        "trailingSilenceSeconds": 0.42,
+        "dcOffset": 2.11,
+        "flags": [],
+        "sha256": "ccc692eafe22384374834b057779de701c82bbea947d3879d3ea379a8827b708"
+      },
+      "gainDb": 3.9400000000000013
+    },
+    "x-revision-2": {
+      "mp3": {
+        "seconds": 1.04,
+        "peakDbfs": -5.97,
+        "rmsDbfs": -26.05,
+        "activeRmsDbfs": -21.45,
+        "clippedSamples": 0,
+        "largeJumps": 0,
+        "leadingSilenceSeconds": 0.28,
+        "trailingSilenceSeconds": 0.28,
+        "dcOffset": 0.82,
+        "flags": [],
+        "sha256": "894a5526af546435a4eb0ce6e3d50d11c0025aad37a8cefa169b740d65cbddb8"
+      },
+      "raw": {
+        "seconds": 1.04,
+        "peakDbfs": -3.58,
+        "rmsDbfs": -23.67,
+        "activeRmsDbfs": -19.06,
+        "clippedSamples": 0,
+        "largeJumps": 0,
+        "leadingSilenceSeconds": 0.28,
+        "trailingSilenceSeconds": 0.28,
+        "dcOffset": 1.09,
+        "flags": [],
+        "sha256": "606b192cfb29115c5fca5b0e11c7045c4bfa9ffdf8354d1c63655e9a29bcca1d"
+      },
+      "gainDb": -1.9400000000000013
+    },
+    "x-revision-3": {
+      "mp3": {
+        "seconds": 1.2,
+        "peakDbfs": -6.65,
+        "rmsDbfs": -26.21,
+        "activeRmsDbfs": -21.44,
+        "clippedSamples": 0,
+        "largeJumps": 0,
+        "leadingSilenceSeconds": 0.28,
+        "trailingSilenceSeconds": 0.44,
+        "dcOffset": 0.33,
+        "flags": [],
+        "sha256": "5529673d6d6e6a1799f11a7896d8a708f44b4d7585af55bdd9a419b7856c9a9b"
+      },
+      "raw": {
+        "seconds": 1.2,
+        "peakDbfs": -5.33,
+        "rmsDbfs": -24.88,
+        "activeRmsDbfs": -20.11,
+        "clippedSamples": 0,
+        "largeJumps": 0,
+        "leadingSilenceSeconds": 0.28,
+        "trailingSilenceSeconds": 0.44,
+        "dcOffset": 0.4,
+        "flags": [],
+        "sha256": "9a07e8dcb841e9087668bbd0b69bb40c6caecf805f901dbc93488e3d7a2e5ae4"
+      },
+      "gainDb": -0.8900000000000006
+    },
+    "y-revision-1": {
+      "mp3": {
+        "seconds": 0.88,
+        "peakDbfs": -11.64,
+        "rmsDbfs": -25.09,
+        "activeRmsDbfs": -21.45,
+        "clippedSamples": 0,
+        "largeJumps": 0,
+        "leadingSilenceSeconds": 0.02,
+        "trailingSilenceSeconds": 0.48,
+        "dcOffset": -0.97,
+        "flags": [],
+        "sha256": "515899a2f1a3edf86670c73cbf2370c89a7a90d2c27adaa7d714b36f8d567a3b"
+      },
+      "raw": {
+        "seconds": 0.88,
+        "peakDbfs": -7.28,
+        "rmsDbfs": -20.74,
+        "activeRmsDbfs": -17.09,
+        "clippedSamples": 0,
+        "largeJumps": 0,
+        "leadingSilenceSeconds": 0.02,
+        "trailingSilenceSeconds": 0.48,
+        "dcOffset": -1.62,
+        "flags": [],
+        "sha256": "17aec95fc6c4a824eb53de435e03e305ae57dd408e872d85f7b482bd9a14af0c"
+      },
+      "gainDb": -3.91
+    },
+    "y-revision-2": {
+      "mp3": {
+        "seconds": 1.04,
+        "peakDbfs": -8.42,
+        "rmsDbfs": -24.13,
+        "activeRmsDbfs": -21.45,
+        "clippedSamples": 0,
+        "largeJumps": 0,
+        "leadingSilenceSeconds": 0.04,
+        "trailingSilenceSeconds": 0.44,
+        "dcOffset": 0.53,
+        "flags": [],
+        "sha256": "e11d39aa1ec75a6318ee3e7ce5f16e8cd3c4cb3551fdac4e6e67b55b2d0ea2ac"
+      },
+      "raw": {
+        "seconds": 1.04,
+        "peakDbfs": -5.41,
+        "rmsDbfs": -21.11,
+        "activeRmsDbfs": -18.42,
+        "clippedSamples": 0,
+        "largeJumps": 0,
+        "leadingSilenceSeconds": 0.04,
+        "trailingSilenceSeconds": 0.44,
+        "dcOffset": 0.73,
+        "flags": [],
+        "sha256": "693f5217935f6b3e09dcadd9bae44766452f0a2858f36ed5a4243b824a6ebb07"
+      },
+      "gainDb": -2.5799999999999983
+    },
+    "y-revision-3": {
+      "mp3": {
+        "seconds": 0.88,
+        "peakDbfs": -9.1,
+        "rmsDbfs": -25.33,
+        "activeRmsDbfs": -21.45,
+        "clippedSamples": 0,
+        "largeJumps": 0,
+        "leadingSilenceSeconds": 0.04,
+        "trailingSilenceSeconds": 0.48,
+        "dcOffset": 0.56,
+        "flags": [],
+        "sha256": "5f0ffcc61f92a0b5910e8d5cfe83da3b4b9a197d7966baecee24ee51283676d8"
+      },
+      "raw": {
+        "seconds": 0.88,
+        "peakDbfs": -7.53,
+        "rmsDbfs": -23.75,
+        "activeRmsDbfs": -19.87,
+        "clippedSamples": 0,
+        "largeJumps": 0,
+        "leadingSilenceSeconds": 0.04,
+        "trailingSilenceSeconds": 0.48,
+        "dcOffset": 0.67,
+        "flags": [],
+        "sha256": "832cd52c54013b37bfedf19229cc066b9f6e207da27d3d85e722d1a1ca54f989"
+      },
+      "gainDb": -1.129999999999999
+    }
+  },
+  "excludedAttempts": [
+    {
+      "id": "m-revision-1",
+      "reason": "Previous attempt rejected by duration check; not regenerated",
+      "rawQuality": {
+        "seconds": 0.16,
+        "peakDbfs": -7.24,
+        "rmsDbfs": -16.74,
+        "activeRmsDbfs": -15.49,
+        "clippedSamples": 0,
+        "largeJumps": 0,
+        "leadingSilenceSeconds": 0.04,
+        "trailingSilenceSeconds": 0,
+        "dcOffset": -3.21,
+        "flags": [
+          "edge-cut-review"
+        ],
+        "sha256": "2ff9d3bbc879c39c20903651955cc8de8f3d0a1e01b6232c288048f3a8e93623"
+      }
+    }
+  ],
+  "humanListeningReview": false,
+  "limitations": "Acoustic checks do not validate phonemes, naturalness, or absence of perceptual artifacts."
+}

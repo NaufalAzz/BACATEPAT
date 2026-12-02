@@ -54,7 +54,16 @@ class AlphabetAudioController extends ChangeNotifier {
     for (final letter in letters.take(3)) {
       if (_disposed || request != _preloadRequest) return;
       final recordings = await catalog.recordingsFor(letter);
-      if (recordings.isNotEmpty) paths.add(recordings.first.path);
+      if (recordings.isNotEmpty) {
+        final recording = recordings.first;
+        if (player is VersionedAlphabetPlayer && recording.revision != null) {
+          (player as VersionedAlphabetPlayer).setAssetRevision(
+            recording.path,
+            recording.revision!,
+          );
+        }
+        paths.add(recording.path);
+      }
     }
     if (!_disposed && request == _preloadRequest) {
       await (player as PreloadingAlphabetPlayer).preload(paths);
@@ -247,6 +256,12 @@ class AlphabetAudioController extends ChangeNotifier {
     };
     _local.onError = fallback;
     try {
+      if (_local is VersionedAlphabetPlayer && recording.revision != null) {
+        (_local as VersionedAlphabetPlayer).setAssetRevision(
+          recording.path,
+          recording.revision!,
+        );
+      }
       await _local.play(recording.path);
     } catch (error) {
       if (fallingBack || !_current(generation)) return;

@@ -1,0 +1,272 @@
+{
+  "approved": [
+    "a",
+    "b",
+    "d",
+    "f",
+    "g",
+    "h",
+    "i",
+    "j",
+    "k",
+    "l",
+    "n",
+    "o",
+    "p",
+    "q",
+    "r",
+    "s",
+    "t",
+    "u",
+    "v",
+    "w",
+    "z"
+  ],
+  "changed": [
+    "d",
+    "f",
+    "g",
+    "i",
+    "j",
+    "l",
+    "n",
+    "o",
+    "p",
+    "q",
+    "r",
+    "s",
+    "t",
+    "u",
+    "v",
+    "z"
+  ],
+  "retained": [
+    "a",
+    "b",
+    "h",
+    "k",
+    "w"
+  ],
+  "protected": [
+    "c",
+    "e",
+    "m",
+    "x",
+    "y"
+  ],
+  "unchangedWords": 26,
+  "productionSnapshot": {
+    "catalogSha256": "3cbc657a9673dda97557b2d17029719a0c9f31b48d13a7531be824f70d75b48c",
+    "clips": {
+      "a": {
+        "path": "assets/audio/alphabet/letters/a.mp3",
+        "sha256": "7a1438f9d31c8ebd0d8e6d0355bcf4e5f6c700208f2aac5541424538f59c9892"
+      },
+      "a-word": {
+        "path": "assets/audio/alphabet/words/a.mp3",
+        "sha256": "12424219a1e515b04490ce835ae77dee9baaf95919a0acbcd00aa0e9960722f4"
+      },
+      "b": {
+        "path": "assets/audio/alphabet/letters/b.mp3",
+        "sha256": "da7dc124a5d2724dbb462d2ed6454d134647f990754af3165f20937c3960b2dc"
+      },
+      "b-word": {
+        "path": "assets/audio/alphabet/words/b.mp3",
+        "sha256": "e045b94b3bace01eb4f0f8592627d903cb245fce2d783099912bc9df39c425de"
+      },
+      "c": {
+        "path": "assets/audio/alphabet/letters/c.mp3",
+        "sha256": "ff18bdf8a0cc79b32937e324f2ff4c88af6cdcda778969e100c84ce665d87c0c"
+      },
+      "c-word": {
+        "path": "assets/audio/alphabet/words/c.mp3",
+        "sha256": "2387426480aa8b95647e5c23538a4fa1442d43c82d0431e0c274cac2f4543a8e"
+      },
+      "d": {
+        "path": "assets/audio/alphabet/letters/d.mp3",
+        "sha256": "cfddada816f4b940339b79086113341255731d9e32abde9631f7e6c47393a551"
+      },
+      "d-word": {
+        "path": "assets/audio/alphabet/words/d.mp3",
+        "sha256": "41d96b1f2ec5b4cc152ecb0fe22662224d718b48fa6f42ee13a49dbfb3283f80"
+      },
+      "e": {
+        "path": "assets/audio/alphabet/letters/e.mp3",
+        "sha256": "15d8fcccc0a2e1582e57220f12d3bf4b603961980b331849da2219018c59298a"
+      },
+      "e-word": {
+        "path": "assets/audio/alphabet/words/e.mp3",
+        "sha256": "ece60cb89a6009c5377275138cfe6dd031009de0ad1e95cb1a11c25eb30f60ad"
+      },
+      "f": {
+        "path": "assets/audio/alphabet/letters/f.mp3",
+        "sha256": "4c5f428214edf04aba95cb0b0b1aa0eba492b550dae2886d4ed1323174759aa1"
+      },
+      "f-word": {
+        "path": "assets/audio/alphabet/words/f.mp3",
+        "sha256": "fa9b75a5b815356e3c9efe2e3e18b5fd11fa384b833b1f90f40510bb10deb2d7"
+      },
+      "g": {
+        "path": "assets/audio/alphabet/letters/g.mp3",
+        "sha256": "67cc2f90a52d1186b21530170a764cd3c31e1177c9a83099297d1c627fedfc00"
+      },
+      "g-word": {
+        "path": "assets/audio/alphabet/words/g.mp3",
+        "sha256": "81b75e523539e142004789c7a62e63df0edacaf344a3ccb805190a9fcf374c44"
+      },
+      "h": {
+        "path": "assets/audio/alphabet/letters/h.mp3",
+        "sha256": "31158c4f059b38cf8cbcf9e32e10bc818deaa4b3991e4dcaddc0128ab7916f37"
+      },
+      "h-word": {
+        "path": "assets/audio/alphabet/words/h.mp3",
+        "sha256": "eecd0deef80f9cd4bc273f7532ce5c9cf359d17155df1e6997a72098476735fe"
+      },
+      "i": {
+        "path": "assets/audio/alphabet/letters/i.mp3",
+        "sha256": "6dff32ab4b759b4dd125aa7c3786069a9a547f69715cf52ab08c272c59298851"
+      },
+      "i-word": {
+        "path": "assets/audio/alphabet/words/i.mp3",
+        "sha256": "6b693c44d1df11e61056b5720ab03b97676332fc016ae7d9cb2632abb491904b"
+      },
+      "j": {
+        "path": "assets/audio/alphabet/letters/j.mp3",
+        "sha256": "0e9721366c899230096790820d9be4bd818db26deebea6378703e53bccbda8ca"
+      },
+      "j-word": {
+        "path": "assets/audio/alphabet/words/j.mp3",
+        "sha256": "8e57d01eb1016e00c14672857b8d63c122625ec4a66f77c762b2940ef3c9e50f"
+      },
+      "k": {
+        "path": "assets/audio/alphabet/letters/k.mp3",
+        "sha256": "33ca45c3a58626a15d4fb7bba80826aa9313dc085832b67eca39fc7c4393d1f0"
+      },
+      "k-word": {
+        "path": "assets/audio/alphabet/words/k.mp3",
+        "sha256": "3f169ef83000dbcbee40e7287e29e8db1a17ecb73ff52901ee26696c360f7d76"
+      },
+      "l": {
+        "path": "assets/audio/alphabet/letters/l.mp3",
+        "sha256": "591727197fd8482e0e3ef03c95cfcc1c00184a6698d0939cabb631df56f575e3"
+      },
+      "l-word": {
+        "path": "assets/audio/alphabet/words/l.mp3",
+        "sha256": "df03cdc752fbe0235d7dbd643306812135a1a3d9e2d2f5b50e71dba9d0fa1852"
+      },
+      "m": {
+        "path": "assets/audio/alphabet/letters/m.mp3",
+        "sha256": "685b7c02b348c0757dd7b8609dc036f19779614b1c59d04d422ccfbb7d2bed13"
+      },
+      "m-word": {
+        "path": "assets/audio/alphabet/words/m.mp3",
+        "sha256": "bc76ca12dd8b454f1b785136e6cde172c643d7f57b82be2d099e6e6ab6ee0d20"
+      },
+      "n": {
+        "path": "assets/audio/alphabet/letters/n.mp3",
+        "sha256": "cf9599905d1bc0a3ebfea51f30afd40a1e39e80c4a3ca577e16e30754507b00c"
+      },
+      "n-word": {
+        "path": "assets/audio/alphabet/words/n.mp3",
+        "sha256": "e15dacb90ba9d289dd19c3dc104144590b1b756c3c4cca76d020b4c7cc442fec"
+      },
+      "o": {
+        "path": "assets/audio/alphabet/letters/o.mp3",
+        "sha256": "2ffec04b2640151b02aa47914cec3c1059fe26c33aa51643d212341ea7172540"
+      },
+      "o-word": {
+        "path": "assets/audio/alphabet/words/o.mp3",
+        "sha256": "2e0ff6b746f355228ca5e2a67287a73478708254232e7548b9e7aaeee7f1e012"
+      },
+      "p": {
+        "path": "assets/audio/alphabet/letters/p.mp3",
+        "sha256": "ffa58c2fe31c6378b4725e195a99a51d480f2eace85a55ef2f95ee6e11c84745"
+      },
+      "p-word": {
+        "path": "assets/audio/alphabet/words/p.mp3",
+        "sha256": "df958aabb2fcebe74c9d9f292763f7e4b3c9779c1b00fac6dbe87315135c91cf"
+      },
+      "q": {
+        "path": "assets/audio/alphabet/letters/q.mp3",
+        "sha256": "7084237d205ee1a6932d0a881f7fa62029cb4073e38e55f8e478102963e88b2d"
+      },
+      "q-word": {
+        "path": "assets/audio/alphabet/words/q.mp3",
+        "sha256": "79165ea901d0c6cc17285d8029981e534b81f49e4cb26be27a394b0549f15508"
+      },
+      "r": {
+        "path": "assets/audio/alphabet/letters/r.mp3",
+        "sha256": "62c5b79efdcdbea87c01cfbf90f6e0b51aa71e843dace44f70ffbda2cb410ace"
+      },
+      "r-word": {
+        "path": "assets/audio/alphabet/words/r.mp3",
+        "sha256": "402e6673bb4366f500b61503855a6e628d05ef07460de9d0cc3a3888710af31a"
+      },
+      "s": {
+        "path": "assets/audio/alphabet/letters/s.mp3",
+        "sha256": "5ea24d7628a52515f6622d82f0e7206d2a2f9b96a4154841a00f5a26bf1dd424"
+      },
+      "s-word": {
+        "path": "assets/audio/alphabet/words/s.mp3",
+        "sha256": "074a809b22a9497e7ff22a6c0cc358a394654a67a2920852b8721523acbace6a"
+      },
+      "t": {
+        "path": "assets/audio/alphabet/letters/t.mp3",
+        "sha256": "13bcbb4a93751030ae95b9821b22f07daa2bc46d11a752455908a9ecc331071f"
+      },
+      "t-word": {
+        "path": "assets/audio/alphabet/words/t.mp3",
+        "sha256": "a0feed7790c068d353d85e307646dfd2116f09cd3a4f06b981094aab9c48b705"
+      },
+      "u": {
+        "path": "assets/audio/alphabet/letters/u.mp3",
+        "sha256": "8a4d3a7c19031aa5992abb298dd2df578232c60c71afd915b4a61eb1a989e8f3"
+      },
+      "u-word": {
+        "path": "assets/audio/alphabet/words/u.mp3",
+        "sha256": "76f2abe0e93a047a32dca8cf77298727e71b100d0fa98700a2efb5814574fc31"
+      },
+      "v": {
+        "path": "assets/audio/alphabet/letters/v.mp3",
+        "sha256": "211ba5a51b4201d32507aeea1ba7702c0f030080f07afd2bff71b79830a98d7c"
+      },
+      "v-word": {
+        "path": "assets/audio/alphabet/words/v.mp3",
+        "sha256": "97021a4f22906aac57b3e21724b11ee6e64a0d4f5868c1248dbb770c27b49d23"
+      },
+      "w": {
+        "path": "assets/audio/alphabet/letters/w.mp3",
+        "sha256": "0ce4de3e41c9b110042ffc335beb3030ac6264a0760838fcbc3a73f4d7fb35fc"
+      },
+      "w-word": {
+        "path": "assets/audio/alphabet/words/w.mp3",
+        "sha256": "1220f372ad4d906dbfccc43557d2a1f39d945e312527cb9d092d798db47d0d7c"
+      },
+      "x": {
+        "path": "assets/audio/alphabet/letters/x.mp3",
+        "sha256": "6904c0ab3ec88e5e2cabdd166734af7acfab2e1b5d5d8c4a17af8d683e6798e0"
+      },
+      "x-word": {
+        "path": "assets/audio/alphabet/words/x.mp3",
+        "sha256": "cbca471f5779f08fa744d55d56053e9d7236df60274b65fe4c2a1b26394aa89d"
+      },
+      "y": {
+        "path": "assets/audio/alphabet/letters/y.mp3",
+        "sha256": "28176dd1a41bbcf1112eadb3c0089dcf6f3e811e171fd560e6ca827473a732ed"
+      },
+      "y-word": {
+        "path": "assets/audio/alphabet/words/y.mp3",
+        "sha256": "c0cacf54e99fe91dbb16539ec6ca76a3ebf4a2979d6a3862f2af22c765af5dca"
+      },
+      "z": {
+        "path": "assets/audio/alphabet/letters/z.mp3",
+        "sha256": "908ef69bcdb99b6e5c16360d0323996cf853fbcc7b2b72de3e5c04b3d029ef82"
+      },
+      "z-word": {
+        "path": "assets/audio/alphabet/words/z.mp3",
+        "sha256": "f65618d8eec59b90bea73de41d114bf1c84b6ae91e7260e7429de90db81840b7"
+      }
+    }
+  },
+  "catalogSha256": "2abf7aadbc93ad9433c4efceecc57d0087dca419c93abdef128638133d0636a2"
+}

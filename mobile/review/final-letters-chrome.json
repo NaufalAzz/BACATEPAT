@@ -1,0 +1,195 @@
+{
+  "provider": "Libra-TTS",
+  "voice": "sofia",
+  "plays": [
+    {
+      "id": "c",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "c",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "c",
+      "format": "wavPath",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "c",
+      "format": "wavPath",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "e",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "e",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "e",
+      "format": "wavPath",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "e",
+      "format": "wavPath",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "m",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "m",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "m",
+      "format": "wavPath",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "m",
+      "format": "wavPath",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "x",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "x",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "x",
+      "format": "wavPath",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "x",
+      "format": "wavPath",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "y",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "y",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "y",
+      "format": "wavPath",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "y",
+      "format": "wavPath",
+      "mode": "app",
+      "completed": true
+    }
+  ],
+  "decoder": {
+    "c-path": {
+      "seconds": 0.88,
+      "peak": 0.48995324969291687,
+      "rmsDbfs": -25.102841946223002
+    },
+    "c-wavPath": {
+      "seconds": 0.88,
+      "peak": 0.4899532198905945,
+      "rmsDbfs": -25.102840951956708
+    },
+    "e-path": {
+      "seconds": 0.88,
+      "peak": 0.2880174517631531,
+      "rmsDbfs": -27.09195220216159
+    },
+    "e-wavPath": {
+      "seconds": 0.88,
+      "peak": 0.2880173623561859,
+      "rmsDbfs": -27.09195310177882
+    },
+    "m-path": {
+      "seconds": 0.8,
+      "peak": 0.3096185624599457,
+      "rmsDbfs": -26.448217355595297
+    },
+    "m-wavPath": {
+      "seconds": 0.8,
+      "peak": 0.3096185028553009,
+      "rmsDbfs": -26.44821884592835
+    },
+    "x-path": {
+      "seconds": 1.04,
+      "peak": 0.4774440824985504,
+      "rmsDbfs": -26.49974138655275
+    },
+    "x-wavPath": {
+      "seconds": 1.04,
+      "peak": 0.4774441123008728,
+      "rmsDbfs": -26.499742078534876
+    },
+    "y-path": {
+      "seconds": 0.88,
+      "peak": 0.24893490970134735,
+      "rmsDbfs": -25.539959343915385
+    },
+    "y-wavPath": {
+      "seconds": 0.88,
+      "peak": 0.24893483519554138,
+      "rmsDbfs": -25.539959536199003
+    }
+  },
+  "maximumConcurrent": 1,
+  "rapidReplayStopped": true,
+  "mismatchedHashRejected": true,
+  "pageExitCleanup": true,
+  "approvalWithoutListenerRejected": null,
+  "productionMedia": [
+    {
+      "src": "http://127.0.0.1:8767/assets/assets/audio/alphabet/letters/c.mp3?v=17a807bcc2ee5eb559e6cc9edcd18ef8cfda8a441b18d67a2d3b7cdde8b660b7",
+      "rate": 1,
+      "volume": 1
+    }
+  ],
+  "reviewLayoutNoOverflow": {
+    "390": true,
+    "1280": true
+  },
+  "humanListeningReview": false
+}

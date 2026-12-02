@@ -1,0 +1,11 @@
+Libra-TTS / Ekam (ekambrar100)
+Code: https://github.com/ekambrar100/Libra-TTS
+Model: https://huggingface.co/Ekam/Libra-TTS
+Model revision: a29b9e64155bffd08966f180502ca412cb358c92
+Code and model license: Apache License 2.0; see LICENSE-Libra-TTS.txt.
+Voice profile: Sofia (female), Indonesian language id, default prosody.
+Model publisher identifies Qwen3-TTS as the distillation source.
+BacaTepat generates the application audio locally and applies bounded constant
+gain for consistent volume. Pitch and tempo remain unchanged.
+This notice attributes the code/model; it does not assign a license or make
+ownership or third-party rights warranties for generated audio. See DISTRIBUTION.md.

@@ -1,0 +1,9 @@
+# Pemeriksaan distribusi — 2 Desember 2026
+
+- **Kode:** Libra-TTS 0.1.1 menyatakan Apache-2.0. [Lisensi upstream](https://github.com/ekambrar100/Libra-TTS/blob/main/LICENSE).
+- **Model:** Ekam/Libra-TTS revisi `a29b9e64155bffd08966f180502ca412cb358c92` menyediakan LICENSE Apache-2.0, bukan hanya label metadata. Salinan di `LICENSE-Libra-TTS.txt`. [Model dan file](https://huggingface.co/Ekam/Libra-TTS/tree/a29b9e64155bffd08966f180502ca412cb358c92).
+- **Voice Sofia:** profil perempuan bawaan dalam paket model. Tidak ditemukan perjanjian voice terpisah atau pengecualian Sofia pada model card, README dan LICENSE yang diperiksa. Model menyebut distilasi dari Qwen3-TTS; [model dasar](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice) juga menyatakan Apache-2.0. Identitas/izin aktor sumber Sofia tidak dijelaskan upstream dan tidak diverifikasi secara independen.
+- **Audio hasil generasi:** tidak ditemukan lisensi atau klausul hak keluaran audio secara eksplisit. Apache-2.0 kode/model tidak dengan sendirinya menetapkan kepemilikan atau seluruh hak pihak ketiga atas keluaran. Karena itu paket ini tidak mengklaim bahwa MP3 hasil generasi berlisensi Apache-2.0, domain publik, atau memiliki jaminan izin suara terpisah. Ini batas verifikasi aktual, bukan temuan larangan distribusi.
+- **Atribusi:** salinan LICENSE dan NOTICE disertakan bersama aset. Tidak ada bobot model atau dependency inferensi dimasukkan ke aplikasi. Tidak ada layanan/API berbayar atau voice clone dari rekaman pihak lain yang dipanggil oleh generator.
+
+Penggunaan dan redistribusi kode/model diizinkan menurut Apache-2.0 dengan kewajiban lisensi/atribusi yang relevan dan tanpa jaminan upstream. Untuk kepastian hak suara/output sebelum distribusi publik yang memerlukan jaminan tersebut, diperlukan klarifikasi dari penerbit model atau rekaman dengan izin tertulis. Pemasangan aset lokal ke proyek ini telah diotorisasi pengguna.

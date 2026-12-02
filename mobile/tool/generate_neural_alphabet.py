@@ -6,6 +6,7 @@ import hashlib
 import importlib.metadata
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import tempfile
 
@@ -13,6 +14,7 @@ import edge_tts
 import imageio_ffmpeg
 
 from generate_azure_alphabet import NAMES, WORDS, VOICE
+from alphabet_pronunciation import speech_input, speech_rate
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -35,7 +37,7 @@ async def generate(args):
     voice = next((v for v in voices if v['ShortName'] == VOICE), None)
     if not voice or voice.get('Locale') != 'id-ID' or voice.get('Gender') != 'Female':
         raise RuntimeError('Female id-ID-GadisNeural is unavailable; no fallback allowed.')
-    print('Voice available:', VOICE, 'Female, id-ID; rate -10%, pitch +0Hz.', flush=True)
+    print('Voice available:', VOICE, 'Female, id-ID; per-clip rate 0/-10%, pitch +0Hz.', flush=True)
     destination = ROOT / 'assets/audio/alphabet'
     catalog_path = destination / 'catalog.json'
     catalog = json.loads(catalog_path.read_text(encoding='utf-8'))
@@ -53,10 +55,11 @@ async def generate(args):
         for key in order:
             text, relative = items[key]
             output = Path(temporary) / (key + '.mp3')
-            spoken = text.lower() + '.'
+            spoken = speech_input(key, text)
+            rate = speech_rate(key)
             try:
                 await asyncio.wait_for(edge_tts.Communicate(
-                    spoken, VOICE, rate='-10%', pitch='+0Hz', volume='+0%',
+                    spoken, VOICE, rate=rate, pitch='+0Hz', volume='+0%',
                 ).save(str(output)), timeout=60)
                 seconds = decode(output)
             except Exception as error:
@@ -65,7 +68,7 @@ async def generate(args):
             clips[key] = {
                 'text': text, 'spokenText': spoken, 'path': 'assets/audio/alphabet/' + relative,
                 'voice': VOICE, 'gender': 'Female', 'locale': 'id-ID',
-                'rate': '-10%', 'pitch': 'default',
+                'rate': rate, 'pitch': 'default',
                 'generator': 'edge-tts ' + str(importlib.metadata.version('edge-tts')),
                 'sha256': hashlib.sha256(output.read_bytes()).hexdigest(),
                 'durationSeconds': seconds, 'humanListeningReview': False,
@@ -77,16 +80,17 @@ async def generate(args):
             review = ROOT / 'review/audio-samples'
             review.mkdir(parents=True, exist_ok=True)
             for output, target in staged:
-                output.replace(review / output.name)
+                shutil.copyfile(output, review / output.name)
             print('5 samples decoded in review/audio-samples; production unchanged.', flush=True)
             return
         if len(clips) != 52:
             raise RuntimeError('Incomplete package; no assets replaced.')
         for output, target in staged:
             target.parent.mkdir(parents=True, exist_ok=True)
-            output.replace(target)
+            # Create assets under the destination ACL, not the private staging directory ACL.
+            shutil.copyfile(output, target)
         catalog.update({
-            'locale': 'id-ID', 'voice': VOICE, 'gender': 'Female', 'rate': '-10%',
+            'locale': 'id-ID', 'voice': VOICE, 'gender': 'Female', 'rate': 'per-clip',
             'pitch': 'default', 'generator': 'edge-tts ' + str(importlib.metadata.version('edge-tts')),
             'clips': {key: clips[key] for key in items},
             'source': 'https://github.com/rany2/edge-tts',

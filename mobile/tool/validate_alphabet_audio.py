@@ -6,7 +6,8 @@ from pathlib import Path
 import subprocess
 
 import imageio_ffmpeg
-from generate_azure_alphabet import NAMES, WORDS, VOICE
+NAMES = 'A Be Ce De E Ef Ge Ha I Je Ka El Em En O Pe Ki Er Es Te U Ve We Eks Ye Zet'.split()
+WORDS = 'Apel Buku Cicak Dadu Ember Foto Gajah Hujan Ikan Jeruk Kucing Lampu Mangga Nanas Obat Pisang Qari Roti Sapi Topi Ular Vas Wortel Xilofon Yoyo Zebra'.split()
 
 
 def main():
@@ -24,8 +25,9 @@ def main():
         text, folder = expected[key]
         assert clip['text'] == text, key
         assert clip['path'] == f'assets/audio/alphabet/{folder}/{key[0]}.mp3', key
-        assert clip['voice'] == VOICE and clip['gender'] == 'Female', key
-        assert clip['locale'] == 'id-ID' and clip['rate'] == '-10%', key
+        assert clip['voice'] == 'sofia' and clip['gender'] == 'Female', key
+        assert clip['provider'] == 'Libra-TTS' and clip['modelLanguage'] == 'id', key
+        assert clip['locale'] == 'id-ID' and clip['rate'] == '+0%', key
         assert clip['pitch'] == 'default', key
         file = root / clip['path']
         assert hashlib.sha256(file.read_bytes()).hexdigest() == clip['sha256'], key

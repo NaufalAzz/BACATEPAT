@@ -14,7 +14,7 @@
       "started": true,
       "ended": true,
       "progressed": true,
-      "duration": 0.529887
+      "duration": 1.872
     },
     {
       "id": "b",
@@ -28,7 +28,7 @@
       "started": true,
       "ended": true,
       "progressed": true,
-      "duration": 0.565488
+      "duration": 1.944
     },
     {
       "id": "c",
@@ -42,7 +42,7 @@
       "started": true,
       "ended": true,
       "progressed": true,
-      "duration": 0.686168
+      "duration": 1.872
     },
     {
       "id": "d",
@@ -56,7 +56,7 @@
       "started": true,
       "ended": true,
       "progressed": true,
-      "duration": 0.550703
+      "duration": 1.872
     },
     {
       "id": "e",
@@ -70,21 +70,21 @@
       "started": true,
       "ended": true,
       "progressed": true,
-      "duration": 0.558639
+      "duration": 1.896
     },
     {
       "id": "f",
       "started": true,
       "ended": true,
       "progressed": true,
-      "duration": 1.992
+      "duration": 1.872
     },
     {
       "id": "f-word",
       "started": true,
       "ended": true,
       "progressed": true,
-      "duration": 0.602948
+      "duration": 2.016
     },
     {
       "id": "g",
@@ -98,7 +98,7 @@
       "started": true,
       "ended": true,
       "progressed": true,
-      "duration": 0.583583
+      "duration": 1.92
     },
     {
       "id": "h",
@@ -112,7 +112,7 @@
       "started": true,
       "ended": true,
       "progressed": true,
-      "duration": 0.711882
+      "duration": 1.944
     },
     {
       "id": "i",
@@ -126,7 +126,7 @@
       "started": true,
       "ended": true,
       "progressed": true,
-      "duration": 0.602948
+      "duration": 1.872
     },
     {
       "id": "j",
@@ -140,21 +140,21 @@
       "started": true,
       "ended": true,
       "progressed": true,
-      "duration": 0.512971
+      "duration": 1.872
     },
     {
       "id": "k",
       "started": true,
       "ended": true,
       "progressed": true,
-      "duration": 2.016
+      "duration": 1.92
     },
     {
       "id": "k-word",
       "started": true,
       "ended": true,
       "progressed": true,
-      "duration": 0.748571
+      "duration": 1.872
     },
     {
       "id": "l",
@@ -168,7 +168,7 @@
       "started": true,
       "ended": true,
       "progressed": true,
-      "duration": 0.599184
+      "duration": 1.944
     },
     {
       "id": "m",
@@ -182,7 +182,7 @@
       "started": true,
       "ended": true,
       "progressed": true,
-      "duration": 0.6039
+      "duration": 1.896
     },
     {
       "id": "n",
@@ -196,7 +196,7 @@
       "started": true,
       "ended": true,
       "progressed": true,
-      "duration": 0.607664
+      "duration": 2.04
     },
     {
       "id": "o",
@@ -210,7 +210,7 @@
       "started": true,
       "ended": true,
       "progressed": true,
-      "duration": 0.562494
+      "duration": 1.872
     },
     {
       "id": "p",
@@ -224,7 +224,7 @@
       "started": true,
       "ended": true,
       "progressed": true,
-      "duration": 0.710113
+      "duration": 1.872
     },
     {
       "id": "q",
@@ -238,7 +238,7 @@
       "started": true,
       "ended": true,
       "progressed": true,
-      "duration": 0.539456
+      "duration": 1.872
     },
     {
       "id": "r",
@@ -252,21 +252,21 @@
       "started": true,
       "ended": true,
       "progressed": true,
-      "duration": 0.52458
+      "duration": 1.944
     },
     {
       "id": "s",
       "started": true,
       "ended": true,
       "progressed": true,
-      "duration": 2.04
+      "duration": 1.944
     },
     {
       "id": "s-word",
       "started": true,
       "ended": true,
       "progressed": true,
-      "duration": 0.609161
+      "duration": 2.04
     },
     {
       "id": "t",
@@ -280,7 +280,7 @@
       "started": true,
       "ended": true,
       "progressed": true,
-      "duration": 0.570658
+      "duration": 1.872
     },
     {
       "id": "u",
@@ -294,7 +294,7 @@
       "started": true,
       "ended": true,
       "progressed": true,
-      "duration": 0.461814
+      "duration": 1.872
     },
     {
       "id": "v",
@@ -308,7 +308,7 @@
       "started": true,
       "ended": true,
       "progressed": true,
-      "duration": 0.517642
+      "duration": 2.016
     },
     {
       "id": "w",
@@ -322,49 +322,49 @@
       "started": true,
       "ended": true,
       "progressed": true,
-      "duration": 0.591519
+      "duration": 1.944
     },
     {
       "id": "x",
       "started": true,
       "ended": true,
       "progressed": true,
-      "duration": 1.92
+      "duration": 1.872
     },
     {
       "id": "x-word",
       "started": true,
       "ended": true,
       "progressed": true,
-      "duration": 0.827392
+      "duration": 2.112
     },
     {
       "id": "y",
       "started": true,
       "ended": true,
       "progressed": true,
-      "duration": 1.896
+      "duration": 1.872
     },
     {
       "id": "y-word",
       "started": true,
       "ended": true,
       "progressed": true,
-      "duration": 0.583447
+      "duration": 1.896
     },
     {
       "id": "z",
       "started": true,
       "ended": true,
       "progressed": true,
-      "duration": 1.896
+      "duration": 1.872
     },
     {
       "id": "z-word",
       "started": true,
       "ended": true,
       "progressed": true,
-      "duration": 0.585397
+      "duration": 2.112
     }
   ],
   "errors": [],

@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import tempfile
 from urllib.error import HTTPError
@@ -13,6 +14,7 @@ from urllib.request import Request, urlopen
 from xml.sax.saxutils import escape
 
 import imageio_ffmpeg
+from alphabet_pronunciation import speech_input, speech_rate
 
 ROOT = Path(__file__).resolve().parents[1]
 VOICE = 'id-ID-GadisNeural'
@@ -21,11 +23,14 @@ WORDS = 'Apel Buku Cicak Dadu Ember Foto Gajah Hujan Ikan Jeruk Kucing Lampu Man
 
 
 def ssml(text):
+    key = chr(97 + NAMES.index(text)) if text in NAMES else None
+    alias = speech_input(key, text).rstrip('.')
+    rate = speech_rate(key)
     # Lowercase aliases avoid treating mapped names as English initialisms.
     return ('<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" '
             'xml:lang="id-ID"><voice name="' + VOICE + '">'
-            '<prosody rate="-10%"><sub alias="' + escape(text.lower(), {'"': '&quot;'})
-            + '">' + escape(text) + '</sub>.</prosody></voice></speak>')
+            '<prosody rate="' + rate + '"><sub alias="' + escape(alias, {'"': '&quot;'})
+            + '">' + escape(text) + '</sub></prosody></voice></speak>')
 
 
 def request(base, key, path, payload=None):
@@ -84,9 +89,9 @@ async def generate():
                 relative = f'assets/audio/alphabet/{folder}/{letter}.mp3'
                 staged.append((output, ROOT / relative))
                 clips[letter + suffix] = {
-                    'text': text, 'spokenText': text.lower() + '.', 'path': relative,
+                    'text': text, 'spokenText': speech_input(letter + suffix, text), 'path': relative,
                     'voice': VOICE, 'gender': 'Female', 'locale': 'id-ID',
-                    'rate': '-10%', 'pitch': 'default', 'generator': 'Azure Speech REST',
+                    'rate': speech_rate(letter + suffix), 'pitch': 'default', 'generator': 'Azure Speech REST',
                     'sha256': hashlib.sha256(audio).hexdigest(),
                     'durationSeconds': round(seconds, 3), 'humanListeningReview': False,
                 }
@@ -94,9 +99,9 @@ async def generate():
                 await asyncio.sleep(3.1)  # Stay below the F0 request-per-minute limit.
         for output, target in staged:
             target.parent.mkdir(parents=True, exist_ok=True)
-            output.replace(target)
+            shutil.copyfile(output, target)
         catalog.update({
-            'locale': 'id-ID', 'voice': VOICE, 'gender': 'Female', 'rate': '-10%',
+            'locale': 'id-ID', 'voice': VOICE, 'gender': 'Female', 'rate': 'per-clip',
             'pitch': 'default', 'generator': 'Azure Speech REST', 'clips': clips,
             'source': 'https://learn.microsoft.com/azure/ai-services/speech-service/rest-text-to-speech',
             'license': 'Azure Speech output; subject to the resource account Microsoft terms.',

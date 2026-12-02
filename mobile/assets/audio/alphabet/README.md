@@ -1,66 +1,35 @@
-# Audio Kenali Huruf
+# Audio Kenali Huruf — Sofia
 
-Target paket: 52 MP3 lokal dengan satu voice perempuan id-ID-GadisNeural,
-rate -10%, pitch default (+0Hz). Nama huruf dan contoh kata dipisahkan:
-letters/a.mp3–z.mp3 dan words/a.mp3–z.mp3. Kapital/kecil memakai audio yang sama.
-Katalog mencatat teks, voice, locale, parameter, durasi, hash, dan sumber.
-Status hasil pemeriksaan aktual dicatat di review/kenali-huruf.md.
+Seluruh 26 huruf sudah disetujui melalui review pendengaran pengguna dan aktif.
+Pilihan final: C1/M2/X2/Y1 dari Kandidat WAV, E1 dari WAV mentah model. MP3 lokal
+di-encode dari sumber WAV persis tersebut; hanya E mendapat gain konstan
+−4,12 dB untuk konsistensi volume. Tidak ada regenerasi, trimming atau perubahan
+pitch/tempo. 21 huruf lainnya dan 26 contoh kata tetap identik.
+Backup 52 aset/katalog dan receipt: `review/letter-endings/20261202T124007728684Z-final-install/`.
+`tool/install_final_letters.py` memverifikasi sumber dan menyediakan rollback.
+Laporan/review akhir: `review/letter-endings/FINAL-REVIEW.md`.
 
-## Regenerasi tanpa akun
+Paket produksi: 26 nama huruf dan 26 contoh kata, satu voice perempuan **Libra-TTS / Sofia**, locale id-ID, bahasa model `id`. File tetap di `letters/a.mp3–z.mp3` dan `words/a.mp3–z.mp3`; kapital/kecil memakai audio yang sama.
 
-Dari folder mobile, gunakan Python 3.10+:
+Pengguna menyetujui tujuh sampel B/H/K/W/Buku/Kucing/Hujan dan mengotorisasi generasi serta pemasangan seluruh 52 klip. Paket lengkap belum ditinjau lewat pendengaran; persetujuan sampel tidak ditandai sebagai persetujuan semua MP3 hasil pengolahan.
 
-    python -m pip install -r tool/requirements-audio.txt
-    python tool/generate_neural_alphabet.py --check-only
-    python tool/generate_neural_alphabet.py
-    python tool/validate_alphabet_audio.py
+## Generasi dan volume
 
-Preflight memeriksa locale/gender voice dan menghasilkan lima sampel di
-review/audio-samples tanpa mengganti aset aplikasi. Generasi penuh mengulang
-preflight, memeriksa 52 hasil decode, lalu mengganti katalog dan menghapus paket
-lama yang mencampur GadisNeural dengan eSpeak. Jika layanan menolak, timeout,
-voice tidak tersedia, atau MP3 tidak valid, generator berhenti dan melaporkan
-error tanpa mengganti paket lama; tidak memakai proxy, voice lain, atau provider
-pengganti. Tidak ada API key, akun Azure, atau layanan berbayar yang ditambahkan.
-Generator Azure resmi tetap tersedia: tool/generate_azure_alphabet.py dan
-tool/AZURE_AUDIO.md. Entry point generate_alphabet_audio.py tetap memakai Azure.
+- Libra-TTS 0.1.1, model Ekam/Libra-TTS revisi `a29b9e64155bffd08966f180502ca412cb358c92`.
+- ONNX CPU, dua thread, batch satu, voice `sofia`, `lang="id"`, seed 0, prosodi default kecuali H dengan instruksi artikulasi yang disetujui; tanpa pemrosesan pitch/tempo.
+- Nama huruf dikirim sebagai ejaan Indonesia, bukan karakter kapital mentah. `spokenText` dalam katalog mencatat input persisnya.
+- WAV float32 24 kHz asli dipertahankan. Ketujuh referensi yang disetujui diregenerasi dengan PCM identik.
+- Satu encoding MP3 mono 24 kHz, **160 kbps aktual** (batas MPEG-2 pada sample rate ini; permintaan 192 kbps awal dipilih encoder sebagai 160 kbps). Penguatan konstan terbatas ±6 dB menyelaraskan volume dengan headroom minimum 3 dB; tanpa kompresor, denoise, fade, atau time stretch. Penguatan aktual −5,68 sampai +5,17 dB; level ujaran terukur sekitar −21,45 dBFS.
+- Fingerprint SHA-256 baru ada dalam katalog dan URL web. Playback/preload tetap lokal, maksimal satu audio aktif, tanpa fallback TTS otomatis. Reload aplikasi agar katalog/build baru dimuat.
 
-edge-tts tidak menerima SSML kustom. Generator memakai nama huruf Indonesia
-lowercase (termasuk Ki, Ve, We, Eks, Ye, Zet) dan voice id-ID yang diverifikasi,
-bukan alfabet Inggris atau default perangkat. Karena SSML/phoneme tidak dapat
-diatur secara bebas, validasi pelafalan dengan mendengarkan seluruh 52 klip tetap
-wajib sebelum rilis. Pemeriksaan decode/hash bukan validasi pendengaran.
-humanListeningReview tetap false sampai ada peninjau manusia.
+Script: `tool/generate_sofia_alphabet.py --install`. Lingkungan Python terisolasi memakai `.dart_tool/libra-python` dan `.dart_tool/audio-python`; revisi model yang disetujui harus tersedia di cache lokal. Generator menyiapkan seluruh paket sebelum mengganti file, menolak paket tidak lengkap/checksum salah, serta memulihkan backup apabila pemasangan gagal. Tidak memanggil Edge/Azure/Google.
 
-## Pemutaran
+Backup, WAV mentah/hasil decode, parameter, gain dan hasil audit: `review/sofia-production/20261202T111454740688Z/`. Ringkasan: `review/sofia-production/latest.json`.
 
-Aplikasi hanya memutar aset lokal; tidak menghubungi Edge/Azure saat tombol
-ditekan dan tidak otomatis menggunakan browser/Google TTS. Katalog menolak
-profile voice, locale, gender, rate atau pitch yang berbeda. Preload web dibatasi
-tiga nama huruf terdekat. Tidak ada autoplay. Replay, pergantian materi, halaman
-tertutup, dan cleanup menghentikan audio sebelumnya. Android/iOS tetap memakai
-MediaPlayer/AVAudioPlayer.
+## Izin dan validasi
 
-## Ketentuan dan distribusi
+Kode dan model menyatakan Apache-2.0. LICENSE dan NOTICE disertakan. Voice Sofia merupakan profil bawaan; tidak ditemukan perjanjian voice/output terpisah. Hak khusus atas identitas voice dan keluaran tidak dijamin dari lisensi kode/model saja; lihat [DISTRIBUTION.md](DISTRIBUTION.md).
 
-Pemeriksaan sumber dilakukan 2 Desember 2026:
-- edge-tts adalah klien pihak ketiga untuk layanan online Microsoft Edge, bukan
-  API Azure resmi dengan kontrak layanan aplikasi.
-- Lisensi kode library (LGPLv3, dengan bagian srt.py berlisensi MIT) tidak dengan
-  sendirinya memberikan lisensi atas audio keluaran atau suara Microsoft.
-- Dokumentasi fitur Read Aloud dan Microsoft Services Agreement yang diperiksa
-  tidak memberikan kepastian izin redistribusi audio Edge untuk aplikasi ini.
-  Hak distribusi publik/komersial paket ini belum terverifikasi; jangan menandai
-  aset sebagai berlisensi terbuka atau siap distribusi hanya karena unduhannya
-  berhasil. Minta konfirmasi tertulis Microsoft atau gunakan rekaman/aset yang
-  memiliki izin sesuai sebelum distribusi publik.
-- Layanan dapat berubah, dibatasi, atau dihentikan. Generator tidak mencoba
-  melewati pembatasan layanan. Playback aset yang sudah ada tetap lokal.
-- Halaman terms-of-use Edge tidak dapat diakses saat pemeriksaan; ini tidak
-  dianggap sebagai pemberian izin.
+Seluruh 52 MP3 terdecode, checksum benar, tanpa clipping atau lonjakan sampel besar. Z/Zebra memulai ujaran dekat awal file dan ditandai untuk pemeriksaan pendengaran; ini petunjuk review, bukan bukti fonem terpotong. Tes otomatis tidak membuktikan pelafalan atau ketiadaan artefak perseptual.
 
-Sumber:
-https://github.com/rany2/edge-tts
-https://raw.githubusercontent.com/rany2/edge-tts/master/LICENSE
-https://www.microsoft.com/en-us/edge/features/read-aloud
-https://www.microsoft.com/en-us/servicesagreement
+Review lokal: `python tool/audio_test_server.py`, lalu http://127.0.0.1:8767/tool/alphabet_audio_review.html . Bagian 52 aset produksi membandingkan MP3 aktif, WAV decode yang sesuai, dan backup. UI aplikasi, database, serta player native tidak diubah.

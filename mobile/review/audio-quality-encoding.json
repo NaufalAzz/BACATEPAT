@@ -1,0 +1,4 @@
+{
+  "old-b": "Stream #0:0: Audio: mp3 (mp3float), 24000 Hz, mono, fltp, 48 kb/s",
+  "new-b": "Stream #0:0: Audio: mp3 (mp3float), 24000 Hz, mono, fltp, 128 kb/s, start 0.046042"
+}

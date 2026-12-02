@@ -58,14 +58,16 @@ class AzureGenerationTests(unittest.IsolatedAsyncioTestCase):
                         self.assertEqual(tree.attrib['{http://www.w3.org/XML/1998/namespace}lang'], 'id-ID')
                         self.assertEqual(tree.find('s:voice', ns).attrib['name'], generator.VOICE)
                         prosody = tree.find('.//s:prosody', ns)
-                        self.assertEqual(prosody.attrib, {'rate': '-10%'})
-                        self.assertEqual(prosody.find('s:sub', ns).attrib['alias'], text.lower())
+                        key = chr(97 + generator.NAMES.index(text)) if text in generator.NAMES else None
+                        self.assertEqual(prosody.attrib, {'rate': generator.speech_rate(key)})
+                        self.assertEqual(prosody.find('s:sub', ns).attrib['alias'],
+                                         generator.speech_input(key, text).rstrip('.'))
                     for key, clip in catalog['clips'].items():
                         folder = 'words' if key.endswith('-word') else 'letters'
                         self.assertEqual(clip['path'], f'assets/audio/alphabet/{folder}/{key[0]}.mp3')
                         self.assertTrue((root / clip['path']).is_file())
                         self.assertEqual(clip['voice'], generator.VOICE)
-                        self.assertEqual(clip['rate'], '-10%')
+                        self.assertEqual(clip['rate'], generator.speech_rate(key))
 
     async def test_52_clips_have_consistent_voice_locale_rate_and_aliases(self):
         await self.run_generation()

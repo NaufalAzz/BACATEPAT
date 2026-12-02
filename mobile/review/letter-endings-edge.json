@@ -1,0 +1,909 @@
+{
+  "provider": "Libra-TTS",
+  "voice": "sofia",
+  "plays": [
+    {
+      "id": "a",
+      "format": "beforePath",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "a",
+      "format": "beforePath",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "a",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "a",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "b",
+      "format": "beforePath",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "b",
+      "format": "beforePath",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "b",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "b",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "c",
+      "format": "beforePath",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "c",
+      "format": "beforePath",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "c",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "c",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "d",
+      "format": "beforePath",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "d",
+      "format": "beforePath",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "d",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "d",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "e",
+      "format": "beforePath",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "e",
+      "format": "beforePath",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "e",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "e",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "f",
+      "format": "beforePath",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "f",
+      "format": "beforePath",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "f",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "f",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "g",
+      "format": "beforePath",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "g",
+      "format": "beforePath",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "g",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "g",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "h",
+      "format": "beforePath",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "h",
+      "format": "beforePath",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "h",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "h",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "i",
+      "format": "beforePath",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "i",
+      "format": "beforePath",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "i",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "i",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "j",
+      "format": "beforePath",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "j",
+      "format": "beforePath",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "j",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "j",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "k",
+      "format": "beforePath",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "k",
+      "format": "beforePath",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "k",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "k",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "l",
+      "format": "beforePath",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "l",
+      "format": "beforePath",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "l",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "l",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "m",
+      "format": "beforePath",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "m",
+      "format": "beforePath",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "m",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "m",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "n",
+      "format": "beforePath",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "n",
+      "format": "beforePath",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "n",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "n",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "o",
+      "format": "beforePath",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "o",
+      "format": "beforePath",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "o",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "o",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "p",
+      "format": "beforePath",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "p",
+      "format": "beforePath",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "p",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "p",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "q",
+      "format": "beforePath",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "q",
+      "format": "beforePath",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "q",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "q",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "r",
+      "format": "beforePath",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "r",
+      "format": "beforePath",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "r",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "r",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "s",
+      "format": "beforePath",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "s",
+      "format": "beforePath",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "s",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "s",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "t",
+      "format": "beforePath",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "t",
+      "format": "beforePath",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "t",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "t",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "u",
+      "format": "beforePath",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "u",
+      "format": "beforePath",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "u",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "u",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "v",
+      "format": "beforePath",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "v",
+      "format": "beforePath",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "v",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "v",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "w",
+      "format": "beforePath",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "w",
+      "format": "beforePath",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "w",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "w",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "x",
+      "format": "beforePath",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "x",
+      "format": "beforePath",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "x",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "x",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "y",
+      "format": "beforePath",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "y",
+      "format": "beforePath",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "y",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "y",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "z",
+      "format": "beforePath",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "z",
+      "format": "beforePath",
+      "mode": "app",
+      "completed": true
+    },
+    {
+      "id": "z",
+      "format": "path",
+      "mode": "direct",
+      "completed": true
+    },
+    {
+      "id": "z",
+      "format": "path",
+      "mode": "app",
+      "completed": true
+    }
+  ],
+  "decoder": {
+    "a-path": {
+      "seconds": 0.8,
+      "peak": 0.35427939891815186,
+      "rmsDbfs": -24.91499337856
+    },
+    "a-wavPath": {
+      "seconds": 0.8,
+      "peak": 0.3542793095111847,
+      "rmsDbfs": -24.914994100690283
+    },
+    "b-path": {
+      "seconds": 0.88,
+      "peak": 0.3717290759086609,
+      "rmsDbfs": -25.33032376606792
+    },
+    "b-wavPath": {
+      "seconds": 0.88,
+      "peak": 0.37172889709472656,
+      "rmsDbfs": -25.330323043129944
+    },
+    "c-path": {
+      "seconds": 0.96,
+      "peak": 0.5645261406898499,
+      "rmsDbfs": -24.835353849760704
+    },
+    "c-wavPath": {
+      "seconds": 0.96,
+      "peak": 0.5645265579223633,
+      "rmsDbfs": -24.835352872693726
+    },
+    "d-path": {
+      "seconds": 0.96,
+      "peak": 0.3494409918785095,
+      "rmsDbfs": -26.79293363158457
+    },
+    "d-wavPath": {
+      "seconds": 0.96,
+      "peak": 0.3494410514831543,
+      "rmsDbfs": -26.79293307364185
+    },
+    "e-path": {
+      "seconds": 0.88,
+      "peak": 0.5627016425132751,
+      "rmsDbfs": -25.838579921376642
+    },
+    "e-wavPath": {
+      "seconds": 0.88,
+      "peak": 0.5627018809318542,
+      "rmsDbfs": -25.838580082271115
+    },
+    "f-path": {
+      "seconds": 0.96,
+      "peak": 0.5534348487854004,
+      "rmsDbfs": -25.24152761993845
+    },
+    "f-wavPath": {
+      "seconds": 0.96,
+      "peak": 0.5534348487854004,
+      "rmsDbfs": -25.241527896876512
+    },
+    "g-path": {
+      "seconds": 0.96,
+      "peak": 0.4301147758960724,
+      "rmsDbfs": -25.032324468658096
+    },
+    "g-wavPath": {
+      "seconds": 0.96,
+      "peak": 0.4301144480705261,
+      "rmsDbfs": -25.032324813177013
+    },
+    "h-path": {
+      "seconds": 0.72,
+      "peak": 0.4657852351665497,
+      "rmsDbfs": -24.449299102591976
+    },
+    "h-wavPath": {
+      "seconds": 0.72,
+      "peak": 0.4657856822013855,
+      "rmsDbfs": -24.449298912023202
+    },
+    "i-path": {
+      "seconds": 0.88,
+      "peak": 0.36169514060020447,
+      "rmsDbfs": -26.114983773326017
+    },
+    "i-wavPath": {
+      "seconds": 0.88,
+      "peak": 0.36169523000717163,
+      "rmsDbfs": -26.114984653814048
+    },
+    "j-path": {
+      "seconds": 0.96,
+      "peak": 0.3634069263935089,
+      "rmsDbfs": -25.03807943997408
+    },
+    "j-wavPath": {
+      "seconds": 0.96,
+      "peak": 0.3634069561958313,
+      "rmsDbfs": -25.038079490863325
+    },
+    "k-path": {
+      "seconds": 1.04,
+      "peak": 0.42094120383262634,
+      "rmsDbfs": -23.984372010252805
+    },
+    "k-wavPath": {
+      "seconds": 1.04,
+      "peak": 0.4209411144256592,
+      "rmsDbfs": -23.984372729556465
+    },
+    "l-path": {
+      "seconds": 0.8,
+      "peak": 0.3524772524833679,
+      "rmsDbfs": -24.454002691838586
+    },
+    "l-wavPath": {
+      "seconds": 0.8,
+      "peak": 0.3524772524833679,
+      "rmsDbfs": -24.454003411791795
+    },
+    "m-path": {
+      "seconds": 1.04,
+      "peak": 0.19922731816768646,
+      "rmsDbfs": -24.62148773491468
+    },
+    "m-wavPath": {
+      "seconds": 1.04,
+      "peak": 0.199227437376976,
+      "rmsDbfs": -24.621489235642827
+    },
+    "n-path": {
+      "seconds": 0.88,
+      "peak": 0.24077989161014557,
+      "rmsDbfs": -25.837021180859754
+    },
+    "n-wavPath": {
+      "seconds": 0.88,
+      "peak": 0.24077971279621124,
+      "rmsDbfs": -25.83702322786032
+    },
+    "o-path": {
+      "seconds": 0.8,
+      "peak": 0.37586259841918945,
+      "rmsDbfs": -24.912124293130972
+    },
+    "o-wavPath": {
+      "seconds": 0.8,
+      "peak": 0.3758625388145447,
+      "rmsDbfs": -24.912125005351392
+    },
+    "p-path": {
+      "seconds": 0.88,
+      "peak": 0.39484137296676636,
+      "rmsDbfs": -25.84264705275536
+    },
+    "p-wavPath": {
+      "seconds": 0.88,
+      "peak": 0.3948415219783783,
+      "rmsDbfs": -25.842645823738465
+    },
+    "q-path": {
+      "seconds": 0.96,
+      "peak": 0.2212243676185608,
+      "rmsDbfs": -26.79891677398973
+    },
+    "q-wavPath": {
+      "seconds": 0.96,
+      "peak": 0.22122450172901154,
+      "rmsDbfs": -26.79891805853703
+    },
+    "r-path": {
+      "seconds": 0.8,
+      "peak": 0.2965855300426483,
+      "rmsDbfs": -27.047683697541537
+    },
+    "r-wavPath": {
+      "seconds": 0.8,
+      "peak": 0.2965855598449707,
+      "rmsDbfs": -27.047683396968
+    },
+    "s-path": {
+      "seconds": 1.04,
+      "peak": 0.42977479100227356,
+      "rmsDbfs": -24.46161332700887
+    },
+    "s-wavPath": {
+      "seconds": 1.04,
+      "peak": 0.4297749400138855,
+      "rmsDbfs": -24.461613835704522
+    },
+    "t-path": {
+      "seconds": 0.96,
+      "peak": 0.30033817887306213,
+      "rmsDbfs": -25.473379715099927
+    },
+    "t-wavPath": {
+      "seconds": 0.96,
+      "peak": 0.3003382682800293,
+      "rmsDbfs": -25.473380235787403
+    },
+    "u-path": {
+      "seconds": 0.8,
+      "peak": 0.30082330107688904,
+      "rmsDbfs": -25.165213985063293
+    },
+    "u-wavPath": {
+      "seconds": 0.8,
+      "peak": 0.30082324147224426,
+      "rmsDbfs": -25.16521389329457
+    },
+    "v-path": {
+      "seconds": 1.04,
+      "peak": 0.5262038707733154,
+      "rmsDbfs": -25.587796608616635
+    },
+    "v-wavPath": {
+      "seconds": 1.04,
+      "peak": 0.5262041091918945,
+      "rmsDbfs": -25.587795392820432
+    },
+    "w-path": {
+      "seconds": 1.04,
+      "peak": 0.40358495712280273,
+      "rmsDbfs": -25.177858419433235
+    },
+    "w-wavPath": {
+      "seconds": 1.04,
+      "peak": 0.4035850465297699,
+      "rmsDbfs": -25.177858467297177
+    },
+    "x-path": {
+      "seconds": 1.2,
+      "peak": 0.6386650204658508,
+      "rmsDbfs": -23.91429054803811
+    },
+    "x-wavPath": {
+      "seconds": 1.2,
+      "peak": 0.6386653184890747,
+      "rmsDbfs": -23.91429156749895
+    },
+    "y-path": {
+      "seconds": 0.88,
+      "peak": 0.3495323956012726,
+      "rmsDbfs": -25.09031354563314
+    },
+    "y-wavPath": {
+      "seconds": 0.88,
+      "peak": 0.3495323657989502,
+      "rmsDbfs": -25.090313428403228
+    },
+    "z-path": {
+      "seconds": 1.12,
+      "peak": 0.48732790350914,
+      "rmsDbfs": -25.307702701982556
+    },
+    "z-wavPath": {
+      "seconds": 1.12,
+      "peak": 0.48732808232307434,
+      "rmsDbfs": -25.30770273293673
+    }
+  },
+  "maximumConcurrent": 1,
+  "rapidReplayStopped": true,
+  "mismatchedHashRejected": true,
+  "pageExitCleanup": true,
+  "approvalWithoutListenerRejected": true,
+  "productionMedia": [
+    {
+      "src": "http://127.0.0.1:8767/assets/review/letter-endings/20261202T115213022994Z/a.mp3?v=7a1438f9d31c8ebd0d8e6d0355bcf4e5f6c700208f2aac5541424538f59c9892",
+      "rate": 1,
+      "volume": 1
+    }
+  ],
+  "reviewLayoutNoOverflow": {
+    "390": true,
+    "1280": true
+  },
+  "humanListeningReview": false
+}

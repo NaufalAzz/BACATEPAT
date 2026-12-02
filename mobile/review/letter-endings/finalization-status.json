@@ -1,0 +1,45 @@
+{
+  "checkedAt": "2026-12-02T12:44:38.376852+00:00",
+  "status": "approved-installed",
+  "productionInstalled": true,
+  "selected": {
+    "c": {
+      "candidate": "c-revision-1",
+      "source": "review/letter-endings/20261202T121454839217Z-revisions/c-revision-1.wav",
+      "sha256": "17a807bcc2ee5eb559e6cc9edcd18ef8cfda8a441b18d67a2d3b7cdde8b660b7"
+    },
+    "e": {
+      "candidate": "e-revision-1",
+      "source": "review/letter-endings/20261202T121454839217Z-revisions/e-revision-1-raw.wav",
+      "sha256": "96411aa612ff875fa4f4e3a89e331edaf2c82d1d8dc1154b3b41cc6d6bdde38f"
+    },
+    "m": {
+      "candidate": "m-revision-2",
+      "source": "review/letter-endings/20261202T121454839217Z-revisions/m-revision-2.wav",
+      "sha256": "6575e68a3bad5cddd56854fe3dfd79968ccdf3a09c93b23d1db31e7bdf166685"
+    },
+    "x": {
+      "candidate": "x-revision-2",
+      "source": "review/letter-endings/20261202T121454839217Z-revisions/x-revision-2.wav",
+      "sha256": "a69aac3d7acc5f558547c405548e7a84911ad40f3fc74b972f9188a61149a373"
+    },
+    "y": {
+      "candidate": "y-revision-1",
+      "source": "review/letter-endings/20261202T121454839217Z-revisions/y-revision-1.wav",
+      "sha256": "3e84b17d7f3e4bbe8e9e7f7b827100bc194424273386f97709241ca006e49808"
+    }
+  },
+  "regenerated": false,
+  "protectedClipCount": 47,
+  "catalogSha256": "d0cef635201c198ed64426ce410a3450c83149c6e3ec999f6cb43abcc0d8d863",
+  "relatedPythonTests": {
+    "run": 4,
+    "passed": 4
+  },
+  "flutterTests": {
+    "run": 13,
+    "passed": 13
+  },
+  "build": "passed",
+  "review": "review/letter-endings/FINAL-INSTALL.md"
+}

@@ -1,5 +1,60 @@
 # Kenali Huruf: redesign
 
+Paket produksi sekarang memakai **52 MP3 Libra/Sofia**, setelah persetujuan tujuh
+sampel oleh pengguna. Backup lengkap, fingerprint, gain, WAV dan hasil uji:
+[laporan pemasangan Sofia](sofia-production/RESULTS.md). Profil katalog aplikasi
+menolak kembali ke Gadis/voice lain. Catatan tahap sebelumnya di bawah adalah riwayat.
+
+Pembaruan paling baru: [sampel alternatif Libra/Sofia](alternative-audio/README.md).
+Pengguna menolak seluruh percobaan GadisNeural; tidak ada generasi Edge lanjutan.
+Tujuh kandidat baru B/H/K/W/Buku/Kucing/Hujan tersedia untuk review pendengaran.
+Aset produksi belum diganti. Pengujian terbaru: 29 tes Flutter, 4 tes Python,
+build harness, dan 28 pemutaran alternatif pada masing-masing Chrome/Edge lulus.
+
+Riwayat sebelumnya: [audit kontekstual dan hasil aktual](context-audio/README.md).
+Review pengguna menolak pelafalan B/H/K pada perbaikan terdahulu. Empat sampel
+kontekstual baru B/H/K/W tersedia untuk didengarkan, belum dipasang ke produksi.
+Bug dua playback bersamaan telah direproduksi dan diperbaiki; URL audio memakai
+fingerprint katalog. 103 tes Flutter, 9 tes Python, analisis, dua build web,
+dan probe playback Chrome/Edge lulus. Naturalitas tetap belum disahkan.
+Riwayat percobaan sebelumnya: [hasil investigasi lama](audio-quality/RESULTS.md).
+Catatan generasi -10% di bawah merupakan riwayat, bukan profil seluruh aset aktif.
+
+## Pembaruan audio — 2 Desember 2026
+
+Paket aktif kini berisi 52 MP3 edge-tts 7.4.2: nama huruf di
+`assets/audio/alphabet/letters/` dan contoh kata di `words/`. Seluruhnya memakai
+GadisNeural perempuan id-ID, rate -10%, pitch default. Paket campuran lama
+(huruf -15% dan kata eSpeak) sudah dihapus setelah seluruh aset baru dihasilkan
+dan diperiksa. Tidak ada perubahan UI, database, atau modul pembelajaran lain.
+Generator Azure tetap tersedia sebagai alternatif.
+
+Preflight voice dan lima sampel berhasil. Semua 52 MP3 lolos decode FFmpeg,
+hash, kelengkapan mapping, profil suara, serta pemeriksaan non-silent/duplikat.
+Hash 52 aset dalam build web juga cocok; tidak ada MP3 paket lama di bundle.
+101 tes regresi Flutter lulus, disusul 11 tes audio terfokus termasuk klik cepat
+huruf/kata lokal, replay dan cleanup. Sepuluh tes generator Edge/Azure lulus;
+tes preflight diulang dan lulus setelah perbaikan penyalinan sampel.
+Analyzer bersih dan build web berhasil.
+
+Probe browser pertama menemukan akses baca aset terhalang izin staging privat.
+Generator diperbaiki agar menyalin aset dengan izin folder tujuan, dan izin 52
+MP3 yang sudah dibuat dipulihkan. Ini masalah filesystem pengujian, bukan
+penolakan layanan Edge. Chrome dan Edge kemudian masing-masing memutar 52/52
+klip hingga selesai dengan klik pengguna, tanpa error dan tanpa autoplay.
+Hasil dicatat di audio-chrome-playback.json dan audio-edge-playback.json.
+Probe memakai HTMLAudio nyata; tes controller memakai pemutar simulasi, bukan
+pengujian antarmuka Flutter secara manual di browser.
+
+Belum ada validasi pendengaran manusia atas seluruh pelafalan; metadata
+`humanListeningReview` tetap false. Tidak ada perangkat ADB terhubung, sehingga
+pemutaran fisik Android/iOS belum diuji. Hak distribusi publik audio Edge belum
+terverifikasi; sumber dan keterbatasannya ada di assets/audio/alphabet/README.md.
+Paket ini belum dinyatakan siap distribusi publik.
+
+Catatan di bawah merupakan riwayat implementasi sebelumnya dan dapat merujuk
+pada paket audio lama.
+
 Siswa > Latihan > Kenali Huruf, route `/siswa/latihan/kenali-huruf` (S11).
 Shell, filter 26/5/21, pemilihan kartu, posisi, navigasi, replay, kembali,
 penjagaan identitas dan penghentian audio saat keluar tetap dipakai. Redesign
