@@ -1,0 +1,735 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "devicePixelRatio": 2,
+  "source": "BacaTepatApp, existing demo mode, Chrome release web rendering",
+  "inventory": [
+    {
+      "id": "W0",
+      "title": "Pembuka",
+      "path": "/welcome",
+      "role": "public",
+      "group": "Akun"
+    },
+    {
+      "id": "G1",
+      "title": "Login Guru",
+      "path": "/guru/login",
+      "role": "guru",
+      "group": "Akun"
+    },
+    {
+      "id": "G2",
+      "title": "Dashboard",
+      "path": "/guru",
+      "role": "guru",
+      "group": "Ringkasan"
+    },
+    {
+      "id": "G3",
+      "title": "Data Siswa",
+      "path": "/guru/siswa",
+      "role": "guru",
+      "group": "Siswa"
+    },
+    {
+      "id": "G4",
+      "title": "Tambah/Ubah Siswa",
+      "path": "/guru/siswa/form",
+      "role": "guru",
+      "group": "Siswa"
+    },
+    {
+      "id": "G5",
+      "title": "Data Kelas",
+      "path": "/guru/kelas",
+      "role": "guru",
+      "group": "Kelas"
+    },
+    {
+      "id": "G6",
+      "title": "Bank Materi",
+      "path": "/guru/materi",
+      "role": "guru",
+      "group": "Materi"
+    },
+    {
+      "id": "G7",
+      "title": "Tambah Materi",
+      "path": "/guru/materi/tambah",
+      "role": "guru",
+      "group": "Materi"
+    },
+    {
+      "id": "G8",
+      "title": "Generator Materi AI",
+      "path": "/guru/materi/generator",
+      "role": "guru",
+      "group": "Materi"
+    },
+    {
+      "id": "G9",
+      "title": "Bank Soal",
+      "path": "/guru/soal",
+      "role": "guru",
+      "group": "Soal"
+    },
+    {
+      "id": "G10",
+      "title": "Generator Soal AI",
+      "path": "/guru/soal/generator",
+      "role": "guru",
+      "group": "Soal"
+    },
+    {
+      "id": "G11",
+      "title": "Tes Diagnostik",
+      "path": "/guru/diagnostik",
+      "role": "guru",
+      "group": "Diagnostik"
+    },
+    {
+      "id": "G12",
+      "title": "Hasil Diagnostik",
+      "path": "/guru/diagnostik/hasil",
+      "role": "guru",
+      "group": "Diagnostik"
+    },
+    {
+      "id": "G13",
+      "title": "Evaluasi Rekaman",
+      "path": "/guru/rekaman",
+      "role": "guru",
+      "group": "Evaluasi"
+    },
+    {
+      "id": "G14",
+      "title": "Detail Siswa",
+      "path": "/guru/siswa/detail",
+      "role": "guru",
+      "group": "Siswa"
+    },
+    {
+      "id": "G15",
+      "title": "Grafik Perkembangan",
+      "path": "/guru/perkembangan",
+      "role": "guru",
+      "group": "Laporan"
+    },
+    {
+      "id": "G16",
+      "title": "Laporan",
+      "path": "/guru/laporan",
+      "role": "guru",
+      "group": "Laporan"
+    },
+    {
+      "id": "G17",
+      "title": "Profil",
+      "path": "/guru/profil",
+      "role": "guru",
+      "group": "Akun"
+    },
+    {
+      "id": "G18",
+      "title": "Tambah Kelas",
+      "path": "/guru/kelas/form",
+      "role": "guru",
+      "group": "Kelas"
+    },
+    {
+      "id": "G19",
+      "title": "Buat Tes Diagnostik",
+      "path": "/guru/diagnostik/tambah",
+      "role": "guru",
+      "group": "Diagnostik"
+    },
+    {
+      "id": "S11",
+      "title": "Kenali Huruf",
+      "path": "/siswa/latihan/kenali-huruf",
+      "role": "siswa",
+      "group": "Belajar"
+    },
+    {
+      "id": "S1",
+      "title": "Login Siswa",
+      "path": "/siswa/login",
+      "role": "siswa",
+      "group": "Akun"
+    },
+    {
+      "id": "S2",
+      "title": "Beranda",
+      "path": "/siswa",
+      "role": "siswa",
+      "group": "Beranda"
+    },
+    {
+      "id": "S3",
+      "title": "Tes Diagnostik",
+      "path": "/siswa/diagnostik",
+      "role": "siswa",
+      "group": "Belajar"
+    },
+    {
+      "id": "S4",
+      "title": "Latihan Membaca",
+      "path": "/siswa/latihan",
+      "role": "siswa",
+      "group": "Belajar"
+    },
+    {
+      "id": "S5",
+      "title": "Detail Materi",
+      "path": "/siswa/latihan/materi",
+      "role": "siswa",
+      "group": "Belajar"
+    },
+    {
+      "id": "S6",
+      "title": "Pengerjaan Latihan",
+      "path": "/siswa/latihan/kerjakan",
+      "role": "siswa",
+      "group": "Belajar"
+    },
+    {
+      "id": "S7",
+      "title": "Rekaman Suara",
+      "path": "/siswa/rekaman",
+      "role": "siswa",
+      "group": "Belajar"
+    },
+    {
+      "id": "S8",
+      "title": "Hasil Evaluasi",
+      "path": "/siswa/evaluasi",
+      "role": "siswa",
+      "group": "Perkembangan"
+    },
+    {
+      "id": "S9",
+      "title": "Perkembangan Saya",
+      "path": "/siswa/perkembangan",
+      "role": "siswa",
+      "group": "Perkembangan"
+    },
+    {
+      "id": "S10",
+      "title": "Profil",
+      "path": "/siswa/profil",
+      "role": "siswa",
+      "group": "Akun"
+    }
+  ],
+  "screenshots": [
+    {
+      "id": "W0",
+      "title": "Pembuka",
+      "path": "/welcome",
+      "role": "public",
+      "group": "Akun",
+      "file": "public/akun/01-pembuka.png",
+      "width": 780,
+      "height": 1688,
+      "fullPage": false,
+      "segments": [],
+      "sha256": "b92beeb15d139a7eedea4e39b54479380fbaf016fc51403d498a05c60c66c7e4"
+    },
+    {
+      "id": "G1",
+      "title": "Login Guru",
+      "path": "/guru/login",
+      "role": "guru",
+      "group": "Akun",
+      "file": "guru/akun/01-login-guru.png",
+      "width": 780,
+      "height": 1885,
+      "fullPage": true,
+      "segments": [
+        {
+          "offset": 98.5454545454545,
+          "addedPixels": 197
+        }
+      ],
+      "sha256": "ab4cce473a298ef5c8b57d5e210f6a4c0da73ad0db9b6397418e3e6e5a8fd507"
+    },
+    {
+      "id": "G2",
+      "title": "Dashboard",
+      "path": "/guru",
+      "role": "guru",
+      "group": "Ringkasan",
+      "file": "guru/ringkasan/02-ringkasan.png",
+      "width": 780,
+      "height": 2122,
+      "fullPage": true,
+      "segments": [
+        {
+          "offset": 217,
+          "addedPixels": 434
+        }
+      ],
+      "sha256": "48474b828d48dc488d228f22397c7c81ea8559b109d4f2166ff78ce5f3dc2aaa"
+    },
+    {
+      "id": "G3",
+      "title": "Data Siswa",
+      "path": "/guru/siswa",
+      "role": "guru",
+      "group": "Siswa",
+      "file": "guru/siswa/03-data-siswa.png",
+      "width": 780,
+      "height": 1688,
+      "fullPage": false,
+      "segments": [],
+      "sha256": "79440fd6155dcf68eb70a5c3cc3b0cc35036e3723212d6ac4a2bf4d817074693"
+    },
+    {
+      "id": "G5",
+      "title": "Data Kelas",
+      "path": "/guru/kelas",
+      "role": "guru",
+      "group": "Kelas",
+      "file": "guru/kelas/04-data-kelas.png",
+      "width": 780,
+      "height": 1688,
+      "fullPage": false,
+      "segments": [],
+      "sha256": "be3370339c6086ff5b8e3c23f965a3380c431c5f4e8f4cacf5f05ff267ed46ca"
+    },
+    {
+      "id": "G6",
+      "title": "Bank Materi",
+      "path": "/guru/materi",
+      "role": "guru",
+      "group": "Materi",
+      "file": "guru/materi/05-bank-materi.png",
+      "width": 780,
+      "height": 1776,
+      "fullPage": true,
+      "segments": [
+        {
+          "offset": 44,
+          "addedPixels": 88
+        }
+      ],
+      "sha256": "5a5d39f394ee817f4ccca98fbbd0537120af9525ecbca86cf6fa7718d66418f9"
+    },
+    {
+      "id": "G13",
+      "title": "Evaluasi Rekaman",
+      "path": "/guru/rekaman",
+      "role": "guru",
+      "group": "Evaluasi",
+      "file": "guru/evaluasi/06-evaluasi-rekaman.png",
+      "width": 780,
+      "height": 2540,
+      "fullPage": true,
+      "segments": [
+        {
+          "offset": 426,
+          "addedPixels": 852
+        }
+      ],
+      "sha256": "00fc0cc6e3f9873e4a2c9f1f30d7a4a73dc22b4765d366ce29df60060a5ab8f7"
+    },
+    {
+      "id": "G2",
+      "title": "Dashboard",
+      "path": "/guru",
+      "role": "guru",
+      "group": "Ringkasan",
+      "file": "guru/ringkasan/07-menu-lainnya.png",
+      "width": 780,
+      "height": 1688,
+      "fullPage": false,
+      "segments": [],
+      "sha256": "64f04847c316009118bbcb5031b89843f25db5e9501bec625eaad7f27bae6596"
+    },
+    {
+      "id": "G17",
+      "title": "Profil",
+      "path": "/guru/profil",
+      "role": "guru",
+      "group": "Akun",
+      "file": "guru/akun/08-profil-guru.png",
+      "width": 780,
+      "height": 1840,
+      "fullPage": true,
+      "segments": [
+        {
+          "offset": 76,
+          "addedPixels": 152
+        }
+      ],
+      "sha256": "f49a5f7387d623871451459a88eca06ac22ee08681c715d132c7d2bea85212c8"
+    },
+    {
+      "id": "G4",
+      "title": "Tambah/Ubah Siswa",
+      "path": "/guru/siswa/form",
+      "role": "guru",
+      "group": "Siswa",
+      "file": "guru/siswa/09-formulir.png",
+      "width": 780,
+      "height": 1870,
+      "fullPage": true,
+      "segments": [
+        {
+          "offset": 91,
+          "addedPixels": 182
+        }
+      ],
+      "sha256": "b579181b05a039d81c7e603831cb223b9aac9f7bf2b50791871b73326d6a0ad6"
+    },
+    {
+      "id": "S1",
+      "title": "Login Siswa",
+      "path": "/siswa/login",
+      "role": "siswa",
+      "group": "Akun",
+      "file": "siswa/akun/01-login-siswa.png",
+      "width": 780,
+      "height": 1811,
+      "fullPage": true,
+      "segments": [
+        {
+          "offset": 61.545454545454504,
+          "addedPixels": 123
+        }
+      ],
+      "sha256": "38958bc9e6ef63db99740c2825429055d3ad335ececd0fb2464f5d52e8f95c54"
+    },
+    {
+      "id": "S2",
+      "title": "Beranda",
+      "path": "/siswa",
+      "role": "siswa",
+      "group": "Beranda",
+      "file": "siswa/beranda/02-beranda.png",
+      "width": 780,
+      "height": 2214,
+      "fullPage": true,
+      "segments": [
+        {
+          "offset": 263,
+          "addedPixels": 526
+        }
+      ],
+      "sha256": "4b879a96a09e2babe1f453458c13e139f60d66e52bc1a4b402c314ee96863a03"
+    },
+    {
+      "id": "S4",
+      "title": "Latihan Membaca",
+      "path": "/siswa/latihan",
+      "role": "siswa",
+      "group": "Belajar",
+      "file": "siswa/belajar/03-daftar-latihan.png",
+      "width": 780,
+      "height": 2398,
+      "fullPage": true,
+      "segments": [
+        {
+          "offset": 355,
+          "addedPixels": 710
+        }
+      ],
+      "sha256": "eddb504acc2e038af245c53c6d90644934379240f28d9b73c85ba10aae0383b7"
+    },
+    {
+      "id": "S11",
+      "title": "Kenali Huruf",
+      "path": "/siswa/latihan/kenali-huruf",
+      "role": "siswa",
+      "group": "Belajar",
+      "file": "siswa/belajar/04-kenali-huruf.png",
+      "width": 780,
+      "height": 1688,
+      "fullPage": false,
+      "segments": [],
+      "sha256": "7d4b160e8f5ec4cc8ad25ab21e03e0899bd21f477f77700a33b6ab9fe4927a52"
+    },
+    {
+      "id": "S6",
+      "title": "Pengerjaan Latihan",
+      "path": "/siswa/latihan/kerjakan",
+      "role": "siswa",
+      "group": "Belajar",
+      "file": "siswa/belajar/05-pengerjaan-latihan.png",
+      "width": 780,
+      "height": 1688,
+      "fullPage": false,
+      "segments": [],
+      "sha256": "04769a53ab5621cbfba2ebf9e8d29ee87627ebece7a993a192b6ad2f16397aba"
+    },
+    {
+      "id": "S9",
+      "title": "Perkembangan Saya",
+      "path": "/siswa/perkembangan",
+      "role": "siswa",
+      "group": "Perkembangan",
+      "file": "siswa/perkembangan/06-kemajuan.png",
+      "width": 780,
+      "height": 2474,
+      "fullPage": true,
+      "segments": [
+        {
+          "offset": 393,
+          "addedPixels": 786
+        }
+      ],
+      "sha256": "6fdfde9c32e3ed85ae6a1e03b3ef449a7cfba59c78b5712e00e2b2cab007b8aa"
+    },
+    {
+      "id": "S10",
+      "title": "Profil",
+      "path": "/siswa/profil",
+      "role": "siswa",
+      "group": "Akun",
+      "file": "siswa/akun/07-profil.png",
+      "width": 780,
+      "height": 1710,
+      "fullPage": true,
+      "segments": [
+        {
+          "offset": 11,
+          "addedPixels": 22
+        }
+      ],
+      "sha256": "8fc0a3b199d280a8a00cb87866a7684af65c6bf38d451b97441029c7501c7170"
+    },
+    {
+      "id": "G7",
+      "title": "Tambah Materi",
+      "path": "/guru/materi/tambah",
+      "role": "guru",
+      "group": "Materi",
+      "file": "guru/materi/g7-additional-route.png",
+      "width": 780,
+      "height": 1688,
+      "fullPage": false,
+      "segments": [],
+      "sha256": "707a17a16dad305643058f34352e6581a83631d13b2da51352905916769b6efc"
+    },
+    {
+      "id": "G8",
+      "title": "Generator Materi AI",
+      "path": "/guru/materi/generator",
+      "role": "guru",
+      "group": "Materi",
+      "file": "guru/materi/g8-additional-route.png",
+      "width": 780,
+      "height": 1744,
+      "fullPage": true,
+      "segments": [
+        {
+          "offset": 28,
+          "addedPixels": 56
+        }
+      ],
+      "sha256": "aea65e40784e165bccc52733aafa762fae70b36db396527e65e794e9aa7f1b24"
+    },
+    {
+      "id": "G9",
+      "title": "Bank Soal",
+      "path": "/guru/soal",
+      "role": "guru",
+      "group": "Soal",
+      "file": "guru/soal/g9-additional-route.png",
+      "width": 780,
+      "height": 2392,
+      "fullPage": true,
+      "segments": [
+        {
+          "offset": 352,
+          "addedPixels": 704
+        }
+      ],
+      "sha256": "b91b511b72ddf673567a9dd2ea2f9306fca99c956955cadce9529ff9081e79fa"
+    },
+    {
+      "id": "G10",
+      "title": "Generator Soal AI",
+      "path": "/guru/soal/generator",
+      "role": "guru",
+      "group": "Soal",
+      "file": "guru/soal/g10-additional-route.png",
+      "width": 780,
+      "height": 1688,
+      "fullPage": false,
+      "segments": [],
+      "sha256": "978d20b2acbee0bdc33ccea9a390544279172b4bd2273e0ae1c3e0d1a4bbbd63"
+    },
+    {
+      "id": "G11",
+      "title": "Tes Diagnostik",
+      "path": "/guru/diagnostik",
+      "role": "guru",
+      "group": "Diagnostik",
+      "file": "guru/diagnostik/g11-additional-route.png",
+      "width": 780,
+      "height": 1688,
+      "fullPage": false,
+      "segments": [],
+      "sha256": "29d2da3a36f97e1fe9d79add28f8873c10b8bce5f458d8a935c9c1eea27161c5"
+    },
+    {
+      "id": "G12",
+      "title": "Hasil Diagnostik",
+      "path": "/guru/diagnostik/hasil",
+      "role": "guru",
+      "group": "Diagnostik",
+      "file": "guru/diagnostik/g12-additional-route.png",
+      "width": 780,
+      "height": 1688,
+      "fullPage": false,
+      "segments": [],
+      "sha256": "9b39dcd8247b6abd34a04d44482d238ab7bca0b2f5b8363d09ca3c5f4df8bb91"
+    },
+    {
+      "id": "G14",
+      "title": "Detail Siswa",
+      "path": "/guru/siswa/detail",
+      "role": "guru",
+      "group": "Siswa",
+      "file": "guru/siswa/g14-additional-route.png",
+      "width": 780,
+      "height": 2891,
+      "fullPage": true,
+      "segments": [
+        {
+          "offset": 601.4621476247469,
+          "addedPixels": 1203
+        }
+      ],
+      "sha256": "0d247cb881c616f378afe59631958fceb68c1d55bf9a1f8bd63efab9da93df20"
+    },
+    {
+      "id": "G15",
+      "title": "Grafik Perkembangan",
+      "path": "/guru/perkembangan",
+      "role": "guru",
+      "group": "Laporan",
+      "file": "guru/laporan/g15-additional-route.png",
+      "width": 780,
+      "height": 2622,
+      "fullPage": true,
+      "segments": [
+        {
+          "offset": 467,
+          "addedPixels": 934
+        }
+      ],
+      "sha256": "c6fbc8423fad5779714e8da759ae04d3418d8b5daddc04fc4cd06ebe4437210e"
+    },
+    {
+      "id": "G16",
+      "title": "Laporan",
+      "path": "/guru/laporan",
+      "role": "guru",
+      "group": "Laporan",
+      "file": "guru/laporan/g16-additional-route.png",
+      "width": 780,
+      "height": 1870,
+      "fullPage": true,
+      "segments": [
+        {
+          "offset": 91,
+          "addedPixels": 182
+        }
+      ],
+      "sha256": "1691c8d49019f2849102c9b78fa4cda8dd4cf15631502718a9571749e242e0e4"
+    },
+    {
+      "id": "G18",
+      "title": "Tambah Kelas",
+      "path": "/guru/kelas/form",
+      "role": "guru",
+      "group": "Kelas",
+      "file": "guru/kelas/g18-additional-route.png",
+      "width": 780,
+      "height": 1688,
+      "fullPage": false,
+      "segments": [],
+      "sha256": "28a1deeae83d29563b32fd4abf92ec3432ddfbe36e936d4ee41b2a8267487b76"
+    },
+    {
+      "id": "G19",
+      "title": "Buat Tes Diagnostik",
+      "path": "/guru/diagnostik/tambah",
+      "role": "guru",
+      "group": "Diagnostik",
+      "file": "guru/diagnostik/g19-additional-route.png",
+      "width": 780,
+      "height": 1688,
+      "fullPage": false,
+      "segments": [],
+      "sha256": "0732b77005ce0dd12e725cc17363bb26c444233bd565e52cb178d4e57bc1328a"
+    },
+    {
+      "id": "S3",
+      "title": "Tes Diagnostik",
+      "path": "/siswa/diagnostik",
+      "role": "siswa",
+      "group": "Belajar",
+      "file": "siswa/belajar/s3-additional-route.png",
+      "width": 780,
+      "height": 1688,
+      "fullPage": false,
+      "segments": [],
+      "sha256": "a9da8da7277e5c641773597879f7776b631c54459cad36888445c8ccdf515605"
+    },
+    {
+      "id": "S5",
+      "title": "Detail Materi",
+      "path": "/siswa/latihan/materi",
+      "role": "siswa",
+      "group": "Belajar",
+      "file": "siswa/belajar/s5-additional-route.png",
+      "width": 780,
+      "height": 1688,
+      "fullPage": false,
+      "segments": [],
+      "sha256": "8b31b6ec38b19c3a5a04fe02d6ecb3f779df6422e8115394515538f3e3a58f7d"
+    },
+    {
+      "id": "S7",
+      "title": "Rekaman Suara",
+      "path": "/siswa/rekaman",
+      "role": "siswa",
+      "group": "Belajar",
+      "file": "siswa/belajar/s7-additional-route.png",
+      "width": 780,
+      "height": 1688,
+      "fullPage": false,
+      "segments": [],
+      "sha256": "cac4468f27a238eae6526e93148df4299a30ea9ff7d88c7bbdeec1c04d30598f"
+    },
+    {
+      "id": "S8",
+      "title": "Hasil Evaluasi",
+      "path": "/siswa/evaluasi",
+      "role": "siswa",
+      "group": "Perkembangan",
+      "file": "siswa/perkembangan/s8-additional-route.png",
+      "width": 780,
+      "height": 1688,
+      "fullPage": false,
+      "segments": [],
+      "sha256": "f284ea9040364b7bf4f94beacfe807e8f57b2a936e6f339c21b275a9525cd7fd"
+    }
+  ],
+  "failures": [],
+  "networkFailures": [
+    {
+      "requestId": "EEF4853932D55ECEFEA1BDCB01FF8EB3",
+      "timestamp": 40813.734647,
+      "type": "Document",
+      "errorText": "net::ERR_ABORTED",
+      "canceled": true
+    }
+  ]
+}

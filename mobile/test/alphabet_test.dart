@@ -196,6 +196,16 @@ void main() {
       ...AlphabetColors.pastels,
     ]) {
       expect(contrast(AppTokens.text, background), greaterThanOrEqualTo(4.5));
+      if ([
+        AppTokens.background,
+        AppTokens.mint,
+        AppTokens.surface,
+      ].contains(background)) {
+        expect(
+          contrast(AppTokens.mutedText, background),
+          greaterThanOrEqualTo(4.5),
+        );
+      }
       expect(contrast(AppTokens.primary, background), greaterThanOrEqualTo(3));
     }
     expect(
@@ -214,16 +224,16 @@ void main() {
       (tester) async {
         final audio = testAudio(FakeSpeech());
         await mount(tester, audio, size: Size(width, 1000));
-        expect(find.text('Huruf kapital'), findsOneWidget);
-        expect(find.text('Huruf kecil'), findsOneWidget);
+        expect(find.text('HURUF KAPITAL'), findsOneWidget);
+        expect(find.text('HURUF KECIL'), findsOneWidget);
         final capital = tester.widget<Text>(
           find.byKey(const ValueKey('alphabet-capital-glyph')),
         );
         final lower = tester.widget<Text>(
           find.byKey(const ValueKey('alphabet-lowercase-glyph')),
         );
-        expect(capital.style!.fontFamily, 'Andika');
-        expect(lower.style!.fontFamily, 'Andika');
+        expect(capital.style!.fontFamily, 'Arimo');
+        expect(lower.style!.fontFamily, 'Arimo');
         expect(
           capital.style!.fontSize,
           inInclusiveRange(width < 760 ? 80 : 120, width < 760 ? 120 : 180),
@@ -380,16 +390,11 @@ void main() {
       expect(engine.spoken, isEmpty);
       for (final letter in alphabetLetters) {
         await tapKey(tester, 'letter-${letter.id}');
-        expect(find.text('Dibaca: ${letter.pronunciation}'), findsOneWidget);
-        expect(find.text('Contoh kata: ${letter.exampleWord}'), findsOneWidget);
+        expect(find.text(letter.pronunciation), findsWidgets);
+        expect(find.text(letter.exampleWord), findsOneWidget);
         expect(engine.spoken.last, letter.pronunciation);
         final selected = tester.widget<Semantics>(
-          find
-              .descendant(
-                of: find.byKey(ValueKey('letter-${letter.id}')),
-                matching: find.byType(Semantics),
-              )
-              .first,
+          find.byKey(ValueKey('letter-${letter.id}')),
         );
         expect(selected.properties.selected, isTrue);
       }
@@ -409,13 +414,13 @@ void main() {
       await mount(tester, audio);
       await tapKey(tester, 'filter-vowels');
       expect(find.byKey(const ValueKey('letter-b')), findsNothing);
-      expect(find.text('Huruf 1 dari 5 · Vokal'), findsOneWidget);
+      expect(find.text('1/5'), findsOneWidget);
       await tapKey(tester, 'alphabet-next');
       expect(engine.spoken, ['E']);
       await tapKey(tester, 'alphabet-previous');
       expect(engine.spoken.last, 'A');
       await tapKey(tester, 'letter-u');
-      expect(find.text('Huruf 5 dari 5 · Vokal'), findsOneWidget);
+      expect(find.text('5/5'), findsOneWidget);
       final next = tester.widget<OutlinedButton>(
         find.descendant(
           of: find.byKey(const ValueKey('alphabet-next')),
@@ -426,11 +431,11 @@ void main() {
       final count = engine.spoken.length;
       await tapKey(tester, 'filter-consonants');
       expect(engine.spoken.length, count);
-      expect(find.text('Dibaca: Be'), findsOneWidget);
-      expect(find.text('Huruf 1 dari 21 · Konsonan'), findsOneWidget);
+      expect(find.text('Be'), findsOneWidget);
+      expect(find.text('1/21'), findsOneWidget);
       await tapKey(tester, 'letter-q');
       await tapKey(tester, 'filter-all');
-      expect(find.text('Dibaca: Ki'), findsOneWidget);
+      expect(find.text('Ki'), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
       audio.dispose();
     },
@@ -496,8 +501,6 @@ void main() {
         await tester.sendKeyEvent(LogicalKeyboardKey.tab);
         await tester.pump();
         expect(FocusManager.instance.primaryFocus, isNotNull);
-        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-        await tester.pumpAndSettle();
         await tapKey(tester, 'letter-z');
         expect(tester.takeException(), isNull);
         expect(engine.spoken.last, 'Zet');

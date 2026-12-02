@@ -1,21 +1,20 @@
 import 'package:flutter/material.dart';
 
-/// Shared visual values. Student body text starts at 18sp per the BRD.
 abstract final class AppTokens {
   // BacaTepat palette: teal primary, slate text, warm cream canvases.
-  static const primary = Color(0xFF1C6E60);
-  static const primaryDark = Color(0xFF16564B);
+  static const primary = Color(0xFF176F63);
+  static const primaryDark = Color(0xFF0C514B);
   static const primaryLight = Color(0xFF2E8C7B);
-  static const secondary = Color(0xFF2E5F7A);
-  static const accent = Color(0xFFF1C04C);
+  static const secondary = Color(0xFF315F8F);
+  static const accent = Color(0xFFF1B83B);
   static const coral = Color(0xFFD8674A);
   static const coralLight = Color(0xFFF6D9D1);
-  static const background = Color(0xFFFFF9EF);
-  static const surface = Color(0xFFFFFFFF);
-  static const text = Color(0xFF1C3A44);
-  static const mutedText = Color(0xFF6E7F80);
-  static const outline = Color(0xFFE3E8E5);
-  static const mint = Color(0xFFE8F1E9);
+  static const background = Color(0xFFFBF8F0);
+  static const surface = Color(0xFFFFFEFA);
+  static const text = Color(0xFF173B40);
+  static const mutedText = Color(0xFF566D72);
+  static const outline = Color(0xFFD7E1DE);
+  static const mint = Color(0xFFDCEEE5);
   static const sky = Color(0xFFE7F0F5);
   static const sunshine = Color(0xFFFBF2D4);
   static const coralSoft = Color(0xFFFBEAE4);
@@ -59,7 +58,5 @@ abstract final class AppTokens {
   // Animation
   static const durationFast = Duration(milliseconds: 150);
 
-  static const cardShadow = [
-    BoxShadow(color: Color(0x0A1C3A44), blurRadius: 6, offset: Offset(0, 2)),
-  ];
+  static const cardShadow = <BoxShadow>[];
 }

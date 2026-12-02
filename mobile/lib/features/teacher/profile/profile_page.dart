@@ -7,6 +7,8 @@ import '../../../app/app_session.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../teacher_demo_store.dart';
 import '../teacher_widgets.dart';
+import '../../../core/components/reference_profile.dart';
+import '../../../core/components/reference_design.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -39,6 +41,74 @@ class _ProfilePageState extends State<ProfilePage> {
 
   @override
   Widget build(BuildContext context) {
+    final store = TeacherDemoStore.instance;
+    return ReferenceProfile(
+      teacher: true,
+      name: store.teacherName,
+      caption: 'Guru · SD Pelita Bangsa',
+      username: store.teacherEmail,
+      largerText: ReadingPreferences.instance.teacherLargerText,
+      onLargerText: (value) {
+        ReadingPreferences.instance.setTeacherLargerText(value);
+        setState(() {});
+      },
+      onPassword: () => _changePassword(context),
+      onLogout: () async {
+        if (LearningSession.enabled) {
+          try {
+            await LearningSession.logout();
+          } on ApiError catch (e) {
+            if (context.mounted) {
+              ScaffoldMessenger.of(context)
+                  .showSnackBar(SnackBar(content: Text(e.message)));
+            }
+            return;
+          }
+        } else {
+          AppSession.end();
+        }
+        if (context.mounted) {
+          Navigator.pushNamedAndRemoveUntil(context, '/welcome', (_) => false);
+        }
+      },
+      retentionDays: store.audioRetentionDays,
+      onRetention: () => showModalBottomSheet<void>(
+        context: context,
+        builder: (sheet) => StatefulBuilder(
+          builder: (context, update) => SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text('Retensi rekaman: ${_retention.round()} hari'),
+                  Slider(
+                    key: const ValueKey('reference-audio-retention'),
+                    value: _retention,
+                    min: 90,
+                    max: 180,
+                    divisions: 3,
+                    onChanged: (value) => update(() => _retention = value),
+                    onChangeEnd: (value) {
+                      store.updateProfile(
+                        name: _name.text,
+                        email: _email.text,
+                        retentionDays: value.round(),
+                      );
+                      setState(() {});
+                    },
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+      details: _details(context),
+    );
+  }
+
+  Widget _details(BuildContext context) {
     final store = TeacherDemoStore.instance;
     return ListView(
       padding: const EdgeInsets.fromLTRB(

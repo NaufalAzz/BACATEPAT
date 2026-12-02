@@ -1,0 +1,294 @@
+{
+  "title": "BACATEPAT all page exports",
+  "imageCount": 48,
+  "images": [
+    {
+      "file": "01-full-pages/guru/01-login-guru.png",
+      "width": 430,
+      "height": 932,
+      "sha256": "88016fe7852312c7c0f4cf377148ebbfc8ce37493981272cf35ea7b6818c1b0f"
+    },
+    {
+      "file": "01-full-pages/guru/02-ringkasan.png",
+      "width": 430,
+      "height": 1300,
+      "sha256": "a2a60e6b19ab332de32ee6bb645f9bc7ab106a275cc407b6e1ac2876cf9db8ec"
+    },
+    {
+      "file": "01-full-pages/guru/03-data-siswa.png",
+      "width": 430,
+      "height": 1100,
+      "sha256": "e23e041a9ee7e5bdc775a91576d193e99b8042a6714eeb29b8dd93e3c4fbe50c"
+    },
+    {
+      "file": "01-full-pages/guru/04-data-kelas.png",
+      "width": 430,
+      "height": 1000,
+      "sha256": "08314d9b9191f4b7e119f45a3b864924ab5c0ff5e0174cee2a831d1e23deac41"
+    },
+    {
+      "file": "01-full-pages/guru/05-bank-materi.png",
+      "width": 430,
+      "height": 1200,
+      "sha256": "79904e2dfff4e5a10544deebe10eea4299fa978816e79a6f9a55ea463afbe8c8"
+    },
+    {
+      "file": "01-full-pages/guru/06-evaluasi-rekaman.png",
+      "width": 430,
+      "height": 1400,
+      "sha256": "678f32222d2648a2025ef632fa68a9e6cb0edcb7ca98eb35c4484062958ac1b5"
+    },
+    {
+      "file": "01-full-pages/guru/07-menu-lainnya.png",
+      "width": 430,
+      "height": 1050,
+      "sha256": "91c686f9e2d272a0266110278cd81735d19106c3154ab087078214c625d8b8cf"
+    },
+    {
+      "file": "01-full-pages/guru/08-profil-guru.png",
+      "width": 430,
+      "height": 1200,
+      "sha256": "ee3eca1cf8740575e263f724a6852c6cc68d3bfc25fc5242dc744c65af2f0e74"
+    },
+    {
+      "file": "01-full-pages/guru/09-formulir.png",
+      "width": 430,
+      "height": 1100,
+      "sha256": "2b86841b7f469dba6ebb931658bdd4755dc0e4a42f0fb5a4eef08d5eeb578ba3"
+    },
+    {
+      "file": "01-full-pages/public/01-pembuka.png",
+      "width": 430,
+      "height": 932,
+      "sha256": "25a76788fcf52185526da97ac48c758b804497edca833c467e06e20ac632f9c7"
+    },
+    {
+      "file": "01-full-pages/siswa/01-login-siswa.png",
+      "width": 430,
+      "height": 932,
+      "sha256": "776bf59ea879202e80d52f63663f2484d77afdebe8e41ffd1c3bd7f235851805"
+    },
+    {
+      "file": "01-full-pages/siswa/02-beranda.png",
+      "width": 430,
+      "height": 1200,
+      "sha256": "09cce6fc63fb86d5186b3de13538c42db8c1e3af62edd1081bbbb5be5542c14c"
+    },
+    {
+      "file": "01-full-pages/siswa/03-daftar-latihan.png",
+      "width": 430,
+      "height": 1300,
+      "sha256": "9e8ec8db12f7f7de6d0d7ccfb9ed9d4e61876f173e93d16e4cf9006184b2720e"
+    },
+    {
+      "file": "01-full-pages/siswa/04-kenali-huruf.png",
+      "width": 430,
+      "height": 1200,
+      "sha256": "4703d65d61f54e76ce9344bbed06da273c6d0bb8fbd01b8614fccb04562bd315"
+    },
+    {
+      "file": "01-full-pages/siswa/05-pengerjaan-latihan.png",
+      "width": 430,
+      "height": 1000,
+      "sha256": "6508598846caea4ba4918115b9dd00b92b5b488b60a06e09ca77f4430afd065e"
+    },
+    {
+      "file": "01-full-pages/siswa/06-kemajuan.png",
+      "width": 430,
+      "height": 1400,
+      "sha256": "73c2790617561c737a6f6a8a941dcecb024e085114652104a58ecc7badeaafd2"
+    },
+    {
+      "file": "01-full-pages/siswa/07-profil.png",
+      "width": 430,
+      "height": 1150,
+      "sha256": "cbc65182ead7e9cdc5d5179bce9d3998ad5f782c5718d94a5a991b5b362bb9ae"
+    },
+    {
+      "file": "02-mobile-390x844-2x/guru/01-login-guru-390x844@2x.png",
+      "width": 780,
+      "height": 1688,
+      "sha256": "5a3b1c749dd368863d768333fa70907f1df655b4121dcd366eb6a814af16a2da"
+    },
+    {
+      "file": "02-mobile-390x844-2x/guru/02-ringkasan-390x844@2x.png",
+      "width": 780,
+      "height": 1688,
+      "sha256": "01c412e9435297652102b4899d1eb43a2bec6e2f762c9de267da4a5cc0fe42b2"
+    },
+    {
+      "file": "02-mobile-390x844-2x/guru/03-data-siswa-390x844@2x.png",
+      "width": 780,
+      "height": 1688,
+      "sha256": "e1935e0bc8c09c6dc3561b12c1de575f3aad312c64b3ab2181ad13190fc5c607"
+    },
+    {
+      "file": "02-mobile-390x844-2x/guru/04-data-kelas-390x844@2x.png",
+      "width": 780,
+      "height": 1688,
+      "sha256": "efca3a0eb363c2442d3735f95cd57c3560f0acfa2d2bbabd784360e0da10be2c"
+    },
+    {
+      "file": "02-mobile-390x844-2x/guru/05-bank-materi-390x844@2x.png",
+      "width": 780,
+      "height": 1688,
+      "sha256": "343ab745345a60d88576353b187e789fc0a2794188086e7f68b7880723a0f675"
+    },
+    {
+      "file": "02-mobile-390x844-2x/guru/06-evaluasi-rekaman-390x844@2x.png",
+      "width": 780,
+      "height": 1688,
+      "sha256": "d48dbdf52502280f3da6a7489d08475e0dd84f56c9721b529c5a6cd99a5c2d3d"
+    },
+    {
+      "file": "02-mobile-390x844-2x/guru/07-menu-lainnya-390x844@2x.png",
+      "width": 780,
+      "height": 1688,
+      "sha256": "6b5fee044ca3737f2eac114507292549b74626c646e606b2ce15f1ceb55d9e78"
+    },
+    {
+      "file": "02-mobile-390x844-2x/guru/08-profil-guru-390x844@2x.png",
+      "width": 780,
+      "height": 1688,
+      "sha256": "d553d0ae051aa4f5d07cae15e1e843391662151faa763bb80765ccd85d59d4b9"
+    },
+    {
+      "file": "02-mobile-390x844-2x/guru/09-formulir-390x844@2x.png",
+      "width": 780,
+      "height": 1688,
+      "sha256": "2b2bf5d01f50fdf1a67a0a2330f697d47ddcfb9826c9abde88dcb61ccd983faa"
+    },
+    {
+      "file": "02-mobile-390x844-2x/public/01-pembuka-390x844@2x.png",
+      "width": 780,
+      "height": 1688,
+      "sha256": "41976479a9d551e32f4d7a8be66511e48dee94f0e1654c04f15befee08569cc3"
+    },
+    {
+      "file": "02-mobile-390x844-2x/siswa/01-login-siswa-390x844@2x.png",
+      "width": 780,
+      "height": 1688,
+      "sha256": "f61d0ac9fcb10d985d3c09dacb3e3f44d9adb756e4d1ecc5350504de65f74c82"
+    },
+    {
+      "file": "02-mobile-390x844-2x/siswa/02-beranda-390x844@2x.png",
+      "width": 780,
+      "height": 1688,
+      "sha256": "67ced4c34db4fde1e5f7dcdec77a885a9d97f29d691cdcab56b8d0a544e29ff2"
+    },
+    {
+      "file": "02-mobile-390x844-2x/siswa/03-daftar-latihan-390x844@2x.png",
+      "width": 780,
+      "height": 1688,
+      "sha256": "e70c4b42af5d2330f47f3a9ee655146cd98950f4ce0a7381e0bdd65e89c75c2d"
+    },
+    {
+      "file": "02-mobile-390x844-2x/siswa/04-kenali-huruf-390x844@2x.png",
+      "width": 780,
+      "height": 1688,
+      "sha256": "2ec9dc41409729bbcecd6a67b7983e11c886ca180ac8b82d43c6a72ef8ff4e1b"
+    },
+    {
+      "file": "02-mobile-390x844-2x/siswa/05-pengerjaan-latihan-390x844@2x.png",
+      "width": 780,
+      "height": 1688,
+      "sha256": "8b63ea36f12728a990550921b4b7f44d3cad2f1e78f20e2c9efc52a1ac3f5375"
+    },
+    {
+      "file": "02-mobile-390x844-2x/siswa/06-kemajuan-390x844@2x.png",
+      "width": 780,
+      "height": 1688,
+      "sha256": "e3c37e21eb915be0725000b11487f6a64d1b0171b480522f0ece44ff159e057b"
+    },
+    {
+      "file": "02-mobile-390x844-2x/siswa/07-profil-390x844@2x.png",
+      "width": 780,
+      "height": 1688,
+      "sha256": "c238d795f89ea6bc36ad226dcf930fd41fdde3cd24078c005a17d38073393d42"
+    },
+    {
+      "file": "03-component-details/01-siswa-header-brand.png",
+      "width": 780,
+      "height": 180,
+      "sha256": "6ae09a15fc79eb43443a63a840cd82e2b601b77350580d8905ef6e0a7f316ea1"
+    },
+    {
+      "file": "03-component-details/02-siswa-langkah-berikutnya.png",
+      "width": 730,
+      "height": 820,
+      "sha256": "51a3c620c3161201ccf68938e70ce346bc6686feb1f180006e5771e753fc2331"
+    },
+    {
+      "file": "03-component-details/03-siswa-daftar-latihan.png",
+      "width": 740,
+      "height": 1330,
+      "sha256": "21656634e0d3669d1eac78d73888cb144499f03812a58dac9d8ab5d2df576f83"
+    },
+    {
+      "file": "03-component-details/04-kenali-huruf-letter-stage.png",
+      "width": 740,
+      "height": 1150,
+      "sha256": "bc00e6bc9961aff02565d5bc2dba34ed19690f6e18233399d96dfb51e5421210"
+    },
+    {
+      "file": "03-component-details/05-kenali-huruf-audio-control.png",
+      "width": 670,
+      "height": 310,
+      "sha256": "c1359ba203567fd7536a7bd89d3ee1659ff101eecf2ebe83b04d4cb878e91942"
+    },
+    {
+      "file": "03-component-details/06-latihan-answer-grid.png",
+      "width": 740,
+      "height": 960,
+      "sha256": "cf4a3f2066db32e40ef85ca878e674ad9e856f0d141875dfcd408728e4ed3427"
+    },
+    {
+      "file": "03-component-details/07-kemajuan-siswa.png",
+      "width": 740,
+      "height": 1340,
+      "sha256": "74b2a88bb63ac94f4b071fdbf0ec2ab5309ffa38ee2f1b27c4dc75dbcd7035af"
+    },
+    {
+      "file": "03-component-details/08-guru-header-brand.png",
+      "width": 780,
+      "height": 180,
+      "sha256": "14128566ab3f9228b7be8b0dc43b262f96a86c404b4aca5ebbf3bc76095e0aaf"
+    },
+    {
+      "file": "03-component-details/09-guru-ringkasan-metrik.png",
+      "width": 740,
+      "height": 840,
+      "sha256": "a82e21310ac0c228770c52396535328afeb19004d6f1b77b7d2ce3c234e137ce"
+    },
+    {
+      "file": "03-component-details/10-guru-daftar-siswa.png",
+      "width": 740,
+      "height": 1230,
+      "sha256": "d996a8336574ffc3852511db5427e5d803f8eefc81723a2d3084fc381b246bfd"
+    },
+    {
+      "file": "03-component-details/11-guru-bank-materi.png",
+      "width": 740,
+      "height": 1350,
+      "sha256": "7aec1dbfde50bc8da195018978005b99006d168b4e46b68ce27a650dc3360955"
+    },
+    {
+      "file": "03-component-details/12-guru-audio-evaluasi.png",
+      "width": 740,
+      "height": 1200,
+      "sha256": "d4fa84945812a07b161460699e27171176a58a6ee0de0a8e732640f343d649da"
+    },
+    {
+      "file": "04-contact-sheet-full-pages.png",
+      "width": 990,
+      "height": 4280,
+      "sha256": "769778883aa4ca1a3e1453bcfbe14b676aa3c7050ec02fb731df290b7161dd5e"
+    },
+    {
+      "file": "05-contact-sheet-mobile-2x.png",
+      "width": 990,
+      "height": 4280,
+      "sha256": "334ca7e1966e411cacb69cc456ca4acfc858852fc8b6b6b711f78b39af1937f7"
+    }
+  ]
+}

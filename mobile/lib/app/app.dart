@@ -7,6 +7,7 @@ import 'app_session.dart';
 import '../core/api/learning_session.dart';
 import 'navigation_plan.dart';
 import 'learning_route_observer.dart';
+import '../core/components/reference_design.dart';
 
 class BacaTepatApp extends StatelessWidget {
   const BacaTepatApp({super.key});
@@ -17,6 +18,23 @@ class BacaTepatApp extends StatelessWidget {
       title: 'BacaTepat',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
+      builder: (context, child) => ListenableBuilder(
+        listenable: ReadingPreferences.instance,
+        builder: (context, _) {
+          final prefs = ReadingPreferences.instance;
+          final media = MediaQuery.of(context);
+          return MediaQuery(
+            data: media.copyWith(
+              disableAnimations: media.disableAnimations || prefs.reducedMotion,
+              textScaler:
+                  AppSession.role == AppRole.teacher && prefs.teacherLargerText
+                  ? TextScaler.linear(media.textScaler.scale(16) / 16 * 1.12)
+                  : media.textScaler,
+            ),
+            child: child!,
+          );
+        },
+      ),
       locale: const Locale('id'),
       supportedLocales: const [Locale('id')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,

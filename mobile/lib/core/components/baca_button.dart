@@ -19,10 +19,17 @@ class BacaButton extends StatelessWidget {
     return SizedBox(
       width: double.infinity,
       child: ElevatedButton.icon(
+        iconAlignment: IconAlignment.end,
         onPressed: onPressed,
         icon: Icon(icon ?? Icons.arrow_forward_rounded, size: 22),
         label: Text(label),
         style: ElevatedButton.styleFrom(
+          backgroundColor: Theme.of(context).colorScheme.primary,
+          foregroundColor: Colors.white,
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
           minimumSize: const Size(
             AppTokens.minimumTouchTarget,
             AppTokens.buttonHeight,

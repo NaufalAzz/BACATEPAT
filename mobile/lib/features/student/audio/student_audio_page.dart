@@ -10,6 +10,7 @@ import '../../../core/theme/app_tokens.dart';
 import '../../teacher/teacher_demo_store.dart';
 import '../student_demo_store.dart';
 import '../student_widgets.dart';
+import '../../../core/components/reference_profile.dart';
 
 class StudentRecordingPage extends StatefulWidget {
   const StudentRecordingPage({this.targetText, super.key});
@@ -411,8 +412,7 @@ class StudentEvaluationPage extends StatelessWidget {
         const SizedBox(height: AppTokens.space16),
         if (evaluations.isEmpty && !studentState.submittedPracticeRecording)
           const StudentEmptyState(
-            message:
-                'Belum ada penilaian. Setelah Guru menilai bacaanmu, hasilnya akan muncul di sini.',
+            message: 'Belum ada penilaian. Setelah Guru menilai bacaanmu, hasilnya akan muncul di sini.',
           ),
         for (final evaluation in evaluations)
           Padding(
@@ -575,11 +575,11 @@ class _EvaluationCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final score = ((evaluation.accuracyScore ?? 0) +
-            (evaluation.fluencyScore ?? 0)) /
-        2;
+    final score =
+        ((evaluation.accuracyScore ?? 0) + (evaluation.fluencyScore ?? 0)) / 2;
     final mastered = score >= 80;
-    final title = 'Hasil membaca ${aspectLabel(evaluation.aspect).toLowerCase()}';
+    final title =
+        'Hasil membaca ${aspectLabel(evaluation.aspect).toLowerCase()}';
     return Material(
       color: AppTokens.surface,
       borderRadius: BorderRadius.circular(AppTokens.radiusXLarge),
@@ -637,9 +637,7 @@ class _EvaluationCard extends StatelessWidget {
                         vertical: 3,
                       ),
                       decoration: BoxDecoration(
-                        color: mastered
-                            ? AppTokens.mint
-                            : AppTokens.sunshine,
+                        color: mastered ? AppTokens.mint : AppTokens.sunshine,
                         borderRadius: BorderRadius.circular(
                           AppTokens.radiusRound,
                         ),
@@ -784,6 +782,51 @@ class StudentProfilePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final store = StudentDemoStore.instance;
+    return ReferenceProfile(
+      name: store.studentName,
+      caption: 'Siswa · Kelas ${store.className}',
+      username: '@${store.student.username}',
+      largerText: store.largerText,
+      onLargerText: (_) => store.toggleLargerText(),
+      onPassword: () => showDialog<void>(
+        context: context,
+        builder: (dialog) => AlertDialog(
+          title: const Text('Ganti kata sandi'),
+          content: const Text(
+            'Hubungi Gurumu untuk mengganti kata sandi akun siswa.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialog),
+              child: const Text('Mengerti'),
+            ),
+          ],
+        ),
+      ),
+      onLogout: () async {
+        if (LearningSession.enabled) {
+          try {
+            await LearningSession.logout();
+          } on ApiError catch (e) {
+            if (context.mounted) {
+              ScaffoldMessenger.of(context)
+                  .showSnackBar(SnackBar(content: Text(e.message)));
+            }
+            return;
+          }
+        } else {
+          AppSession.end();
+        }
+        if (context.mounted) {
+          Navigator.pushNamedAndRemoveUntil(context, '/welcome', (_) => false);
+        }
+      },
+      details: _details(context),
+    );
+  }
+
+  Widget _details(BuildContext context) {
     final store = StudentDemoStore.instance;
     return ListView(
       padding: const EdgeInsets.fromLTRB(

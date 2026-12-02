@@ -63,6 +63,9 @@ flutter:
   uses-material-design: true
 
   fonts:
+    - family: Arimo
+      fonts:
+        - asset: assets/fonts/Arimo-Variable.ttf
     - family: Andika
       fonts:
         - asset: assets/fonts/Andika-Regular.ttf
@@ -73,6 +76,8 @@ flutter:
         - asset: assets/fonts/NunitoSans-Variable.ttf
 
   assets:
+    - assets/fonts/Arimo-OFL.txt
+    - assets/images/reference/
     - assets/images/
     - assets/illustrations/
     - assets/icons/

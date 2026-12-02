@@ -15,11 +15,13 @@ class QuestionAudioButton extends StatefulWidget {
     super.key,
     this.engine,
     this.kind = QuestionSpeechKind.instruction,
+    this.prominent = false,
   });
 
   final String text;
   final QuestionSpeechEngine? engine;
   final QuestionSpeechKind kind;
+  final bool prominent;
 
   @override
   State<QuestionAudioButton> createState() => _QuestionAudioButtonState();
@@ -234,73 +236,133 @@ class _QuestionAudioButtonState extends State<QuestionAudioButton>
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Material(
-          color: AppTokens.sky,
-          borderRadius: BorderRadius.circular(AppTokens.radiusLarge),
-          child: InkWell(
-            key: const ValueKey('question-audio-button'),
-            onTap: _toggle,
-            borderRadius: BorderRadius.circular(AppTokens.radiusLarge),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppTokens.space16,
-                vertical: AppTokens.space12,
-              ),
-              child: Row(
-                children: [
-                  SizedBox(
-                    width: 24,
-                    height: 24,
-                    child: _isStarting
-                        ? const CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: AppTokens.secondary,
-                          )
-                        : Icon(
-                            _isPlaying
-                                ? Icons.stop_rounded
-                                : Icons.play_arrow_rounded,
-                            size: 24,
-                            color: AppTokens.secondary,
-                          ),
-                  ),
-                  const SizedBox(width: AppTokens.space12),
-                  Expanded(
+        if (widget.prominent)
+          Center(
+            child: Semantics(
+              button: true,
+              label: active ? 'Hentikan audio soal' : 'Putar bunyi soal',
+              child: Material(
+                color: AppTokens.primary,
+                borderRadius: const BorderRadius.only(
+                  topLeft: Radius.circular(54),
+                  topRight: Radius.circular(54),
+                  bottomLeft: Radius.circular(16),
+                  bottomRight: Radius.circular(16),
+                ),
+                child: InkWell(
+                  key: const ValueKey('question-audio-button'),
+                  onTap: _toggle,
+                  borderRadius: BorderRadius.circular(24),
+                  child: SizedBox(
+                    width: 136,
+                    height: 112,
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text(
-                          _isStarting
-                              ? 'Menyiapkan suara…'
-                              : _isPlaying
-                              ? 'Sedang dibacakan'
-                              : _hasPlayed
-                              ? 'Ulangi audio'
-                              : 'Dengarkan dulu',
-                          style: const TextStyle(
-                            fontSize: 13.5,
-                            fontWeight: FontWeight.w700,
-                            color: AppTokens.text,
+                        if (_isStarting)
+                          const SizedBox(
+                            width: 26,
+                            height: 26,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Colors.white,
+                            ),
+                          )
+                        else
+                          Icon(
+                            active
+                                ? Icons.stop_rounded
+                                : Icons.volume_up_outlined,
+                            color: Colors.white,
+                            size: 30,
                           ),
-                        ),
-                        const SizedBox(height: 2),
+                        const SizedBox(height: 10),
                         Text(
                           active
-                              ? 'Ketuk untuk berhenti'
-                              : 'Ketuk untuk mendengar soal',
+                              ? 'Hentikan'
+                              : _hasPlayed
+                              ? 'Putar lagi'
+                              : 'Putar bunyi',
                           style: const TextStyle(
-                            fontSize: 11.5,
-                            color: AppTokens.mutedText,
+                            color: Colors.white,
+                            fontWeight: FontWeight.w800,
                           ),
                         ),
                       ],
                     ),
                   ),
-                ],
+                ),
+              ),
+            ),
+          )
+        else
+          Material(
+            color: AppTokens.sky,
+            borderRadius: BorderRadius.circular(AppTokens.radiusLarge),
+            child: InkWell(
+              key: const ValueKey('question-audio-button'),
+              onTap: _toggle,
+              borderRadius: BorderRadius.circular(AppTokens.radiusLarge),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppTokens.space16,
+                  vertical: AppTokens.space12,
+                ),
+                child: Row(
+                  children: [
+                    SizedBox(
+                      width: 24,
+                      height: 24,
+                      child: _isStarting
+                          ? const CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: AppTokens.secondary,
+                            )
+                          : Icon(
+                              _isPlaying
+                                  ? Icons.stop_rounded
+                                  : Icons.play_arrow_rounded,
+                              size: 24,
+                              color: AppTokens.secondary,
+                            ),
+                    ),
+                    const SizedBox(width: AppTokens.space12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            _isStarting
+                                ? 'Menyiapkan suara…'
+                                : _isPlaying
+                                ? 'Sedang dibacakan'
+                                : _hasPlayed
+                                ? 'Ulangi audio'
+                                : 'Dengarkan dulu',
+                            style: const TextStyle(
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w700,
+                              color: AppTokens.text,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            active
+                                ? 'Ketuk untuk berhenti'
+                                : 'Ketuk untuk mendengar soal',
+                            style: const TextStyle(
+                              fontSize: 11.5,
+                              color: AppTokens.mutedText,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
-        ),
         if (_isUnavailable)
           Padding(
             padding: const EdgeInsets.only(top: 6),

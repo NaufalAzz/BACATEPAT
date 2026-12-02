@@ -1,0 +1,8 @@
+{
+  "source": 52,
+  "webBundle": 52,
+  "androidApk": 52,
+  "changed": [],
+  "identical": true,
+  "apk": "build/app/outputs/flutter-apk/app-debug.apk"
+}

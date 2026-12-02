@@ -1,351 +1,373 @@
 import 'package:flutter/material.dart';
 
 import '../../app/navigation_plan.dart';
-import '../../core/components/baca_tepat_mark.dart';
+import '../../core/components/reference_design.dart';
+import '../../core/components/reference_navigation.dart';
 import '../../core/theme/app_tokens.dart';
 import 'teacher_demo_store.dart';
 import 'teacher_feature_page.dart';
 
 class TeacherShell extends StatelessWidget {
   const TeacherShell({required this.screen, this.arguments, super.key});
-
   final PlannedScreen screen;
   final Object? arguments;
+  static const _ids = ['G2', 'G3', 'G5', 'G6'];
+  static const _labels = ['Ringkasan', 'Siswa', 'Kelas', 'Materi', 'Lainnya'];
+  static const _icons = [
+    Icons.home_outlined,
+    Icons.people_outline,
+    Icons.bookmark_border,
+    Icons.menu_book_outlined,
+    Icons.grid_view_outlined,
+  ];
+  String? get _section => switch (screen.id) {
+    'G2' => null,
+    'G3' => 'Siswa',
+    'G5' => 'Kelas',
+    'G6' => 'Materi',
+    'G17' => 'Profil',
+    _ => null,
+  };
+  void _back(BuildContext context) {
+    final navigator = Navigator.of(context);
+    if (navigator.canPop()) {
+      navigator.pop();
+    } else {
+      final parent = NavigationPlan.teacher
+          .where((page) => page.id == screen.parentId)
+          .firstOrNull;
+      navigator.pushReplacementNamed(parent?.path ?? '/guru');
+    }
+  }
 
-  static const _canvas = Color(0xFFF4F7F6);
-
-  @override
-  Widget build(BuildContext context) => Theme(
-    data: Theme.of(context).copyWith(
-      scaffoldBackgroundColor: _canvas,
-      appBarTheme: const AppBarTheme(
-        backgroundColor: Colors.white,
-        foregroundColor: AppTokens.text,
-        surfaceTintColor: Colors.white,
-        elevation: 0,
-        centerTitle: false,
-      ),
-    ),
-    child: Scaffold(
-      appBar: _appBar(context),
-      body: SafeArea(
-        top: false,
-        child: Column(
-          children: [
-            if (screen.placement == NavigationPlacement.detail)
-              Align(
-                alignment: Alignment.centerLeft,
-                child: TextButton.icon(
-                  onPressed: () => Navigator.maybePop(context),
-                  icon: const Icon(Icons.arrow_back_rounded, size: 18),
-                  label: Text('Kembali ke ${_parentTitle(screen.parentId)}'),
-                ),
+  PreferredSizeWidget _header(BuildContext context, [String? section]) =>
+      AppBar(
+        toolbarHeight: 88,
+        backgroundColor: ReferenceDesign.teacherCanvas,
+        surfaceTintColor: Colors.transparent,
+        scrolledUnderElevation: 0,
+        automaticallyImplyLeading: false,
+        titleSpacing: 22,
+        title: ReferenceBrand(teacher: true, size: 44, section: section),
+        actions: [
+          if (screen.id == 'G14')
+            IconButton(
+              tooltip: 'Ubah data siswa',
+              onPressed: () => Navigator.pushNamed(
+                context,
+                '/guru/siswa/form',
+                arguments: arguments is int ? arguments : 1,
               ),
-            Expanded(
-              child: TeacherPageBody(screen: screen, arguments: arguments),
+              icon: const Icon(Icons.edit_outlined, size: 20),
             ),
-          ],
-        ),
-      ),
-      bottomNavigationBar: _TeacherBottomNavigation(
-        selected: screen,
-        onMore: () => _showMore(context),
-      ),
-    ),
-  );
-
-  PreferredSizeWidget _appBar(BuildContext context) => AppBar(
-    title: Row(
-      children: [
-        const BacaTepatMark(size: 28),
-        const SizedBox(width: 8),
-        Flexible(
-          child: Text(
-            'BacaTepat',
-            overflow: TextOverflow.ellipsis,
-            style: Theme.of(context).textTheme.titleLarge
-                ?.copyWith(fontSize: 18, fontWeight: FontWeight.w800),
-          ),
-        ),
-      ],
-    ),
-    actions: [
-      if (screen.id == 'G14')
-        IconButton(
-          tooltip: 'Ubah data siswa',
-          onPressed: () => Navigator.pushNamed(
-            context,
-            '/guru/siswa/form',
-            arguments: arguments is int ? arguments : 1,
-          ),
-          icon: const Icon(Icons.edit_outlined),
-        ),
-      Padding(
-        padding: const EdgeInsets.only(right: 12),
-        child: CircleAvatar(
-          radius: 16,
-          backgroundColor: AppTokens.sky,
-          child: Text(
-            TeacherDemoStore.instance.teacherName.characters.first
-                .toUpperCase(),
-            style: const TextStyle(fontWeight: FontWeight.w800),
-          ),
-        ),
-      ),
-    ],
-  );
-
-  void _showMore(BuildContext context) {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: AppTokens.primaryDark,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
-      ),
-      builder: (sheetContext) => SafeArea(
-        child: SizedBox(
-          height: MediaQuery.sizeOf(context).height * .43,
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 16, 12, 8),
-                child: Row(
-                  children: [
-                    const Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'MENU GURU',
-                            style: TextStyle(
-                              fontSize: 9,
-                              letterSpacing: 1.1,
-                              color: Color(0xFFB8D7D2),
-                              fontWeight: FontWeight.w900,
-                            ),
-                          ),
-                          SizedBox(height: 5),
-                          Text(
-                            'Menu lainnya',
-                            style: TextStyle(
-                              fontSize: 19,
-                              fontWeight: FontWeight.w700,
-                              color: Colors.white,
-                            ),
-                          ),
-                        ],
-                      ),
+          Padding(
+            padding: const EdgeInsets.only(right: 22),
+            child: Tooltip(
+              message: 'Buka profil Guru',
+              child: InkWell(
+                onTap: () => Navigator.pushNamed(context, '/guru/profil'),
+                customBorder: const CircleBorder(),
+                child: CircleAvatar(
+                  radius: 25,
+                  backgroundColor: const Color(0xFFE4EFF3),
+                  child: Text(
+                    TeacherDemoStore.instance.teacherName.characters.first,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w800,
+                      color: AppTokens.text,
                     ),
-                    IconButton(
-                      onPressed: () => Navigator.pop(sheetContext),
-                      icon: const Icon(
-                        Icons.close_rounded,
-                        color: Colors.white,
-                      ),
-                      tooltip: 'Tutup menu',
-                    ),
-                  ],
-                ),
-              ),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: GridView.count(
-                    crossAxisCount: 2,
-                    mainAxisSpacing: 8,
-                    crossAxisSpacing: 8,
-                    childAspectRatio: 2.35,
-                    physics: const NeverScrollableScrollPhysics(),
-                    children: [
-                      for (final destination in [
-                        NavigationPlan.teacher.firstWhere(
-                          (item) => item.id == 'G9',
-                        ),
-                        NavigationPlan.teacher.firstWhere(
-                          (item) => item.id == 'G11',
-                        ),
-                        NavigationPlan.teacher.firstWhere(
-                          (item) => item.id == 'G13',
-                        ),
-                        NavigationPlan.teacher.firstWhere(
-                          (item) => item.id == 'G15',
-                        ),
-                        NavigationPlan.teacher.firstWhere(
-                          (item) => item.id == 'G16',
-                        ),
-                        NavigationPlan.teacher.firstWhere(
-                          (item) => item.id == 'G17',
-                        ),
-                      ])
-                        _MoreMenuTile(
-                          label: switch (destination.id) {
-                            'G9' => 'Soal',
-                            'G11' => 'Diagnostik',
-                            'G13' => 'Evaluasi',
-                            'G15' => 'Perkembangan',
-                            'G16' => 'Laporan',
-                            _ => 'Profil',
-                          },
-                          icon: _teacherIcon(destination.id),
-                          badge: destination.id == 'G13'
-                              ? TeacherDemoStore.instance.pendingRecordingCount
-                              : null,
-                          onTap: () {
-                            Navigator.pop(sheetContext);
-                            Navigator.pushReplacementNamed(
-                              context,
-                              destination.path,
-                            );
-                          },
-                        ),
-                    ],
                   ),
                 ),
               ),
-              const Padding(
-                padding: EdgeInsets.fromLTRB(20, 10, 20, 14),
-                child: Row(
-                  children: [
-                    Icon(
-                      Icons.lock_outline_rounded,
-                      size: 15,
-                      color: Color(0xFFB8D7D2),
-                    ),
-                    SizedBox(width: 8),
-                    Text(
-                      'Data siswa terlindungi',
-                      style: TextStyle(fontSize: 11, color: Color(0xFFB8D7D2)),
-                    ),
-                  ],
-                ),
-              ),
-            ],
+            ),
           ),
-        ),
-      ),
-    );
-  }
-}
-
-String _parentTitle(String? parentId) {
-  if (parentId == null) return 'sebelumnya';
-  return NavigationPlan.teacher
-      .firstWhere((item) => item.id == parentId)
-      .title
-      .toLowerCase();
-}
-
-class _TeacherBottomNavigation extends StatelessWidget {
-  const _TeacherBottomNavigation({
-    required this.selected,
-    required this.onMore,
-  });
-  final PlannedScreen selected;
-  final VoidCallback onMore;
-
+        ],
+      );
+  Widget _navigation(BuildContext context, int index, {bool sheet = false}) =>
+      ReferenceNavigation(
+        teacher: true,
+        labels: _labels,
+        icons: _icons,
+        selected: index,
+        onTap: (value) {
+          if (sheet) Navigator.pop(context);
+          if (value == 4) {
+            if (!sheet) _more(context);
+            return;
+          }
+          Navigator.pushReplacementNamed(
+            context,
+            NavigationPlan.teacher.firstWhere((p) => p.id == _ids[value]).path,
+          );
+        },
+      );
   @override
   Widget build(BuildContext context) {
-    const ids = ['G2', 'G3', 'G5', 'G6'];
-    final selectedId = selected.parentId ?? selected.id;
-    return Material(
-      color: Colors.white,
-      elevation: 8,
-      child: SafeArea(
-        top: false,
-        child: SizedBox(
-          height: 62,
-          child: Row(
-            children: [
-              for (final id in ids)
-                Expanded(child: _item(context, id, selectedId == id)),
-              Expanded(
-                child: InkWell(
-                  onTap: onMore,
-                  child: _NavItem(
-                    icon: Icons.grid_view_rounded,
-                    label: 'Lainnya',
-                    selected: !ids.contains(selected.parentId ?? selected.id),
-                  ),
-                ),
-              ),
-            ],
+    final selected = _ids.indexOf(screen.parentId ?? screen.id);
+    return Theme(
+      data: Theme.of(context).copyWith(
+        colorScheme: Theme.of(context).colorScheme
+            .copyWith(primary: ReferenceDesign.teacher),
+        scaffoldBackgroundColor: ReferenceDesign.teacherCanvas,
+        textButtonTheme: TextButtonThemeData(
+          style: Theme.of(context).textButtonTheme.style?.copyWith(
+            foregroundColor: const WidgetStatePropertyAll(
+              ReferenceDesign.teacher,
+            ),
           ),
+        ),
+        outlinedButtonTheme: OutlinedButtonThemeData(
+          style: Theme.of(context).outlinedButtonTheme.style?.copyWith(
+            foregroundColor: const WidgetStatePropertyAll(
+              ReferenceDesign.teacher,
+            ),
+          ),
+        ),
+        filledButtonTheme: FilledButtonThemeData(
+          style: FilledButton.styleFrom(
+            backgroundColor: ReferenceDesign.teacher,
+            foregroundColor: Colors.white,
+            minimumSize: const Size(48, 46),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8),
+            ),
+          ),
+        ),
+      ),
+      child: Builder(
+        builder: (context) => Scaffold(
+          appBar:
+              [
+                'G4',
+                'G7',
+                'G8',
+                'G10',
+                'G12',
+                'G13',
+                'G18',
+                'G19',
+              ].contains(screen.id)
+              ? AppBar(
+                  toolbarHeight: 88,
+                  leadingWidth: 68,
+                  backgroundColor: ReferenceDesign.teacherCanvas,
+                  scrolledUnderElevation: 0,
+                  leading: Padding(
+                    padding: const EdgeInsets.only(left: 20),
+                    child: Center(
+                      child: SizedBox.square(
+                        dimension: 48,
+                        child: IconButton(
+                          tooltip: 'Kembali',
+                          onPressed: () => _back(context),
+                          icon: const Icon(Icons.chevron_left),
+                          style: IconButton.styleFrom(
+                            backgroundColor: Colors.white,
+                            side: const BorderSide(color: AppTokens.outline),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  title: screen.id == 'G13'
+                      ? const ReferenceBrand(teacher: true, size: 38)
+                      : Text(
+                          ['G4', 'G7', 'G18', 'G19'].contains(screen.id)
+                              ? 'Formulir'
+                              : screen.title,
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                  centerTitle: true,
+                  actions: [
+                    if (screen.id != 'G13')
+                      TextButton(
+                        onPressed: () => _back(context),
+                        child: Text(screen.id == 'G12' ? 'Kembali' : 'Batal'),
+                      ),
+                  ],
+                )
+              : _header(context, _section),
+          body: SafeArea(
+            top: false,
+            child: Column(
+              children: [
+                if (screen.placement == NavigationPlacement.detail &&
+                    ![
+                      'G4',
+                      'G7',
+                      'G8',
+                      'G10',
+                      'G12',
+                      'G13',
+                      'G18',
+                      'G19',
+                    ].contains(screen.id))
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton.icon(
+                      onPressed: () => _back(context),
+                      icon: const Icon(Icons.chevron_left, size: 20),
+                      label: Text(
+                        'Kembali ke ${screen.parentId == 'G3'
+                            ? 'data siswa'
+                            : screen.parentId == 'G5'
+                            ? 'data kelas'
+                            : 'menu sebelumnya'}',
+                      ),
+                    ),
+                  ),
+                Expanded(
+                  child: TeacherPageBody(screen: screen, arguments: arguments),
+                ),
+              ],
+            ),
+          ),
+          bottomNavigationBar:
+              [
+                'G4',
+                'G7',
+                'G8',
+                'G10',
+                'G12',
+                'G13',
+                'G18',
+                'G19',
+              ].contains(screen.id)
+              ? null
+              : _navigation(context, selected < 0 ? 4 : selected),
         ),
       ),
     );
   }
 
-  Widget _item(BuildContext context, String id, bool isSelected) {
-    final page = NavigationPlan.teacher.firstWhere((item) => item.id == id);
-    return InkWell(
-      onTap: () => Navigator.pushReplacementNamed(context, page.path),
-      child: _NavItem(
-        icon: _teacherIcon(id),
-        label: switch (id) {
-          'G2' => 'Ringkasan',
-          'G3' => 'Siswa',
-          'G5' => 'Kelas',
-          'G6' => 'Materi',
-          _ => 'Lainnya',
-        },
-        selected: isSelected,
-      ),
-    );
-  }
-}
-
-class _MoreMenuTile extends StatelessWidget {
-  const _MoreMenuTile({
-    required this.label,
-    required this.icon,
-    required this.onTap,
-    this.badge,
-  });
-  final String label;
-  final IconData icon;
-  final VoidCallback onTap;
-  final int? badge;
-  @override
-  Widget build(BuildContext context) => Material(
-    color: const Color(0xFF214F4D),
-    borderRadius: BorderRadius.circular(9),
-    child: InkWell(
-      borderRadius: BorderRadius.circular(9),
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        child: Row(
+  void _more(BuildContext context) => showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    backgroundColor: ReferenceDesign.teacherCanvas,
+    shape: const RoundedRectangleBorder(),
+    builder: (sheet) => SizedBox(
+      height: MediaQuery.sizeOf(context).height,
+      child: Scaffold(
+        backgroundColor: ReferenceDesign.teacherCanvas,
+        appBar: _header(sheet, 'Lainnya'),
+        bottomNavigationBar: _navigation(sheet, 4, sheet: true),
+        body: ListView(
+          padding: ReferenceDesign.pagePadding,
           children: [
-            Icon(icon, size: 18, color: const Color(0xFFD8E7E3)),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 12,
-                  color: Colors.white,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
+            const ReferenceEyebrow('Perangkat guru', teacher: true),
+            const SizedBox(height: 7),
+            const Text(
+              'Kelola pembelajaran',
+              style: TextStyle(fontSize: 32, height: 1.2, letterSpacing: -1.2),
             ),
-            if (badge != null && badge! > 0)
-              Container(
-                padding: const EdgeInsets.all(5),
-                decoration: const BoxDecoration(
-                  color: AppTokens.coral,
-                  shape: BoxShape.circle,
+            const SizedBox(height: 26),
+            for (final item in const [
+              (
+                'G11',
+                'Tes diagnostik',
+                'Susun dan lihat hasil tes',
+                Icons.fact_check_outlined,
+              ),
+              (
+                'G13',
+                'Evaluasi rekaman',
+                'Rekaman menunggu penilaian',
+                Icons.mic_none,
+              ),
+              (
+                'G15',
+                'Grafik perkembangan',
+                'Lihat kemajuan per kelas',
+                Icons.show_chart,
+              ),
+              (
+                'G16',
+                'Laporan',
+                'Buat laporan periode',
+                Icons.description_outlined,
+              ),
+              (
+                'G9',
+                'Bank soal',
+                'Kelola soal latihan',
+                Icons.grid_view_outlined,
+              ),
+            ])
+              ListTile(
+                shape: const Border(
+                  bottom: BorderSide(color: Color(0xFFD8E1EB)),
                 ),
-                child: Text(
-                  '$badge',
+                minTileHeight: 78,
+                contentPadding: EdgeInsets.zero,
+                horizontalTitleGap: 14,
+                leading: Image.asset(
+                  'assets/images/reference/menu-${{'G11': 'diagnostic', 'G13': 'recording', 'G15': 'progress', 'G16': 'report', 'G9': 'questions'}[item.$1]}.png',
+                  width: 44,
+                  height: 44,
+                  excludeFromSemantics: true,
+                ),
+                title: Text(
+                  item.$2,
                   style: const TextStyle(
-                    fontSize: 9,
-                    color: Colors.white,
-                    fontWeight: FontWeight.w900,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
+                subtitle: Text(
+                  item.$1 == 'G13'
+                      ? '${TeacherDemoStore.instance.pendingRecordingCount} rekaman menunggu'
+                      : item.$3,
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: AppTokens.mutedText,
+                  ),
+                ),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (item.$1 == 'G13' &&
+                        TeacherDemoStore.instance.pendingRecordingCount >
+                            0) ...[
+                      Container(
+                        width: 22,
+                        height: 22,
+                        alignment: Alignment.center,
+                        decoration: const BoxDecoration(
+                          color: AppTokens.error,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Text(
+                          '${TeacherDemoStore.instance.pendingRecordingCount}',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                    ],
+                    Image.asset(
+                      'assets/images/reference/arrow-right.png',
+                      width: 22,
+                      height: 22,
+                      excludeFromSemantics: true,
+                    ),
+                  ],
+                ),
+                onTap: () {
+                  Navigator.pop(sheet);
+                  Navigator.pushReplacementNamed(
+                    context,
+                    NavigationPlan.teacher
+                        .firstWhere((p) => p.id == item.$1)
+                        .path,
+                  );
+                },
               ),
           ],
         ),
@@ -353,50 +375,3 @@ class _MoreMenuTile extends StatelessWidget {
     ),
   );
 }
-
-class _NavItem extends StatelessWidget {
-  const _NavItem({
-    required this.icon,
-    required this.label,
-    required this.selected,
-  });
-  final IconData icon;
-  final String label;
-  final bool selected;
-  @override
-  Widget build(BuildContext context) => Column(
-    mainAxisAlignment: MainAxisAlignment.center,
-    children: [
-      Icon(
-        icon,
-        size: 21,
-        color: selected ? AppTokens.primary : const Color(0xFF83908D),
-      ),
-      const SizedBox(height: 2),
-      Text(
-        label,
-        maxLines: 1,
-        style: TextStyle(
-          fontSize: 10,
-          height: 1.2,
-          fontWeight: selected ? FontWeight.w800 : FontWeight.w500,
-          color: selected ? AppTokens.primary : const Color(0xFF71807D),
-        ),
-      ),
-    ],
-  );
-}
-
-IconData _teacherIcon(String id) => switch (id) {
-  'G2' => Icons.home_outlined,
-  'G3' => Icons.people_alt_outlined,
-  'G5' => Icons.class_outlined,
-  'G6' => Icons.menu_book_outlined,
-  'G9' => Icons.quiz_outlined,
-  'G11' => Icons.fact_check_outlined,
-  'G13' => Icons.mic_none_rounded,
-  'G15' => Icons.show_chart_rounded,
-  'G16' => Icons.description_outlined,
-  'G17' => Icons.account_circle_outlined,
-  _ => Icons.circle_outlined,
-};

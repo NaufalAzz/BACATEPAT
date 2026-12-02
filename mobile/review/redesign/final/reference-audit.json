@@ -1,0 +1,767 @@
+[
+  {
+    "page": "02-mobile-390x844-2x/guru/01-login-guru-390x844@2x.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "size": [
+      780,
+      1688
+    ],
+    "dominantColors": [
+      {
+        "hex": "#F5F8FC",
+        "pixels": 1020493
+      },
+      {
+        "hex": "#FFFEFA",
+        "pixels": 140276
+      },
+      {
+        "hex": "#315F8F",
+        "pixels": 81387
+      },
+      {
+        "hex": "#173B40",
+        "pixels": 16352
+      },
+      {
+        "hex": "#DCE9F4",
+        "pixels": 9280
+      },
+      {
+        "hex": "#D8E1EB",
+        "pixels": 8988
+      },
+      {
+        "hex": "#22476E",
+        "pixels": 5926
+      },
+      {
+        "hex": "#66798B",
+        "pixels": 4038
+      }
+    ]
+  },
+  {
+    "page": "02-mobile-390x844-2x/guru/02-ringkasan-390x844@2x.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "size": [
+      780,
+      1688
+    ],
+    "dominantColors": [
+      {
+        "hex": "#F5F8FC",
+        "pixels": 672166
+      },
+      {
+        "hex": "#FFFEFA",
+        "pixels": 406065
+      },
+      {
+        "hex": "#FDE8D3",
+        "pixels": 131962
+      },
+      {
+        "hex": "#315F8F",
+        "pixels": 19975
+      },
+      {
+        "hex": "#173B40",
+        "pixels": 19412
+      },
+      {
+        "hex": "#D8E1EB",
+        "pixels": 8462
+      },
+      {
+        "hex": "#E4EEF2",
+        "pixels": 7229
+      },
+      {
+        "hex": "#E3EBE7",
+        "pixels": 5711
+      }
+    ]
+  },
+  {
+    "page": "02-mobile-390x844-2x/guru/03-data-siswa-390x844@2x.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "size": [
+      780,
+      1688
+    ],
+    "dominantColors": [
+      {
+        "hex": "#F5F8FC",
+        "pixels": 590006
+      },
+      {
+        "hex": "#FFFEFA",
+        "pixels": 573206
+      },
+      {
+        "hex": "#315F8F",
+        "pixels": 37908
+      },
+      {
+        "hex": "#D8E1EB",
+        "pixels": 15768
+      },
+      {
+        "hex": "#F8E5E2",
+        "pixels": 15731
+      },
+      {
+        "hex": "#173B40",
+        "pixels": 12496
+      },
+      {
+        "hex": "#EEF4FA",
+        "pixels": 12041
+      },
+      {
+        "hex": "#E4EEF2",
+        "pixels": 7229
+      }
+    ]
+  },
+  {
+    "page": "02-mobile-390x844-2x/guru/04-data-kelas-390x844@2x.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "size": [
+      780,
+      1688
+    ],
+    "dominantColors": [
+      {
+        "hex": "#F5F8FC",
+        "pixels": 1007668
+      },
+      {
+        "hex": "#FFFEFA",
+        "pixels": 116442
+      },
+      {
+        "hex": "#315F8F",
+        "pixels": 89598
+      },
+      {
+        "hex": "#DCE9F4",
+        "pixels": 41573
+      },
+      {
+        "hex": "#D8E1EB",
+        "pixels": 11814
+      },
+      {
+        "hex": "#173B40",
+        "pixels": 9902
+      },
+      {
+        "hex": "#E4EEF2",
+        "pixels": 7229
+      },
+      {
+        "hex": "#22476E",
+        "pixels": 5508
+      }
+    ]
+  },
+  {
+    "page": "02-mobile-390x844-2x/guru/05-bank-materi-390x844@2x.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "size": [
+      780,
+      1688
+    ],
+    "dominantColors": [
+      {
+        "hex": "#FFFEFA",
+        "pixels": 667752
+      },
+      {
+        "hex": "#F5F8FC",
+        "pixels": 447305
+      },
+      {
+        "hex": "#315F8F",
+        "pixels": 33712
+      },
+      {
+        "hex": "#173B40",
+        "pixels": 22726
+      },
+      {
+        "hex": "#DCE9F4",
+        "pixels": 22489
+      },
+      {
+        "hex": "#EEF4FA",
+        "pixels": 16160
+      },
+      {
+        "hex": "#193650",
+        "pixels": 15334
+      },
+      {
+        "hex": "#E2EEF4",
+        "pixels": 10978
+      }
+    ]
+  },
+  {
+    "page": "02-mobile-390x844-2x/guru/06-evaluasi-rekaman-390x844@2x.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "size": [
+      780,
+      1688
+    ],
+    "dominantColors": [
+      {
+        "hex": "#FFFEFA",
+        "pixels": 730067
+      },
+      {
+        "hex": "#F5F8FC",
+        "pixels": 467800
+      },
+      {
+        "hex": "#315F8F",
+        "pixels": 39302
+      },
+      {
+        "hex": "#173B40",
+        "pixels": 18697
+      },
+      {
+        "hex": "#D8E1EB",
+        "pixels": 14486
+      },
+      {
+        "hex": "#7997B4",
+        "pixels": 12392
+      },
+      {
+        "hex": "#DCE9F4",
+        "pixels": 5043
+      },
+      {
+        "hex": "#66798B",
+        "pixels": 1991
+      }
+    ]
+  },
+  {
+    "page": "02-mobile-390x844-2x/guru/07-menu-lainnya-390x844@2x.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "size": [
+      780,
+      1688
+    ],
+    "dominantColors": [
+      {
+        "hex": "#F5F8FC",
+        "pixels": 1088077
+      },
+      {
+        "hex": "#FFFEFA",
+        "pixels": 116339
+      },
+      {
+        "hex": "#DCE9F4",
+        "pixels": 33794
+      },
+      {
+        "hex": "#173B40",
+        "pixels": 15573
+      },
+      {
+        "hex": "#315F8F",
+        "pixels": 11973
+      },
+      {
+        "hex": "#D8E1EB",
+        "pixels": 8674
+      },
+      {
+        "hex": "#E4EEF2",
+        "pixels": 7229
+      },
+      {
+        "hex": "#66798B",
+        "pixels": 3750
+      }
+    ]
+  },
+  {
+    "page": "02-mobile-390x844-2x/guru/08-profil-guru-390x844@2x.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "size": [
+      780,
+      1688
+    ],
+    "dominantColors": [
+      {
+        "hex": "#FFFEFA",
+        "pixels": 768250
+      },
+      {
+        "hex": "#F5F8FC",
+        "pixels": 427735
+      },
+      {
+        "hex": "#FDE8D3",
+        "pixels": 25272
+      },
+      {
+        "hex": "#D8E1EB",
+        "pixels": 14452
+      },
+      {
+        "hex": "#173B40",
+        "pixels": 14391
+      },
+      {
+        "hex": "#315F8F",
+        "pixels": 9099
+      },
+      {
+        "hex": "#E4EEF2",
+        "pixels": 7229
+      },
+      {
+        "hex": "#CFD9D6",
+        "pixels": 6934
+      }
+    ]
+  },
+  {
+    "page": "02-mobile-390x844-2x/guru/09-formulir-390x844@2x.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "size": [
+      780,
+      1688
+    ],
+    "dominantColors": [
+      {
+        "hex": "#F5F8FC",
+        "pixels": 762795
+      },
+      {
+        "hex": "#FFFEFA",
+        "pixels": 321488
+      },
+      {
+        "hex": "#EEF4FA",
+        "pixels": 98868
+      },
+      {
+        "hex": "#315F8F",
+        "pixels": 75678
+      },
+      {
+        "hex": "#D8E1EB",
+        "pixels": 14916
+      },
+      {
+        "hex": "#173B40",
+        "pixels": 10522
+      },
+      {
+        "hex": "#22476E",
+        "pixels": 9291
+      },
+      {
+        "hex": "#8C9AA5",
+        "pixels": 2394
+      }
+    ]
+  },
+  {
+    "page": "02-mobile-390x844-2x/public/01-pembuka-390x844@2x.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "size": [
+      780,
+      1688
+    ],
+    "dominantColors": [
+      {
+        "hex": "#FBF8F0",
+        "pixels": 999266
+      },
+      {
+        "hex": "#176F63",
+        "pixels": 113320
+      },
+      {
+        "hex": "#173B40",
+        "pixels": 52622
+      },
+      {
+        "hex": "#FEF2CD",
+        "pixels": 40712
+      },
+      {
+        "hex": "#FAF7EF",
+        "pixels": 9114
+      },
+      {
+        "hex": "#687D7E",
+        "pixels": 7393
+      },
+      {
+        "hex": "#F9F6EE",
+        "pixels": 5714
+      },
+      {
+        "hex": "#0C514B",
+        "pixels": 5377
+      }
+    ]
+  },
+  {
+    "page": "02-mobile-390x844-2x/siswa/01-login-siswa-390x844@2x.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "size": [
+      780,
+      1688
+    ],
+    "dominantColors": [
+      {
+        "hex": "#FBF8F0",
+        "pixels": 1026011
+      },
+      {
+        "hex": "#FFFEFA",
+        "pixels": 140521
+      },
+      {
+        "hex": "#176F63",
+        "pixels": 80801
+      },
+      {
+        "hex": "#173B40",
+        "pixels": 13843
+      },
+      {
+        "hex": "#DCEEE5",
+        "pixels": 9684
+      },
+      {
+        "hex": "#D7E1DE",
+        "pixels": 8988
+      },
+      {
+        "hex": "#0C514B",
+        "pixels": 5935
+      },
+      {
+        "hex": "#687D7E",
+        "pixels": 3817
+      }
+    ]
+  },
+  {
+    "page": "02-mobile-390x844-2x/siswa/02-beranda-390x844@2x.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "size": [
+      780,
+      1688
+    ],
+    "dominantColors": [
+      {
+        "hex": "#FBF8F0",
+        "pixels": 544140
+      },
+      {
+        "hex": "#176F63",
+        "pixels": 347967
+      },
+      {
+        "hex": "#FFFEFA",
+        "pixels": 258819
+      },
+      {
+        "hex": "#F1B83B",
+        "pixels": 20119
+      },
+      {
+        "hex": "#DCEEE5",
+        "pixels": 17359
+      },
+      {
+        "hex": "#FAE6DF",
+        "pixels": 16904
+      },
+      {
+        "hex": "#FEFDF9",
+        "pixels": 16748
+      },
+      {
+        "hex": "#173B40",
+        "pixels": 10818
+      }
+    ]
+  },
+  {
+    "page": "02-mobile-390x844-2x/siswa/03-daftar-latihan-390x844@2x.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "size": [
+      780,
+      1688
+    ],
+    "dominantColors": [
+      {
+        "hex": "#FBF8F0",
+        "pixels": 454827
+      },
+      {
+        "hex": "#FFFEFA",
+        "pixels": 350409
+      },
+      {
+        "hex": "#0C514B",
+        "pixels": 344293
+      },
+      {
+        "hex": "#173B40",
+        "pixels": 29131
+      },
+      {
+        "hex": "#E2EEF4",
+        "pixels": 16965
+      },
+      {
+        "hex": "#DCEEE5",
+        "pixels": 16898
+      },
+      {
+        "hex": "#176F63",
+        "pixels": 15316
+      },
+      {
+        "hex": "#FEFDF9",
+        "pixels": 12080
+      }
+    ]
+  },
+  {
+    "page": "02-mobile-390x844-2x/siswa/04-kenali-huruf-390x844@2x.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "size": [
+      780,
+      1688
+    ],
+    "dominantColors": [
+      {
+        "hex": "#FBF8F0",
+        "pixels": 518986
+      },
+      {
+        "hex": "#EDF6F0",
+        "pixels": 448053
+      },
+      {
+        "hex": "#176F63",
+        "pixels": 127890
+      },
+      {
+        "hex": "#FFFEFA",
+        "pixels": 70258
+      },
+      {
+        "hex": "#FCFBF4",
+        "pixels": 29585
+      },
+      {
+        "hex": "#173B40",
+        "pixels": 27308
+      },
+      {
+        "hex": "#0C514B",
+        "pixels": 16568
+      },
+      {
+        "hex": "#DE6B58",
+        "pixels": 11984
+      }
+    ]
+  },
+  {
+    "page": "02-mobile-390x844-2x/siswa/05-pengerjaan-latihan-390x844@2x.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "size": [
+      780,
+      1688
+    ],
+    "dominantColors": [
+      {
+        "hex": "#FBF8F0",
+        "pixels": 851935
+      },
+      {
+        "hex": "#FFFEFA",
+        "pixels": 268364
+      },
+      {
+        "hex": "#93B9B0",
+        "pixels": 71394
+      },
+      {
+        "hex": "#176F63",
+        "pixels": 63818
+      },
+      {
+        "hex": "#D7E1DE",
+        "pixels": 19660
+      },
+      {
+        "hex": "#173B40",
+        "pixels": 13991
+      },
+      {
+        "hex": "#0C514B",
+        "pixels": 4075
+      },
+      {
+        "hex": "#F1B83B",
+        "pixels": 3884
+      }
+    ]
+  },
+  {
+    "page": "02-mobile-390x844-2x/siswa/06-kemajuan-390x844@2x.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "size": [
+      780,
+      1688
+    ],
+    "dominantColors": [
+      {
+        "hex": "#FBF8F0",
+        "pixels": 557445
+      },
+      {
+        "hex": "#FFFEFA",
+        "pixels": 399398
+      },
+      {
+        "hex": "#FFF0BD",
+        "pixels": 254631
+      },
+      {
+        "hex": "#176F63",
+        "pixels": 35437
+      },
+      {
+        "hex": "#173B40",
+        "pixels": 13786
+      },
+      {
+        "hex": "#D7E1DE",
+        "pixels": 8329
+      },
+      {
+        "hex": "#E3EBE7",
+        "pixels": 7855
+      },
+      {
+        "hex": "#FEFEF9",
+        "pixels": 5342
+      }
+    ]
+  },
+  {
+    "page": "02-mobile-390x844-2x/siswa/07-profil-390x844@2x.png",
+    "viewport": [
+      390,
+      844
+    ],
+    "size": [
+      780,
+      1688
+    ],
+    "dominantColors": [
+      {
+        "hex": "#FFFEFA",
+        "pixels": 684644
+      },
+      {
+        "hex": "#FBF8F0",
+        "pixels": 517598
+      },
+      {
+        "hex": "#FFF0BD",
+        "pixels": 32626
+      },
+      {
+        "hex": "#173B40",
+        "pixels": 14356
+      },
+      {
+        "hex": "#D7E1DE",
+        "pixels": 14009
+      },
+      {
+        "hex": "#176F63",
+        "pixels": 9125
+      },
+      {
+        "hex": "#CFD9D6",
+        "pixels": 6934
+      },
+      {
+        "hex": "#687D7E",
+        "pixels": 4430
+      }
+    ]
+  }
+]

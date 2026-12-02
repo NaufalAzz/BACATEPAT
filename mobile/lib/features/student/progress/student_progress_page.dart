@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_tokens.dart';
+import '../../../core/components/reference_design.dart';
 import '../../teacher/teacher_demo_store.dart';
 import '../mastery_history_chart.dart';
 import '../student_demo_store.dart';
@@ -43,12 +44,7 @@ class _StudentProgressPageState extends State<StudentProgressPage> {
         store.masteryHistory.where((item) => item.aspect == _aspect).toList()
           ..sort((a, b) => a.recordedAt.compareTo(b.recordedAt));
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(
-        AppTokens.space16,
-        AppTokens.space16,
-        AppTokens.space16,
-        AppTokens.space24,
-      ),
+      padding: const EdgeInsets.fromLTRB(20, 26, 20, 32),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -57,24 +53,9 @@ class _StudentProgressPageState extends State<StudentProgressPage> {
             total: store.activities.length,
           ),
           const SizedBox(height: AppTokens.space16),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: [
-                for (final aspect in _aspects)
-                  Padding(
-                    padding: const EdgeInsets.only(right: AppTokens.space8),
-                    child: StudentChip(
-                      key: ValueKey('progress-aspect-$aspect'),
-                      label: aspectLabel(aspect),
-                      selected: _aspect == aspect,
-                      onTap: () => setState(() => _aspect = aspect),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          const SizedBox(height: AppTokens.space16),
+          const SizedBox(height: 24),
+          const ReferenceEyebrow('JEJAK KEMAJUAN'),
+          const SizedBox(height: 8),
           _LevelCard(mastery: latestMastery[_aspect], aspect: _aspect),
           const SizedBox(height: AppTokens.space16),
           _DiagnosticScoresPanel(
@@ -83,6 +64,28 @@ class _StudentProgressPageState extends State<StudentProgressPage> {
             selectedAspect: _aspect,
           ),
           _WeeklyChartCard(records: masteryHistory, aspect: _aspect),
+          ExpansionTile(
+            title: const Text('Pilih aspek', style: TextStyle(fontSize: 12)),
+            children: [
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    for (final aspect in _aspects)
+                      Padding(
+                        padding: const EdgeInsets.only(right: AppTokens.space8),
+                        child: StudentChip(
+                          key: ValueKey('progress-aspect-$aspect'),
+                          label: aspectLabel(aspect),
+                          selected: _aspect == aspect,
+                          onTap: () => setState(() => _aspect = aspect),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
           const SizedBox(height: AppTokens.space16),
           StudentPanel(
             child: Column(
@@ -159,42 +162,65 @@ class _StreakBanner extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.all(AppTokens.space20),
     decoration: BoxDecoration(
-      color: AppTokens.sunshine,
-      borderRadius: BorderRadius.circular(AppTokens.radiusXLarge),
+      color: const Color(0xFFFFF0BD),
+      borderRadius: ReferenceDesign.panelRadius,
     ),
     child: Row(
       children: [
-        Text(
-          '$streak',
-          style: const TextStyle(
-            fontSize: 38,
-            height: 1.1,
-            fontWeight: FontWeight.w800,
-            color: AppTokens.warning,
+        SizedBox(
+          width: 104,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'RANGKAIAN BELAJAR',
+                style: TextStyle(
+                  fontSize: 8.5,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: .7,
+                ),
+              ),
+              Text(
+                '$streak',
+                style: const TextStyle(
+                  fontSize: 56,
+                  height: 1.1,
+                  fontWeight: FontWeight.w800,
+                  color: AppTokens.warning,
+                ),
+              ),
+              SizedBox(
+                width: MediaQuery.sizeOf(context).width < 410 ? 70 : 100,
+                child: const Text(
+                  'hari berturut-turut',
+                  style: TextStyle(fontSize: 14),
+                ),
+              ),
+            ],
           ),
         ),
+        Container(height: 116, width: 1, color: AppTokens.accent),
         const SizedBox(width: AppTokens.space16),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'hari beruntun',
-                style: TextStyle(fontSize: 11.5, color: AppTokens.mutedText),
-              ),
-              const Text(
-                'Terus bertumbuh!',
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w600,
-                  color: AppTokens.text,
+              const SizedBox(
+                width: 160,
+                child: Text(
+                  'Terus bertumbuh!',
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w700,
+                    color: AppTokens.text,
+                  ),
                 ),
               ),
               const SizedBox(height: 2),
               Text(
                 'Kamu sudah membaca $total kali.',
                 style: const TextStyle(
-                  fontSize: 11.5,
+                  fontSize: 14,
                   color: AppTokens.mutedText,
                 ),
               ),
@@ -222,23 +248,18 @@ class _LevelCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final level = (mastery?.level ?? 1).clamp(1, 4);
     final score = mastery?.score ?? 0;
-    return StudentPanel(
-      padding: const EdgeInsets.all(AppTokens.space20),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          StudentSectionLabel(
-            'Kemajuan ${aspectLabel(aspect)}',
-            color: AppTokens.primary,
-          ),
-          const SizedBox(height: 2),
           Row(
             children: [
               Expanded(
                 child: Text(
-                  _status,
+                  aspectLabel(aspect),
                   style: const TextStyle(
-                    fontSize: 18,
+                    fontSize: 27,
                     fontWeight: FontWeight.w600,
                     color: AppTokens.text,
                   ),
@@ -271,7 +292,33 @@ class _LevelCard extends StatelessWidget {
               ],
             ],
           ),
+          const SizedBox(height: 8),
+          const Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'Dasar',
+                style: TextStyle(fontSize: 12, color: AppTokens.mutedText),
+              ),
+              Text(
+                'Lancar',
+                style: TextStyle(fontSize: 12, color: AppTokens.mutedText),
+              ),
+              Text(
+                'Mantap',
+                style: TextStyle(fontSize: 12, color: AppTokens.mutedText),
+              ),
+              Text(
+                'Mahir',
+                style: TextStyle(fontSize: 12, color: AppTokens.mutedText),
+              ),
+            ],
+          ),
           const SizedBox(height: AppTokens.space16),
+          Text(
+            _status,
+            style: const TextStyle(fontSize: 12, color: AppTokens.mutedText),
+          ),
           Center(
             child: Text(
               level >= 4
@@ -297,8 +344,8 @@ class _StepDot extends StatelessWidget {
     final done = step < level;
     final current = step == level;
     return Container(
-      width: 28,
-      height: 28,
+      width: 40,
+      height: 40,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         shape: BoxShape.circle,

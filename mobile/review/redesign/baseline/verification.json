@@ -1,0 +1,28 @@
+{
+  "validatedAt": "2026-12-02T13:09:11.686670+00:00",
+  "routeCount": 31,
+  "coveredRouteCount": 31,
+  "primaryScreenshots": 86,
+  "viewportCompanions": 30,
+  "totalPng": 116,
+  "roles": {
+    "guru": 47,
+    "public": 1,
+    "siswa": 38
+  },
+  "missing": [],
+  "failedCaptures": [],
+  "excludedStates": [
+    {
+      "id": "G10",
+      "route": "/guru/soal/generator",
+      "state": "Hasil generator dengan draf soal belum lengkap",
+      "reason": "Mengandung pesan validasi; tidak disertakan agar dokumentasi tidak menampilkan error. Halaman awal generator dan dialog edit tetap tercakup."
+    }
+  ],
+  "duplicatePrimaryImages": [],
+  "pngIntegrityVerified": true,
+  "audioAssetsUnchanged": 52,
+  "renderer": "Chrome / Flutter Web release",
+  "nativeAndroidIosCaptured": false
+}

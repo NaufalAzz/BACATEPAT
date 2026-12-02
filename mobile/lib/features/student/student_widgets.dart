@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_tokens.dart';
+import '../../core/components/reference_design.dart';
 
 abstract final class StudentColors {
   static const mint = AppTokens.mint;
@@ -11,7 +12,11 @@ abstract final class StudentColors {
 
 /// Small uppercase label above a section title.
 class StudentSectionLabel extends StatelessWidget {
-  const StudentSectionLabel(this.label, {this.color = AppTokens.mutedText, super.key});
+  const StudentSectionLabel(
+    this.label, {
+    this.color = AppTokens.mutedText,
+    super.key,
+  });
 
   final String label;
   final Color color;
@@ -49,17 +54,14 @@ class StudentPageHeading extends StatelessWidget {
       children: [
         Text(
           title,
-          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
+          style: Theme.of(context).textTheme.headlineSmall
+              ?.copyWith(fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: AppTokens.space8),
         Text(
           subtitle,
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-            color: subtitleColor,
-            height: 1.5,
-          ),
+          style: Theme.of(context).textTheme.bodyMedium
+              ?.copyWith(color: subtitleColor, height: 1.5),
         ),
       ],
     ),
@@ -82,7 +84,7 @@ class StudentPanel extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     decoration: BoxDecoration(
       color: color ?? AppTokens.surface,
-      borderRadius: BorderRadius.circular(AppTokens.radiusXLarge),
+      borderRadius: ReferenceDesign.panelRadius,
       border: Border.all(color: AppTokens.outline),
       boxShadow: AppTokens.cardShadow,
     ),
@@ -176,10 +178,8 @@ class StudentEmptyState extends StatelessWidget {
         Text(
           message,
           textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-            color: AppTokens.mutedText,
-            height: 1.5,
-          ),
+          style: Theme.of(context).textTheme.bodyMedium
+              ?.copyWith(color: AppTokens.mutedText, height: 1.5),
         ),
         if (action != null) ...[
           const SizedBox(height: AppTokens.space16),
@@ -236,10 +236,8 @@ class StudentChoiceTile extends StatelessWidget {
           child: Text(
             text,
             textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-              fontWeight: FontWeight.w800,
-              color: AppTokens.text,
-            ),
+            style: Theme.of(context).textTheme.headlineSmall
+                ?.copyWith(fontWeight: FontWeight.w800, color: AppTokens.text),
           ),
         ),
       ),
@@ -278,9 +276,8 @@ class StudentProgressBar extends StatelessWidget {
           flex: 3,
           child: Text(
             label,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: AppTokens.text,
-            ),
+            style: Theme.of(context).textTheme.bodyMedium
+                ?.copyWith(color: AppTokens.text),
           ),
         ),
         Expanded(
@@ -343,8 +340,7 @@ class StudentChip extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color:
-            backgroundColor ??
-            (selected ? AppTokens.text : AppTokens.surface),
+            backgroundColor ?? (selected ? AppTokens.text : AppTokens.surface),
         borderRadius: BorderRadius.circular(AppTokens.radiusRound),
         border: Border.all(
           color: selected ? AppTokens.text : AppTokens.outline,

@@ -41,6 +41,7 @@ class Capture:
                 time.sleep(.3)
         self.call('Emulation.setDeviceMetricsOverride', {'width': 390, 'height': 844, 'deviceScaleFactor': 2, 'mobile': True})
         self.call('Network.enable')
+        self.call('Page.navigate', {'url': URL})
         for _ in range(160):
             if self.js('typeof docInspect==="function"&&docInspect().texts.length>5'): break
             time.sleep(.5)
@@ -148,6 +149,9 @@ class Capture:
             self.move(self.main_scroll()['id'], 0)
         else:
             image = first
+            companion = target.with_name(target.stem + '-viewport.png')
+            if companion.exists():
+                first.save(companion)
         if self.state()['errors']: raise RuntimeError('Flutter error during scrolling')
         image.save(target, optimize=True)
         record = dict(self.page, title=title or self.page['title'], file=target.relative_to(OUT).as_posix(),

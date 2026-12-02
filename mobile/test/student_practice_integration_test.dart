@@ -128,6 +128,11 @@ void main() {
         ? first
         : teacherStore.questionById(secondId)!;
     expect(find.text('1 dari 2'), findsOneWidget);
+    await tester.ensureVisible(
+      find.byKey(
+        ValueKey('exercise-answer-${displayedFirst.correctAnswerIndex}'),
+      ),
+    );
     await tester.tap(
       find.byKey(
         ValueKey('exercise-answer-${displayedFirst.correctAnswerIndex}'),
@@ -145,6 +150,13 @@ void main() {
     final remaining = displayedFirst.id == firstId
         ? teacherStore.questionById(secondId)!
         : first;
+    await tester.ensureVisible(
+      find.byKey(
+        ValueKey(
+          'exercise-answer-${(remaining.correctAnswerIndex! + 1) % remaining.choices.length}',
+        ),
+      ),
+    );
     await tester.tap(
       find.byKey(
         ValueKey(

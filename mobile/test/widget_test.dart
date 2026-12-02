@@ -7,6 +7,7 @@ import 'package:mobile/app/app_router.dart';
 import 'package:mobile/app/app_session.dart';
 import 'package:mobile/app/navigation_plan.dart';
 import 'package:mobile/core/theme/app_tokens.dart';
+import 'package:mobile/core/components/reference_question_picture.dart';
 import 'package:mobile/features/student/student_demo_store.dart';
 import 'package:mobile/features/teacher/teacher_demo_store.dart';
 
@@ -26,98 +27,12 @@ void main() {
     expect(find.byKey(const ValueKey('welcome-skip')), findsOneWidget);
     expect(find.text('Siap membaca hari ini?'), findsNothing);
     expect(AppRouter.navigatorKey.currentState!.canPop(), isFalse);
-    final welcomeLogo = tester.widget<Image>(
-      find.byKey(const ValueKey('welcome-book-logo')),
-    );
-    expect(welcomeLogo.image, isA<AssetImage>());
-    expect(
-      (welcomeLogo.image as AssetImage).assetName,
-      'assets/illustrations/welcome-open-book.png',
-    );
-    expect(
-      tester
-          .widget<Opacity>(find.byKey(const ValueKey('welcome-book-fade')))
-          .opacity,
-      0,
-    );
-    expect(
-      tester
-          .widget<Opacity>(find.byKey(const ValueKey('welcome-letter-b-fade')))
-          .opacity,
-      0,
-    );
-
-    await tester.pump(const Duration(milliseconds: 1100));
-    expect(
-      tester
-          .widget<Opacity>(find.byKey(const ValueKey('welcome-letter-b-fade')))
-          .opacity,
-      greaterThan(0),
-    );
-    expect(
-      tester
-          .widget<Opacity>(find.byKey(const ValueKey('welcome-letter-a-fade')))
-          .opacity,
-      0,
-    );
-    expect(
-      tester
-          .widget<Opacity>(find.byKey(const ValueKey('welcome-letter-ca-fade')))
-          .opacity,
-      0,
-    );
-
-    await tester.pump(const Duration(milliseconds: 900));
+    expect(find.text('Saya Siswa'), findsOneWidget);
+    expect(find.text('Saya Guru'), findsOneWidget);
+    expect(find.textContaining('Bunyi menjadi kata.'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.pump(const Duration(milliseconds: 4999));
     expect(find.byKey(const ValueKey('welcome-skip')), findsOneWidget);
-    expect(
-      find.byKey(const ValueKey('welcome-book-animation')),
-      findsOneWidget,
-    );
-    expect(find.text('Siap membaca hari ini?'), findsNothing);
-    expect(AppRouter.navigatorKey.currentState!.canPop(), isFalse);
-    expect(
-      tester
-          .widget<Opacity>(find.byKey(const ValueKey('welcome-book-fade')))
-          .opacity,
-      1,
-    );
-    expect(
-      tester
-          .widget<Transform>(find.byKey(const ValueKey('welcome-book-rise')))
-          .transform
-          .getTranslation()
-          .y,
-      0,
-    );
-    expect(
-      tester
-          .widget<Transform>(find.byKey(const ValueKey('welcome-book-scale')))
-          .transform
-          .getMaxScaleOnAxis(),
-      1,
-    );
-    expect(find.byKey(const ValueKey('welcome-book-rise')), findsOneWidget);
-    expect(find.byKey(const ValueKey('welcome-book-scale')), findsOneWidget);
-    expect(find.byKey(const ValueKey('welcome-book-sparkles')), findsOneWidget);
-
-    await tester.pump(const Duration(milliseconds: 2999));
-    expect(find.byKey(const ValueKey('welcome-skip')), findsOneWidget);
-    expect(find.text('Siap membaca hari ini?'), findsNothing);
-    expect(
-      tester
-          .widget<Opacity>(find.byKey(const ValueKey('welcome-book-fade')))
-          .opacity,
-      1,
-    );
-    for (final id in const ['b', 'a', 'ca']) {
-      expect(
-        tester
-            .widget<Opacity>(find.byKey(ValueKey('welcome-letter-$id-fade')))
-            .opacity,
-        1,
-      );
-    }
-
     await tester.pump(const Duration(milliseconds: 1));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('welcome-skip')), findsNothing);
@@ -135,14 +50,16 @@ void main() {
     await tester.pumpWidget(const BacaTepatApp());
     await tester.pump();
     expect(find.byKey(const ValueKey('welcome-skip')), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const ValueKey('welcome-skip')));
     await tester.tap(find.byKey(const ValueKey('welcome-skip')));
     await tester.pumpAndSettle();
     expect(find.text('Siap membaca hari ini?'), findsOneWidget);
     expect(find.byKey(const ValueKey('choose-teacher')), findsNothing);
 
+    await tester.ensureVisible(find.byKey(const ValueKey('login-toggle-role')));
     await tester.tap(find.byKey(const ValueKey('login-toggle-role')));
     await tester.pumpAndSettle();
-    expect(find.text('Masuk ke ruang kelas'), findsOneWidget);
+    expect(find.text('Mari dampingi langkah mereka.'), findsOneWidget);
     await tester.enterText(
       find.byKey(const ValueKey('login-username')),
       'guru-demo',
@@ -151,12 +68,13 @@ void main() {
       find.byKey(const ValueKey('login-password')),
       'demo',
     );
+    await tester.ensureVisible(find.byKey(const ValueKey('login-submit')));
     await tester.tap(find.byKey(const ValueKey('login-submit')));
     await tester.pumpAndSettle();
     expect(AppSession.role, AppRole.teacher);
     expect(AppSession.userId, 1);
     expect(AppSession.teacherId, 1);
-    expect(find.textContaining('Ringkasan Kelas'), findsOneWidget);
+    expect(find.text('Yang perlu perhatian hari ini.'), findsOneWidget);
   });
 
   testWidgets('student login opens the student home and bottom navigation', (
@@ -172,6 +90,7 @@ void main() {
       find.byKey(const ValueKey('login-password')),
       'demo',
     );
+    await tester.ensureVisible(find.byKey(const ValueKey('login-submit')));
     await tester.tap(find.byKey(const ValueKey('login-submit')));
     await tester.pumpAndSettle();
     expect(AppSession.role, AppRole.student);
@@ -219,6 +138,22 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
   });
 
+  testWidgets('focus pages opened directly can return to primary navigation', (
+    tester,
+  ) async {
+    for (final (path, role, expected) in [
+      ('/siswa/latihan/kenali-huruf', AppRole.student, 'Pilih latihannya'),
+      ('/siswa/latihan/kerjakan', AppRole.student, 'Pilih latihannya'),
+      ('/guru/rekaman', AppRole.teacher, 'Yang perlu perhatian hari ini.'),
+    ]) {
+      await _openRoute(tester, path, width: 390, role: role);
+      await tester.tap(find.byTooltip('Kembali').first);
+      await tester.pumpAndSettle();
+      expect(find.text(expected), findsOneWidget, reason: path);
+      expect(tester.takeException(), isNull, reason: path);
+    }
+  });
+
   test('navigation inventory and main theme contrast are preserved', () {
     expect(NavigationPlan.teacher, hasLength(19));
     expect(NavigationPlan.student, hasLength(11));
@@ -241,6 +176,11 @@ void main() {
       width: 390,
       role: AppRole.student,
     );
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('practice-material-5')),
+      220,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(find.byKey(const ValueKey('practice-material-5')));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
@@ -253,7 +193,7 @@ void main() {
 
     expect(find.text('1 dari 1'), findsOneWidget);
     expect(find.text(question.prompt), findsOneWidget);
-    expect(find.text(question.picture), findsOneWidget);
+    expect(find.byType(ReferenceQuestionPicture), findsOneWidget);
     await tester.tap(
       find.byKey(ValueKey('exercise-answer-${question.correctAnswerIndex}')),
     );
@@ -276,6 +216,11 @@ void main() {
       '/siswa/latihan',
       width: 390,
       role: AppRole.student,
+    );
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('practice-material-5')),
+      220,
+      scrollable: find.byType(Scrollable).first,
     );
     await tester.tap(find.byKey(const ValueKey('practice-material-5')));
     await tester.pumpAndSettle();

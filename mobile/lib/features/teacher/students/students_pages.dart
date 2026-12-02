@@ -6,6 +6,8 @@ import '../../../app/app_session.dart';
 import '../../student/student_demo_store.dart';
 import '../teacher_demo_store.dart';
 import '../teacher_widgets.dart';
+import '../../../core/components/reference_design.dart';
+import '../../../core/components/reference_teacher_rows.dart';
 
 class StudentsPage extends StatefulWidget {
   const StudentsPage({super.key});
@@ -38,127 +40,213 @@ class _StudentsPageState extends State<StudentsPage> {
           (_showInactive || student.active);
     }).toList();
     return ListView(
-      padding: const EdgeInsets.fromLTRB(
-        AppTokens.space16,
-        AppTokens.space16,
-        AppTokens.space16,
-        AppTokens.space24,
-      ),
+      padding: ReferenceDesign.pagePadding,
       children: [
         TeacherPageHeading(
-          section: 'Data Siswa',
+          section: 'Data Kelas',
           title: 'Semua siswa',
-          subtitle:
-              '${store.activeStudents.length} siswa dari ${store.accessibleClasses.length} kelas',
-          action: FilledButton.icon(
-            key: const ValueKey('add-student'),
-            onPressed: () => Navigator.pushNamed(context, '/guru/siswa/form'),
-            icon: const Icon(Icons.add_rounded, size: 18),
-            label: const Text('Tambah siswa'),
-            style: FilledButton.styleFrom(
-              minimumSize: const Size(0, 40),
-              padding: const EdgeInsets.symmetric(horizontal: 14),
-              textStyle: const TextStyle(
-                fontSize: 12.5,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
+          subtitle: '',
         ),
         Row(
           children: [
             Expanded(
-              child: SizedBox(
-                height: 40,
-                child: TextField(
-                  key: const ValueKey('student-search'),
-                  controller: _searchController,
-                  style: const TextStyle(fontSize: 12.5),
-                  decoration: const InputDecoration(
-                    hintText: 'Cari nama atau username',
-                    prefixIcon: Icon(Icons.search_rounded, size: 18),
-                    contentPadding: EdgeInsets.zero,
-                  ),
-                  onChanged: (_) => setState(() {}),
-                ),
-              ),
-            ),
-            const SizedBox(width: AppTokens.space8),
-            SizedBox(
-              height: 40,
-              width: 136,
-              child: DropdownButtonFormField<int?>(
-                isExpanded: true,
-                initialValue: _classFilter,
-                style: const TextStyle(fontSize: 12.5, color: AppTokens.text),
+              child: TextField(
+                key: const ValueKey('reference-student-search'),
+                controller: _searchController,
                 decoration: const InputDecoration(
-                  contentPadding: EdgeInsets.symmetric(horizontal: 10),
+                  hintText: 'Cari nama siswa',
+                  prefixIcon: Icon(Icons.search, size: 20),
                 ),
-                items: [
-                  const DropdownMenuItem<int?>(
-                    value: null,
-                    child: Text('Semua kelas'),
-                  ),
-                  for (final item in store.accessibleClasses)
-                    DropdownMenuItem<int?>(
-                      value: item.id,
-                      child: Text(item.name),
-                    ),
-                ],
-                onChanged: (value) => setState(() => _classFilter = value),
+                onChanged: (_) => setState(() {}),
               ),
             ),
-            const SizedBox(width: AppTokens.space8),
-            _StatusChip(
-              label: _showInactive ? 'Semua' : 'Aktif',
-              selected: !_showInactive,
-              onTap: () => setState(() => _showInactive = !_showInactive),
+            const SizedBox(width: 9),
+            FilledButton.icon(
+              key: const ValueKey('add-student'),
+              onPressed: () => Navigator.pushNamed(context, '/guru/siswa/form'),
+              icon: const Icon(Icons.add_rounded, size: 18),
+              label: const Text('Tambah'),
+              style: FilledButton.styleFrom(
+                minimumSize: const Size(0, 56),
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                textStyle: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
             ),
           ],
         ),
-        const SizedBox(height: AppTokens.space12),
-        if (filtered.isEmpty)
-          const TeacherPanel(
-            padding: EdgeInsets.all(AppTokens.space32),
-            child: EmptyState(
-              message: 'Belum ada siswa yang cocok dengan pencarian ini.',
-              icon: Icons.search_off_rounded,
-            ),
-          )
-        else
-          TeacherPanel(
-            padding: EdgeInsets.zero,
-            child: Column(
-              children: [
-                const _TableHeader(),
-                for (var i = 0; i < filtered.length; i++) ...[
-                  if (i > 0)
-                    const Divider(height: 1, color: AppTokens.outline),
-                  _StudentRow(
-                    key: ValueKey('student-row-${filtered[i].id}'),
-                    student: filtered[i],
-                    store: store,
-                    onTap: () => Navigator.pushNamed(
-                      context,
-                      '/guru/siswa/detail',
-                      arguments: filtered[i].id,
-                    ),
-                    onEdit: () => Navigator.pushNamed(
-                      context,
-                      '/guru/siswa/form',
-                      arguments: filtered[i].id,
-                    ),
-                    onStatusToggle: () {
-                      TeacherDemoStore.instance.toggleStudentActive(
-                        filtered[i].id,
-                      );
-                      setState(() {});
-                    },
+        const SizedBox(height: 18),
+        Row(
+          children: [
+            for (final item in [null, ...store.accessibleClasses])
+              Expanded(
+                child: TextButton(
+                  onPressed: () => setState(() => _classFilter = item?.id),
+                  style: TextButton.styleFrom(
+                    foregroundColor: ReferenceDesign.teacher,
+                    shape: const RoundedRectangleBorder(),
+                    backgroundColor: Colors.transparent,
+                    padding: EdgeInsets.zero,
                   ),
-                ],
+                  child: Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      border: Border(
+                        bottom: BorderSide(
+                          color: _classFilter == item?.id
+                              ? ReferenceDesign.teacher
+                              : const Color(0xFFD8E1EB),
+                          width: _classFilter == item?.id ? 3 : 1,
+                        ),
+                      ),
+                    ),
+                    child: Text(
+                      item?.name ?? 'Semua',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: _classFilter == item?.id
+                            ? FontWeight.w700
+                            : FontWeight.w400,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        for (final item in filtered)
+          ReferencePersonRow(
+            key: ValueKey('reference-student-${item.id}'),
+            name: item.name,
+            subtitle: 'Kelas ${store.className(item.classId)}',
+            active: item.active,
+            support: StudentDemoStore.instance.needsSupportForStudent(item.id),
+            onTap: () => Navigator.pushNamed(
+              context,
+              '/guru/siswa/detail',
+              arguments: item.id,
+            ),
+            onEdit: () => Navigator.pushNamed(
+              context,
+              '/guru/siswa/form',
+              arguments: item.id,
+            ),
+            onStatus: () {
+              store.toggleStudentActive(item.id);
+              setState(() {});
+            },
+          ),
+        const SizedBox(height: 18),
+        ExpansionTile(
+          title: const Text(
+            'Filter dan pengelolaan siswa',
+            style: TextStyle(fontSize: 12),
+          ),
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: SizedBox(
+                    height: 40,
+                    child: TextField(
+                      key: const ValueKey('student-search'),
+                      controller: _searchController,
+                      style: const TextStyle(fontSize: 12.5),
+                      decoration: const InputDecoration(
+                        hintText: 'Cari nama atau username',
+                        prefixIcon: Icon(Icons.search_rounded, size: 18),
+                        contentPadding: EdgeInsets.zero,
+                      ),
+                      onChanged: (_) => setState(() {}),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: AppTokens.space8),
+                SizedBox(
+                  height: 40,
+                  width: 136,
+                  child: DropdownButtonFormField<int?>(
+                    isExpanded: true,
+                    initialValue: _classFilter,
+                    style: const TextStyle(
+                      fontSize: 12.5,
+                      color: AppTokens.text,
+                    ),
+                    decoration: const InputDecoration(
+                      contentPadding: EdgeInsets.symmetric(horizontal: 10),
+                    ),
+                    items: [
+                      const DropdownMenuItem<int?>(
+                        value: null,
+                        child: Text('Semua kelas'),
+                      ),
+                      for (final item in store.accessibleClasses)
+                        DropdownMenuItem<int?>(
+                          value: item.id,
+                          child: Text(item.name),
+                        ),
+                    ],
+                    onChanged: (value) => setState(() => _classFilter = value),
+                  ),
+                ),
+                const SizedBox(width: AppTokens.space8),
+                _StatusChip(
+                  label: _showInactive ? 'Semua' : 'Aktif',
+                  selected: !_showInactive,
+                  onTap: () => setState(() => _showInactive = !_showInactive),
+                ),
               ],
             ),
-          ),
+            const SizedBox(height: AppTokens.space12),
+            if (filtered.isEmpty)
+              const TeacherPanel(
+                padding: EdgeInsets.all(AppTokens.space32),
+                child: EmptyState(
+                  message: 'Belum ada siswa yang cocok dengan pencarian ini.',
+                  icon: Icons.search_off_rounded,
+                ),
+              )
+            else
+              TeacherPanel(
+                padding: EdgeInsets.zero,
+                child: Column(
+                  children: [
+                    const _TableHeader(),
+                    for (var i = 0; i < filtered.length; i++) ...[
+                      if (i > 0)
+                        const Divider(height: 1, color: AppTokens.outline),
+                      _StudentRow(
+                        key: ValueKey('student-row-${filtered[i].id}'),
+                        student: filtered[i],
+                        store: store,
+                        onTap: () => Navigator.pushNamed(
+                          context,
+                          '/guru/siswa/detail',
+                          arguments: filtered[i].id,
+                        ),
+                        onEdit: () => Navigator.pushNamed(
+                          context,
+                          '/guru/siswa/form',
+                          arguments: filtered[i].id,
+                        ),
+                        onStatusToggle: () {
+                          TeacherDemoStore.instance.toggleStudentActive(
+                            filtered[i].id,
+                          );
+                          setState(() {});
+                        },
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+          ],
+        ),
       ],
     );
   }
@@ -342,9 +430,8 @@ class _StudentRow extends StatelessWidget {
                     tooltip: 'Aksi siswa',
                     padding: EdgeInsets.zero,
                     iconSize: 16,
-                    onSelected: (value) => value == 'edit'
-                        ? onEdit()
-                        : onStatusToggle(),
+                    onSelected: (value) =>
+                        value == 'edit' ? onEdit() : onStatusToggle(),
                     itemBuilder: (_) => [
                       const PopupMenuItem(
                         value: 'edit',
@@ -367,9 +454,7 @@ class _StudentRow extends StatelessWidget {
                               size: 18,
                             ),
                             const SizedBox(width: 8),
-                            Text(
-                              student.active ? 'Nonaktifkan' : 'Aktifkan',
-                            ),
+                            Text(student.active ? 'Nonaktifkan' : 'Aktifkan'),
                           ],
                         ),
                       ),
@@ -473,80 +558,109 @@ class _StudentFormPageState extends State<StudentFormPage> {
           child: Form(
             key: _formKey,
             child: ListView(
-              padding: const EdgeInsets.all(AppTokens.space16),
+              padding: ReferenceDesign.pagePadding,
               children: [
                 TeacherPageHeading(
-                  title: isEditing ? 'Ubah Data Siswa' : 'Tambah Siswa Baru',
-                  subtitle: 'Isi informasi dasar dan persetujuan wali.',
+                  section: 'DATA PEMBELAJARAN',
+                  title: 'Lengkapi informasi',
+                    subtitle: '',
                 ),
-                TeacherPanel(
-                  padding: const EdgeInsets.all(AppTokens.space20),
+                Padding(
+                  padding: EdgeInsets.zero,
                   child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      const ReferenceFieldLabel('Nama lengkap'),
                       TextFormField(
                         key: const ValueKey('form-student-name'),
                         controller: _name,
                         decoration: const InputDecoration(
-                          labelText: 'Nama lengkap',
-                          prefixIcon: Icon(Icons.person_outline_rounded),
+                          hintText: 'Masukkan nama',
+                          contentPadding: EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 16,
+                          ),
                         ),
-                        validator: (value) => value == null || value.trim().length < 2
+                        validator: (value) =>
+                            value == null || value.trim().length < 2
                             ? 'Nama minimal 2 karakter.'
                             : null,
                       ),
                       const SizedBox(height: AppTokens.space16),
+                      const ReferenceFieldLabel('Kelas'),
+                      Semantics(
+                        label: 'Kelas',
+                        child: DropdownButtonFormField<int>(
+                          isExpanded: true,
+                          initialValue: _classId,
+                          decoration: const InputDecoration(
+                            contentPadding: EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 16,
+                            ),
+                          ),
+                          items: [
+                            for (final item in store.accessibleClasses)
+                              DropdownMenuItem(
+                                value: item.id,
+                                child: Text(
+                                  '${item.name} • kelas ${item.grade}',
+                                ),
+                              ),
+                          ],
+                          onChanged: (value) =>
+                              setState(() => _classId = value ?? _classId),
+                        ),
+                      ),
+                      const SizedBox(height: AppTokens.space16),
+                      const ReferenceFieldLabel('Nama pengguna'),
                       TextFormField(
                         key: const ValueKey('form-student-username'),
                         controller: _username,
                         decoration: const InputDecoration(
-                          labelText: 'Username',
-                          prefixIcon: Icon(Icons.alternate_email_rounded),
+                          hintText: 'Masukkan username',
+                          contentPadding: EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 16,
+                          ),
                         ),
                         validator: (value) =>
                             value == null ||
-                                    !RegExp(r'^[a-zA-Z0-9._]+$').hasMatch(value.trim())
-                                ? 'Gunakan huruf, angka, titik, atau garis bawah.'
-                                : null,
+                                !RegExp(r'^[a-zA-Z0-9._]+$')
+                                    .hasMatch(value.trim())
+                            ? 'Gunakan huruf, angka, titik, atau garis bawah.'
+                            : null,
                       ),
                       if (!isEditing) ...[
                         const SizedBox(height: AppTokens.space16),
+                        const ReferenceFieldLabel('Kata sandi awal'),
                         TextFormField(
                           key: const ValueKey('form-student-password'),
                           controller: _password,
                           obscureText: true,
-                          decoration: InputDecoration(
-                            labelText: 'Kata sandi awal (simulasi)',
-                            prefixIcon: Icon(Icons.lock_outline_rounded),
+                          decoration: const InputDecoration(
+                            hintText: 'Masukkan kata sandi',
+                            contentPadding: EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 16,
+                            ),
                           ),
                           validator: _validatePassword,
                         ),
                       ],
                       const SizedBox(height: AppTokens.space16),
-                      DropdownButtonFormField<int>(
-                        isExpanded: true,
-                        initialValue: _classId,
-                        decoration: const InputDecoration(
-                          labelText: 'Kelas',
-                          prefixIcon: Icon(Icons.class_outlined),
-                        ),
-                        items: [
-                          for (final item in store.accessibleClasses)
-                            DropdownMenuItem(
-                              value: item.id,
-                              child: Text('${item.name} • kelas ${item.grade}'),
-                            ),
-                        ],
-                        onChanged: (value) =>
-                            setState(() => _classId = value ?? _classId),
-                      ),
-                      const SizedBox(height: AppTokens.space16),
+                      const ReferenceFieldLabel('Nama wali'),
                       TextFormField(
                         controller: _guardian,
                         decoration: const InputDecoration(
-                          labelText: 'Nama wali',
-                          prefixIcon: Icon(Icons.family_restroom_rounded),
+                          hintText: 'Masukkan nama wali',
+                          contentPadding: EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 16,
+                          ),
                         ),
-                        validator: (value) => value == null || value.trim().isEmpty
+                        validator: (value) =>
+                            value == null || value.trim().isEmpty
                             ? 'Nama wali perlu diisi.'
                             : null,
                       ),
@@ -557,7 +671,9 @@ class _StudentFormPageState extends State<StudentFormPage> {
                           children: [
                             SwitchListTile.adaptive(
                               key: const ValueKey('parent-consent'),
-                              title: const Text('Persetujuan wali untuk rekaman'),
+                              title: const Text(
+                                'Persetujuan wali untuk rekaman',
+                              ),
                               subtitle: const Text(
                                 'Rekaman tidak dapat dibuat tanpa persetujuan ini.',
                               ),
@@ -577,7 +693,8 @@ class _StudentFormPageState extends State<StudentFormPage> {
                               value: _aiConsent,
                               activeThumbColor: AppTokens.primary,
                               onChanged: _parentConsent
-                                  ? (value) => setState(() => _aiConsent = value)
+                                  ? (value) =>
+                                        setState(() => _aiConsent = value)
                                   : null,
                             ),
                           ],
@@ -663,9 +780,7 @@ class StudentDetailPage extends StatelessWidget {
         : store.studentById(studentId!);
     if (student == null) {
       return Scaffold(
-        body: Center(
-          child: EmptyState(message: 'Data siswa tidak ditemukan.'),
-        ),
+        body: Center(child: EmptyState(message: 'Data siswa tidak ditemukan.')),
       );
     }
     final authorizedTeacherId = teacherId!;
@@ -689,14 +804,12 @@ class StudentDetailPage extends StatelessWidget {
           children: [
             TeacherPageHeading(
               title: student.name,
-              subtitle: 'Kelas ${store.className(student.classId)} • @${student.username}',
+              subtitle:
+                  'Kelas ${store.className(student.classId)} • @${student.username}',
             ),
             _StudentInfoCard(student: student),
             const SizedBox(height: AppTokens.space16),
-            _MasteryCard(
-              latestMastery: latestMastery,
-              store: store,
-            ),
+            _MasteryCard(latestMastery: latestMastery, store: store),
             const SizedBox(height: AppTokens.space16),
             _DiagnosticResultsCard(
               teacherId: teacherId,
@@ -712,7 +825,8 @@ class StudentDetailPage extends StatelessWidget {
               latestMastery: latestMastery,
               store: store,
               learningStore: learningStore,
-              onChangeRecommendation: () => _chooseRecommendation(context, student.id),
+              onChangeRecommendation: () =>
+                  _chooseRecommendation(context, student.id),
             ),
             const SizedBox(height: AppTokens.space16),
             _RecordingsCard(student: student, store: store),
@@ -772,7 +886,9 @@ class StudentDetailPage extends StatelessWidget {
                     for (final item in store.materials.where(
                       (item) =>
                           item.status == 'aktif' &&
-                          store.practiceQuestionsForMaterial(item.id).isNotEmpty,
+                          store
+                              .practiceQuestionsForMaterial(item.id)
+                              .isNotEmpty,
                     ))
                       _RecommendationMaterialTile(
                         item: item,
@@ -794,7 +910,8 @@ class StudentDetailPage extends StatelessWidget {
                                 ),
                                 actions: [
                                   TextButton(
-                                    onPressed: () => Navigator.pop(dialogContext),
+                                    onPressed: () =>
+                                        Navigator.pop(dialogContext),
                                     child: const Text('Batal'),
                                   ),
                                   FilledButton(
@@ -840,10 +957,7 @@ class StudentDetailPage extends StatelessWidget {
 }
 
 class _RecommendationMaterialTile extends StatelessWidget {
-  const _RecommendationMaterialTile({
-    required this.item,
-    required this.onTap,
-  });
+  const _RecommendationMaterialTile({required this.item, required this.onTap});
 
   final DemoMaterial item;
   final VoidCallback onTap;
@@ -868,15 +982,13 @@ class _RecommendationMaterialTile extends StatelessWidget {
       ),
       title: Text(
         item.title,
-        style: Theme.of(context).textTheme.titleSmall?.copyWith(
-          fontWeight: FontWeight.w700,
-        ),
+        style: Theme.of(context).textTheme.titleSmall
+            ?.copyWith(fontWeight: FontWeight.w700),
       ),
       subtitle: Text(
         '${aspectLabel(item.aspect)} • tingkat ${item.level}',
-        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-          color: AppTokens.mutedText,
-        ),
+        style: Theme.of(context).textTheme.bodySmall
+            ?.copyWith(color: AppTokens.mutedText),
       ),
       trailing: const Icon(Icons.chevron_right_rounded),
     ),
@@ -914,19 +1026,25 @@ class _StudentInfoCard extends StatelessWidget {
       children: [
         StatusBadge(
           label: student.active ? 'Aktif' : 'Nonaktif',
-          variant: student.active ? StatusVariant.active : StatusVariant.neutral,
+          variant: student.active
+              ? StatusVariant.active
+              : StatusVariant.neutral,
         ),
         StatusBadge(
           label: student.parentConsent
               ? 'Persetujuan rekaman: ya'
               : 'Persetujuan rekaman: belum',
-          variant: student.parentConsent ? StatusVariant.success : StatusVariant.warning,
+          variant: student.parentConsent
+              ? StatusVariant.success
+              : StatusVariant.warning,
         ),
         StatusBadge(
           label: student.aiConsent
               ? 'Persetujuan AI: ya'
               : 'Persetujuan AI: tidak',
-          variant: student.aiConsent ? StatusVariant.info : StatusVariant.neutral,
+          variant: student.aiConsent
+              ? StatusVariant.info
+              : StatusVariant.neutral,
         ),
       ],
     ),
@@ -934,10 +1052,7 @@ class _StudentInfoCard extends StatelessWidget {
 }
 
 class _MasteryCard extends StatelessWidget {
-  const _MasteryCard({
-    required this.latestMastery,
-    required this.store,
-  });
+  const _MasteryCard({required this.latestMastery, required this.store});
 
   final Map<String, MasteryRecord?> latestMastery;
   final TeacherDemoStore store;
@@ -970,10 +1085,7 @@ class _MasteryCard extends StatelessWidget {
 }
 
 class _MasteryRow extends StatelessWidget {
-  const _MasteryRow({
-    required this.record,
-    required this.aspectColor,
-  });
+  const _MasteryRow({required this.record, required this.aspectColor});
 
   final MasteryRecord record;
   final Color aspectColor;
@@ -1020,8 +1132,8 @@ class _MasteryRow extends StatelessWidget {
                     color: record.score < 60
                         ? AppTokens.warning
                         : record.score < 80
-                            ? AppTokens.accent
-                            : AppTokens.success,
+                        ? AppTokens.accent
+                        : AppTokens.success,
                   ),
                 ),
               ],
@@ -1040,10 +1152,8 @@ class _MasteryRow extends StatelessWidget {
               ),
               Text(
                 _masteryStatusLabel(record.status),
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: aspectColor,
-                  fontWeight: FontWeight.w600,
-                ),
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: aspectColor, fontWeight: FontWeight.w600),
               ),
             ],
           ),
@@ -1089,10 +1199,7 @@ class _DiagnosticResultsCard extends StatelessWidget {
           : Column(
               children: [
                 for (final entry in diagnostic.aspectScores.entries)
-                  _DiagnosticScoreRow(
-                    aspect: entry.key,
-                    score: entry.value,
-                  ),
+                  _DiagnosticScoreRow(aspect: entry.key, score: entry.value),
               ],
             ),
     );
@@ -1100,10 +1207,7 @@ class _DiagnosticResultsCard extends StatelessWidget {
 }
 
 class _DiagnosticScoreRow extends StatelessWidget {
-  const _DiagnosticScoreRow({
-    required this.aspect,
-    required this.score,
-  });
+  const _DiagnosticScoreRow({required this.aspect, required this.score});
 
   final String aspect;
   final int score;
@@ -1139,9 +1243,8 @@ class _DiagnosticScoreRow extends StatelessWidget {
             children: [
               Text(
                 aspectLabel(aspect),
-                style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
+                style: Theme.of(context).textTheme.titleSmall
+                    ?.copyWith(fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: AppTokens.space4),
               ClipRRect(
@@ -1234,18 +1337,19 @@ class _RecommendationCard extends StatelessWidget {
                   Text(
                     recommendation == null
                         ? 'Belum ada'
-                        : store.materialById(recommendation!.materialId)?.title ?? 'Materi tidak tersedia',
-                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
+                        : store
+                                  .materialById(recommendation!.materialId)
+                                  ?.title ??
+                              'Materi tidak tersedia',
+                    style: Theme.of(context).textTheme.titleSmall
+                        ?.copyWith(fontWeight: FontWeight.w700),
                   ),
                   if (recommendation != null) ...[
                     const SizedBox(height: AppTokens.space4),
                     Text(
                       '${recommendation!.source == 'guru' ? 'Dari Guru' : 'Dari sistem'} · ${recommendation!.reason}',
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: AppTokens.mutedText,
-                      ),
+                      style: Theme.of(context).textTheme.bodySmall
+                          ?.copyWith(color: AppTokens.mutedText),
                     ),
                   ],
                 ],
@@ -1288,7 +1392,9 @@ class _RecommendationCard extends StatelessWidget {
         SwitchListTile.adaptive(
           contentPadding: EdgeInsets.zero,
           title: const Text('Perlu pendampingan'),
-          subtitle: const Text('Tandai jika siswa ini memerlukan perhatian khusus'),
+          subtitle: const Text(
+            'Tandai jika siswa ini memerlukan perhatian khusus',
+          ),
           value: learningStore.needsSupportForStudent(student.id),
           activeThumbColor: AppTokens.primary,
           onChanged: (value) =>
@@ -1297,17 +1403,13 @@ class _RecommendationCard extends StatelessWidget {
       ],
     ),
   )
-
   // Need to get latestMastery from parent - passing via getter would be cleaner
   // For now, using a workaround
   ;
 }
 
 class _RecordingsCard extends StatelessWidget {
-  const _RecordingsCard({
-    required this.student,
-    required this.store,
-  });
+  const _RecordingsCard({required this.student, required this.store});
 
   final DemoStudent student;
   final TeacherDemoStore store;
@@ -1322,9 +1424,7 @@ class _RecordingsCard extends StatelessWidget {
           (item) => item.studentId == student.id,
         ))
           _RecordingTile(recording: recording),
-        if (!store.recordings.any(
-          (item) => item.studentId == student.id,
-        ))
+        if (!store.recordings.any((item) => item.studentId == student.id))
           EmptyState(
             message: 'Belum ada aktivitas rekaman.',
             icon: Icons.mic_none_rounded,
@@ -1359,24 +1459,24 @@ class _RecordingTile extends StatelessWidget {
             children: [
               Text(
                 '${aspectLabel(recording.aspect)} • ${recording.targetText}',
-                style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
+                style: Theme.of(context).textTheme.titleSmall
+                    ?.copyWith(fontWeight: FontWeight.w700),
               ),
               Text(
                 recording.status == 'dievaluasi'
                     ? 'Ketepatan ${recording.accuracyScore}% • Kelancaran ${recording.fluencyScore}%'
                     : 'Menunggu evaluasi',
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: AppTokens.mutedText,
-                ),
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: AppTokens.mutedText),
               ),
             ],
           ),
         ),
         StatusBadge(
           label: recording.status == 'dievaluasi' ? 'Selesai' : 'Menunggu',
-          variant: recording.status == 'dievaluasi' ? StatusVariant.success : StatusVariant.pending,
+          variant: recording.status == 'dievaluasi'
+              ? StatusVariant.success
+              : StatusVariant.pending,
         ),
       ],
     ),

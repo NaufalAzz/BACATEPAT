@@ -1,0 +1,65 @@
+{
+  "passed": [
+    "No autoplay on route entry",
+    "#alphabet-replay actual MP3 plays and completes",
+    "#alphabet-example-audio actual MP3 plays and completes",
+    "Replay/selection/word controls share one active player",
+    "Route exit stops playback",
+    "Direct focus routes return to primary navigation, including an empty exercise",
+    "Teacher More menu opens the existing diagnostic route",
+    "Teacher profile remains accessible through the header avatar"
+  ],
+  "maxActive": 1,
+  "media": [
+    {
+      "src": "http://127.0.0.1:8767/build/visual-capture/assets/assets/audio/alphabet/letters/a.mp3?v=7a1438f9d31c8ebd0d8e6d0355bcf4e5f6c700208f2aac5541424538f59c9892",
+      "rate": 1,
+      "volume": 1,
+      "paused": true
+    },
+    {
+      "src": "http://127.0.0.1:8767/build/visual-capture/assets/assets/audio/alphabet/letters/b.mp3?v=da7dc124a5d2724dbb462d2ed6454d134647f990754af3165f20937c3960b2dc",
+      "rate": 1,
+      "volume": 1,
+      "paused": true
+    },
+    {
+      "src": "http://127.0.0.1:8767/build/visual-capture/assets/assets/audio/alphabet/letters/c.mp3?v=17a807bcc2ee5eb559e6cc9edcd18ef8cfda8a441b18d67a2d3b7cdde8b660b7",
+      "rate": 1,
+      "volume": 1,
+      "paused": true
+    },
+    {
+      "src": "http://127.0.0.1:8767/build/visual-capture/assets/assets/audio/alphabet/words/a.mp3?v=12424219a1e515b04490ce835ae77dee9baaf95919a0acbcd00aa0e9960722f4",
+      "rate": 1,
+      "volume": 1,
+      "paused": true
+    },
+    {
+      "src": "http://127.0.0.1:8767/build/visual-capture/assets/assets/audio/alphabet/letters/a.mp3?v=7a1438f9d31c8ebd0d8e6d0355bcf4e5f6c700208f2aac5541424538f59c9892",
+      "rate": 1,
+      "volume": 1,
+      "paused": true
+    },
+    {
+      "src": "http://127.0.0.1:8767/build/visual-capture/assets/assets/audio/alphabet/letters/a.mp3?v=7a1438f9d31c8ebd0d8e6d0355bcf4e5f6c700208f2aac5541424538f59c9892",
+      "rate": 1,
+      "volume": 1,
+      "paused": true
+    },
+    {
+      "src": "http://127.0.0.1:8767/build/visual-capture/assets/assets/audio/alphabet/letters/d.mp3?v=46a62372d2edc57f825e576c23fa99a02ecb5587507fe2e62b3e6ee9d10071dc",
+      "rate": 1,
+      "volume": 1,
+      "paused": true
+    },
+    {
+      "src": "http://127.0.0.1:8767/build/visual-capture/assets/assets/audio/alphabet/words/b.mp3?v=e045b94b3bace01eb4f0f8592627d903cb245fce2d783099912bc9df39c425de",
+      "rate": 1,
+      "volume": 1,
+      "paused": true
+    }
+  ],
+  "errors": [],
+  "naturalnessValidated": false
+}

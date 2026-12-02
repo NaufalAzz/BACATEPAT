@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'app_tokens.dart';
+import '../components/reference_design.dart';
 
 abstract final class AppTheme {
   static ThemeData get light {
@@ -84,16 +85,8 @@ abstract final class AppTheme {
         fontWeight: FontWeight.w600,
         height: 1.4,
       ),
-      bodyLarge: TextStyle(
-        color: AppTokens.text,
-        fontSize: 16,
-        height: 1.5,
-      ),
-      bodyMedium: TextStyle(
-        color: AppTokens.mutedText,
-        fontSize: 14,
-        height: 1.5,
-      ),
+      bodyLarge: TextStyle(color: AppTokens.text, fontSize: 16, height: 1.5),
+      bodyMedium: TextStyle(color: AppTokens.text, fontSize: 14, height: 1.5),
       bodySmall: TextStyle(
         color: AppTokens.mutedText,
         fontSize: 12,
@@ -118,17 +111,29 @@ abstract final class AppTheme {
 
     return ThemeData(
       useMaterial3: true,
+      visualDensity: VisualDensity.standard,
+      materialTapTargetSize: MaterialTapTargetSize.padded,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: AppTokens.background,
-      fontFamily: 'NunitoSans',
+      switchTheme: SwitchThemeData(
+        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        thumbColor: const WidgetStatePropertyAll(Colors.white),
+        trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
+        trackColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? AppTokens.primary
+              : const Color(0xFFCFDAD6),
+        ),
+      ),
+      fontFamily: 'Arimo',
       textTheme: baseTextTheme,
       appBarTheme: AppBarTheme(
         backgroundColor: AppTokens.surface,
         foregroundColor: AppTokens.text,
         centerTitle: false,
-        elevation: AppTokens.elevationCard,
+        elevation: 0,
         surfaceTintColor: Colors.transparent,
-        scrolledUnderElevation: AppTokens.elevationNavBar,
+        scrolledUnderElevation: 0,
         titleTextStyle: baseTextTheme.titleLarge?.copyWith(
           fontWeight: FontWeight.w800,
           fontSize: 18,
@@ -136,10 +141,10 @@ abstract final class AppTheme {
       ),
       cardTheme: CardThemeData(
         color: AppTokens.surface,
-        elevation: AppTokens.elevationCard,
+        elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppTokens.radiusXLarge),
+          borderRadius: ReferenceDesign.panelRadius,
           side: const BorderSide(color: AppTokens.outline, width: 1),
         ),
         surfaceTintColor: Colors.transparent,
@@ -200,10 +205,7 @@ abstract final class AppTheme {
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          minimumSize: Size(
-            AppTokens.minimumTouchTarget,
-            40,
-          ),
+          minimumSize: Size(AppTokens.minimumTouchTarget, 40),
           padding: const EdgeInsets.symmetric(
             horizontal: AppTokens.space12,
             vertical: AppTokens.space8,
@@ -222,9 +224,7 @@ abstract final class AppTheme {
         elevation: AppTokens.elevationNavBar,
         shadowColor: AppTokens.text.withValues(alpha: 0.08),
         labelTextStyle: WidgetStatePropertyAll(
-          baseTextTheme.labelSmall?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
+          baseTextTheme.labelSmall?.copyWith(fontWeight: FontWeight.w600),
         ),
         indicatorColor: AppTokens.primary.withValues(alpha: 0.1),
       ),
@@ -246,7 +246,7 @@ abstract final class AppTheme {
         fillColor: AppTokens.surface,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: AppTokens.space14,
-          vertical: AppTokens.space12,
+          vertical: 15,
         ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppTokens.radiusMedium),
@@ -272,20 +272,16 @@ abstract final class AppTheme {
           color: AppTokens.mutedText,
         ),
         hintStyle: baseTextTheme.bodyMedium?.copyWith(
-          color: AppTokens.mutedText.withValues(alpha: 0.6),
+          color: AppTokens.mutedText,
         ),
-        errorStyle: baseTextTheme.bodySmall?.copyWith(
-          color: AppTokens.error,
-        ),
+        errorStyle: baseTextTheme.bodySmall?.copyWith(color: AppTokens.error),
         floatingLabelBehavior: FloatingLabelBehavior.auto,
       ),
       chipTheme: ChipThemeData(
         backgroundColor: AppTokens.surface,
         selectedColor: AppTokens.primary.withValues(alpha: 0.12),
         disabledColor: AppTokens.outline.withValues(alpha: 0.3),
-        labelStyle: baseTextTheme.labelMedium?.copyWith(
-          color: AppTokens.text,
-        ),
+        labelStyle: baseTextTheme.labelMedium?.copyWith(color: AppTokens.text),
         secondaryLabelStyle: baseTextTheme.labelMedium?.copyWith(
           color: AppTokens.primary,
         ),
@@ -389,9 +385,7 @@ abstract final class AppTheme {
           color: AppTokens.text.withValues(alpha: 0.9),
           borderRadius: BorderRadius.circular(AppTokens.radiusSmall),
         ),
-        textStyle: baseTextTheme.bodySmall?.copyWith(
-          color: AppTokens.surface,
-        ),
+        textStyle: baseTextTheme.bodySmall?.copyWith(color: AppTokens.surface),
         padding: const EdgeInsets.symmetric(
           horizontal: AppTokens.space12,
           vertical: AppTokens.space8,

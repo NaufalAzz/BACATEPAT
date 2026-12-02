@@ -1,11 +1,11 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
 import '../../../app/learning_route_observer.dart';
+import '../../../core/components/baca_tepat_mark.dart';
+import '../../../core/components/reference_design.dart';
 import '../../../core/theme/app_tokens.dart';
-import '../student_widgets.dart';
 import 'alphabet_audio_controller.dart';
 import 'alphabet_data.dart';
 import 'alphabet_illustration.dart';
@@ -25,7 +25,6 @@ class _AlphabetPageState extends State<AlphabetPage>
   AlphabetFilter _filter = AlphabetFilter.all;
   AlphabetLetter _selected = alphabetLetters.first;
   ModalRoute<void>? _route;
-
   @override
   void initState() {
     super.initState();
@@ -35,8 +34,7 @@ class _AlphabetPageState extends State<AlphabetPage>
 
   void _preloadNearby() {
     final letters = _filter.letters;
-    final start = letters.indexOf(_selected);
-    unawaited(_audio.preload(letters.skip(start).take(3)));
+    unawaited(_audio.preload(letters.skip(letters.indexOf(_selected)).take(3)));
   }
 
   @override
@@ -88,504 +86,429 @@ class _AlphabetPageState extends State<AlphabetPage>
 
   @override
   Widget build(BuildContext context) {
-    final letters = _filter.letters;
-    final index = letters.indexOf(_selected);
-    final reduced = MediaQuery.disableAnimationsOf(context);
-    return DefaultTextStyle.merge(
-      style: const TextStyle(
-        fontFamily: 'NunitoSans',
-        color: AppTokens.text,
-        height: 1.4,
-      ),
+    final letters = _filter.letters, index = letters.indexOf(_selected);
+    return SafeArea(
+      bottom: false,
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 1120),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+        padding: const EdgeInsets.fromLTRB(18, 18, 18, 26),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const AlphabetEntrance(
-                  child: StudentPageHeading(
-                    title: 'Kenali Huruf',
-                    subtitleColor: AppTokens.text,
-                    subtitle: 'Huruf kecil, cerita besar. Pilih, dengarkan, lalu ucapkan!',
+                IconButton(
+                  onPressed: () {
+                    final navigator = Navigator.of(context);
+                    if (navigator.canPop()) {
+                      navigator.pop();
+                    } else {
+                      navigator.pushReplacementNamed('/siswa/latihan');
+                    }
+                  },
+                  tooltip: 'Kembali',
+                  style: IconButton.styleFrom(
+                    backgroundColor: Colors.white,
+                    side: const BorderSide(color: AppTokens.outline),
                   ),
+                  icon: const Icon(Icons.chevron_left),
                 ),
-                AlphabetEntrance(
-                  order: 1,
-                  child: Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      for (final filter in AlphabetFilter.values)
-                        AlphabetButton(
-                          key: ValueKey('filter-${filter.name}'),
-                          compact: true,
-                          selected: _filter == filter,
-                          onPressed: () => _changeFilter(filter),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              if (_filter == filter) ...[
-                                const Icon(Icons.check_rounded, size: 18),
-                                const SizedBox(width: 6),
-                              ],
-                              Flexible(
-                                child: Text(
-                                  '${filter.label} (${filter.letters.length})',
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 20),
-                AlphabetEntrance(
-                  order: 2,
-                  child: LayoutBuilder(
-                    builder: (context, constraints) {
-                      final wide = constraints.maxWidth >= 760;
-                      final scale =
-                          MediaQuery.textScalerOf(context).scale(16) / 16;
-                      return AnimatedContainer(
-                        duration: reduced
-                            ? Duration.zero
-                            : const Duration(milliseconds: 250),
-                        padding: EdgeInsets.all(wide ? 28 : 16),
-                        decoration: BoxDecoration(
-                          color: AlphabetColors.forLetter(_selected.id),
-                          borderRadius: BorderRadius.circular(28),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            AnimatedSwitcher(
-                              duration: reduced
-                                  ? Duration.zero
-                                  : const Duration(milliseconds: 230),
-                              switchInCurve: Curves.easeOutBack,
-                              transitionBuilder: (child, animation) =>
-                                  FadeTransition(
-                                    opacity: animation,
-                                    child: ScaleTransition(
-                                      scale: Tween<double>(
-                                        begin: .94,
-                                        end: 1,
-                                      ).animate(animation),
-                                      child: child,
-                                    ),
-                                  ),
-                              child: _letterScene(
-                                wide && scale <= 1.5,
-                                constraints.maxWidth,
-                                scale,
-                              ),
-                            ),
-                            const SizedBox(height: 20),
-                            _audioControls(),
-                          ],
-                        ),
-                      );
-                    },
-                  ),
-                ),
-                const SizedBox(height: 16),
+                const BacaTepatMark(size: 36),
                 Semantics(
                   liveRegion: true,
+                  label: 'Huruf ${index + 1} dari ${letters.length}',
                   child: Text(
-                    'Huruf ${index + 1} dari ${letters.length} · ${_filter.label}',
+                    '${index + 1}/${letters.length}',
                     key: const ValueKey('alphabet-position'),
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(fontWeight: FontWeight.w700),
+                    style: const TextStyle(fontWeight: FontWeight.w800),
                   ),
                 ),
-                const SizedBox(height: 10),
-                Wrap(
-                  alignment: WrapAlignment.center,
-                  spacing: 12,
-                  runSpacing: 8,
-                  children: [
-                    AlphabetButton(
-                      key: const ValueKey('alphabet-previous'),
-                      onPressed: index == 0
-                          ? null
-                          : () => _select(letters[index - 1]),
-                      child: const Text('Sebelumnya'),
-                    ),
-                    AlphabetButton(
-                      key: const ValueKey('alphabet-next'),
-                      onPressed: index == letters.length - 1
-                          ? null
-                          : () => _select(letters[index + 1]),
-                      child: const Text('Selanjutnya'),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 28),
-                const Text(
-                  'Temukan hurufmu',
-                  style: TextStyle(fontSize: 23, fontWeight: FontWeight.w800),
-                ),
-                const SizedBox(height: 4),
-                const Text(
-                  'Setiap huruf punya nama. Ketuk untuk mendengarnya.',
-                  style: TextStyle(fontSize: 16),
-                ),
-                const SizedBox(height: 16),
-                _alphabetShelves(letters),
               ],
             ),
-          ),
+            const SizedBox(height: 24),
+            const ReferenceEyebrow('Belajar bersama'),
+            const SizedBox(height: 5),
+            const Text(
+              'Kenali Huruf',
+              style: TextStyle(fontSize: 32, height: 1.2, letterSpacing: -1.3),
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'Lihat bentuknya. Dengarkan bunyinya. Ucapkan dengan percaya diri.',
+              style: TextStyle(
+                fontSize: 16,
+                height: 1.5,
+                color: AppTokens.mutedText,
+              ),
+            ),
+            const SizedBox(height: 28),
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final enlarged =
+                    MediaQuery.textScalerOf(context).scale(13) > 18;
+                final filters = [
+                  for (final filter in AlphabetFilter.values)
+                    ReferenceFilter(
+                      key: ValueKey('filter-${filter.name}'),
+                      label: '${filter.label} ${filter.letters.length}',
+                      selected: filter == _filter,
+                      onTap: () => _changeFilter(filter),
+                    ),
+                ];
+                return enlarged
+                    ? Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          for (final filter in filters)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 7),
+                              child: filter,
+                            ),
+                        ],
+                      )
+                    : Row(
+                        children: [
+                          for (var i = 0; i < filters.length; i++) ...[
+                            if (i > 0) const SizedBox(width: 7),
+                            Expanded(child: filters[i]),
+                          ],
+                        ],
+                      );
+              },
+            ),
+            const SizedBox(height: 16),
+            Container(
+              decoration: BoxDecoration(
+                color: const Color(0xFFEDF6F0),
+                border: Border.all(color: const Color(0xFFCAE2D8)),
+                borderRadius: ReferenceDesign.panelRadius,
+              ),
+              padding: const EdgeInsets.fromLTRB(18, 20, 18, 12),
+              child: Column(
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _glyph(
+                          _selected.uppercase,
+                          'HURUF KAPITAL',
+                          true,
+                        ),
+                      ),
+                      Container(
+                        width: 1,
+                        height: 72,
+                        color: const Color(0xFFBDD5CD),
+                      ),
+                      Expanded(
+                        child: _glyph(
+                          _selected.lowercase,
+                          'HURUF KECIL',
+                          false,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 20),
+                  ListenableBuilder(
+                    listenable: _audio,
+                    builder: (context, _) => Column(
+                      children: [
+                        SizedBox(
+                          width: double.infinity,
+                          child: FilledButton(
+                            key: const ValueKey('alphabet-replay'),
+                            onPressed: () => unawaited(_audio.play(_selected)),
+                            style: FilledButton.styleFrom(
+                              backgroundColor: AppTokens.primary,
+                              padding: const EdgeInsets.all(14),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                            ),
+                            child: Row(
+                              children: [
+                                Container(
+                                  width: 40,
+                                  height: 40,
+                                  decoration: const BoxDecoration(
+                                    color: Color(0xFF3D8D82),
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: const Icon(
+                                    Icons.volume_up_outlined,
+                                    size: 24,
+                                  ),
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      const Text(
+                                        'DIBACA',
+                                        style: TextStyle(
+                                          fontSize: 10,
+                                          letterSpacing: 1,
+                                          color: Color(0xFFDCEFE7),
+                                        ),
+                                      ),
+                                      Semantics(
+                                        label:
+                                            'Dibaca: ${_selected.pronunciation}',
+                                        child: Text(
+                                          _selected.pronunciation,
+                                          style: const TextStyle(
+                                            fontSize: 28,
+                                            fontWeight: FontWeight.w800,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                if (_audio.state != AlphabetAudioState.playing)
+                                  const Icon(
+                                    Icons.graphic_eq,
+                                    color: AppTokens.accent,
+                                    size: 26,
+                                  )
+                                else
+                                  AlphabetAudioWave(
+                                    playing:
+                                        _audio.state ==
+                                        AlphabetAudioState.playing,
+                                  ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 22),
+                        Row(
+                          children: [
+                            SizedBox(
+                              width: 120,
+                              height: 116,
+                              child: _selected.id == 'a'
+                                  ? Image.asset(
+                                      'assets/images/reference/apple.png',
+                                      fit: BoxFit.contain,
+                                      semanticLabel: 'Apel',
+                                    )
+                                  : AlphabetIllustration(
+                                      letterId: _selected.id,
+                                      word: _selected.exampleWord,
+                                    ),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const ReferenceEyebrow(
+                                    'Contoh kata',
+                                    fontSize: 8,
+                                    color: AppTokens.mutedText,
+                                  ),
+                                  const SizedBox(height: 5),
+                                  Text(
+                                    _selected.exampleWord,
+                                    key: const ValueKey('alphabet-example'),
+                                    semanticsLabel:
+                                        'Contoh kata: ${_selected.exampleWord}',
+                                    style: const TextStyle(
+                                      fontSize: 28,
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
+                                  TextButton(
+                                    key: const ValueKey(
+                                      'alphabet-example-audio',
+                                    ),
+                                    onPressed: () => unawaited(
+                                      _audio.play(_selected, example: true),
+                                    ),
+                                    style: TextButton.styleFrom(
+                                      padding: EdgeInsets.zero,
+                                      minimumSize: const Size(44, 44),
+                                    ),
+                                    child: const Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Icon(
+                                          Icons.volume_up_outlined,
+                                          size: 20,
+                                        ),
+                                        SizedBox(width: 6),
+                                        Flexible(child: Text('Dengarkan kata')),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 10),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            AlphabetAudioWave(
+                              playing:
+                                  _audio.state == AlphabetAudioState.playing,
+                            ),
+                            const SizedBox(width: 7),
+                            Flexible(
+                              child: Text(
+                                switch (_audio.state) {
+                                  AlphabetAudioState.loading =>
+                                    'Menyiapkan suara…',
+                                  AlphabetAudioState.playing =>
+                                    'Sedang diputar',
+                                  AlphabetAudioState.error =>
+                                    'Audio gagal diputar',
+                                  _ => 'Dengarkan, lalu coba ucapkan',
+                                },
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  color: AppTokens.mutedText,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        if (_audio.state == AlphabetAudioState.playing)
+                          TextButton(
+                            onPressed: () => unawaited(_audio.stop()),
+                            child: const Text('Hentikan audio'),
+                          ),
+                        if (_audio.error != null)
+                          Semantics(
+                            liveRegion: true,
+                            child: Text(
+                              _audio.error!,
+                              style: const TextStyle(color: AppTokens.error),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+            Row(
+              children: [
+                Expanded(
+                  child: AlphabetButton(
+                    key: const ValueKey('alphabet-previous'),
+                    onPressed: index == 0
+                        ? null
+                        : () => _select(letters[index - 1]),
+                    child: const Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(Icons.chevron_left, size: 20),
+                        SizedBox(width: 4),
+                        Flexible(child: Text('Sebelumnya')),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: AlphabetButton(
+                    key: const ValueKey('alphabet-next'),
+                    selected: true,
+                    onPressed: index == letters.length - 1
+                        ? null
+                        : () => _select(letters[index + 1]),
+                    child: const Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Flexible(child: Text('Berikutnya')),
+                        SizedBox(width: 8),
+                        Icon(Icons.arrow_forward, size: 20),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  for (final letter in letters)
+                    Padding(
+                      padding: const EdgeInsets.only(right: 7),
+                      child: Semantics(
+                        key: ValueKey('letter-${letter.id}'),
+                        selected: _selected == letter,
+                        child: SizedBox.square(
+                          dimension: 44,
+                          child: OutlinedButton(
+                            onPressed: () => _select(letter),
+                            style: OutlinedButton.styleFrom(
+                              padding: EdgeInsets.zero,
+                              shape: const CircleBorder(),
+                              backgroundColor: _selected == letter
+                                  ? AppTokens.accent
+                                  : Colors.white,
+                              side: BorderSide(
+                                color: _selected == letter
+                                    ? AppTokens.accent
+                                    : AppTokens.outline,
+                              ),
+                            ),
+                            child: Text(
+                              letter.uppercase,
+                              semanticsLabel:
+                                  'Huruf ${letter.uppercase}, dibaca ${letter.pronunciation}',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
 
-  Widget _letterScene(bool wide, double width, double scale) {
-    final glyphSize = wide
-        ? (width * .15).clamp(120.0, 180.0)
-        : (width * .28).clamp(80.0, 120.0);
-    final pair = LayoutBuilder(
-      builder: (context, constraints) {
-        final glyphs = [
-          _glyph(_selected.uppercase, 'Huruf kapital', glyphSize),
-          _glyph(_selected.lowercase, 'Huruf kecil', glyphSize),
-        ];
-        if (constraints.maxWidth < 240 || scale > 1.8) {
-          return Wrap(
-            alignment: WrapAlignment.center,
-            spacing: 20,
-            runSpacing: 16,
-            children: glyphs,
-          );
-        }
-        return Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [for (final glyph in glyphs) Expanded(child: glyph)],
-        );
-      },
-    );
-    final illustration = SizedBox(
-      width: wide ? 170 : 100,
-      height: wide ? 170 : 100,
-      child: AlphabetIllustration(
-        letterId: _selected.id,
-        word: _selected.exampleWord,
-      ),
-    );
-    final exampleLabel = Text(
-      'Contoh kata: ${_selected.exampleWord}',
-      key: const ValueKey('alphabet-example'),
-      textAlign: TextAlign.center,
-      style: TextStyle(fontSize: wide ? 23 : 20, fontWeight: FontWeight.w800),
-    );
-    final example = wide
-        ? Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [illustration, exampleLabel],
-          )
-        : Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              illustration,
-              const SizedBox(width: 8),
-              Expanded(child: exampleLabel),
-            ],
-          );
-    final pronunciation = Text(
-      'Dibaca: ${_selected.pronunciation}',
-      textAlign: TextAlign.center,
-      style: const TextStyle(
-        fontSize: 24,
-        fontWeight: FontWeight.w800,
-        color: AppTokens.primaryDark,
-      ),
-    );
-    return SizedBox(
-      key: ValueKey(_selected.id),
-      width: double.infinity,
-      child: wide
-          ? Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Expanded(
-                  flex: 6,
-                  child: Column(
-                    children: [pair, const SizedBox(height: 16), pronunciation],
-                  ),
-                ),
-                const SizedBox(width: 24),
-                Expanded(flex: 4, child: example),
-              ],
-            )
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                pair,
-                const SizedBox(height: 14),
-                pronunciation,
-                const SizedBox(height: 8),
-                example,
-              ],
-            ),
-    );
-  }
-
-  Widget _glyph(String glyph, String label, double size) => Column(
-    mainAxisSize: MainAxisSize.min,
+  Widget _glyph(String value, String label, bool capital) => Column(
     children: [
-      Semantics(
-        label: '$label $glyph',
-        excludeSemantics: true,
-        child: Text(
-          glyph,
-          key: ValueKey(
-            label == 'Huruf kapital'
-                ? 'alphabet-capital-glyph'
-                : 'alphabet-lowercase-glyph',
-          ),
-          style: TextStyle(
-            fontFamily: 'Andika',
-            fontSize: size,
-            height: 1.08,
-            fontWeight: FontWeight.w700,
-            color: AppTokens.primaryDark,
-          ),
+      Text(
+        value,
+        key: ValueKey(
+          capital ? 'alphabet-capital-glyph' : 'alphabet-lowercase-glyph',
+        ),
+        semanticsLabel: '${capital ? 'Huruf kapital' : 'Huruf kecil'} $value',
+        style: TextStyle(
+          fontFamily: 'Arimo',
+          fontSize: MediaQuery.sizeOf(context).width >= 760 ? 150 : 100,
+          height: 1.0,
+          color: AppTokens.primaryDark,
+          fontWeight: FontWeight.w700,
         ),
       ),
       const SizedBox(height: 4),
       Text(
         label,
-        textAlign: TextAlign.center,
-        style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+        style: const TextStyle(
+          fontSize: 8,
+          letterSpacing: .9,
+          fontWeight: FontWeight.w800,
+        ),
       ),
     ],
-  );
-
-  Widget _audioControls() => ListenableBuilder(
-    listenable: _audio,
-    builder: (context, _) => Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 500),
-            child: SizedBox(
-              width: double.infinity,
-              child: AlphabetButton(
-                key: const ValueKey('alphabet-replay'),
-                selected: true,
-                onPressed: () => unawaited(_audio.play(_selected)),
-                child: const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 5),
-                  child: Wrap(
-                    alignment: WrapAlignment.center,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    spacing: 12,
-                    children: [
-                      Icon(Icons.volume_up_rounded, size: 32),
-                      Text('Ulangi audio', style: TextStyle(fontSize: 21)),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(height: 12),
-        TextButton.icon(
-          key: const ValueKey('alphabet-example-audio'),
-          onPressed: () => unawaited(_audio.play(_selected, example: true)),
-          style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
-          icon: const Icon(Icons.volume_up_outlined),
-          label: Text('Dengarkan kata ${_selected.exampleWord}'),
-        ),
-        Semantics(
-          liveRegion: true,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              AlphabetAudioWave(
-                playing: _audio.state == AlphabetAudioState.playing,
-              ),
-              const SizedBox(width: 8),
-              Flexible(
-                child: Text(switch (_audio.state) {
-                  AlphabetAudioState.idle => 'Dengarkan, lalu coba ucapkan',
-                  AlphabetAudioState.loading => 'Menyiapkan suara…',
-                  AlphabetAudioState.playing => 'Sedang diputar',
-                  AlphabetAudioState.error => 'Audio gagal diputar',
-                }),
-              ),
-            ],
-          ),
-        ),
-        if (_audio.state == AlphabetAudioState.playing)
-          TextButton(
-            onPressed: () => unawaited(_audio.stop()),
-            style: TextButton.styleFrom(
-              minimumSize: const Size(48, 48),
-              foregroundColor: AppTokens.primaryDark,
-            ),
-            child: const Text('Hentikan audio'),
-          ),
-        if (_audio.error != null) ...[
-          const SizedBox(height: 8),
-          Semantics(
-            liveRegion: true,
-            child: Text(
-              _audio.error!,
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: AppTokens.error),
-            ),
-          ),
-        ],
-        const SizedBox(height: 8),
-        Text(
-          switch (_audio.source) {
-            AlphabetAudioSource.local => 'Rekaman pengajar · bahasa Indonesia',
-            AlphabetAudioSource.bundled =>
-              'Suara sintetis bawaan · bahasa Indonesia',
-            AlphabetAudioSource.temporaryTts =>
-              'Suara perangkat · bahasa Indonesia',
-            AlphabetAudioSource.none =>
-              'Audio huruf dan contoh kata tersedia di aplikasi',
-          },
-          textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 13, color: AppTokens.text),
-        ),
-      ],
-    ),
-  );
-
-  Widget _alphabetShelves(List<AlphabetLetter> letters) {
-    final groups = <List<AlphabetLetter>>[];
-    for (var start = 0; start < letters.length;) {
-      final end = letters.length - start <= 8 ? letters.length : start + 6;
-      groups.add(letters.sublist(start, end));
-      start = end;
-    }
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (final (groupIndex, group) in groups.indexed)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Row(
-                  children: [
-                    Text(
-                      '${group.first.uppercase} – ${group.last.uppercase}',
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w800,
-                        color: AppTokens.primaryDark,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    const Expanded(
-                      child: Divider(color: AlphabetColors.border),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 10),
-                LayoutBuilder(
-                  builder: (context, constraints) {
-                    final scale =
-                        MediaQuery.textScalerOf(context).scale(16) / 16;
-                    final columns = math.min(
-                      group.length,
-                      math.max(
-                        1,
-                        (constraints.maxWidth / (108 * scale)).floor(),
-                      ),
-                    );
-                    final width = math.min(
-                      144 * scale,
-                      (constraints.maxWidth - (columns - 1) * 10) / columns,
-                    );
-                    return Wrap(
-                      alignment: WrapAlignment.center,
-                      spacing: 10,
-                      runSpacing: 12,
-                      children: [
-                        for (final (tileIndex, letter) in group.indexed)
-                          SizedBox(
-                            width: width,
-                            child: AlphabetEntrance(
-                              key: ValueKey('entrance-${letter.id}'),
-                              order: tileIndex,
-                              child: _tile(letter, groupIndex),
-                            ),
-                          ),
-                      ],
-                    );
-                  },
-                ),
-              ],
-            ),
-          ),
-      ],
-    );
-  }
-
-  Widget _tile(AlphabetLetter letter, int groupIndex) => AlphabetButton(
-    key: ValueKey('letter-${letter.id}'),
-    tile: true,
-    selected: _selected == letter,
-    color: AlphabetColors.forLetter(letter.id),
-    label:
-        'Huruf ${letter.uppercase}, dibaca ${letter.pronunciation}. Dengarkan',
-    onPressed: () => _select(letter),
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Wrap(
-          alignment: WrapAlignment.center,
-          spacing: 3,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            Text(
-              letter.uppercase,
-              style: const TextStyle(
-                fontSize: 42,
-                fontFamily: 'Andika',
-                height: 1.15,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            Text(
-              letter.lowercase,
-              style: const TextStyle(
-                fontSize: 34,
-                fontFamily: 'Andika',
-                height: 1.15,
-                fontWeight: FontWeight.w400,
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.volume_up_outlined, size: 19),
-            const SizedBox(width: 6),
-            SizedBox(
-              width: 16,
-              height: 16,
-              child: _selected == letter
-                  ? const Icon(Icons.check_rounded, size: 16)
-                  : null,
-            ),
-          ],
-        ),
-      ],
-    ),
   );
 }

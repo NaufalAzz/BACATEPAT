@@ -4,6 +4,8 @@ import '../../../core/theme/app_tokens.dart';
 import '../../teacher/teacher_demo_store.dart';
 import '../student_demo_store.dart';
 import '../student_widgets.dart';
+import '../../../core/components/reference_design.dart';
+import '../../../core/components/reference_learning.dart';
 
 class StudentDashboardPage extends StatelessWidget {
   const StudentDashboardPage({super.key});
@@ -25,59 +27,172 @@ class StudentDashboardPage extends StatelessWidget {
         );
         final activities = student.activities.take(2).toList();
         return ListView(
-          padding: const EdgeInsets.fromLTRB(
-            AppTokens.space16,
-            AppTokens.space16,
-            AppTokens.space16,
-            AppTokens.space24,
-          ),
+          padding: const EdgeInsets.fromLTRB(20, 34, 20, AppTokens.space24),
           children: [
             _Greeting(name: student.studentName, className: student.className),
-            const SizedBox(height: AppTokens.space20),
-            if (active != null)
-              _Recommendation(
-                material: active,
-                reason: _studentReason(
-                  recommendation?.source,
-                  recommendation?.reason,
+            const SizedBox(height: 28),
+            ReferenceLetterFeature(
+              home: true,
+              onTap: () =>
+                  Navigator.pushNamed(context, '/siswa/latihan/kenali-huruf'),
+            ),
+            const SizedBox(height: 30),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      ReferenceEyebrow('Pilihan untukmu'),
+                      SizedBox(height: 6),
+                      Text('Belajar hari ini', style: TextStyle(fontSize: 20)),
+                    ],
+                  ),
                 ),
-                progress: student.practiceScores[active.aspect] ?? 0,
-                onStart: () => Navigator.pushNamed(
-                  context,
-                  '/siswa/latihan/materi',
-                  arguments: active.id,
+                TextButton(
+                  onPressed: () =>
+                      Navigator.pushNamed(context, '/siswa/latihan'),
+                  child: const Text('Lihat semua'),
                 ),
-              )
-            else
-              _NoRecommendation(
-                message: student.hasCompleteDiagnosticBaseline
-                    ? 'Hebat, semua aspek sudah dikuasai!'
-                    : student.hasAnyDiagnostic
-                    ? 'Hasil tesmu belum lengkap. Minta bantuan Gurumu ya.'
-                    : 'Ayo mulai dengan tes membaca bersama Gurumu.',
-                buttonLabel: student.hasAnyDiagnostic
-                    ? 'Pilih latihan'
-                    : 'Buka tes diagnostik',
-                onOpen: () => Navigator.pushNamed(
-                  context,
-                  student.hasAnyDiagnostic
-                      ? '/siswa/latihan'
-                      : '/siswa/diagnostik',
+              ],
+            ),
+            const SizedBox(height: 12),
+            for (final item in [
+              teacherData.materials
+                  .where((m) => m.status == 'aktif' && m.aspect == 'suku_kata')
+                  .firstOrNull,
+              teacherData.materials
+                  .where((m) => m.status == 'aktif' && m.aspect == 'kata')
+                  .firstOrNull,
+            ].whereType<DemoMaterial>())
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: ReferenceLearningTile(
+                  title: item.title,
+                  subtitle:
+                      '${aspectLabel(item.aspect)} · Tingkat ${item.level}',
+                  glyph: item.aspect == 'kata' ? 'tas' : 'ba',
+                  tint: item.aspect == 'kata'
+                      ? AppTokens.sunshine
+                      : AppTokens.coralSoft,
+                  onTap: () => Navigator.pushNamed(
+                    context,
+                    '/siswa/latihan/materi',
+                    arguments: item.id,
+                  ),
                 ),
               ),
-            const SizedBox(height: AppTokens.space16),
-            _DiagnosticCard(
-              completed: student.diagnosticCompleted,
-              active: hasActiveTest,
-              onOpen: () => Navigator.pushNamed(
-                context,
-                student.diagnosticCompleted
-                    ? '/siswa/evaluasi'
-                    : '/siswa/diagnostik',
+            const SizedBox(height: 15),
+            const Divider(),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 20),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'Rangkaian belajar',
+                          style: TextStyle(color: AppTokens.mutedText),
+                        ),
+                        const SizedBox(height: 7),
+                        Text(
+                          '${student.activities.length} latihan selesai',
+                          style: const TextStyle(
+                            fontSize: 22,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        const SizedBox(height: 5),
+                        Text(
+                          'Terus bertumbuh, ${student.studentName.split(' ').first}.',
+                          style: const TextStyle(
+                            fontSize: 11,
+                            color: AppTokens.mutedText,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox.square(
+                    dimension: 62,
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        CircularProgressIndicator(
+                          value:
+                              (student.practiceScores.values.firstOrNull ?? 0) /
+                              100,
+                          strokeWidth: 7,
+                          backgroundColor: AppTokens.mint,
+                          color: AppTokens.accent,
+                        ),
+                        Text(
+                          '${student.practiceScores.values.firstOrNull ?? 0}%',
+                          style: const TextStyle(fontWeight: FontWeight.w800),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
             ),
-            const SizedBox(height: AppTokens.space24),
-            _ActivitySection(activities: activities),
+            const Divider(),
+            ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              title: const Text(
+                'Aktivitas dan tes diagnostik',
+                style: TextStyle(fontSize: 13),
+              ),
+              children: [
+                if (active != null)
+                  _Recommendation(
+                    material: active,
+                    reason: _studentReason(
+                      recommendation?.source,
+                      recommendation?.reason,
+                    ),
+                    progress: student.practiceScores[active.aspect] ?? 0,
+                    onStart: () => Navigator.pushNamed(
+                      context,
+                      '/siswa/latihan/materi',
+                      arguments: active.id,
+                    ),
+                  )
+                else
+                  _NoRecommendation(
+                    message: student.hasCompleteDiagnosticBaseline
+                        ? 'Hebat, semua aspek sudah dikuasai!'
+                        : student.hasAnyDiagnostic
+                        ? 'Hasil tesmu belum lengkap. Minta bantuan Gurumu ya.'
+                        : 'Ayo mulai dengan tes membaca bersama Gurumu.',
+                    buttonLabel: student.hasAnyDiagnostic
+                        ? 'Pilih latihan'
+                        : 'Buka tes diagnostik',
+                    onOpen: () => Navigator.pushNamed(
+                      context,
+                      student.hasAnyDiagnostic
+                          ? '/siswa/latihan'
+                          : '/siswa/diagnostik',
+                    ),
+                  ),
+                const SizedBox(height: AppTokens.space16),
+                _DiagnosticCard(
+                  completed: student.diagnosticCompleted,
+                  active: hasActiveTest,
+                  onOpen: () => Navigator.pushNamed(
+                    context,
+                    student.diagnosticCompleted
+                        ? '/siswa/evaluasi'
+                        : '/siswa/diagnostik',
+                  ),
+                ),
+                const SizedBox(height: AppTokens.space24),
+                _ActivitySection(activities: activities),
+              ],
+            ),
           ],
         );
       },
@@ -118,37 +233,31 @@ class _Greeting extends StatelessWidget {
           children: [
             const Text(
               'Selamat pagi,',
-              style: TextStyle(fontSize: 15, color: AppTokens.text),
+              style: TextStyle(fontSize: 16, color: AppTokens.text),
             ),
             Text(
               '${name.split(' ').first}!',
               style: const TextStyle(
-                fontSize: 30,
+                fontSize: 42,
                 height: 1.2,
-                fontWeight: FontWeight.w500,
+                fontWeight: FontWeight.w400,
                 color: AppTokens.text,
               ),
             ),
             const SizedBox(height: AppTokens.space4),
             Text(
-              'Kelas $className · Kamu hebat hari ini',
-              style: const TextStyle(
-                fontSize: 11.5,
-                color: AppTokens.mutedText,
-              ),
+              'Kelas $className · Langkahmu makin mantap',
+              style: const TextStyle(fontSize: 14, color: AppTokens.mutedText),
             ),
           ],
         ),
       ),
       const SizedBox(width: AppTokens.space12),
-      Container(
-        width: 72,
-        height: 72,
-        decoration: const BoxDecoration(
-          color: Color(0xFFC3E3D7),
-          shape: BoxShape.circle,
-        ),
-        child: const PendarIllustration(size: 72),
+      Image.asset(
+        'assets/images/reference/learner-avatar.png',
+        width: 79,
+        height: 92,
+        semanticLabel: 'Ilustrasi siswa',
       ),
     ],
   );
@@ -159,12 +268,50 @@ class PendarIllustration extends StatelessWidget {
   final double size;
 
   @override
-  Widget build(BuildContext context) => Image.asset(
-    'assets/illustrations/student-avatar.png',
-    width: size,
-    height: size,
-    semanticLabel: 'Ilustrasi siswa',
+  Widget build(BuildContext context) => Semantics(
+    image: true,
+    label: 'Ilustrasi siswa',
+    child: CustomPaint(
+      size: Size.square(size),
+      painter: _ReferenceAvatarPainter(),
+    ),
   );
+}
+
+class _ReferenceAvatarPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width / 80, size.height / 80);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        const Rect.fromLTWH(3, 0, 74, 88),
+        const Radius.circular(37),
+      ),
+      Paint()..color = const Color(0xFFDCEFE7),
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        const Rect.fromLTWH(14, 57, 53, 27),
+        const Radius.circular(20),
+      ),
+      Paint()..color = const Color(0xFF2A7086),
+    );
+    final ink = Paint()..color = const Color(0xFF688085);
+    canvas.drawCircle(const Offset(26, 39), 3.5, ink);
+    canvas.drawCircle(const Offset(54, 39), 3.5, ink);
+    canvas.drawArc(
+      const Rect.fromLTWH(29, 41, 22, 8),
+      0,
+      3.14,
+      false,
+      ink
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_ReferenceAvatarPainter oldDelegate) => false;
 }
 
 class _Recommendation extends StatelessWidget {
@@ -221,7 +368,7 @@ class _Recommendation extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 22,
                   height: 1.25,
-                  fontWeight: FontWeight.w500,
+                  fontWeight: FontWeight.w400,
                   color: Colors.white,
                 ),
               ),
@@ -617,9 +764,7 @@ class _ActivityTile extends StatelessWidget {
               borderRadius: BorderRadius.circular(AppTokens.radiusSmall),
             ),
             child: Icon(
-              hasScore
-                  ? Icons.check_rounded
-                  : Icons.menu_book_outlined,
+              hasScore ? Icons.check_rounded : Icons.menu_book_outlined,
               size: 19,
               color: hasScore ? AppTokens.primary : AppTokens.warning,
             ),

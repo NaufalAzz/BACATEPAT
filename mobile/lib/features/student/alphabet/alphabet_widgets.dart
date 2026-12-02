@@ -100,7 +100,7 @@ class _AlphabetButtonState extends State<AlphabetButton> {
                 minimumSize: const WidgetStatePropertyAll(Size(48, 52)),
                 textStyle: WidgetStatePropertyAll(
                   TextStyle(
-                    fontFamily: 'NunitoSans',
+                    fontFamily: 'Arimo',
                     fontSize: widget.compact ? 14 : 16,
                     fontWeight: FontWeight.w800,
                   ),
@@ -117,30 +117,36 @@ class _AlphabetButtonState extends State<AlphabetButton> {
                 ),
                 shape: WidgetStatePropertyAll(
                   RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(widget.tile ? 20 : 14),
+                    borderRadius: BorderRadius.circular(widget.tile ? 20 : 12),
                   ),
                 ),
-                backgroundColor: WidgetStatePropertyAll(
-                  widget.selected ? AppTokens.primary : widget.color,
+                backgroundColor: WidgetStateProperty.resolveWith(
+                  (states) => states.contains(WidgetState.disabled)
+                      ? const Color(0xFFFCFBF4)
+                      : widget.selected
+                      ? AppTokens.primary
+                      : widget.color,
                 ),
                 foregroundColor: WidgetStateProperty.resolveWith(
                   (states) => states.contains(WidgetState.disabled)
-                      ? const Color(0xFF687C76)
+                      ? const Color(0xFF9AAEAA)
                       : widget.selected
                       ? Colors.white
                       : AppTokens.text,
                 ),
                 side: WidgetStateProperty.resolveWith(
                   (states) => BorderSide(
-                    color: states.contains(WidgetState.focused)
+                    color: states.contains(WidgetState.disabled)
+                        ? const Color(0xFFE8ECE7)
+                        : states.contains(WidgetState.focused)
                         ? AppTokens.text
                         : widget.selected
-                        ? AppTokens.primaryDark
+                        ? AppTokens.primary
                         : AlphabetColors.border,
                     width: states.contains(WidgetState.focused)
                         ? 4
                         : widget.selected
-                        ? 2
+                        ? 1
                         : 1,
                   ),
                 ),

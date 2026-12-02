@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_tokens.dart';
+import '../../core/components/reference_design.dart';
 
 class TeacherPageHeading extends StatelessWidget {
   const TeacherPageHeading({
@@ -24,10 +25,15 @@ class TeacherPageHeading extends StatelessWidget {
       children: [
         if (section != null) ...[
           Text(
-            section!,
-            style: const TextStyle(fontSize: 14, color: AppTokens.text),
+            section!.toUpperCase(),
+            style: const TextStyle(
+              fontSize: 12,
+              letterSpacing: 1.2,
+              fontWeight: FontWeight.w800,
+              color: ReferenceDesign.teacher,
+            ),
           ),
-          const SizedBox(height: AppTokens.space12),
+          const SizedBox(height: 6),
         ],
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -39,20 +45,22 @@ class TeacherPageHeading extends StatelessWidget {
                   Text(
                     title,
                     style: const TextStyle(
-                      fontSize: 22,
-                      height: 1.3,
-                      fontWeight: FontWeight.w500,
+                      fontSize: 32,
+                      letterSpacing: -1.1,
+                      height: 1.2,
+                      fontWeight: FontWeight.w400,
                       color: AppTokens.text,
                     ),
                   ),
-                  const SizedBox(height: 2),
-                  Text(
-                    subtitle,
-                    style: const TextStyle(
-                      fontSize: 11.5,
-                      color: AppTokens.mutedText,
+                  if (subtitle.isNotEmpty) const SizedBox(height: 5),
+                  if (subtitle.isNotEmpty)
+                    Text(
+                      subtitle,
+                      style: const TextStyle(
+                        fontSize: 11.5,
+                        color: AppTokens.mutedText,
+                      ),
                     ),
-                  ),
                 ],
               ),
             ),
@@ -86,7 +94,7 @@ class TeacherPanel extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     decoration: BoxDecoration(
       color: color ?? AppTokens.surface,
-      borderRadius: BorderRadius.circular(AppTokens.radiusXLarge),
+      borderRadius: ReferenceDesign.panelRadius,
       border: Border.all(color: AppTokens.outline),
       boxShadow: AppTokens.cardShadow,
     ),
@@ -94,7 +102,7 @@ class TeacherPanel extends StatelessWidget {
     child: Material(
       type: MaterialType.transparency,
       child: Padding(
-        padding: padding ?? const EdgeInsets.all(AppTokens.space16),
+        padding: padding ?? const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -231,7 +239,7 @@ class TeacherFormSection extends StatelessWidget {
         title,
         style: const TextStyle(
           fontSize: 17,
-          fontWeight: FontWeight.w500,
+          fontWeight: FontWeight.w400,
           color: AppTokens.text,
         ),
       ),

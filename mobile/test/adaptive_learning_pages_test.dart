@@ -24,11 +24,18 @@ void main() {
     await tester.pumpWidget(
       const MaterialApp(home: Scaffold(body: StudentDashboardPage())),
     );
+    await tester.scrollUntilVisible(
+      find.text('Aktivitas dan tes diagnostik'),
+      240,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('Aktivitas dan tes diagnostik'));
+    await tester.pumpAndSettle();
     expect(
       find.text('Ayo mulai dengan tes membaca bersama Gurumu.'),
       findsOneWidget,
     );
-    expect(find.text('Suku kata ba bi bu be bo'), findsNothing);
+    expect(student.activeRecommendation, isNull);
 
     _submitDiagnostic(teacher, student, correct: false);
     await tester.pump();
@@ -76,6 +83,12 @@ void main() {
     );
     expect(find.text('HASIL TES DIAGNOSTIK'), findsOneWidget);
     expect(find.textContaining('Suku kata: 100%'), findsOneWidget);
+    await tester.ensureVisible(find.text('Pilih aspek'));
+    await tester.tap(find.text('Pilih aspek'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(
+      find.byKey(const ValueKey('progress-aspect-huruf')),
+    );
     await tester.tap(find.byKey(const ValueKey('progress-aspect-huruf')));
     await tester.pump();
     expect(find.textContaining('Huruf: 100%'), findsOneWidget);
@@ -103,6 +116,13 @@ void main() {
     await tester.pumpWidget(
       const MaterialApp(home: Scaffold(body: DashboardPage())),
     );
+    await tester.scrollUntilVisible(
+      find.text('Ringkasan dan tindak lanjut'),
+      220,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('Ringkasan dan tindak lanjut'));
+    await tester.pumpAndSettle();
     final recommendedTitle = teacher
         .materialById(
           student.activeRecommendationsForTeacher(1).first.materialId,

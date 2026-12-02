@@ -1,0 +1,189 @@
+[
+  {
+    "role": "public",
+    "name": "01-pembuka",
+    "route": "/welcome",
+    "reference": "reference/02-mobile-390x844-2x/public/01-pembuka-390x844@2x.png",
+    "implementation": "implementation/public/akun/01-pembuka.png",
+    "mae_0_255": 25.258,
+    "pixels_difference_gt16_percent": 18.51,
+    "sameViewport": true,
+    "sameData": true
+  },
+  {
+    "role": "guru",
+    "name": "01-login-guru",
+    "route": "/guru/login",
+    "reference": "reference/02-mobile-390x844-2x/guru/01-login-guru-390x844@2x.png",
+    "implementation": "implementation/guru/akun/01-login-guru-viewport.png",
+    "mae_0_255": 24.308,
+    "pixels_difference_gt16_percent": 16.77,
+    "sameViewport": true,
+    "sameData": true
+  },
+  {
+    "role": "guru",
+    "name": "02-ringkasan",
+    "route": "/guru",
+    "reference": "reference/02-mobile-390x844-2x/guru/02-ringkasan-390x844@2x.png",
+    "implementation": "implementation/guru/ringkasan/02-ringkasan-viewport.png",
+    "mae_0_255": 14.246,
+    "pixels_difference_gt16_percent": 18.21,
+    "sameViewport": true,
+    "sameData": false
+  },
+  {
+    "role": "guru",
+    "name": "03-data-siswa",
+    "route": "/guru/siswa",
+    "reference": "reference/02-mobile-390x844-2x/guru/03-data-siswa-390x844@2x.png",
+    "implementation": "implementation/guru/siswa/03-data-siswa.png",
+    "mae_0_255": 12.663,
+    "pixels_difference_gt16_percent": 13.28,
+    "sameViewport": true,
+    "sameData": false
+  },
+  {
+    "role": "guru",
+    "name": "04-data-kelas",
+    "route": "/guru/kelas",
+    "reference": "reference/02-mobile-390x844-2x/guru/04-data-kelas-390x844@2x.png",
+    "implementation": "implementation/guru/kelas/04-data-kelas.png",
+    "mae_0_255": 14.351,
+    "pixels_difference_gt16_percent": 9.37,
+    "sameViewport": true,
+    "sameData": false
+  },
+  {
+    "role": "guru",
+    "name": "05-bank-materi",
+    "route": "/guru/materi",
+    "reference": "reference/02-mobile-390x844-2x/guru/05-bank-materi-390x844@2x.png",
+    "implementation": "implementation/guru/materi/05-bank-materi-viewport.png",
+    "mae_0_255": 17.762,
+    "pixels_difference_gt16_percent": 17.8,
+    "sameViewport": true,
+    "sameData": false
+  },
+  {
+    "role": "guru",
+    "name": "06-evaluasi-rekaman",
+    "route": "/guru/rekaman",
+    "reference": "reference/02-mobile-390x844-2x/guru/06-evaluasi-rekaman-390x844@2x.png",
+    "implementation": "implementation/guru/evaluasi/06-evaluasi-rekaman-viewport.png",
+    "mae_0_255": 16.393,
+    "pixels_difference_gt16_percent": 15.59,
+    "sameViewport": true,
+    "sameData": false
+  },
+  {
+    "role": "guru",
+    "name": "07-menu-lainnya",
+    "route": "/guru",
+    "reference": "reference/02-mobile-390x844-2x/guru/07-menu-lainnya-390x844@2x.png",
+    "implementation": "implementation/guru/ringkasan/07-menu-lainnya.png",
+    "mae_0_255": 10.349,
+    "pixels_difference_gt16_percent": 9.59,
+    "sameViewport": true,
+    "sameData": false
+  },
+  {
+    "role": "guru",
+    "name": "08-profil-guru",
+    "route": "/guru/profil",
+    "reference": "reference/02-mobile-390x844-2x/guru/08-profil-guru-390x844@2x.png",
+    "implementation": "implementation/guru/akun/08-profil-guru-viewport.png",
+    "mae_0_255": 11.501,
+    "pixels_difference_gt16_percent": 9.91,
+    "sameViewport": true,
+    "sameData": false
+  },
+  {
+    "role": "guru",
+    "name": "09-formulir",
+    "route": "/guru/siswa/form",
+    "reference": "reference/02-mobile-390x844-2x/guru/09-formulir-390x844@2x.png",
+    "implementation": "implementation/guru/siswa/09-formulir-viewport.png",
+    "mae_0_255": 18.693,
+    "pixels_difference_gt16_percent": 18.2,
+    "sameViewport": true,
+    "sameData": false
+  },
+  {
+    "role": "siswa",
+    "name": "01-login-siswa",
+    "route": "/siswa/login",
+    "reference": "reference/02-mobile-390x844-2x/siswa/01-login-siswa-390x844@2x.png",
+    "implementation": "implementation/siswa/akun/01-login-siswa-viewport.png",
+    "mae_0_255": 25.617,
+    "pixels_difference_gt16_percent": 16.72,
+    "sameViewport": true,
+    "sameData": true
+  },
+  {
+    "role": "siswa",
+    "name": "02-beranda",
+    "route": "/siswa",
+    "reference": "reference/02-mobile-390x844-2x/siswa/02-beranda-390x844@2x.png",
+    "implementation": "implementation/siswa/beranda/02-beranda-viewport.png",
+    "mae_0_255": 28.61,
+    "pixels_difference_gt16_percent": 20.71,
+    "sameViewport": true,
+    "sameData": false
+  },
+  {
+    "role": "siswa",
+    "name": "03-daftar-latihan",
+    "route": "/siswa/latihan",
+    "reference": "reference/02-mobile-390x844-2x/siswa/03-daftar-latihan-390x844@2x.png",
+    "implementation": "implementation/siswa/belajar/03-daftar-latihan-viewport.png",
+    "mae_0_255": 27.554,
+    "pixels_difference_gt16_percent": 20.57,
+    "sameViewport": true,
+    "sameData": false
+  },
+  {
+    "role": "siswa",
+    "name": "04-kenali-huruf",
+    "route": "/siswa/latihan/kenali-huruf",
+    "reference": "reference/02-mobile-390x844-2x/siswa/04-kenali-huruf-390x844@2x.png",
+    "implementation": "implementation/siswa/belajar/04-kenali-huruf.png",
+    "mae_0_255": 38.142,
+    "pixels_difference_gt16_percent": 28.14,
+    "sameViewport": true,
+    "sameData": true
+  },
+  {
+    "role": "siswa",
+    "name": "05-pengerjaan-latihan",
+    "route": "/siswa/latihan/kerjakan",
+    "reference": "reference/02-mobile-390x844-2x/siswa/05-pengerjaan-latihan-390x844@2x.png",
+    "implementation": "implementation/siswa/belajar/05-pengerjaan-latihan.png",
+    "mae_0_255": 16.246,
+    "pixels_difference_gt16_percent": 12.88,
+    "sameViewport": true,
+    "sameData": false
+  },
+  {
+    "role": "siswa",
+    "name": "06-kemajuan",
+    "route": "/siswa/perkembangan",
+    "reference": "reference/02-mobile-390x844-2x/siswa/06-kemajuan-390x844@2x.png",
+    "implementation": "implementation/siswa/perkembangan/06-kemajuan-viewport.png",
+    "mae_0_255": 15.98,
+    "pixels_difference_gt16_percent": 28.39,
+    "sameViewport": true,
+    "sameData": false
+  },
+  {
+    "role": "siswa",
+    "name": "07-profil",
+    "route": "/siswa/profil",
+    "reference": "reference/02-mobile-390x844-2x/siswa/07-profil-390x844@2x.png",
+    "implementation": "implementation/siswa/akun/07-profil-viewport.png",
+    "mae_0_255": 10.774,
+    "pixels_difference_gt16_percent": 9.37,
+    "sameViewport": true,
+    "sameData": false
+  }
+]

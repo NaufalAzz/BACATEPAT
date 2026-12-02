@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../core/theme/app_tokens.dart';
+import '../../../core/components/reference_design.dart';
 import '../teacher_demo_store.dart';
 import '../teacher_widgets.dart';
 
@@ -69,13 +70,12 @@ class _AudioReviewPageState extends State<AudioReviewPage> {
     final selectedItems = eligible.where((item) => item.id == _selectedId);
     final selected = selectedItems.isEmpty ? null : selectedItems.first;
     return ListView(
-      padding: const EdgeInsets.all(AppTokens.space16),
+      padding: ReferenceDesign.pagePadding,
       children: [
         const TeacherPageHeading(
           section: 'Evaluasi Rekaman',
-          title: 'Antrean rekaman',
-          subtitle:
-              'Dengarkan bacaan, lalu tetapkan penilaian akhir sebagai Guru.',
+          title: 'Dengarkan dengan saksama',
+          subtitle: '',
         ),
         if (eligible.isEmpty)
           const TeacherPanel(
@@ -120,42 +120,75 @@ class _AudioReviewPageState extends State<AudioReviewPage> {
     BuildContext context,
     List<DemoRecording> recordings,
     TeacherDemoStore store,
-  ) => TeacherPanel(
-    title:
-        'Antrean (${recordings.where((item) => item.status == 'terkirim').length} menunggu)',
-    child: Column(
+  ) => SingleChildScrollView(
+    scrollDirection: Axis.horizontal,
+    child: Row(
       children: [
         for (final recording in recordings)
-          Card(
-            color: recording.id == _selectedId
-                ? AppTokens.primary.withValues(alpha: 0.08)
-                : null,
-            child: ListTile(
-              key: ValueKey('recording-${recording.id}'),
-              selected: recording.id == _selectedId,
-              leading: const CircleAvatar(
-                child: Icon(Icons.graphic_eq_rounded),
+          SizedBox(
+            width: recording.aspect == 'kata' ? 142 : 152,
+            child: Card(
+              margin: const EdgeInsets.only(right: 8),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+                side: BorderSide(
+                  color: recording.id == _selectedId
+                      ? ReferenceDesign.teacher
+                      : AppTokens.outline,
+                  width: recording.id == _selectedId ? 2 : 1,
+                ),
               ),
-              title: Text(
-                store.studentById(recording.studentId)?.name ?? 'Siswa',
+              color: AppTokens.surface,
+              child: ListTile(
+                key: ValueKey('recording-${recording.id}'),
+                contentPadding: const EdgeInsets.symmetric(horizontal: 10),
+                horizontalTitleGap: 6,
+                minLeadingWidth: 0,
+                selected: recording.id == _selectedId,
+                leading: CircleAvatar(
+                  radius: 15,
+                  backgroundColor: const Color(0xFFDDEBF1),
+                  child: Text(
+                    (store.studentById(recording.studentId)?.name ?? 'Siswa')
+                        .split(' ')
+                        .take(2)
+                        .map((part) => part.characters.first)
+                        .join(),
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+                title: Text(
+                  (store.studentById(recording.studentId)?.name ?? 'Siswa')
+                      .split(' ')
+                      .first,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                subtitle: Text(
+                  '${aspectLabel(recording.aspect)} • ${recording.durationSeconds} dtk',
+                  style: const TextStyle(fontSize: 11),
+                ),
+                trailing: Icon(
+                  recording.status == 'dievaluasi'
+                      ? Icons.check_circle_outline
+                      : Icons.pending_outlined,
+                  size: 12,
+                ),
+                onTap: () {
+                  _timer?.cancel();
+                  setState(() {
+                    _selectedId = recording.id;
+                    _playing = false;
+                    _elapsed = 0;
+                    _loadEvaluation(recording);
+                  });
+                },
               ),
-              subtitle: Text(
-                '${aspectLabel(recording.aspect)} • ${recording.durationSeconds} dtk',
-              ),
-              trailing: Icon(
-                recording.status == 'dievaluasi'
-                    ? Icons.check_circle_outline
-                    : Icons.pending_outlined,
-              ),
-              onTap: () {
-                _timer?.cancel();
-                setState(() {
-                  _selectedId = recording.id;
-                  _playing = false;
-                  _elapsed = 0;
-                  _loadEvaluation(recording);
-                });
-              },
             ),
           ),
       ],
@@ -175,77 +208,85 @@ class _AudioReviewPageState extends State<AudioReviewPage> {
     return Column(
       children: [
         TeacherPanel(
-          title: student.name,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '${store.className(student.classId)} • ${aspectLabel(recording.aspect)}',
-              ),
-              const SizedBox(height: AppTokens.space16),
-              Text(
-                'Teks target',
+                'Target bacaan',
                 style: Theme.of(context).textTheme.titleMedium,
               ),
               const SizedBox(height: AppTokens.space8),
               Text(
                 recording.targetText,
-                style: Theme.of(context).textTheme.headlineMedium,
+                style: const TextStyle(
+                  fontSize: 36,
+                  height: 1.25,
+                  color: AppTokens.text,
+                ),
               ),
-              const SizedBox(height: AppTokens.space16),
-              Row(
-                children: [
-                  IconButton.filledTonal(
-                    key: const ValueKey('toggle-audio-preview'),
-                    tooltip: _playing ? 'Jeda simulasi' : 'Putar simulasi',
-                    onPressed: recording.parentConsent ? _togglePlayback : null,
-                    icon: Icon(
-                      _playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
-                    ),
+              const SizedBox(height: 8),
+              Text(
+                '${student.name} · ${store.className(student.classId)}',
+                style: const TextStyle(
+                  fontSize: 11,
+                  color: AppTokens.mutedText,
+                ),
+              ),
+              const SizedBox(height: 28),
+              Center(
+                child: IconButton.filled(
+                  key: const ValueKey('toggle-audio-preview'),
+                  tooltip: _playing ? 'Jeda simulasi' : 'Putar simulasi',
+                  onPressed: recording.parentConsent ? _togglePlayback : null,
+                  icon: Icon(
+                    _playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
                   ),
-                  const SizedBox(width: AppTokens.space12),
-                  Expanded(
-                    child: LinearProgressIndicator(
-                      value: recording.durationSeconds == 0
-                          ? 0
-                          : _elapsed / recording.durationSeconds,
-                    ),
+                  style: IconButton.styleFrom(
+                    backgroundColor: ReferenceDesign.teacher,
+                    fixedSize: const Size(54, 54),
                   ),
-                  const SizedBox(width: AppTokens.space12),
-                  Text('${_elapsed}s / ${recording.durationSeconds}s'),
-                ],
+                ),
+              ),
+              const SizedBox(height: 20),
+              Center(
+                child: SizedBox(
+                  width: 190,
+                  height: 48,
+                  child: !_playing
+                      ? Image.asset(
+                          'assets/images/reference/recording-wave.png',
+                          fit: BoxFit.contain,
+                          excludeFromSemantics: true,
+                        )
+                      : CustomPaint(
+                          painter: _RecordingWavePainter(
+                            _playing ? _elapsed : 0,
+                          ),
+                        ),
+                ),
+              ),
+              const SizedBox(height: 10),
+              Center(
+                child: Text(
+                  '${_elapsed ~/ 60}:${(_elapsed % 60).toString().padLeft(2, '0')} / ${recording.durationSeconds ~/ 60}:${(recording.durationSeconds % 60).toString().padLeft(2, '0')}',
+                ),
               ),
               const SizedBox(height: AppTokens.space8),
               Text(
-                'Kontrol audio ini hanya simulasi; tidak ada file audio yang diputar.',
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-              const SizedBox(height: AppTokens.space12),
-              Wrap(
-                spacing: AppTokens.space8,
-                children: [
-                  StatusBadge(
-                    label: 'Persetujuan wali tercatat',
-                    variant: recording.parentConsent ? StatusVariant.success : StatusVariant.warning,
-                  ),
-                  StatusBadge(
-                    label: student.aiConsent
-                        ? 'Persetujuan AI: ya'
-                        : 'Persetujuan AI: tidak',
-                    variant: student.aiConsent ? StatusVariant.success : StatusVariant.neutral,
-                  ),
-                ],
+                'Simulasi rekaman · belum memutar berkas audio.',
+                style: const TextStyle(
+                  fontSize: 10,
+                  color: AppTokens.mutedText,
+                ),
               ),
             ],
           ),
         ),
         const SizedBox(height: AppTokens.space16),
-        _aiIndication(context, recording, student),
-        const SizedBox(height: AppTokens.space16),
         TeacherPanel(
           title: recording.status == 'dievaluasi'
               ? 'Evaluasi Guru tersimpan'
-              : 'Penilaian Guru',
+              : null,
           child: recording.status == 'dievaluasi'
               ? Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -266,6 +307,33 @@ class _AudioReviewPageState extends State<AudioReviewPage> {
                   ],
                 )
               : _evaluationForm(context, recording),
+        ),
+        ExpansionTile(
+          title: const Text('Persetujuan dan analisis otomatis'),
+          children: [
+            const SizedBox(height: AppTokens.space12),
+            Wrap(
+              spacing: AppTokens.space8,
+              children: [
+                StatusBadge(
+                  label: 'Persetujuan wali tercatat',
+                  variant: recording.parentConsent
+                      ? StatusVariant.success
+                      : StatusVariant.warning,
+                ),
+                StatusBadge(
+                  label: student.aiConsent
+                      ? 'Persetujuan AI: ya'
+                      : 'Persetujuan AI: tidak',
+                  variant: student.aiConsent
+                      ? StatusVariant.success
+                      : StatusVariant.neutral,
+                ),
+              ],
+            ),
+
+            _aiIndication(context, recording, student),
+          ],
         ),
       ],
     );
@@ -302,7 +370,10 @@ class _AudioReviewPageState extends State<AudioReviewPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          StatusBadge(label: 'Indikasi • bukan nilai resmi', variant: StatusVariant.info),
+          StatusBadge(
+            label: 'Indikasi • bukan nilai resmi',
+            variant: StatusVariant.info,
+          ),
           const SizedBox(height: AppTokens.space12),
           Text('Kemiripan simulasi: ${recording.simulatedAiSimilarity}%'),
           const SizedBox(height: AppTokens.space8),
@@ -328,6 +399,71 @@ class _AudioReviewPageState extends State<AudioReviewPage> {
     key: _formKey,
     child: Column(
       children: [
+        const Align(
+          alignment: Alignment.centerLeft,
+          child: ReferenceEyebrow('Penilaian guru', teacher: true),
+        ),
+        const SizedBox(height: 8),
+        const Align(
+          alignment: Alignment.centerLeft,
+          child: Text(
+            'Kelancaran membaca',
+            style: TextStyle(fontSize: 22, letterSpacing: -.7),
+          ),
+        ),
+        const SizedBox(height: 16),
+        Row(
+          children: [
+            for (var level = 1; level <= 4; level++) ...[
+              if (level > 1) const SizedBox(width: 5),
+              Expanded(
+                child: OutlinedButton(
+                  key: ValueKey('evaluation-fluency-level-$level'),
+                  onPressed: () =>
+                      setState(() => _fluency.text = '${level * 25}'),
+                  style: OutlinedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 10,
+                      horizontal: 2,
+                    ),
+                    backgroundColor: _fluency.text == '${level * 25}'
+                        ? ReferenceDesign.teacher
+                        : Colors.white,
+                    foregroundColor: _fluency.text == '${level * 25}'
+                        ? Colors.white
+                        : AppTokens.text,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(7),
+                    ),
+                  ),
+                  child: Column(
+                    children: [
+                      Text(
+                        '$level',
+                        style: const TextStyle(
+                          fontSize: 21,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        [
+                          'Perlu bantuan',
+                          'Berkembang',
+                          'Baik',
+                          'Lancar',
+                        ][level - 1],
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(fontSize: 7),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
+        const SizedBox(height: 16),
         Row(
           children: [
             Expanded(child: _scoreField(_accuracy, 'Nilai ketepatan')),
@@ -432,4 +568,29 @@ class _AudioReviewPageState extends State<AudioReviewPage> {
       });
     });
   }
+}
+
+class _RecordingWavePainter extends CustomPainter {
+  const _RecordingWavePainter(this.position);
+  final int position;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = const Color(0xFF789AB8)
+      ..strokeWidth = 4
+      ..strokeCap = StrokeCap.round;
+    for (var i = 0; i < 32; i++) {
+      final height = 9.0 + ((i * 17 + position * 3) % 35);
+      final x = i * size.width / 32;
+      canvas.drawLine(
+        Offset(x, (size.height - height) / 2),
+        Offset(x, (size.height + height) / 2),
+        paint,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_RecordingWavePainter oldDelegate) =>
+      oldDelegate.position != position;
 }

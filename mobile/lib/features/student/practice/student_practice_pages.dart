@@ -10,6 +10,9 @@ import '../../teacher/teacher_demo_store.dart';
 import '../student_demo_store.dart';
 import '../question_audio_button.dart';
 import '../student_widgets.dart';
+import '../../../core/components/reference_design.dart';
+import '../../../core/components/reference_question_picture.dart';
+import '../../../core/components/reference_learning.dart';
 
 class StudentPracticeListPage extends StatefulWidget {
   const StudentPracticeListPage({super.key});
@@ -39,12 +42,7 @@ class _StudentPracticeListPageState extends State<StudentPracticeListPage> {
         final recommendation = studentStore.activeRecommendation;
         final recommendationId = recommendation?.materialId;
         return SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(
-            AppTokens.space16,
-            AppTokens.space16,
-            AppTokens.space16,
-            AppTokens.space24,
-          ),
+          padding: ReferenceDesign.pagePadding,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -54,11 +52,11 @@ class _StudentPracticeListPageState extends State<StudentPracticeListPage> {
               ),
               const SizedBox(height: AppTokens.space4),
               const Text(
-                'Pilih latihanmu',
+                'Pilih latihannya',
                 style: TextStyle(
-                  fontSize: 22,
-                  height: 1.25,
-                  fontWeight: FontWeight.w600,
+                  fontSize: 32,
+                  height: 1.2,
+                  fontWeight: FontWeight.w400,
                   color: AppTokens.text,
                 ),
               ),
@@ -69,19 +67,11 @@ class _StudentPracticeListPageState extends State<StudentPracticeListPage> {
               ),
               const SizedBox(height: AppTokens.space16),
               if (_aspect == 'semua' || _aspect == 'huruf') ...[
-                OutlinedButton.icon(
+                ReferenceLetterFeature(
                   key: const ValueKey('open-alphabet'),
-                  onPressed: () => Navigator.pushNamed(
+                  onTap: () => Navigator.pushNamed(
                     context,
                     '/siswa/latihan/kenali-huruf',
-                  ),
-                  icon: const Icon(Icons.text_fields),
-                  label: const Text('Kenali Huruf · Aa–Zz'),
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size(48, 52),
-                    foregroundColor: AppTokens.primaryDark,
-                    side: const BorderSide(color: AppTokens.primary),
-                    shape: const RoundedRectangleBorder(),
                   ),
                 ),
                 const SizedBox(height: AppTokens.space16),
@@ -115,16 +105,39 @@ class _StudentPracticeListPageState extends State<StudentPracticeListPage> {
               const SizedBox(height: AppTokens.space20),
               if (materials.isEmpty)
                 StudentEmptyState(
-                  message:
-                      'Belum ada latihan untuk pilihan ini.\nCoba pilih aspek lain ya!',
+                  message: 'Belum ada latihan untuk pilihan ini.\nCoba pilih aspek lain ya!',
                   icon: Icons.menu_book_outlined,
                 )
               else
                 for (final material in materials)
                   Padding(
                     padding: const EdgeInsets.only(bottom: AppTokens.space12),
-                    child: _MaterialCard(
+                    child: ReferenceLearningTile(
                       key: ValueKey('practice-material-${material.id}'),
+                      title: material.title,
+                      subtitle:
+                          '${aspectLabel(material.aspect)} · Tingkat ${material.level}${material.id == recommendationId ? ' · Pilihan Guru' : ''}',
+                      glyph: _aspectGlyph(material.aspect),
+                      tint: _aspectTint(material.aspect),
+                      progress:
+                          (studentStore.practiceScores[material.aspect] ?? 0) /
+                          100,
+                      onTap: () => Navigator.pushNamed(
+                        context,
+                        '/siswa/latihan/materi',
+                        arguments: material.id,
+                      ),
+                    ),
+                  ),
+              ExpansionTile(
+                title: const Text(
+                  'Detail kategori dan rekomendasi',
+                  style: TextStyle(fontSize: 12),
+                ),
+                children: [
+                  for (final material in materials)
+                    _MaterialCard(
+                      key: ValueKey('practice-details-${material.id}'),
                       material: material,
                       isRecommended: material.id == recommendationId,
                       score: studentStore.practiceScores[material.aspect],
@@ -134,7 +147,8 @@ class _StudentPracticeListPageState extends State<StudentPracticeListPage> {
                         arguments: material.id,
                       ),
                     ),
-                  ),
+                ],
+              ),
               if (!studentStore.hasCompleteDiagnosticBaseline)
                 Padding(
                   padding: const EdgeInsets.only(top: AppTokens.space8),
@@ -142,7 +156,9 @@ class _StudentPracticeListPageState extends State<StudentPracticeListPage> {
                     padding: const EdgeInsets.all(AppTokens.space12),
                     decoration: BoxDecoration(
                       color: AppTokens.sunshine,
-                      borderRadius: BorderRadius.circular(AppTokens.radiusLarge),
+                      borderRadius: BorderRadius.circular(
+                        AppTokens.radiusLarge,
+                      ),
                       border: Border.all(color: const Color(0xFFEBD78D)),
                     ),
                     child: Row(
@@ -200,12 +216,8 @@ class _AspectFilterChip extends StatelessWidget {
       color: selected ? AppTokens.surface : AppTokens.text,
     ),
     backgroundColor: AppTokens.surface,
-    side: BorderSide(
-      color: selected ? AppTokens.text : AppTokens.outline,
-    ),
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(AppTokens.radiusRound),
-    ),
+    side: BorderSide(color: selected ? AppTokens.text : AppTokens.outline),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(7)),
     padding: const EdgeInsets.symmetric(
       horizontal: AppTokens.space10,
       vertical: AppTokens.space6,
@@ -314,7 +326,9 @@ class _MaterialCard extends StatelessWidget {
                     ),
                     const SizedBox(height: AppTokens.space8),
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(AppTokens.radiusRound),
+                      borderRadius: BorderRadius.circular(
+                        AppTokens.radiusRound,
+                      ),
                       child: LinearProgressIndicator(
                         value: (score ?? 0) / 100,
                         minHeight: 4,
@@ -516,8 +530,7 @@ class StudentMaterialDetailPage extends StatelessWidget {
             )
           else
             StudentEmptyState(
-              message:
-                  'Latihan untuk materi ini belum tersedia.\nCoba materi lain ya!',
+              message: 'Latihan untuk materi ini belum tersedia.\nCoba materi lain ya!',
               icon: Icons.quiz_outlined,
             ),
         ],
@@ -639,6 +652,55 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
 
   @override
   Widget build(BuildContext context) {
+    void leave() {
+      final navigator = Navigator.of(context);
+      if (navigator.canPop()) {
+        navigator.pop();
+      } else {
+        navigator.pushReplacementNamed('/siswa/latihan');
+      }
+    }
+
+    return Column(
+      children: [
+        SafeArea(
+          bottom: false,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(18, 12, 18, 12),
+            child: Row(
+              children: [
+                IconButton(
+                  tooltip: 'Kembali',
+                  onPressed: leave,
+                  icon: const Icon(Icons.chevron_left),
+                  style: IconButton.styleFrom(
+                    backgroundColor: Colors.white,
+                    side: const BorderSide(color: AppTokens.outline),
+                  ),
+                ),
+                Expanded(
+                  child: Text(
+                    _questions.isEmpty
+                        ? 'Latihan membaca'
+                        : 'Latihan ${_questionIndex + 1} dari ${_questions.length}',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w800,
+                      fontSize: 13,
+                    ),
+                  ),
+                ),
+                TextButton(onPressed: leave, child: const Text('Keluar')),
+              ],
+            ),
+          ),
+        ),
+        Expanded(child: _content(context)),
+      ],
+    );
+  }
+
+  Widget _content(BuildContext context) {
     if (_loading != null) {
       return FutureBuilder<void>(
         future: _loading,
@@ -679,7 +741,8 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
                     StudentAction(
                       label: 'Coba lagi',
                       icon: Icons.refresh_rounded,
-                      onPressed: () => setState(() => _loading = _startRemote()),
+                      onPressed: () =>
+                          setState(() => _loading = _startRemote()),
                       expanded: false,
                     ),
                   ],
@@ -704,7 +767,8 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
     if (_questions.isEmpty) {
       return Center(
         child: StudentEmptyState(
-          message: 'Latihan untuk materi ini belum tersedia. Coba materi lain ya!',
+          message:
+              'Latihan untuk materi ini belum tersedia. Coba materi lain ya!',
         ),
       );
     }
@@ -757,15 +821,28 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
                   ),
                 ),
                 const SizedBox(height: AppTokens.space24),
-                if (question.picture.isNotEmpty)
-                  Semantics(
-                    label: 'Gambar petunjuk',
-                    child: Text(
-                      question.picture,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(fontSize: 88, height: 1.2),
-                    ),
+                const ReferenceEyebrow('DENGARKAN DAN PILIH'),
+                const SizedBox(height: 8),
+                Text(
+                  'Mana ${aspectLabel(question.aspect).toLowerCase()} yang sesuai?',
+                  style: const TextStyle(
+                    fontSize: 27,
+                    height: 1.2,
+                    letterSpacing: -1,
                   ),
+                ),
+                const SizedBox(height: 26),
+                QuestionAudioButton(
+                  key: ValueKey('exercise-audio-$_questionIndex'),
+                  text: question.prompt,
+                  prominent: true,
+                  kind: questionSpeechKindForQuestion(
+                    aspect: question.aspect,
+                    questionType: question.type,
+                  ),
+                ),
+                if (question.picture.isNotEmpty)
+                  ReferenceQuestionPicture(question.picture),
                 const SizedBox(height: AppTokens.space12),
                 if (question.prompt != 'Pilih kata yang cocok dengan gambar.')
                   Text(
@@ -779,21 +856,23 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
                     ),
                   ),
                 const SizedBox(height: AppTokens.space16),
-                Row(
+                GridView.count(
+                  crossAxisCount: 2,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  mainAxisSpacing: 10,
+                  crossAxisSpacing: 10,
+                  childAspectRatio: 1.85,
                   children: [
-                    for (var i = 0; i < question.choices.length; i++) ...[
-                      if (i > 0) const SizedBox(width: AppTokens.space10),
-                      Expanded(
-                        child: StudentChoiceTile(
-                          key: ValueKey('exercise-answer-$i'),
-                          text: question.choices[i],
-                          selected: _selected == i,
-                          correct: question.correctAnswerIndex == i,
-                          enabled: !answered,
-                          onTap: () => _choose(i),
-                        ),
+                    for (var i = 0; i < question.choices.length; i++)
+                      StudentChoiceTile(
+                        key: ValueKey('exercise-answer-$i'),
+                        text: question.choices[i],
+                        selected: _selected == i,
+                        correct: question.correctAnswerIndex == i,
+                        enabled: !answered,
+                        onTap: () => _choose(i),
                       ),
-                    ],
                   ],
                 ),
                 if (answered) ...[
@@ -806,21 +885,11 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
                     style: TextStyle(
                       fontSize: 12.5,
                       height: 1.45,
-                      color: _isRight
-                          ? AppTokens.primary
-                          : AppTokens.coralDark,
+                      color: _isRight ? AppTokens.primary : AppTokens.coralDark,
                     ),
                   ),
                 ],
                 const SizedBox(height: AppTokens.space20),
-                QuestionAudioButton(
-                  key: ValueKey('exercise-audio-$_questionIndex'),
-                  text: question.prompt,
-                  kind: questionSpeechKindForQuestion(
-                    aspect: question.aspect,
-                    questionType: question.type,
-                  ),
-                ),
               ],
             ),
           ),
@@ -959,10 +1028,7 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
         Text(
           'Kamu menyelesaikan latihan ${_material!.title}.',
           textAlign: TextAlign.center,
-          style: const TextStyle(
-            fontSize: 12.5,
-            color: AppTokens.mutedText,
-          ),
+          style: const TextStyle(fontSize: 12.5, color: AppTokens.mutedText),
         ),
         const SizedBox(height: AppTokens.space20),
         Container(
@@ -1002,10 +1068,7 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
                         ),
                         const Text(
                           'nilai',
-                          style: TextStyle(
-                            fontSize: 9,
-                            color: Colors.white70,
-                          ),
+                          style: TextStyle(fontSize: 9, color: Colors.white70),
                         ),
                       ],
                     ),
@@ -1073,8 +1136,7 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
         const SizedBox(height: AppTokens.space10),
         OutlinedButton(
           key: const ValueKey('exercise-home'),
-          onPressed: () =>
-              Navigator.pushReplacementNamed(context, '/siswa'),
+          onPressed: () => Navigator.pushReplacementNamed(context, '/siswa'),
           style: OutlinedButton.styleFrom(
             minimumSize: const Size.fromHeight(AppTokens.studentButtonHeight),
             side: const BorderSide(color: AppTokens.outline),

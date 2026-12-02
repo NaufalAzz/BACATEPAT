@@ -1,36 +1,20 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_tokens.dart';
-
 class BacaTepatMark extends StatelessWidget {
-  const BacaTepatMark({this.size = 38, super.key});
-
+  const BacaTepatMark({this.size = 38, this.teacher, super.key});
   final double size;
-
+  final bool? teacher;
   @override
-  Widget build(BuildContext context) => Container(
-    width: size,
-    height: size,
-    padding: EdgeInsets.only(right: size * 0.08, bottom: size * 0.08),
-    decoration: BoxDecoration(
-      color: AppTokens.accent,
-      borderRadius: BorderRadius.circular(size * 0.3),
-    ),
-    child: Container(
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: AppTokens.primary,
-        borderRadius: BorderRadius.circular(size * 0.3),
-      ),
-      child: Text(
-        'B',
-        style: TextStyle(
-          color: Colors.white,
-          fontSize: size * 0.58,
-          fontWeight: FontWeight.w900,
-          height: 1,
-        ),
-      ),
-    ),
-  );
+  Widget build(BuildContext context) {
+    final isTeacher =
+        teacher ??
+        Theme.of(context).colorScheme.primary == const Color(0xFF315F8F);
+    return Image.asset(
+      'assets/images/reference/mark-${isTeacher ? 'teacher' : 'student'}.png',
+      width: size,
+      height: size * 49 / 44,
+      filterQuality: FilterQuality.high,
+      semanticLabel: 'Logo BACATEPAT',
+    );
+  }
 }

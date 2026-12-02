@@ -3,6 +3,10 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../teacher_demo_store.dart';
 import '../teacher_widgets.dart';
+import '../../../core/components/reference_design.dart';
+import '../../../core/components/reference_teacher_rows.dart';
+import '../../../app/app_session.dart';
+import '../../student/student_demo_store.dart';
 
 class ClassesPage extends StatelessWidget {
   const ClassesPage({super.key});
@@ -10,78 +14,139 @@ class ClassesPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final store = TeacherDemoStore.instance;
+    int scoreForClass(int id) {
+      final records = StudentDemoStore.instance
+          .masteryHistoryForTeacher(AppSession.teacherId ?? -1)
+          .where((record) => record.classId == id)
+          .toList();
+      final latest = <String, MasteryRecord>{};
+      for (final record in records) {
+        final key = '${record.studentId}-${record.aspect}';
+        if (latest[key] == null ||
+            latest[key]!.recordedAt.isBefore(record.recordedAt)) {
+          latest[key] = record;
+        }
+      }
+      return latest.isEmpty
+          ? 0
+          : (latest.values
+                        .map((record) => record.score)
+                        .reduce((a, b) => a + b) /
+                    latest.length)
+                .round();
+    }
+
     return ListView(
-      padding: const EdgeInsets.all(AppTokens.space16),
+      padding: ReferenceDesign.pagePadding,
       children: [
         TeacherPageHeading(
-          section: 'Data Kelas',
-          title: 'Kelas Anda',
-          subtitle:
-              '${store.accessibleClasses.length} kelas · Tahun Ajaran 2026/2027',
-          action: FilledButton.icon(
-            key: const ValueKey('add-class'),
-            onPressed: () => Navigator.pushNamed(context, '/guru/kelas/form'),
-            icon: const Icon(Icons.add_rounded, size: 18),
-            label: const Text('Tambah kelas'),
-            style: FilledButton.styleFrom(
-              minimumSize: const Size(0, 40),
-              padding: const EdgeInsets.symmetric(horizontal: 14),
-              textStyle: const TextStyle(
-                fontSize: 12.5,
-                fontWeight: FontWeight.w700,
-              ),
+          section: 'Ruang belajar',
+          title: '${store.accessibleClasses.length} kelas aktif',
+          subtitle: '',
+        ),
+        FilledButton.icon(
+          key: const ValueKey('add-class'),
+          onPressed: () => Navigator.pushNamed(context, '/guru/kelas/form'),
+          icon: const Icon(Icons.add_rounded, size: 18),
+          label: const Text('Tambah kelas'),
+          style: FilledButton.styleFrom(
+            minimumSize: const Size(0, 50),
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            textStyle: const TextStyle(
+              fontSize: 12.5,
+              fontWeight: FontWeight.w700,
             ),
           ),
         ),
+        const SizedBox(height: 22),
         for (final item in store.accessibleClasses)
           Padding(
-            padding: const EdgeInsets.only(bottom: AppTokens.space12),
-            child: _ClassCard(
-              id: item.id,
+            padding: const EdgeInsets.only(bottom: 14),
+            child: ReferenceClassRow(
               name: item.name,
-              grade: item.grade,
               count: store.accessibleStudents
-                  .where(
-                    (student) =>
-                        student.classId == item.id && student.active,
-                  )
+                  .where((s) => s.classId == item.id && s.active)
                   .length,
-              year: item.year,
+              score: scoreForClass(item.id),
+              onTap: () => Navigator.pushNamed(context, '/guru/siswa'),
               onEdit: () => Navigator.pushNamed(
                 context,
                 '/guru/kelas/form',
                 arguments: item.id,
               ),
+              onDelete: () {
+                if (store.accessibleStudents.any((s) => s.classId == item.id)) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text(
+                        'Kelas berisi siswa dan belum dapat dihapus.',
+                      ),
+                    ),
+                  );
+                } else {
+                  store.deleteClass(item.id);
+                }
+              },
             ),
           ),
-        Container(
-          margin: const EdgeInsets.only(top: AppTokens.space4),
-          padding: const EdgeInsets.all(AppTokens.space12),
-          decoration: BoxDecoration(
-            color: AppTokens.sunshine,
-            borderRadius: BorderRadius.circular(AppTokens.radiusLarge),
-            border: Border.all(color: const Color(0xFFEBD78D)),
+        const SizedBox(height: 20),
+        ExpansionTile(
+          title: const Text(
+            'Tahun ajaran dan pengelolaan kelas',
+            style: TextStyle(fontSize: 12),
           ),
-          child: const Row(
-            children: [
-              Icon(
-                Icons.warning_amber_rounded,
-                size: 18,
-                color: AppTokens.warning,
-              ),
-              SizedBox(width: AppTokens.space10),
-              Expanded(
-                child: Text(
-                  'Kelas hanya dapat dihapus jika tidak memiliki siswa. Pindahkan siswa terlebih dahulu.',
-                  style: TextStyle(
-                    fontSize: 12,
-                    height: 1.4,
-                    color: AppTokens.warning,
+          children: [
+            for (final item in store.accessibleClasses)
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppTokens.space12),
+                child: _ClassCard(
+                  id: item.id,
+                  name: item.name,
+                  grade: item.grade,
+                  count: store.accessibleStudents
+                      .where(
+                        (student) =>
+                            student.classId == item.id && student.active,
+                      )
+                      .length,
+                  year: item.year,
+                  onEdit: () => Navigator.pushNamed(
+                    context,
+                    '/guru/kelas/form',
+                    arguments: item.id,
                   ),
                 ),
               ),
-            ],
-          ),
+            Container(
+              margin: const EdgeInsets.only(top: AppTokens.space4),
+              padding: const EdgeInsets.all(AppTokens.space12),
+              decoration: BoxDecoration(
+                color: AppTokens.sunshine,
+                borderRadius: BorderRadius.circular(AppTokens.radiusLarge),
+                border: Border.all(color: const Color(0xFFEBD78D)),
+              ),
+              child: const Row(
+                children: [
+                  Icon(
+                    Icons.warning_amber_rounded,
+                    size: 18,
+                    color: AppTokens.warning,
+                  ),
+                  SizedBox(width: AppTokens.space10),
+                  Expanded(
+                    child: Text(
+                      'Kelas hanya dapat dihapus jika tidak memiliki siswa. Pindahkan siswa terlebih dahulu.',
+                      style: TextStyle(
+                        fontSize: 12,
+                        height: 1.4,
+                        color: AppTokens.warning,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ],
     );
@@ -247,7 +312,12 @@ class _ClassCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(AppTokens.radiusMedium),
                   ),
                   child: Text(
-                    name.replaceAll('Kelas ', '').split(' ').map((w) => w[0]).take(2).join(),
+                    name
+                        .replaceAll('Kelas ', '')
+                        .split(' ')
+                        .map((w) => w[0])
+                        .take(2)
+                        .join(),
                     style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w800,

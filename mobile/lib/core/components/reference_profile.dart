@@ -1,0 +1,236 @@
+import 'package:flutter/material.dart';
+
+import '../theme/app_tokens.dart';
+import 'reference_design.dart';
+
+class ReferenceProfile extends StatelessWidget {
+  const ReferenceProfile({
+    required this.name,
+    required this.caption,
+    required this.username,
+    required this.largerText,
+    required this.onLargerText,
+    required this.onPassword,
+    required this.onLogout,
+    required this.details,
+    this.teacher = false,
+    this.onRetention,
+    this.retentionDays,
+    super.key,
+  });
+  final String name, caption, username;
+  final bool teacher, largerText;
+  final ValueChanged<bool> onLargerText;
+  final VoidCallback onPassword, onLogout;
+  final Widget details;
+  final VoidCallback? onRetention;
+  final int? retentionDays;
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: ReadingPreferences.instance,
+    builder: (context, _) => ListView(
+      padding: const EdgeInsets.fromLTRB(20, 30, 20, 32),
+      children: [
+        Row(
+          children: [
+            Container(
+              width: 82,
+              height: 92,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: teacher
+                    ? const Color(0xFFFDE8D3)
+                    : const Color(0xFFFFF0B9),
+                borderRadius: const BorderRadius.only(
+                  topLeft: Radius.circular(38),
+                  topRight: Radius.circular(38),
+                  bottomLeft: Radius.circular(16),
+                  bottomRight: Radius.circular(16),
+                ),
+              ),
+              child: Text(
+                name.characters.first.toUpperCase(),
+                style: const TextStyle(
+                  fontSize: 32,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  ReferenceEyebrow(caption, teacher: teacher),
+                  const SizedBox(height: 6),
+                  Text(
+                    name,
+                    style: const TextStyle(fontSize: 26, letterSpacing: -1.2),
+                  ),
+                  const SizedBox(height: 5),
+                  Text(
+                    username,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: AppTokens.mutedText,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 30),
+        ReferencePanel(
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Text('Kenyamanan membaca', style: TextStyle(fontSize: 18)),
+              const SizedBox(height: 12),
+              SwitchListTile(
+                key: ValueKey(
+                  teacher ? 'teacher-larger-text' : 'student-larger-text',
+                ),
+                contentPadding: EdgeInsets.zero,
+                value: largerText,
+                onChanged: onLargerText,
+                title: const Text(
+                  'Teks lebih besar',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                ),
+                subtitle: Text(
+                  teacher
+                      ? 'Perbesar teks pembelajaran'
+                      : 'Perbesar teks pendek',
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: AppTokens.mutedText,
+                  ),
+                ),
+              ),
+              const Divider(height: 1),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                value: ReadingPreferences.instance.reducedMotion,
+                onChanged: ReadingPreferences.instance.setReducedMotion,
+                title: const Text(
+                  'Kurangi gerakan',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                ),
+                subtitle: const Text(
+                  'Batasi animasi antarlayar',
+                  style: TextStyle(fontSize: 12, color: AppTokens.mutedText),
+                ),
+              ),
+              if (onRetention != null) ...[
+                const Divider(height: 1),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  onTap: onRetention,
+                  title: const Text(
+                    'Retensi rekaman',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                  ),
+                  subtitle: Text(
+                    'Hapus otomatis setelah $retentionDays hari',
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: AppTokens.mutedText,
+                    ),
+                  ),
+                  trailing: Text(
+                    '$retentionDays hari  →',
+                    style: const TextStyle(
+                      color: ReferenceDesign.teacher,
+                      fontSize: 12,
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        ReferencePanel(
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Text('Akun', style: TextStyle(fontSize: 18)),
+              const SizedBox(height: 10),
+              const Divider(height: 1),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: Image.asset(
+                  'assets/images/reference/account-lock.png',
+                  width: 22,
+                  height: 24,
+                  excludeFromSemantics: true,
+                ),
+                onTap: onPassword,
+                title: const Text(
+                  'Ganti kata sandi',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                ),
+                subtitle: const Text(
+                  'Perbarui keamanan akun',
+                  style: TextStyle(fontSize: 12, color: AppTokens.mutedText),
+                ),
+                trailing: Image.asset(
+                  'assets/images/reference/arrow-right.png',
+                  width: 22,
+                  height: 22,
+                  excludeFromSemantics: true,
+                ),
+              ),
+              const Divider(height: 1),
+              ListTile(
+                key: ValueKey(teacher ? 'teacher-logout' : 'student-logout'),
+                contentPadding: EdgeInsets.zero,
+                onTap: onLogout,
+                leading: Image.asset(
+                  'assets/images/reference/account-logout.png',
+                  width: 22,
+                  height: 24,
+                  excludeFromSemantics: true,
+                ),
+                title: const Text(
+                  'Keluar',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: AppTokens.coralDark,
+                  ),
+                ),
+                subtitle: const Text(
+                  'Kembali ke halaman masuk',
+                  style: TextStyle(fontSize: 12, color: AppTokens.mutedText),
+                ),
+                trailing: const Icon(
+                  Icons.arrow_forward,
+                  size: 20,
+                  color: AppTokens.coralDark,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 20),
+        const Text(
+          'BACATEPAT · Versi prototipe 2.0',
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 10, color: AppTokens.mutedText),
+        ),
+        const SizedBox(height: 24),
+        ExpansionTile(
+          title: const Text(
+            'Informasi dan pengaturan lainnya',
+            style: TextStyle(fontSize: 12),
+          ),
+          children: [SizedBox(height: 600, child: details)],
+        ),
+      ],
+    ),
+  );
+}
