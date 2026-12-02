@@ -56,7 +56,11 @@ class LearningDataController
             return ['data' => [
                 'teacher' => ['id' => $owner->id, 'name' => $owner->name, 'email' => $teacher ? $owner->email : null, 'retention' => $teacher ? $owner->audio_retention_days : null],
                 'recordings' => $recordings, 'classes' => $classes, 'students' => $students, 'materials' => $materials, 'questions' => $questions, 'tests' => $tests, 'diagnostics' => $diagnostics,
-                'practice' => $scoped('practice_attempts')->where('status', 'completed')->orderByDesc('finished_at')->get(),
+                'practice' => $scoped('practice_attempts')->where('status', 'completed')
+                    ->select('practice_attempts.*')
+                    ->selectSub(DB::table('practice_attempt_answers')->selectRaw('COUNT(*)')
+                        ->whereColumn('practice_attempt_id', 'practice_attempts.id'), 'answer_count')
+                    ->orderByDesc('finished_at')->get(),
                 'mastery' => $scoped('mastery_history')->orderBy('recorded_at')->orderBy('id')->get(),
                 'recommendations' => $scoped('recommendations')->where('status', 'active')->get(),
                 'gaps' => $scoped('material_gaps')->whereNull('resolved_at')->get(),

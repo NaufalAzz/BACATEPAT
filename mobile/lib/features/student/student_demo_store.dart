@@ -1178,7 +1178,7 @@ class StudentDemoStore extends ChangeNotifier {
           recommendationId: r['recommendation_id'],
           title: r['material_title_snapshot'],
           aspect: r['aspect_code'],
-          availableQuestionCount: r['question_count'],
+          availableQuestionCount: r['question_count'] ?? r['answer_count'] ?? 0,
           questionSnapshots: [],
           answers: [],
           score: score(r['score']),

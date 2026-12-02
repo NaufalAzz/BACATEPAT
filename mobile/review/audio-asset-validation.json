@@ -1,0 +1,370 @@
+{
+  "decoder": "FFmpeg",
+  "clips": [
+    {
+      "id": "a",
+      "text": "A",
+      "seconds": 1.872,
+      "rms": 950,
+      "sha256Valid": true
+    },
+    {
+      "id": "a-word",
+      "text": "Apel",
+      "seconds": 1.872,
+      "rms": 1718,
+      "sha256Valid": true
+    },
+    {
+      "id": "b",
+      "text": "Be",
+      "seconds": 1.872,
+      "rms": 1578,
+      "sha256Valid": true
+    },
+    {
+      "id": "b-word",
+      "text": "Buku",
+      "seconds": 1.944,
+      "rms": 2135,
+      "sha256Valid": true
+    },
+    {
+      "id": "c",
+      "text": "Ce",
+      "seconds": 1.872,
+      "rms": 883,
+      "sha256Valid": true
+    },
+    {
+      "id": "c-word",
+      "text": "Cicak",
+      "seconds": 1.872,
+      "rms": 2017,
+      "sha256Valid": true
+    },
+    {
+      "id": "d",
+      "text": "De",
+      "seconds": 1.872,
+      "rms": 1528,
+      "sha256Valid": true
+    },
+    {
+      "id": "d-word",
+      "text": "Dadu",
+      "seconds": 1.872,
+      "rms": 2130,
+      "sha256Valid": true
+    },
+    {
+      "id": "e",
+      "text": "E",
+      "seconds": 1.872,
+      "rms": 898,
+      "sha256Valid": true
+    },
+    {
+      "id": "e-word",
+      "text": "Ember",
+      "seconds": 1.896,
+      "rms": 1378,
+      "sha256Valid": true
+    },
+    {
+      "id": "f",
+      "text": "Ef",
+      "seconds": 1.872,
+      "rms": 829,
+      "sha256Valid": true
+    },
+    {
+      "id": "f-word",
+      "text": "Foto",
+      "seconds": 2.016,
+      "rms": 1903,
+      "sha256Valid": true
+    },
+    {
+      "id": "g",
+      "text": "Ge",
+      "seconds": 1.872,
+      "rms": 1195,
+      "sha256Valid": true
+    },
+    {
+      "id": "g-word",
+      "text": "Gajah",
+      "seconds": 1.92,
+      "rms": 2206,
+      "sha256Valid": true
+    },
+    {
+      "id": "h",
+      "text": "Ha",
+      "seconds": 1.872,
+      "rms": 839,
+      "sha256Valid": true
+    },
+    {
+      "id": "h-word",
+      "text": "Hujan",
+      "seconds": 1.944,
+      "rms": 2309,
+      "sha256Valid": true
+    },
+    {
+      "id": "i",
+      "text": "I",
+      "seconds": 1.872,
+      "rms": 789,
+      "sha256Valid": true
+    },
+    {
+      "id": "i-word",
+      "text": "Ikan",
+      "seconds": 1.872,
+      "rms": 1711,
+      "sha256Valid": true
+    },
+    {
+      "id": "j",
+      "text": "Je",
+      "seconds": 1.872,
+      "rms": 1197,
+      "sha256Valid": true
+    },
+    {
+      "id": "j-word",
+      "text": "Jeruk",
+      "seconds": 1.872,
+      "rms": 1950,
+      "sha256Valid": true
+    },
+    {
+      "id": "k",
+      "text": "Ka",
+      "seconds": 1.92,
+      "rms": 1960,
+      "sha256Valid": true
+    },
+    {
+      "id": "k-word",
+      "text": "Kucing",
+      "seconds": 1.872,
+      "rms": 1665,
+      "sha256Valid": true
+    },
+    {
+      "id": "l",
+      "text": "El",
+      "seconds": 1.872,
+      "rms": 1732,
+      "sha256Valid": true
+    },
+    {
+      "id": "l-word",
+      "text": "Lampu",
+      "seconds": 1.944,
+      "rms": 2143,
+      "sha256Valid": true
+    },
+    {
+      "id": "m",
+      "text": "Em",
+      "seconds": 1.872,
+      "rms": 1489,
+      "sha256Valid": true
+    },
+    {
+      "id": "m-word",
+      "text": "Mangga",
+      "seconds": 1.896,
+      "rms": 2633,
+      "sha256Valid": true
+    },
+    {
+      "id": "n",
+      "text": "En",
+      "seconds": 1.872,
+      "rms": 1520,
+      "sha256Valid": true
+    },
+    {
+      "id": "n-word",
+      "text": "Nanas",
+      "seconds": 2.04,
+      "rms": 2144,
+      "sha256Valid": true
+    },
+    {
+      "id": "o",
+      "text": "O",
+      "seconds": 1.872,
+      "rms": 742,
+      "sha256Valid": true
+    },
+    {
+      "id": "o-word",
+      "text": "Obat",
+      "seconds": 1.872,
+      "rms": 1924,
+      "sha256Valid": true
+    },
+    {
+      "id": "p",
+      "text": "Pe",
+      "seconds": 1.872,
+      "rms": 982,
+      "sha256Valid": true
+    },
+    {
+      "id": "p-word",
+      "text": "Pisang",
+      "seconds": 1.872,
+      "rms": 2286,
+      "sha256Valid": true
+    },
+    {
+      "id": "q",
+      "text": "Ki",
+      "seconds": 1.872,
+      "rms": 1215,
+      "sha256Valid": true
+    },
+    {
+      "id": "q-word",
+      "text": "Qari",
+      "seconds": 1.872,
+      "rms": 1946,
+      "sha256Valid": true
+    },
+    {
+      "id": "r",
+      "text": "Er",
+      "seconds": 1.872,
+      "rms": 1482,
+      "sha256Valid": true
+    },
+    {
+      "id": "r-word",
+      "text": "Roti",
+      "seconds": 1.944,
+      "rms": 1930,
+      "sha256Valid": true
+    },
+    {
+      "id": "s",
+      "text": "Es",
+      "seconds": 1.944,
+      "rms": 1042,
+      "sha256Valid": true
+    },
+    {
+      "id": "s-word",
+      "text": "Sapi",
+      "seconds": 2.04,
+      "rms": 1676,
+      "sha256Valid": true
+    },
+    {
+      "id": "t",
+      "text": "Te",
+      "seconds": 1.872,
+      "rms": 902,
+      "sha256Valid": true
+    },
+    {
+      "id": "t-word",
+      "text": "Topi",
+      "seconds": 1.872,
+      "rms": 1673,
+      "sha256Valid": true
+    },
+    {
+      "id": "u",
+      "text": "U",
+      "seconds": 1.872,
+      "rms": 488,
+      "sha256Valid": true
+    },
+    {
+      "id": "u-word",
+      "text": "Ular",
+      "seconds": 1.872,
+      "rms": 1801,
+      "sha256Valid": true
+    },
+    {
+      "id": "v",
+      "text": "Ve",
+      "seconds": 1.872,
+      "rms": 932,
+      "sha256Valid": true
+    },
+    {
+      "id": "v-word",
+      "text": "Vas",
+      "seconds": 2.016,
+      "rms": 1699,
+      "sha256Valid": true
+    },
+    {
+      "id": "w",
+      "text": "We",
+      "seconds": 1.872,
+      "rms": 1183,
+      "sha256Valid": true
+    },
+    {
+      "id": "w-word",
+      "text": "Wortel",
+      "seconds": 1.944,
+      "rms": 1936,
+      "sha256Valid": true
+    },
+    {
+      "id": "x",
+      "text": "Eks",
+      "seconds": 1.872,
+      "rms": 1279,
+      "sha256Valid": true
+    },
+    {
+      "id": "x-word",
+      "text": "Xilofon",
+      "seconds": 2.112,
+      "rms": 2114,
+      "sha256Valid": true
+    },
+    {
+      "id": "y",
+      "text": "Ye",
+      "seconds": 1.872,
+      "rms": 1194,
+      "sha256Valid": true
+    },
+    {
+      "id": "y-word",
+      "text": "Yoyo",
+      "seconds": 1.896,
+      "rms": 2359,
+      "sha256Valid": true
+    },
+    {
+      "id": "z",
+      "text": "Zet",
+      "seconds": 1.872,
+      "rms": 137,
+      "sha256Valid": true
+    },
+    {
+      "id": "z-word",
+      "text": "Zebra",
+      "seconds": 2.112,
+      "rms": 210,
+      "sha256Valid": true
+    }
+  ],
+  "humanListeningReview": false
+}

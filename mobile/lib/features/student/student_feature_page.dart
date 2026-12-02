@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../app/navigation_plan.dart';
 import '../teacher/teacher_demo_store.dart';
 import 'audio/student_audio_page.dart';
+import 'alphabet/alphabet_page.dart';
 import 'dashboard/student_dashboard_page.dart';
 import 'diagnostic/student_diagnostic_page.dart';
 import 'practice/student_practice_pages.dart';
@@ -26,6 +27,7 @@ class StudentFeatureBody extends StatelessWidget {
       'S2' => const StudentDashboardPage(),
       'S3' => const StudentDiagnosticPage(),
       'S4' => const StudentPracticeListPage(),
+      'S11' => const AlphabetPage(),
       'S5' => StudentMaterialDetailPage(
         materialId: arguments is int ? arguments as int : null,
       ),

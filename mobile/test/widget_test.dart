@@ -221,7 +221,7 @@ void main() {
 
   test('navigation inventory and main theme contrast are preserved', () {
     expect(NavigationPlan.teacher, hasLength(19));
-    expect(NavigationPlan.student, hasLength(10));
+    expect(NavigationPlan.student, hasLength(11));
     expect(
       _contrastRatio(AppTokens.text, AppTokens.background),
       greaterThan(7),

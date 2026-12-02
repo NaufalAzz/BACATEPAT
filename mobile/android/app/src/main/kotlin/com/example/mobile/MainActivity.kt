@@ -1,5 +1,74 @@
 package com.example.mobile
 
 import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.MethodChannel
+import android.media.MediaPlayer
+import android.media.AudioAttributes
 
-class MainActivity : FlutterActivity()
+class MainActivity : FlutterActivity() {
+    private var alphabetPlayer: MediaPlayer? = null
+
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        super.configureFlutterEngine(flutterEngine)
+        val channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "bacatepat/alphabet_audio")
+        channel.setMethodCallHandler { call, result ->
+            when (call.method) {
+                "stop" -> { stopAlphabet(); result.success(null) }
+                "play" -> {
+                    stopAlphabet()
+                    val asset = call.argument<String>("asset")
+                    val request = call.argument<Int>("request")
+                    if (asset == null || request == null || !asset.matches(Regex("assets/audio/alphabet/((letters|words)/[a-z]|(teacher/)?[a-z](-word)?)\\.mp3"))) {
+                        result.error("invalid_asset", "Expected a bundled alphabet recording", null)
+                        return@setMethodCallHandler
+                    }
+                    try {
+                        val player = MediaPlayer()
+                        alphabetPlayer = player
+                        player.setAudioAttributes(AudioAttributes.Builder()
+                            .setUsage(AudioAttributes.USAGE_MEDIA)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
+                        val assetKey = io.flutter.FlutterInjector.instance().flutterLoader().getLookupKeyForAsset(asset)
+                        assets.openFd(assetKey).use {
+                            player.setDataSource(it.fileDescriptor, it.startOffset, it.length)
+                        }
+                        player.setOnPreparedListener {
+                            if (alphabetPlayer === player) {
+                                player.start()
+                                channel.invokeMethod("started", request)
+                            }
+                        }
+                        player.setOnCompletionListener {
+                            if (alphabetPlayer === player) {
+                                stopAlphabet()
+                                channel.invokeMethod("completed", request)
+                            }
+                        }
+                        player.setOnErrorListener { _, what, extra ->
+                            if (alphabetPlayer === player) {
+                                stopAlphabet()
+                                channel.invokeMethod("failed", mapOf("request" to request, "code" to "android-media-$what-$extra"))
+                            }
+                            true
+                        }
+                        player.prepareAsync()
+                        result.success(null)
+                    } catch (error: Exception) {
+                        stopAlphabet()
+                        result.error("playback_failed", error.message, null)
+                    }
+                }
+                else -> result.notImplemented()
+            }
+        }
+    }
+
+    private fun stopAlphabet() {
+        alphabetPlayer?.release()
+        alphabetPlayer = null
+    }
+
+    override fun onStop() { stopAlphabet(); super.onStop() }
+    override fun onDestroy() { stopAlphabet(); super.onDestroy() }
+}

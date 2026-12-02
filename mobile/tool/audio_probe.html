@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id"><meta charset="utf-8"><title>Validasi audio BacaTepat</title>
+<button id="play" style="width:300px;height:60px">Uji 52 audio lokal</button><pre id="status">Menunggu klik pengguna.</pre>
+<script>
+window.probe = {started: false, complete: false, clips: [], errors: []};
+let clips;
+fetch('/assets/audio/alphabet/catalog.json').then(r => r.json()).then(c => clips = c.clips);
+document.querySelector('#play').onclick = async () => {
+  if (probe.started) return;
+  probe.started = true;
+  probe.activation = navigator.userActivation.isActive;
+  for (const [id, clip] of Object.entries(clips)) {
+    const audio = new Audio('/' + clip.path);
+    const result = {id, started: false, ended: false, progressed: false};
+    try {
+      const ended = new Promise((resolve, reject) => {
+        audio.onplaying = () => result.started = true;
+        audio.ontimeupdate = () => result.progressed ||= audio.currentTime > 0;
+        audio.onended = () => {result.ended = true; resolve();};
+        audio.onerror = () => reject(new Error('media-' + audio.error?.code));
+      });
+      await audio.play();
+      await ended;
+      result.duration = audio.duration;
+    } catch (error) { probe.errors.push({id, name:error.name, message:error.message}); }
+    audio.pause(); audio.removeAttribute('src'); audio.load();
+    probe.clips.push(result);
+    document.querySelector('#status').textContent = JSON.stringify(probe, null, 2);
+  }
+  probe.complete = true;
+};
+</script></html>

@@ -6,6 +6,7 @@ import 'app_router.dart';
 import 'app_session.dart';
 import '../core/api/learning_session.dart';
 import 'navigation_plan.dart';
+import 'learning_route_observer.dart';
 
 class BacaTepatApp extends StatelessWidget {
   const BacaTepatApp({super.key});
@@ -20,6 +21,7 @@ class BacaTepatApp extends StatelessWidget {
       supportedLocales: const [Locale('id')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       navigatorKey: AppRouter.navigatorKey,
+      navigatorObservers: [learningRouteObserver],
       onGenerateRoute: AppRouter.onGenerateRoute,
       onGenerateInitialRoutes: (_) => [
         AppRouter.onGenerateRoute(

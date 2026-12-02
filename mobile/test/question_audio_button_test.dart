@@ -1,8 +1,36 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/features/student/question_audio_button.dart';
 
 void main() {
+  testWidgets('stop during a delayed native rate change prevents late speech', (
+    tester,
+  ) async {
+    const channel = MethodChannel('flutter_tts');
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    final rate = Completer<int>();
+    final calls = <String>[];
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      calls.add(call.method);
+      if (call.method == 'setSpeechRate') return rate.future;
+      return 1;
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+    final engine = FlutterTtsQuestionSpeechEngine();
+    final pending = engine.speak('Buku', kind: QuestionSpeechKind.word);
+    await tester.pump();
+    expect(calls, contains('setSpeechRate'));
+    await engine.stop();
+    rate.complete(1);
+    await pending;
+    expect(calls, contains('stop'));
+    expect(calls, isNot(contains('speak')));
+  });
+
   test('selects the best installed Indonesian offline voice', () {
     final selected = chooseIndonesianOfflineVoice([
       {
@@ -209,6 +237,78 @@ void main() {
     expect(find.text('Suara bahasa Indonesia tidak tersedia.'), findsOneWidget);
     expect(engine.spokenTexts, isEmpty);
   });
+
+  testWidgets(
+    'completion before speak returns never leaves the button playing',
+    (tester) async {
+      final engine = _FakeQuestionSpeechEngine()..completeImmediately = true;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: QuestionAudioButton(text: 'Buku', engine: engine),
+          ),
+        ),
+      );
+      await tester.tap(find.byKey(const ValueKey('question-audio-button')));
+      await tester.pumpAndSettle();
+      expect(find.text('Sedang dibacakan'), findsNothing);
+      expect(find.text('Ulangi audio'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'speech error has a retry state rather than pretending playback finished',
+    (tester) async {
+      final engine = _FakeQuestionSpeechEngine()..failImmediately = true;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: QuestionAudioButton(text: 'Buku', engine: engine),
+          ),
+        ),
+      );
+      await tester.tap(find.byKey(const ValueKey('question-audio-button')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('synthesis-failed'), findsOneWidget);
+      expect(find.text('Sedang dibacakan'), findsNothing);
+      engine.failImmediately = false;
+      await tester.tap(find.byKey(const ValueKey('question-audio-button')));
+      await tester.pumpAndSettle();
+      expect(find.text('Sedang dibacakan'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
+  testWidgets(
+    'old material callbacks cannot alter playback for the next material',
+    (tester) async {
+      final engine = _FakeQuestionSpeechEngine();
+      Widget page(String text) => MaterialApp(
+        home: Scaffold(
+          body: QuestionAudioButton(text: text, engine: engine),
+        ),
+      );
+      await tester.pumpWidget(page('Buku'));
+      await tester.tap(find.byKey(const ValueKey('question-audio-button')));
+      await tester.pumpAndSettle();
+      final staleStart = engine._onStart;
+      final staleComplete = engine._onComplete;
+      final staleError = engine._onError;
+      await tester.pumpWidget(page('Lampu'));
+      await tester.pumpAndSettle();
+      staleStart?.call();
+      staleError?.call();
+      await tester.pump();
+      expect(find.text('Sedang dibacakan'), findsNothing);
+      expect(find.textContaining('synthesis-failed'), findsNothing);
+      await tester.tap(find.byKey(const ValueKey('question-audio-button')));
+      await tester.pumpAndSettle();
+      staleComplete?.call();
+      await tester.pump();
+      expect(find.text('Sedang dibacakan'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
 }
 
 class _FakeQuestionSpeechEngine implements QuestionSpeechEngine {
@@ -218,8 +318,11 @@ class _FakeQuestionSpeechEngine implements QuestionSpeechEngine {
   final List<String> spokenTexts = [];
   final List<QuestionSpeechKind> spokenKinds = [];
   int stopCount = 0;
+  bool completeImmediately = false;
+  bool failImmediately = false;
   VoidCallback? _onStart;
   VoidCallback? _onComplete;
+  VoidCallback? _onError;
 
   @override
   QuestionSpeechVoiceInfo? get selectedVoiceInfo => null;
@@ -231,7 +334,7 @@ class _FakeQuestionSpeechEngine implements QuestionSpeechEngine {
   set onComplete(VoidCallback? callback) => _onComplete = callback;
 
   @override
-  set onError(VoidCallback? callback) {}
+  set onError(VoidCallback? callback) => _onError = callback;
 
   @override
   Future<bool> supportsIndonesian() async => indonesianAvailable;
@@ -247,6 +350,8 @@ class _FakeQuestionSpeechEngine implements QuestionSpeechEngine {
     spokenTexts.add(text);
     spokenKinds.add(kind);
     _onStart?.call();
+    if (failImmediately) _onError?.call();
+    if (completeImmediately) _onComplete?.call();
   }
 
   @override

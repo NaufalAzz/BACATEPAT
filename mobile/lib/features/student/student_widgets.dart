@@ -34,10 +34,12 @@ class StudentPageHeading extends StatelessWidget {
     super.key,
     required this.title,
     required this.subtitle,
+    this.subtitleColor = AppTokens.mutedText,
   });
 
   final String title;
   final String subtitle;
+  final Color subtitleColor;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -55,7 +57,7 @@ class StudentPageHeading extends StatelessWidget {
         Text(
           subtitle,
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-            color: AppTokens.mutedText,
+            color: subtitleColor,
             height: 1.5,
           ),
         ),

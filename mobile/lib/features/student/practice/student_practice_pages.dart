@@ -68,6 +68,24 @@ class _StudentPracticeListPageState extends State<StudentPracticeListPage> {
                 style: TextStyle(fontSize: 12.5, color: AppTokens.mutedText),
               ),
               const SizedBox(height: AppTokens.space16),
+              if (_aspect == 'semua' || _aspect == 'huruf') ...[
+                OutlinedButton.icon(
+                  key: const ValueKey('open-alphabet'),
+                  onPressed: () => Navigator.pushNamed(
+                    context,
+                    '/siswa/latihan/kenali-huruf',
+                  ),
+                  icon: const Icon(Icons.text_fields),
+                  label: const Text('Kenali Huruf · Aa–Zz'),
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size(48, 52),
+                    foregroundColor: AppTokens.primaryDark,
+                    side: const BorderSide(color: AppTokens.primary),
+                    shape: const RoundedRectangleBorder(),
+                  ),
+                ),
+                const SizedBox(height: AppTokens.space16),
+              ],
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Row(

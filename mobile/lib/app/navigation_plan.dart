@@ -189,6 +189,15 @@ abstract final class NavigationPlan {
 
   static const student = <PlannedScreen>[
     PlannedScreen(
+      id: 'S11',
+      title: 'Kenali Huruf',
+      path: '/siswa/latihan/kenali-huruf',
+      role: AppRole.student,
+      group: 'Belajar',
+      placement: NavigationPlacement.detail,
+      parentId: 'S4',
+    ),
+    PlannedScreen(
       id: 'S1',
       title: 'Login Siswa',
       path: '/siswa/login',

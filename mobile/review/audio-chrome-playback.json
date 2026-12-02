@@ -1,0 +1,380 @@
+{
+  "started": true,
+  "complete": true,
+  "clips": [
+    {
+      "id": "a",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 1.872
+    },
+    {
+      "id": "a-word",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 0.529887
+    },
+    {
+      "id": "b",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 1.872
+    },
+    {
+      "id": "b-word",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 0.565488
+    },
+    {
+      "id": "c",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 1.872
+    },
+    {
+      "id": "c-word",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 0.686168
+    },
+    {
+      "id": "d",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 1.872
+    },
+    {
+      "id": "d-word",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 0.550703
+    },
+    {
+      "id": "e",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 1.872
+    },
+    {
+      "id": "e-word",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 0.558639
+    },
+    {
+      "id": "f",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 1.992
+    },
+    {
+      "id": "f-word",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 0.602948
+    },
+    {
+      "id": "g",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 1.872
+    },
+    {
+      "id": "g-word",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 0.583583
+    },
+    {
+      "id": "h",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 1.872
+    },
+    {
+      "id": "h-word",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 0.711882
+    },
+    {
+      "id": "i",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 1.872
+    },
+    {
+      "id": "i-word",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 0.602948
+    },
+    {
+      "id": "j",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 1.872
+    },
+    {
+      "id": "j-word",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 0.512971
+    },
+    {
+      "id": "k",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 2.016
+    },
+    {
+      "id": "k-word",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 0.748571
+    },
+    {
+      "id": "l",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 1.872
+    },
+    {
+      "id": "l-word",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 0.599184
+    },
+    {
+      "id": "m",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 1.872
+    },
+    {
+      "id": "m-word",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 0.6039
+    },
+    {
+      "id": "n",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 1.872
+    },
+    {
+      "id": "n-word",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 0.607664
+    },
+    {
+      "id": "o",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 1.872
+    },
+    {
+      "id": "o-word",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 0.562494
+    },
+    {
+      "id": "p",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 1.872
+    },
+    {
+      "id": "p-word",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 0.710113
+    },
+    {
+      "id": "q",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 1.872
+    },
+    {
+      "id": "q-word",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 0.539456
+    },
+    {
+      "id": "r",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 1.872
+    },
+    {
+      "id": "r-word",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 0.52458
+    },
+    {
+      "id": "s",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 2.04
+    },
+    {
+      "id": "s-word",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 0.609161
+    },
+    {
+      "id": "t",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 1.872
+    },
+    {
+      "id": "t-word",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 0.570658
+    },
+    {
+      "id": "u",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 1.872
+    },
+    {
+      "id": "u-word",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 0.461814
+    },
+    {
+      "id": "v",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 1.872
+    },
+    {
+      "id": "v-word",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 0.517642
+    },
+    {
+      "id": "w",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 1.872
+    },
+    {
+      "id": "w-word",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 0.591519
+    },
+    {
+      "id": "x",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 1.92
+    },
+    {
+      "id": "x-word",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 0.827392
+    },
+    {
+      "id": "y",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 1.896
+    },
+    {
+      "id": "y-word",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 0.583447
+    },
+    {
+      "id": "z",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 1.896
+    },
+    {
+      "id": "z-word",
+      "started": true,
+      "ended": true,
+      "progressed": true,
+      "duration": 0.585397
+    }
+  ],
+  "errors": [],
+  "activation": true,
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.37",
+    "revision": "@b8c2be851f62f6a394ec57955d7f31335d7cb6d4",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.31"
+  },
+  "indonesianVoices": []
+}

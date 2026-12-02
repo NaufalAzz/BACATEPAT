@@ -175,7 +175,7 @@ class StudentShell extends StatelessWidget {
   }
 
   int _selectedDestination(String id) => switch (id) {
-    'S4' || 'S5' || 'S6' || 'S7' => 1,
+    'S4' || 'S5' || 'S6' || 'S7' || 'S11' => 1,
     'S8' || 'S9' => 2,
     'S10' => 3,
     _ => 0,
@@ -231,6 +231,7 @@ String _studentSectionTitle(String id) => switch (id) {
 
 String _studentToolbarTitle(String id) => switch (id) {
   'S3' => 'Tes membaca',
+  'S11' => 'Kenali Huruf',
   'S5' => 'Materi',
   'S6' => 'Latihan kata',
   'S7' => 'Baca dengan suara',

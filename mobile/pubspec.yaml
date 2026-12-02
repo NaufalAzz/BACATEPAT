@@ -63,6 +63,11 @@ flutter:
   uses-material-design: true
 
   fonts:
+    - family: Andika
+      fonts:
+        - asset: assets/fonts/Andika-Regular.ttf
+        - asset: assets/fonts/Andika-Bold.ttf
+          weight: 700
     - family: NunitoSans
       fonts:
         - asset: assets/fonts/NunitoSans-Variable.ttf
@@ -72,6 +77,10 @@ flutter:
     - assets/illustrations/
     - assets/icons/
     - assets/audio/
+    - assets/audio/alphabet/
+    - assets/audio/alphabet/teacher/
+    - assets/audio/alphabet/letters/
+    - assets/audio/alphabet/words/
 
   # To add assets to your application, add an assets section, like this:
   # assets:
