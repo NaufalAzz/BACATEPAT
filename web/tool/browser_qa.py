@@ -9,6 +9,9 @@ OUT=ROOT/'review/visual-qa'
 BASE='http://127.0.0.1:5174'
 class Browser:
     def __init__(self,edge=False,microphone=False):
+        with urllib.request.urlopen(BASE+'/api/v1/health',timeout=5) as response:
+            if response.headers.get('X-Bacatepat-QA')!='bacatepat_qa_20261203:3308':raise RuntimeError('Refusing UI QA: isolated QA backend marker missing')
+        if json.load(urllib.request.urlopen(BASE+'/config.json',timeout=5)).get('apiBase')!='/api/v1':raise RuntimeError('Refusing UI QA: API base must use the guarded same-origin QA proxy')
         self.seq=0;self.errors=[];self.failures=[];self.responses=[]
         binary=Path('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe') if edge else Path(os.environ['LOCALAPPDATA'])/'Google/Chrome/Application/chrome.exe'
         self.port=int(os.environ.get('WEB_QA_PORT',9375 if edge else 9374))

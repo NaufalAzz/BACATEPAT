@@ -10,7 +10,7 @@
 
 ## Hasil
 
-**355 PASS / 0 FAIL otomatis; 5 SKIP** (kelompok keterbatasan lingkungan di bawah). Angka ini hanya pemeriksaan otomatis terstruktur; bukan sertifikasi usability, naturalitas suara, atau pixel-perfect. [Rincian](FUNCTIONAL-QA.md).
+**388 PASS / 0 FAIL otomatis; 5 SKIP** (kelompok keterbatasan lingkungan di bawah). Angka ini hanya pemeriksaan otomatis terstruktur; bukan sertifikasi usability, naturalitas suara, atau pixel-perfect. [Rincian](FUNCTIONAL-QA.md).
 
 - 52/52 MP3 diputar sampai `ended` pada Chrome **dan** Edge. Replay, rapid clicks, single playback, cleanup, private stream dan mikrofon browser diuji.
 - 12 pemeriksaan lintas frontend PASS menggunakan bundle Flutter existing yang tidak diubah: upload mobile → penilaian website → hasil mobile; perubahan administrasi dan progres dua arah. [Bukti dan batas](CROSS-PLATFORM-TESTING.md).

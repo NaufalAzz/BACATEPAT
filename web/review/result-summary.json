@@ -1,7 +1,7 @@
 {
-  "recorded_at": "2026-12-03T10:52:22.232130+00:00",
+  "recorded_at": "2026-12-03T11:08:31.470143+00:00",
   "automated": {
-    "PASS": 355,
+    "PASS": 388,
     "FAIL": 0,
     "SKIP": 5
   },
@@ -54,6 +54,21 @@
     {
       "suite": "admin-actions",
       "PASS": 14,
+      "FAIL": 0
+    },
+    {
+      "suite": "logout-results",
+      "PASS": 5,
+      "FAIL": 0
+    },
+    {
+      "suite": "edge-roles",
+      "PASS": 26,
+      "FAIL": 0
+    },
+    {
+      "suite": "recommendation-results",
+      "PASS": 2,
       "FAIL": 0
     }
   ],

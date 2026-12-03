@@ -4,10 +4,17 @@ if (getenv('APP_ENV') !== 'testing' || getenv('DB_PORT') !== '3308' || getenv('D
     http_response_code(503);
     exit('QA environment guard failed.');
 }
+header('X-Bacatepat-QA: bacatepat_qa_20261203:3308');
 define('LARAVEL_START', microtime(true));
 require __DIR__.'/../../api/vendor/autoload.php';
 $app = require __DIR__.'/../../api/bootstrap/app.php';
 $app->afterBootstrapping(Illuminate\Foundation\Bootstrap\LoadConfiguration::class, function ($app) {
+    $app['config']->set('app.env', 'testing');
+    $app['config']->set('app.debug', false);
+    $app['config']->set('database.default', 'mysql');
+    foreach (['url' => null, 'host' => '127.0.0.1', 'port' => '3308', 'database' => 'bacatepat_qa_20261203', 'username' => 'root', 'password' => ''] as $key => $value) {
+        $app['config']->set('database.connections.mysql.'.$key, $value);
+    }
     $path = dirname(__DIR__).'/.cache/qa-api-cache';
     $app['config']->set('cache.stores.file.path', $path);
     $app['config']->set('cache.stores.file.lock_path', $path);

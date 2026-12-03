@@ -18,6 +18,8 @@ async function req(p,token='',data,method=data?'POST':'GET',expected=200){
 const mysql='C:/laragon/bin/mysql/mysql-8.4.3-winx64/bin/mysql.exe';
 const guard=spawnSync(mysql,['--host=127.0.0.1','--port=3308','--user=root','--batch','--skip-column-names','bacatepat_qa_20261203','-e','SELECT DATABASE();'],{encoding:'utf8'});
 if(guard.error||guard.status!==0||guard.stdout?.trim()!=='bacatepat_qa_20261203')throw Error(`QA database guard failed. No mutation attempted. ${guard.error?.code||guard.stderr||''}`);
+const health=await fetch(`${base}/health`);
+if(health.headers.get('X-Bacatepat-QA')!=='bacatepat_qa_20261203:3308')throw Error('API target is not the guarded QA worker. No mutation attempted.');
 check('QA database is explicitly isolated on port 3308',true);
 const login=async(username,password,role)=>req('auth/login','',{username,password,role,device_name:'Website QA'});
 const t=(await login('demo.guru.rina','BacaTepatDemo26!','guru')).data;

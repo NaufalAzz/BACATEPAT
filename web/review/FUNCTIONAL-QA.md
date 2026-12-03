@@ -13,8 +13,11 @@
 | Build/protection guards | 6 | 0 | [protection-results.json](protection-results.json) |
 | Built artifact rendering | 20 | 0 | [build-smoke.json](build-smoke.json) |
 | Remaining admin actions | 14 | 0 | [admin-actions.json](admin-actions.json) |
+| Session/logout recovery | 5 | 0 | [logout-results.json](logout-results.json) |
+| Edge teacher/form/recording parity | 26 | 0 | [edge-roles.json](edge-roles.json) |
+| Live student recommendation | 2 | 0 | [recommendation-results.json](recommendation-results.json) |
 
-Total otomatis: **355 PASS / 0 FAIL**; SKIP 5 kelompok di bawah. Dua temuan kontras manual dihitung terpisah.
+Total otomatis: **388 PASS / 0 FAIL**; SKIP 5 kelompok di bawah. Dua temuan kontras manual dihitung terpisah.
 
 Unit: `npm test` terakhir menjalankan 15 kasus dan semuanya PASS. `npm run lint` adalah pemeriksaan syntax semua modul dan guard source, bukan klaim ESLint atau TypeScript. Proyek menggunakan JavaScript; tidak ada konfigurasi TypeScript existing. Build/guard log: [lint](lint.log), [build](build.log), [production guard](production-guard.log).
 
