@@ -1,0 +1,90 @@
+{
+  "preset": "Desktop 1440",
+  "images": [
+    {
+      "file": "01-pembuka.png",
+      "width": 1440,
+      "height": 1200
+    },
+    {
+      "file": "02-login-siswa.png",
+      "width": 1440,
+      "height": 1200
+    },
+    {
+      "file": "03-login-guru.png",
+      "width": 1440,
+      "height": 1200
+    },
+    {
+      "file": "04-siswa-beranda.png",
+      "width": 1440,
+      "height": 1200
+    },
+    {
+      "file": "05-siswa-daftar-latihan.png",
+      "width": 1440,
+      "height": 1200
+    },
+    {
+      "file": "06-siswa-kenali-huruf.png",
+      "width": 1440,
+      "height": 1200
+    },
+    {
+      "file": "07-siswa-pengerjaan-latihan.png",
+      "width": 1440,
+      "height": 1200
+    },
+    {
+      "file": "08-siswa-kemajuan.png",
+      "width": 1440,
+      "height": 1200
+    },
+    {
+      "file": "09-siswa-profil.png",
+      "width": 1440,
+      "height": 1200
+    },
+    {
+      "file": "10-guru-ringkasan.png",
+      "width": 1440,
+      "height": 1200
+    },
+    {
+      "file": "11-guru-data-siswa.png",
+      "width": 1440,
+      "height": 1200
+    },
+    {
+      "file": "12-guru-data-kelas.png",
+      "width": 1440,
+      "height": 1200
+    },
+    {
+      "file": "13-guru-bank-materi.png",
+      "width": 1440,
+      "height": 1200
+    },
+    {
+      "file": "14-guru-evaluasi-rekaman.png",
+      "width": 1440,
+      "height": 1200
+    },
+    {
+      "file": "15-guru-menu-lainnya.png",
+      "width": 1440,
+      "height": 1200
+    },
+    {
+      "file": "16-guru-profil.png",
+      "width": 1440,
+      "height": 1200
+    },
+    {
+      "file": "17-guru-formulir.png",
+      "width": 1440,
+      "height": 1200
+    }
+  ]
+}

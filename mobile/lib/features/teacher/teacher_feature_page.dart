@@ -1,3 +1,9 @@
+import '../../app/app_session.dart';
+// Fresh page widgets rebuild existing elements when the account cache notifies.
+// ignore_for_file: prefer_const_constructors
+
+import '../../core/components/account_refresh.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../app/navigation_plan.dart';
@@ -20,8 +26,9 @@ class TeacherFeaturePage extends StatelessWidget {
   final Object? arguments;
 
   @override
-  Widget build(BuildContext context) =>
-      TeacherPageBody(screen: screen, arguments: arguments);
+  Widget build(BuildContext context) => AccountRefresh(
+    child: TeacherPageBody(screen: screen, arguments: arguments),
+  );
 }
 
 class TeacherPageBody extends StatelessWidget {
@@ -33,36 +40,39 @@ class TeacherPageBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
     animation: TeacherDemoStore.instance,
-    builder: (context, _) => switch (screen.id) {
-      'G2' => const DashboardPage(),
-      'G3' => const StudentsPage(),
-      'G4' => StudentFormPage(
-        studentId: arguments is int ? arguments as int : null,
-      ),
-      'G5' => const ClassesPage(),
-      'G6' => const MaterialsPage(),
-      'G7' => MaterialFormPage(
-        materialId: arguments is int ? arguments as int : null,
-      ),
-      'G8' => const MaterialGeneratorPage(),
-      'G9' => const QuestionsPage(),
-      'G10' => const QuestionGeneratorPage(),
-      'G11' => const DiagnosticsPage(),
-      'G12' => DiagnosticResultsPage(
-        diagnosticId: arguments is int ? arguments as int : null,
-      ),
-      'G13' => const AudioReviewPage(),
-      'G14' => StudentDetailPage(
-        studentId: arguments is int ? arguments as int : null,
-      ),
-      'G15' => const ProgressPage(),
-      'G16' => const ReportsPage(),
-      'G17' => const ProfilePage(),
-      'G18' => ClassFormPage(
-        classId: arguments is int ? arguments as int : null,
-      ),
-      'G19' => const DiagnosticBuilderPage(),
-      _ => const Center(child: Text('Halaman Guru tidak ditemukan.')),
+    builder: (context, _) {
+      if (AppSession.role != AppRole.teacher) return const SizedBox.shrink();
+      return switch (screen.id) {
+        'G2' => DashboardPage(),
+        'G3' => StudentsPage(),
+        'G4' => StudentFormPage(
+          studentId: arguments is int ? arguments as int : null,
+        ),
+        'G5' => ClassesPage(),
+        'G6' => MaterialsPage(),
+        'G7' => MaterialFormPage(
+          materialId: arguments is int ? arguments as int : null,
+        ),
+        'G8' => MaterialGeneratorPage(),
+        'G9' => QuestionsPage(),
+        'G10' => QuestionGeneratorPage(),
+        'G11' => DiagnosticsPage(),
+        'G12' => DiagnosticResultsPage(
+          diagnosticId: arguments is int ? arguments as int : null,
+        ),
+        'G13' => AudioReviewPage(),
+        'G14' => StudentDetailPage(
+          studentId: arguments is int ? arguments as int : null,
+        ),
+        'G15' => ProgressPage(),
+        'G16' => ReportsPage(),
+        'G17' => ProfilePage(),
+        'G18' => ClassFormPage(
+          classId: arguments is int ? arguments as int : null,
+        ),
+        'G19' => DiagnosticBuilderPage(),
+        _ => const Center(child: Text('Halaman Guru tidak ditemukan.')),
+      };
     },
   );
 }

@@ -1,3 +1,7 @@
+import '../../../core/api/learning_session.dart';
+import '../../../core/api/admin_api.dart';
+import '../../../core/components/api_action.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../../core/components/baca_button.dart';
@@ -78,45 +82,57 @@ class _StudentsPageState extends State<StudentsPage> {
           ],
         ),
         const SizedBox(height: 18),
-        Row(
-          children: [
-            for (final item in [null, ...store.accessibleClasses])
-              Expanded(
-                child: TextButton(
-                  onPressed: () => setState(() => _classFilter = item?.id),
-                  style: TextButton.styleFrom(
-                    foregroundColor: ReferenceDesign.teacher,
-                    shape: const RoundedRectangleBorder(),
-                    backgroundColor: Colors.transparent,
-                    padding: EdgeInsets.zero,
-                  ),
-                  child: Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      border: Border(
-                        bottom: BorderSide(
-                          color: _classFilter == item?.id
-                              ? ReferenceDesign.teacher
-                              : const Color(0xFFD8E1EB),
-                          width: _classFilter == item?.id ? 3 : 1,
+        LayoutBuilder(
+          builder: (context, constraints) => SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                for (final item in [null, ...store.accessibleClasses])
+                  SizedBox(
+                    width:
+                        (constraints.maxWidth /
+                                (store.accessibleClasses.length + 1))
+                            .clamp(88, double.infinity)
+                            .toDouble(),
+                    child: TextButton(
+                      onPressed: () => setState(() => _classFilter = item?.id),
+                      style: TextButton.styleFrom(
+                        foregroundColor: ReferenceDesign.teacher,
+                        shape: const RoundedRectangleBorder(),
+                        backgroundColor: Colors.transparent,
+                        padding: EdgeInsets.zero,
+                      ),
+                      child: Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          border: Border(
+                            bottom: BorderSide(
+                              color: _classFilter == item?.id
+                                  ? ReferenceDesign.teacher
+                                  : const Color(0xFFD8E1EB),
+                              width: _classFilter == item?.id ? 3 : 1,
+                            ),
+                          ),
+                        ),
+                        child: Text(
+                          item?.name ?? 'Semua',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: _classFilter == item?.id
+                                ? FontWeight.w700
+                                : FontWeight.w400,
+                          ),
                         ),
                       ),
                     ),
-                    child: Text(
-                      item?.name ?? 'Semua',
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: _classFilter == item?.id
-                            ? FontWeight.w700
-                            : FontWeight.w400,
-                      ),
-                    ),
                   ),
-                ),
-              ),
-          ],
+              ],
+            ),
+          ),
         ),
         const SizedBox(height: 8),
         for (final item in filtered)
@@ -137,7 +153,7 @@ class _StudentsPageState extends State<StudentsPage> {
               arguments: item.id,
             ),
             onStatus: () {
-              store.toggleStudentActive(item.id);
+              apiAction(context, () => AdminApi.toggleStudent(item.id));
               setState(() {});
             },
           ),
@@ -235,8 +251,9 @@ class _StudentsPageState extends State<StudentsPage> {
                           arguments: filtered[i].id,
                         ),
                         onStatusToggle: () {
-                          TeacherDemoStore.instance.toggleStudentActive(
-                            filtered[i].id,
+                          apiAction(
+                            context,
+                            () => AdminApi.toggleStudent(filtered[i].id),
                           );
                           setState(() {});
                         },
@@ -563,7 +580,7 @@ class _StudentFormPageState extends State<StudentFormPage> {
                 TeacherPageHeading(
                   section: 'DATA PEMBELAJARAN',
                   title: 'Lengkapi informasi',
-                    subtitle: '',
+                  subtitle: '',
                 ),
                 Padding(
                   padding: EdgeInsets.zero,
@@ -652,6 +669,10 @@ class _StudentFormPageState extends State<StudentFormPage> {
                       const ReferenceFieldLabel('Nama wali'),
                       TextFormField(
                         controller: _guardian,
+                        onChanged: (_) => setState(() {
+                          _parentConsent = false;
+                          _aiConsent = false;
+                        }),
                         decoration: const InputDecoration(
                           hintText: 'Masukkan nama wali',
                           contentPadding: EdgeInsets.symmetric(
@@ -713,11 +734,7 @@ class _StudentFormPageState extends State<StudentFormPage> {
                 if (isEditing) ...[
                   const SizedBox(height: AppTokens.space12),
                   TextButton.icon(
-                    onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Reset kata sandi simulasi berhasil.'),
-                      ),
-                    ),
+                    onPressed: _resetPassword,
                     icon: const Icon(Icons.lock_reset_rounded),
                     label: const Text('Reset kata sandi'),
                   ),
@@ -730,7 +747,60 @@ class _StudentFormPageState extends State<StudentFormPage> {
     );
   }
 
-  void _save() {
+  Future<void> _resetPassword() async {
+    final controller = TextEditingController();
+    final resetForm = GlobalKey<FormState>();
+    final value = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Reset kata sandi'),
+        content: Form(
+          key: resetForm,
+          child: TextFormField(
+            controller: controller,
+            obscureText: true,
+            decoration: const InputDecoration(
+              labelText: 'Kata sandi baru (minimal 8 karakter)',
+            ),
+            validator: (value) => value == null || value.length < 8
+                ? 'Kata sandi minimal 8 karakter.'
+                : null,
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Batal'),
+          ),
+          FilledButton(
+            onPressed: () {
+              if (resetForm.currentState!.validate()) {
+                Navigator.pop(ctx, controller.text);
+              }
+            },
+            child: const Text('Simpan'),
+          ),
+        ],
+      ),
+    );
+    controller.dispose();
+    if (value == null || !mounted) return;
+    final saved = await apiAction(
+      context,
+      () => AdminApi.resetPassword(widget.studentId!, value),
+    );
+    if (saved && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Kata sandi direset. Sesi siswa sebelumnya dihentikan.',
+          ),
+        ),
+      );
+    }
+  }
+
+  Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
     final store = TeacherDemoStore.instance;
     final duplicate = store.students.any(
@@ -744,16 +814,20 @@ class _StudentFormPageState extends State<StudentFormPage> {
       );
       return;
     }
-    store.saveStudent(
-      id: widget.studentId,
-      name: _name.text.trim(),
-      username: _username.text.trim(),
-      password: widget.studentId == null ? _password.text : null,
-      classId: _classId,
-      guardianName: _guardian.text.trim(),
-      parentConsent: _parentConsent,
-      aiConsent: _aiConsent,
+    final saved = await apiAction(
+      context,
+      () => AdminApi.saveStudent(
+        id: widget.studentId,
+        name: _name.text.trim(),
+        username: _username.text.trim(),
+        password: widget.studentId == null ? _password.text : null,
+        classId: _classId,
+        guardianName: _guardian.text.trim(),
+        parentConsent: _parentConsent,
+        aiConsent: _aiConsent,
+      ),
     );
+    if (!saved || !mounted) return;
     Navigator.pop(context);
   }
 }
@@ -886,9 +960,18 @@ class StudentDetailPage extends StatelessWidget {
                     for (final item in store.materials.where(
                       (item) =>
                           item.status == 'aktif' &&
-                          store
-                              .practiceQuestionsForMaterial(item.id)
-                              .isNotEmpty,
+                          (LearningSession.enabled
+                              ? store.questions.any(
+                                  (q) =>
+                                      q.materialId == item.id &&
+                                      q.status == 'disetujui' &&
+                                      q.usage != 'diagnostik' &&
+                                      q.aspect == item.aspect &&
+                                      q.level == item.level,
+                                )
+                              : store
+                                    .practiceQuestionsForMaterial(item.id)
+                                    .isNotEmpty),
                     ))
                       _RecommendationMaterialTile(
                         item: item,
@@ -925,12 +1008,15 @@ class StudentDetailPage extends StatelessWidget {
                               ),
                             );
                             if (reason == null || !pageContext.mounted) return;
-                            final saved = StudentDemoStore.instance
-                                .setTeacherRecommendation(
-                                  studentId: studentId,
-                                  materialId: item.id,
-                                  reason: reason,
-                                );
+                            final saved = await apiAction(
+                              pageContext,
+                              () => AdminApi.recommend(
+                                studentId,
+                                item.id,
+                                reason,
+                              ),
+                            );
+                            if (!pageContext.mounted) return;
                             ScaffoldMessenger.of(pageContext).showSnackBar(
                               SnackBar(
                                 content: Text(
@@ -1398,14 +1484,11 @@ class _RecommendationCard extends StatelessWidget {
           value: learningStore.needsSupportForStudent(student.id),
           activeThumbColor: AppTokens.primary,
           onChanged: (value) =>
-              learningStore.setTeacherSupportFlag(student.id, value),
+              apiAction(context, () => AdminApi.support(student.id, value)),
         ),
       ],
     ),
-  )
-  // Need to get latestMastery from parent - passing via getter would be cleaner
-  // For now, using a workaround
-  ;
+  );
 }
 
 class _RecordingsCard extends StatelessWidget {

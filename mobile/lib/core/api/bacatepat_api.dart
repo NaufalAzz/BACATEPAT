@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:http_parser/http_parser.dart';
+
 import 'package:http/http.dart' as http;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -14,6 +16,9 @@ class ApiError implements Exception {
 }
 
 class BacaTepatApi {
+  BacaTepatApi({this.client, this.timeout = const Duration(seconds: 15)});
+  final http.Client? client;
+  final Duration timeout;
   static String get base {
     const configured = String.fromEnvironment('API_BASE_URL');
     if (configured.isNotEmpty) {
@@ -39,7 +44,9 @@ class BacaTepatApi {
   }
 
   Future<http.Response> _send(http.BaseRequest request) async {
-    return http.Response.fromStream(await request.send());
+    return http.Response.fromStream(
+      await (client?.send(request) ?? request.send()),
+    );
   }
 
   Future<Map<String, dynamic>?> restore() async {
@@ -77,7 +84,7 @@ class BacaTepatApi {
         uri,
       )..headers.addAll(headers);
       if (body != null) request.body = jsonEncode(body);
-      response = await _send(request).timeout(const Duration(seconds: 15));
+      response = await _send(request).timeout(timeout);
     } on http.ClientException {
       throw const ApiError('Server tidak dapat dihubungi.', 0);
     } on TimeoutException {
@@ -105,6 +112,77 @@ class BacaTepatApi {
       );
     }
     return result;
+  }
+
+  Future<Map<String, dynamic>> uploadRecording(
+    Uint8List bytes,
+    Map<String, String> fields,
+  ) async {
+    final request =
+        http.MultipartRequest('POST', Uri.parse('$base/siswa/rekaman'))
+          ..headers.addAll({
+            'Accept': 'application/json',
+            if (_token != null) 'Authorization': 'Bearer $_token',
+          })
+          ..fields.addAll(fields)
+          ..files.add(
+            http.MultipartFile.fromBytes(
+              'file',
+              bytes,
+              filename: 'rekaman.wav',
+              contentType: MediaType('audio', 'wav'),
+            ),
+          );
+    final http.Response response;
+    try {
+      response = await _send(request).timeout(const Duration(seconds: 45));
+    } on TimeoutException {
+      throw const ApiError(
+        'Unggahan belum dikonfirmasi. Periksa koneksi lalu coba lagi.',
+        0,
+      );
+    } on http.ClientException {
+      throw const ApiError(
+        'Server tidak dapat dihubungi. Rekaman belum dikirim.',
+        0,
+      );
+    }
+    await _checkSession(response.statusCode);
+    Map<String, dynamic> data;
+    try {
+      data =
+          jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
+    } catch (_) {
+      throw ApiError(
+        'Respons unggahan tidak dapat dibaca.',
+        response.statusCode,
+      );
+    }
+    if (response.statusCode >= 400) {
+      throw ApiError(data['message'] ?? 'Unggahan gagal.', response.statusCode);
+    }
+    return data;
+  }
+
+  Future<Uint8List> download(String path) async {
+    final request = http.Request('GET', Uri.parse('$base/$path'))
+      ..headers.addAll({if (_token != null) 'Authorization': 'Bearer $_token'});
+    final http.Response response;
+    try {
+      response = await _send(request).timeout(const Duration(seconds: 30));
+    } on TimeoutException {
+      throw const ApiError('Unduhan melewati batas waktu. Coba lagi.', 0);
+    } on http.ClientException {
+      throw const ApiError('Server tidak dapat dihubungi.', 0);
+    }
+    await _checkSession(response.statusCode);
+    if (response.statusCode >= 400) {
+      throw ApiError(
+        'Berkas tidak tersedia atau akses ditolak.',
+        response.statusCode,
+      );
+    }
+    return response.bodyBytes;
   }
 
   Future<Map<String, dynamic>> login(

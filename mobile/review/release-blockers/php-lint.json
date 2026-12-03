@@ -1,0 +1,52 @@
+[
+  {
+    "path": "api/app/Http/Controllers/ActivityController.php",
+    "exit": 0,
+    "output": "No syntax errors detected in api/app/Http/Controllers/ActivityController.php\n"
+  },
+  {
+    "path": "api/app/Http/Controllers/ContentController.php",
+    "exit": 0,
+    "output": "No syntax errors detected in api/app/Http/Controllers/ContentController.php\n"
+  },
+  {
+    "path": "api/app/Http/Controllers/LearningDataController.php",
+    "exit": 0,
+    "output": "No syntax errors detected in api/app/Http/Controllers/LearningDataController.php\n"
+  },
+  {
+    "path": "api/app/Http/Controllers/RecordingController.php",
+    "exit": 0,
+    "output": "No syntax errors detected in api/app/Http/Controllers/RecordingController.php\n"
+  },
+  {
+    "path": "api/app/Http/Controllers/StudentAdminController.php",
+    "exit": 0,
+    "output": "No syntax errors detected in api/app/Http/Controllers/StudentAdminController.php\n"
+  },
+  {
+    "path": "api/app/Http/Controllers/TeacherReviewController.php",
+    "exit": 0,
+    "output": "No syntax errors detected in api/app/Http/Controllers/TeacherReviewController.php\n"
+  },
+  {
+    "path": "api/app/Services/AttemptQuestions.php",
+    "exit": 0,
+    "output": "No syntax errors detected in api/app/Services/AttemptQuestions.php\n"
+  },
+  {
+    "path": "api/routes/api.php",
+    "exit": 0,
+    "output": "No syntax errors detected in api/routes/api.php\n"
+  },
+  {
+    "path": "api/database/migrations/2026_12_03_000001_persist_teacher_support_flag.php",
+    "exit": 0,
+    "output": "No syntax errors detected in api/database/migrations/2026_12_03_000001_persist_teacher_support_flag.php\n"
+  },
+  {
+    "path": "api/tests/release_blockers.php",
+    "exit": 0,
+    "output": "No syntax errors detected in api/tests/release_blockers.php\n"
+  }
+]

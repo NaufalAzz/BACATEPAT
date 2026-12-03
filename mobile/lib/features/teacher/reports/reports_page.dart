@@ -1,3 +1,8 @@
+import '../../../core/api/learning_session.dart';
+import '../../../core/api/bacatepat_api.dart';
+import '../../../core/components/api_action.dart';
+import '../../../core/files/export_file.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../../app/app_session.dart';
@@ -25,6 +30,12 @@ class _ReportsPageState extends State<ReportsPage> {
   @override
   Widget build(BuildContext context) {
     final store = TeacherDemoStore.instance;
+    if (!store.activeStudents.any((item) => item.id == _studentId)) {
+      _studentId = store.activeStudents.firstOrNull?.id;
+    }
+    if (!store.accessibleClasses.any((item) => item.id == _classId)) {
+      _classId = store.accessibleClasses.firstOrNull?.id;
+    }
     final selectedStudents = store.accessibleStudents
         .where((item) => item.id == _studentId)
         .toList();
@@ -162,7 +173,7 @@ class _ReportsPageState extends State<ReportsPage> {
               ),
               const SizedBox(height: AppTokens.space8),
               Text(
-                'Pratinjau mengikuti susunan laporan pada BRD. Berkas PDF belum dibuat pada tahap frontend ini.',
+                'Ekspor PDF memuat data pembelajaran yang tersimpan di server sesuai periode terpilih.',
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
             ],
@@ -256,18 +267,31 @@ class _ReportsPageState extends State<ReportsPage> {
             child: const Text('Tutup'),
           ),
           FilledButton.icon(
-            onPressed: () {
-              Navigator.pop(dialogContext);
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text(
-                    'Pratinjau siap. Ekspor PDF tersedia setelah integrasi backend.',
-                  ),
-                ),
-              );
+            onPressed: () async {
+              if (!LearningSession.enabled) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Ekspor memerlukan sesi API.')),
+                );
+                return;
+              }
+              final scope = _type == 'Siswa' ? 'siswa' : 'kelas';
+              final id = _type == 'Siswa' ? _studentId : _classId;
+              final saved = await apiAction(context, () async {
+                final from = _period.start.toIso8601String().substring(0, 10);
+                final to = _period.end.toIso8601String().substring(0, 10);
+                final bytes = await LearningSession.api.download(
+                  'guru/laporan/$scope/$id?dari=$from&sampai=$to',
+                );
+                if (bytes.length < 5 ||
+                    String.fromCharCodes(bytes.take(5)) != '%PDF-') {
+                  throw const ApiError('Berkas laporan tidak valid.', 0);
+                }
+                await exportPdf(bytes, 'laporan-$scope-$id.pdf');
+              });
+              if (saved && dialogContext.mounted) Navigator.pop(dialogContext);
             },
             icon: const Icon(Icons.download_outlined),
-            label: const Text('Simulasikan ekspor'),
+            label: const Text('Unduh PDF'),
           ),
         ],
       ),

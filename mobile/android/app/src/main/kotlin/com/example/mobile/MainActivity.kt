@@ -7,10 +7,12 @@ import android.media.MediaPlayer
 import android.media.AudioAttributes
 
 class MainActivity : FlutterActivity() {
+    private var reportExport: ReportExport? = null
     private var alphabetPlayer: MediaPlayer? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        reportExport = ReportExport(this, flutterEngine.dartExecutor.binaryMessenger)
         val channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "bacatepat/alphabet_audio")
         channel.setMethodCallHandler { call, result ->
             when (call.method) {
@@ -71,4 +73,9 @@ class MainActivity : FlutterActivity() {
 
     override fun onStop() { stopAlphabet(); super.onStop() }
     override fun onDestroy() { stopAlphabet(); super.onDestroy() }
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: android.content.Intent?) {
+        if (reportExport?.finish(requestCode, resultCode, data) == true) return
+        super.onActivityResult(requestCode, resultCode, data)
+    }
+
 }

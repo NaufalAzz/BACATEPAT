@@ -1,3 +1,6 @@
+import '../../../core/api/admin_api.dart';
+import '../../../core/components/api_action.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_tokens.dart';
@@ -18,8 +21,7 @@ class DiagnosticsPage extends StatelessWidget {
         TeacherPageHeading(
           section: 'Tes Diagnostik',
           title: 'Daftar tes',
-          subtitle:
-              'Susun tes dari soal yang telah ditinjau, lalu aktifkan untuk kelas.',
+          subtitle: 'Susun tes dari soal yang telah ditinjau, lalu aktifkan untuk kelas.',
         ),
         FilledButton.icon(
           key: const ValueKey('create-diagnostic'),
@@ -66,21 +68,10 @@ class DiagnosticsPage extends StatelessWidget {
                     if (test.status == 'draf')
                       FilledButton.icon(
                         key: ValueKey('activate-test-${test.id}'),
-                        onPressed: () {
-                          final activated = store.activateDiagnostic(test.id);
-                          final issues = activated
-                              ? const <String>[]
-                              : store.diagnosticValidationIssues(test.id);
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                activated
-                                    ? 'Tes diaktifkan.'
-                                    : issues.join(' '),
-                              ),
-                            ),
-                          );
-                        },
+                        onPressed: () => apiAction(
+                          context,
+                          () => AdminApi.activateDiagnostic(test.id),
+                        ),
                         icon: const Icon(Icons.play_arrow_rounded),
                         label: const Text('Aktifkan'),
                       ),
@@ -206,7 +197,7 @@ class _DiagnosticBuilderPageState extends State<DiagnosticBuilderPage> {
     );
   }
 
-  void _save() {
+  Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
     if (_classId == null || _selectedQuestions.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -214,11 +205,15 @@ class _DiagnosticBuilderPageState extends State<DiagnosticBuilderPage> {
       );
       return;
     }
-    TeacherDemoStore.instance.addDiagnostic(
-      title: _title.text.trim(),
-      classId: _classId!,
-      questionIds: _selectedQuestions.toList(),
+    final saved = await apiAction(
+      context,
+      () => AdminApi.addDiagnostic(
+        title: _title.text.trim(),
+        classId: _classId!,
+        questionIds: _selectedQuestions.toList(),
+      ),
     );
+    if (!saved || !mounted) return;
     Navigator.maybePop(context);
   }
 }

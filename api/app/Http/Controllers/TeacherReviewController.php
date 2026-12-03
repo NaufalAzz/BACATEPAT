@@ -32,18 +32,25 @@ class TeacherReviewController
             $query->where('c.id', $request->integer('kelas_id'));
         }
 
-        return $query->orderBy('u.name')->orderBy('h.id')->paginate(30, ['s.id as siswa_id', 'u.name as nama', 'c.name as kelas', 'h.aspect_code as aspek', 'h.reason as alasan']);
+        $automatic = $query->selectRaw('s.id as siswa_id, u.name as nama, c.name as kelas, h.aspect_code as aspek, h.reason as alasan');
+        $manual = DB::table('students as s')->join('classes as c', 'c.id', '=', 's.current_class_id')
+            ->join('users as u', 'u.id', '=', 's.user_id')->where('c.teacher_id', $request->user()->id)
+            ->where('s.teacher_support_required', true)
+            ->when($request->filled('kelas_id'), fn ($q) => $q->where('c.id', $request->integer('kelas_id')))
+            ->selectRaw("s.id as siswa_id, u.name as nama, c.name as kelas, NULL as aspek, 'Ditandai oleh Guru' as alasan");
+        return DB::query()->fromSub($automatic->unionAll($manual), 'support')->orderBy('nama')->paginate(30);
     }
 
     public function followUp(Request $request, int $id)
     {
         $request->validate(['perlu_pendampingan' => 'required|boolean']);
-        abort_if($request->boolean('perlu_pendampingan'), 422, 'Tindak lanjut menutup penanda pendampingan.');
 
         return DB::transaction(function () use ($request, $id) {
             $teacher = $request->user()->id;
             DB::table('students as s')->join('classes as c', 'c.id', '=', 's.current_class_id')->where('s.id', $id)
                 ->where('c.teacher_id', $teacher)->lockForUpdate()->firstOrFail(['s.id']);
+            DB::table('students')->where('id', $id)->update(['teacher_support_required' => $request->boolean('perlu_pendampingan')]);
+            if ($request->boolean('perlu_pendampingan')) return ['success' => true];
             $ids = $this->pendingSupport($teacher)->where('s.id', $id)->pluck('h.id');
             foreach ($ids as $history) {
                 DB::table('support_followups')->insert(['history_id' => $history, 'teacher_id' => $teacher, 'reviewed_at' => now()]);

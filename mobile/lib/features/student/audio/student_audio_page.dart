@@ -1,3 +1,15 @@
+import '../alphabet/alphabet_audio_controller.dart';
+import '../alphabet/alphabet_data.dart';
+
+import 'package:audioplayers/audioplayers.dart';
+
+import 'dart:typed_data';
+
+import '../../../core/audio/recording_service.dart';
+import '../../../core/audio/recording_request.dart';
+import '../../../core/components/api_action.dart';
+import '../../../app/learning_route_observer.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -13,14 +25,16 @@ import '../student_widgets.dart';
 import '../../../core/components/reference_profile.dart';
 
 class StudentRecordingPage extends StatefulWidget {
-  const StudentRecordingPage({this.targetText, super.key});
+  const StudentRecordingPage({this.targetText, this.request, super.key});
+  final RecordingRequest? request;
   final String? targetText;
 
   @override
   State<StudentRecordingPage> createState() => _StudentRecordingPageState();
 }
 
-class _StudentRecordingPageState extends State<StudentRecordingPage> {
+class _StudentRecordingPageState extends State<StudentRecordingPage>
+    with WidgetsBindingObserver, RouteAware {
   Timer? _timer;
   int _seconds = 0;
   bool _recording = false;
@@ -28,16 +42,160 @@ class _StudentRecordingPageState extends State<StudentRecordingPage> {
   bool _playing = false;
   bool _sent = false;
 
+  RecordingService? _service;
+  AlphabetAudioController? _exampleAudio;
+  Uint8List? _clip;
+  RecordingRequest? _request;
+  bool _busy = false;
+  bool _permissionDenied = false;
+  String? _error;
+  ModalRoute<void>? _route;
+  StreamSubscription<void>? _ended;
+  StreamSubscription<PlayerState>? _playerStates;
+  @override
+  void initState() {
+    super.initState();
+    _request = widget.request;
+    WidgetsBinding.instance.addObserver(this);
+    if (LearningSession.enabled && _request == null) {
+      _busy = true;
+      unawaited(_prepare());
+    }
+  }
+
+  Future<void> _prepare() async {
+    try {
+      final store = TeacherDemoStore.instance;
+      final candidates = store.questions.where(
+        (q) =>
+            q.type == 'Baca lisan' &&
+            q.status == 'disetujui' &&
+            q.usage != 'diagnostik' &&
+            q.materialId != null,
+      );
+      if (candidates.isEmpty) {
+        throw const ApiError(
+          'Belum ada latihan baca lisan yang tersedia. Minta Guru menambahkan soal.',
+          422,
+        );
+      }
+      final material = candidates.first.materialId!;
+      final data = (await LearningSession.api.request(
+        'siswa/latihan/mulai',
+        body: {'materi_id': material},
+      ))['data'];
+      final rows = (data['soal'] as List).where(
+        (r) => r['tipe'] == 'oral_reading' && r['terkirim'] != true,
+      );
+      if (rows.isEmpty) {
+        throw const ApiError(
+          'Rekaman latihan ini sudah terkirim. Lanjutkan latihan untuk menyelesaikannya.',
+          409,
+        );
+      }
+      final row = rows.first;
+      if (mounted) {
+        setState(
+          () => _request = RecordingRequest(
+            questionId: row['soal_id'],
+            attemptId: data['hasil_id'],
+            targetText: row['teks_target'],
+          ),
+        );
+      }
+    } catch (error) {
+      if (mounted) setState(() => _error = '$error');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  RecordingService get _audio {
+    if (_service == null) {
+      final service = _service = RecordingService();
+      service.onInterrupted = () {
+        _cancel();
+        if (mounted) {
+          setState(
+            () => _error = 'Mikrofon terinterupsi. Silakan rekam ulang.',
+          );
+        }
+      };
+      _playerStates = service.playback.onPlayerStateChanged.listen((state) {
+        if (mounted) setState(() => _playing = state == PlayerState.playing);
+      });
+      _ended = service.playback.onPlayerComplete.listen((_) {
+        if (mounted) setState(() => _playing = false);
+      });
+    }
+    return _service!;
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final route = ModalRoute.of<void>(context);
+    if (_route != route) {
+      learningRouteObserver.unsubscribe(this);
+      _route = route;
+      if (route != null) learningRouteObserver.subscribe(this, route);
+    }
+  }
+
+  void _cancel() {
+    _timer?.cancel();
+    unawaited(_exampleAudio?.stop() ?? Future.value());
+    unawaited(_service?.cancel().catchError((Object _) {}) ?? Future.value());
+    _clip = null;
+    if (mounted) {
+      setState(() {
+        _recording = false;
+        _playing = false;
+        _readyToPlay = false;
+        _seconds = 0;
+      });
+    }
+  }
+
+  @override
+  void didPushNext() => _cancel();
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) _cancel();
+  }
+
+  @override
+  void didUpdateWidget(covariant StudentRecordingPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (LearningSession.enabled &&
+        AppSession.studentId != null &&
+        !StudentDemoStore.instance.student.parentConsent) {
+      _cancel();
+    }
+  }
+
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    learningRouteObserver.unsubscribe(this);
     _timer?.cancel();
+    _exampleAudio?.dispose();
+    _ended?.cancel();
+    _playerStates?.cancel();
+    _clip = null;
+    unawaited(_service?.dispose().catchError((Object _) {}) ?? Future.value());
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final student = StudentDemoStore.instance.student;
-    final target = widget.targetText ?? 'Ibu baca buku.';
+    final target =
+        _request?.targetText ??
+        widget.targetText ??
+        (LearningSession.enabled
+            ? 'Pilih soal baca lisan dari latihan atau tes diagnostik.'
+            : 'Ibu baca buku.');
     const blush = Color(0xFFFFF7F4);
     return ColoredBox(
       color: blush,
@@ -53,8 +211,14 @@ class _StudentRecordingPageState extends State<StudentRecordingPage> {
             ),
             child: Row(
               children: [
-                _ConsentState(label: 'Siap', selected: student.parentConsent),
-                _ConsentState(label: 'Izin ditolak', selected: false),
+                _ConsentState(
+                  label: 'Siap',
+                  selected: student.parentConsent && !_permissionDenied,
+                ),
+                _ConsentState(
+                  label: 'Izin ditolak',
+                  selected: _permissionDenied,
+                ),
                 _ConsentState(
                   label: 'Belum disetujui',
                   selected: !student.parentConsent,
@@ -122,13 +286,7 @@ class _StudentRecordingPageState extends State<StudentRecordingPage> {
                   color: const Color(0xFFE8F3F9),
                   borderRadius: BorderRadius.circular(25),
                   child: InkWell(
-                    onTap: () => ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text(
-                          'Contoh suara tidak tersedia pada simulasi ini.',
-                        ),
-                      ),
-                    ),
+                    onTap: _recording || _busy ? null : _example,
                     borderRadius: BorderRadius.circular(25),
                     child: const Padding(
                       padding: EdgeInsets.symmetric(
@@ -198,7 +356,7 @@ class _StudentRecordingPageState extends State<StudentRecordingPage> {
                   ),
                   child: FilledButton(
                     key: const ValueKey('record-start'),
-                    onPressed: !student.parentConsent
+                    onPressed: _busy || !student.parentConsent
                         ? null
                         : _recording
                         ? _stop
@@ -229,7 +387,10 @@ class _StudentRecordingPageState extends State<StudentRecordingPage> {
             width: double.infinity,
             child: FilledButton(
               key: const ValueKey('record-submit'),
-              onPressed: student.parentConsent && _readyToPlay ? _send : null,
+              onPressed:
+                  !_busy && !_sent && student.parentConsent && _readyToPlay
+                  ? _send
+                  : null,
               style: FilledButton.styleFrom(
                 backgroundColor: const Color(0xFF93BDB5),
                 minimumSize: const Size.fromHeight(52),
@@ -238,7 +399,11 @@ class _StudentRecordingPageState extends State<StudentRecordingPage> {
                 ),
               ),
               child: Text(
-                _sent ? 'Rekaman terkirim' : 'Kirim rekaman',
+                _busy
+                    ? 'Mohon tunggu...'
+                    : _sent
+                    ? 'Rekaman terkirim'
+                    : 'Kirim rekaman',
                 style: const TextStyle(fontWeight: FontWeight.w800),
               ),
             ),
@@ -251,18 +416,43 @@ class _StudentRecordingPageState extends State<StudentRecordingPage> {
               icon: Icon(
                 _playing ? Icons.stop_rounded : Icons.play_arrow_rounded,
               ),
-              label: Text(
-                _playing ? 'Hentikan pratinjau' : 'Putar pratinjau simulasi',
-              ),
+              label: Text(_playing ? 'Hentikan pratinjau' : 'Putar pratinjau'),
             ),
           ],
           if (_sent)
             const Padding(
               padding: EdgeInsets.only(top: 10),
               child: Text(
-                'Simulasi rekaman terkirim kepada Guru.',
+                'Rekaman tersimpan untuk dinilai Guru.',
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 12, color: AppTokens.primary),
+              ),
+            ),
+          if (_recording)
+            TextButton(
+              onPressed: _cancel,
+              child: const Text('Batalkan rekaman'),
+            ),
+          if (_error != null && _request == null && LearningSession.enabled)
+            TextButton(
+              onPressed: _busy
+                  ? null
+                  : () {
+                      setState(() => _busy = true);
+                      unawaited(_prepare());
+                    },
+              child: const Text('Coba lagi'),
+            ),
+          if (_error != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: Semantics(
+                liveRegion: true,
+                child: Text(
+                  _error!,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: AppTokens.accent),
+                ),
               ),
             ),
           if (!student.parentConsent)
@@ -288,57 +478,170 @@ class _StudentRecordingPageState extends State<StudentRecordingPage> {
     );
   }
 
-  void _start() {
-    setState(() {
-      _recording = true;
-      _readyToPlay = false;
-      _seconds = 0;
-      _sent = false;
-    });
-    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      if (!mounted) return timer.cancel();
-      if (_seconds >= 59) {
-        _stop();
-        return;
-      }
-      setState(() => _seconds++);
-    });
-  }
-
-  void _stop() {
-    _timer?.cancel();
-    setState(() {
-      _recording = false;
-      _readyToPlay = _seconds > 0;
-      _playing = false;
-    });
-  }
-
-  void _togglePlayback() {
-    if (_playing) {
-      setState(() => _playing = false);
+  Future<void> _example() async {
+    final target = (_request?.targetText ?? widget.targetText ?? '')
+        .toLowerCase()
+        .replaceAll(RegExp(r'[.!?,]'), '')
+        .trim();
+    final letter = alphabetLetters
+        .where((letter) => letter.exampleWord.toLowerCase() == target)
+        .firstOrNull;
+    if (letter == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Contoh suara untuk materi ini belum tersedia. Minta bantuan Guru.',
+          ),
+        ),
+      );
       return;
     }
-    setState(() => _playing = true);
-    Future<void>.delayed(const Duration(seconds: 2), () {
-      if (mounted) setState(() => _playing = false);
+    final player = _exampleAudio ??= AlphabetAudioController();
+    await player.play(letter, example: true);
+    if (player.state == AlphabetAudioState.error && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(player.error ?? 'Contoh suara gagal diputar.')),
+      );
+    }
+  }
+
+  Future<void> _start() async {
+    if (_busy) return;
+    setState(() {
+      _busy = true;
+      _error = null;
+      _permissionDenied = false;
     });
+    try {
+      if (LearningSession.enabled && _request == null) {
+        throw const ApiError(
+          'Buka soal baca lisan dari latihan atau tes diagnostik sebelum merekam.',
+          422,
+        );
+      }
+      await _audio.start().timeout(const Duration(seconds: 25));
+      if (!mounted || _route?.isCurrent == false) {
+        await _audio.cancel();
+        return;
+      }
+      setState(() {
+        _recording = true;
+        _readyToPlay = false;
+        _seconds = 0;
+        _sent = false;
+        _clip = null;
+      });
+      _timer = Timer.periodic(const Duration(milliseconds: 200), (timer) {
+        if (!mounted) return timer.cancel();
+        setState(() => _seconds = _audio.durationMs ~/ 1000);
+        if (_audio.durationMs >= 60000) unawaited(_stop());
+      });
+    } catch (error) {
+      unawaited(_service?.cancel().catchError((Object _) {}) ?? Future.value());
+      if (mounted) {
+        _permissionDenied =
+            '$error'.contains('ditolak') || '$error'.contains('NotAllowed');
+        setState(
+          () => _error = error is ApiError
+              ? error.message
+              : recordingErrorMessage(error),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _stop() async {
+    if (_busy) return;
+    _timer?.cancel();
+    setState(() => _busy = true);
+    try {
+      final bytes = await _audio.stop();
+      if (mounted) {
+        setState(() {
+          _clip = bytes;
+          _readyToPlay = true;
+          _error = null;
+        });
+      }
+    } catch (error) {
+      if (mounted) {
+        setState(() => _error = recordingErrorMessage(error));
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _recording = false;
+          _busy = false;
+        });
+      }
+    }
+  }
+
+  Future<void> _togglePlayback() async {
+    if (_busy || _clip == null) return;
+    if (_playing) {
+      await _audio.stopPlayback();
+      if (mounted) setState(() => _playing = false);
+      return;
+    }
+    setState(() => _busy = true);
+    try {
+      await _audio.play(_clip!);
+      if (mounted) setState(() => _playing = true);
+    } catch (error) {
+      if (mounted) {
+        setState(() => _error = 'Pratinjau gagal diputar. Coba lagi.');
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
   }
 
   void _reset() {
-    _timer?.cancel();
-    setState(() {
-      _seconds = 0;
-      _recording = false;
-      _readyToPlay = false;
-      _playing = false;
-      _sent = false;
-    });
+    _cancel();
+    if (mounted) {
+      setState(() {
+        _sent = false;
+        _error = null;
+      });
+    }
   }
 
-  void _send() {
-    StudentDemoStore.instance.submitRecordingPreview();
-    setState(() => _sent = true);
+  Future<void> _send() async {
+    if (_clip == null || _busy || _sent) return;
+    if (!LearningSession.enabled || _request == null) {
+      setState(
+        () => _error =
+            'Unggahan memerlukan sesi API dan soal baca lisan yang aktif.',
+      );
+      return;
+    }
+    final saved = await apiAction(context, () async {
+      try {
+        await LearningSession.api.uploadRecording(_clip!, _request!.fields);
+      } on ApiError catch (error) {
+        // A lost upload response may still have committed; verify the snapshot before retrying.
+        final kind = _request!.diagnostic ? 'diagnostik' : 'latihan';
+        if (error.status != 0 && error.status != 409) rethrow;
+        final snapshot = (await LearningSession.api.request(
+          'siswa/$kind/hasil/${_request!.attemptId}/soal',
+        ))['data'];
+        final rows = snapshot['soal'] as List;
+        if (!rows.any(
+          (r) => r['soal_id'] == _request!.questionId && r['terkirim'] == true,
+        )) {
+          rethrow;
+        }
+      }
+      await LearningSession.refresh();
+    });
+    if (saved && mounted) {
+      _clip = null;
+      await _service?.cancel();
+      if (mounted) Navigator.pop(context, true);
+    }
   }
 }
 
@@ -378,6 +681,13 @@ class StudentEvaluationPage extends StatelessWidget {
     final store = TeacherDemoStore.instance;
     final studentState = StudentDemoStore.instance;
     final student = studentState.student;
+    final pending =
+        LearningSession.enabled &&
+        store.recordings.any(
+          (r) =>
+              r.studentId == studentState.currentStudentId &&
+              r.status == 'terkirim',
+        );
     final evaluations = store.recordings
         .where(
           (item) =>
@@ -410,7 +720,10 @@ class StudentEvaluationPage extends StatelessWidget {
           style: TextStyle(fontSize: 12.5, color: AppTokens.mutedText),
         ),
         const SizedBox(height: AppTokens.space16),
-        if (evaluations.isEmpty && !studentState.submittedPracticeRecording)
+        if (evaluations.isEmpty &&
+            !pending &&
+            (LearningSession.enabled ||
+                !studentState.submittedPracticeRecording))
           const StudentEmptyState(
             message: 'Belum ada penilaian. Setelah Guru menilai bacaanmu, hasilnya akan muncul di sini.',
           ),
@@ -419,7 +732,9 @@ class StudentEvaluationPage extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: AppTokens.space12),
             child: _EvaluationCard(evaluation: evaluation, student: student),
           ),
-        if (studentState.submittedPracticeRecording)
+        if (pending ||
+            (!LearningSession.enabled &&
+                studentState.submittedPracticeRecording))
           Padding(
             padding: const EdgeInsets.only(bottom: AppTokens.space12),
             child: Container(
@@ -429,7 +744,7 @@ class StudentEvaluationPage extends StatelessWidget {
                 borderRadius: BorderRadius.circular(AppTokens.radiusLarge),
                 border: Border.all(color: const Color(0xFFEBD78D)),
               ),
-              child: const Row(
+              child: Row(
                 children: [
                   Icon(
                     Icons.hourglass_top_rounded,
@@ -439,7 +754,7 @@ class StudentEvaluationPage extends StatelessWidget {
                   SizedBox(width: AppTokens.space10),
                   Expanded(
                     child: Text(
-                      'Simulasi bacaan terkirim. Menunggu penilaian Guru. Tidak ada audio tersimpan.',
+                      pending ? 'Rekaman tersimpan. Menunggu penilaian Guru.' : 'Simulasi bacaan terkirim. Menunggu penilaian Guru. Tidak ada audio tersimpan.',
                       style: TextStyle(
                         fontSize: 12,
                         height: 1.4,
@@ -733,7 +1048,8 @@ class _EvaluationCard extends StatelessWidget {
                   color: AppTokens.text,
                 ),
               ),
-              if (evaluation.aiAllowed &&
+              if (!LearningSession.enabled &&
+                  evaluation.aiAllowed &&
                   evaluation.aiConsent &&
                   student.aiConsent &&
                   student.parentConsent) ...[

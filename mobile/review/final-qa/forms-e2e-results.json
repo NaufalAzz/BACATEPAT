@@ -1,0 +1,23 @@
+{
+  "checks": [
+    "Teacher live API login",
+    "Teacher empty student form rejected"
+  ],
+  "findings": [
+    {
+      "id": "QA-H01",
+      "severity": "High",
+      "description": "Student form returns to list after local save; no API write, no persisted student.",
+      "persisted": false,
+      "apiWrites": 0
+    },
+    {
+      "id": "QA-H02",
+      "severity": "High",
+      "description": "Live API active diagnostic not available in Flutter diagnostic UI."
+    }
+  ],
+  "diagnosticApiHasData": true,
+  "diagnosticUiEmpty": true,
+  "runtimeErrors": []
+}

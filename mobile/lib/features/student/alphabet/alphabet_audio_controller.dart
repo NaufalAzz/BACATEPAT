@@ -1,3 +1,5 @@
+import '../../../core/audio/audio_focus.dart';
+
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -23,7 +25,12 @@ class AlphabetAudioController extends ChangeNotifier {
     this.allowTtsFallback = false,
   }) : _engine = engine ?? createQuestionSpeechEngine(),
        _local = localPlayer ?? platform.createLocalAlphabetPlayer(),
-       _catalog = catalog ?? BundledAlphabetAudioCatalog();
+       _catalog = catalog ?? BundledAlphabetAudioCatalog() {
+    LearningAudioFocus.register(this, () async {
+      unawaited(stop());
+      await _stopPlayers();
+    });
+  }
 
   final QuestionSpeechEngine _engine;
   final bool allowTtsFallback;
@@ -160,6 +167,7 @@ class AlphabetAudioController extends ChangeNotifier {
     source = AlphabetAudioSource.none;
     _update(AlphabetAudioState.loading);
     _queue = _queue.then((_) async {
+      await LearningAudioFocus.claim(this);
       try {
         await _stopPlayers();
         if (!_current(generation)) return;
@@ -290,6 +298,7 @@ class AlphabetAudioController extends ChangeNotifier {
 
   @override
   void dispose() {
+    LearningAudioFocus.unregister(this);
     if (_disposed) return;
     unawaited(stop());
     _disposed = true;

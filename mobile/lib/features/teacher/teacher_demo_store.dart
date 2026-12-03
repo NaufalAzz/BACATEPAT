@@ -270,6 +270,8 @@ class DemoRecording {
     required this.durationSeconds,
     required this.parentConsent,
     required this.aiConsent,
+    this.evaluationId,
+    this.revision = 0,
     this.status = 'terkirim',
     this.accuracyScore,
     this.fluencyScore,
@@ -277,6 +279,8 @@ class DemoRecording {
     this.advice = '',
   });
 
+  final int? evaluationId;
+  final int revision;
   final int id;
   final int studentId;
   final String targetText;
@@ -556,6 +560,8 @@ final class TeacherDemoStore extends ChangeNotifier {
     ),
   ];
 
+  void accountLoaded() => notifyListeners();
+
   void loadAccount(Map<String, dynamic> data) {
     final teacher = data['teacher'];
     teacherName = teacher['name'];
@@ -588,6 +594,7 @@ final class TeacherDemoStore extends ChangeNotifier {
             parentConsent: r['parent_consent'] == 1,
             aiConsent: r['ai_consent'] == 1,
             active: r['status'] == 'aktif',
+            needsSupport: r['teacher_support_required'] == 1,
           ),
       ]);
     materials
@@ -600,6 +607,7 @@ final class TeacherDemoStore extends ChangeNotifier {
             aspect: r['aspect_code'],
             level: r['level'],
             content: r['content'],
+            fromAi: r['ai_generated'] == 1,
             status:
                 const {'active': 'aktif', 'archived': 'arsip'}[r['status']] ??
                 'draf',
@@ -638,6 +646,7 @@ final class TeacherDemoStore extends ChangeNotifier {
                 'draf',
             targetText: r['target_text'],
             hint: r['hint'] ?? '',
+            correctFeedback: r['explanation'] ?? 'Jawaban tersimpan.',
           ),
       ]);
     diagnostics
@@ -664,6 +673,8 @@ final class TeacherDemoStore extends ChangeNotifier {
             targetText: r['target_text_snapshot'],
             aspect: r['aspect_code'] ?? '',
             durationSeconds: r['duration_seconds'],
+            evaluationId: r['evaluation_id'],
+            revision: r['revision'] ?? 0,
             parentConsent: true,
             aiConsent: r['ai_consent_snapshot'] == 1,
             status: r['accuracy_score'] != null

@@ -243,8 +243,14 @@ void main() {
 
     expect(find.text('Tidak apa-apa. ${question.hint}'), findsOneWidget);
     expect(find.text(question.correctFeedback), findsNothing);
+    await tester.ensureVisible(find.byKey(const ValueKey('exercise-next')));
+    await tester.tap(find.byKey(const ValueKey('exercise-next')));
+    await tester.pumpAndSettle();
+    expect(find.text('0%'), findsOneWidget);
+    expect(find.text('TERUS BERLATIH'), findsOneWidget);
+    expect(find.text('DIKUASAI'), findsNothing);
   });
-  testWidgets('diagnostic feedback responds to the selected answer', (
+  testWidgets('diagnostic retains the first answer after feedback', (
     tester,
   ) async {
     await _openRoute(
@@ -268,7 +274,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       find.text('Tepat! Kamu menemukan bunyi huruf awalnya.'),
-      findsOneWidget,
+      findsNothing,
     );
   });
 }

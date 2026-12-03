@@ -7,6 +7,15 @@ use Illuminate\Support\Facades\DB;
 
 class ActivityController
 {
+    public function snapshot(Request $request, string $kind, int $id)
+    {
+        $type = $kind === 'diagnostik' ? 'diagnostic' : 'practice';
+        $student = DB::table('students')->where('user_id', $request->user()->id)->where('status', 'aktif')->firstOrFail();
+        DB::table($type.'_attempts')->where('id', $id)->where('student_id', $student->id)->firstOrFail();
+        $questions = $type === 'diagnostic' ? \App\Services\AttemptQuestions::Diagnostic : \App\Services\AttemptQuestions::Practice;
+        return ['data' => $questions->present($id, (bool) $student->parent_consent)];
+    }
+
     private function history(Request $request, string $table, ?int $id)
     {
         $query = DB::table($table.' as a')->join('classes as c', 'c.id', '=', 'a.class_id')->join('students as s', 's.id', '=', 'a.student_id');

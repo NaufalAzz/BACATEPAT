@@ -171,6 +171,8 @@ class PracticeAttempt {
     required this.finishedAt,
     required this.completionToken,
     this.status = 'selesai',
+    this.remoteAnsweredCount,
+    this.remoteCorrectCount,
   }) : questionSnapshots = List.unmodifiable(
          questionSnapshots.map((q) => q.copyWithIdAndStatus(q.id, q.status)),
        ),
@@ -192,8 +194,11 @@ class PracticeAttempt {
   final DateTime finishedAt;
   final String completionToken;
   final String status;
-  int get answeredQuestionCount => answers.length;
-  int get correctCount => answers.where((answer) => answer.isCorrect).length;
+  final int? remoteAnsweredCount;
+  final int? remoteCorrectCount;
+  int get answeredQuestionCount => remoteAnsweredCount ?? answers.length;
+  int get correctCount =>
+      remoteCorrectCount ?? answers.where((answer) => answer.isCorrect).length;
 }
 
 class DiagnosticAnswerRecord {
@@ -1166,6 +1171,7 @@ class StudentDemoStore extends ChangeNotifier {
   void loadAccount(Map<String, dynamic> data) {
     _clearHistory();
     int score(dynamic value) => num.parse(value.toString()).round();
+    _dismissedSupportRecordIds.addAll(List<int>.from(data['dismissed_support'] ?? const []));
     for (final r in data['practice']) {
       _practiceHistory.add(
         PracticeAttempt(
@@ -1179,6 +1185,8 @@ class StudentDemoStore extends ChangeNotifier {
           title: r['material_title_snapshot'],
           aspect: r['aspect_code'],
           availableQuestionCount: r['question_count'] ?? r['answer_count'] ?? 0,
+          remoteAnsweredCount: r['answer_count'],
+          remoteCorrectCount: r['correct_count'],
           questionSnapshots: [],
           answers: [],
           score: score(r['score']),

@@ -1,3 +1,7 @@
+import '../../../core/api/learning_session.dart';
+import '../../../core/api/admin_api.dart';
+import '../../../core/components/api_action.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../../core/components/baca_button.dart';
@@ -137,9 +141,12 @@ class _MaterialsPageState extends State<MaterialsPage> {
                       arguments: item.id,
                     );
                   } else {
-                    store.setMaterialStatus(
-                      item.id,
-                      item.status == 'arsip' ? 'aktif' : 'arsip',
+                    apiAction(
+                      context,
+                      () => AdminApi.materialStatus(
+                        item.id,
+                        item.status == 'arsip' ? 'aktif' : 'arsip',
+                      ),
                     );
                   }
                 },
@@ -201,11 +208,14 @@ class _MaterialsPageState extends State<MaterialsPage> {
                           '/guru/materi/tambah',
                           arguments: materials[index].id,
                         ),
-                        onStatusToggle: () => store.setMaterialStatus(
-                          materials[index].id,
-                          materials[index].status == 'arsip'
-                              ? 'aktif'
-                              : 'arsip',
+                        onStatusToggle: () => apiAction(
+                          context,
+                          () => AdminApi.materialStatus(
+                            materials[index].id,
+                            materials[index].status == 'arsip'
+                                ? 'aktif'
+                                : 'arsip',
+                          ),
                         ),
                       ),
                   ],
@@ -434,9 +444,9 @@ class _MaterialCard extends StatelessWidget {
                   if (action == 'edit') onEdit();
                   if (action == 'status') onStatusToggle();
                   if (action == 'approve') {
-                    TeacherDemoStore.instance.setMaterialStatus(
-                      item.id,
-                      'aktif',
+                    apiAction(
+                      context,
+                      () => AdminApi.materialStatus(item.id, 'aktif'),
                     );
                   }
                 },
@@ -609,15 +619,19 @@ class _MaterialFormPageState extends State<MaterialFormPage> {
     ),
   );
 
-  void _save() {
+  Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
-    TeacherDemoStore.instance.saveMaterial(
-      id: widget.materialId,
-      title: _title.text.trim(),
-      aspect: _aspect,
-      level: _level,
-      content: _content.text.trim(),
+    final saved = await apiAction(
+      context,
+      () => AdminApi.saveMaterial(
+        id: widget.materialId,
+        title: _title.text.trim(),
+        aspect: _aspect,
+        level: _level,
+        content: _content.text.trim(),
+      ),
     );
+    if (!saved || !mounted) return;
     Navigator.pop(context);
   }
 }
@@ -652,7 +666,9 @@ class _MaterialGeneratorPageState extends State<MaterialGeneratorPage> {
         children: [
           TeacherPageHeading(
             title: 'Buat draf materi',
-            subtitle: 'Simulasi antarmuka generator; tidak mengirim data ke layanan AI.',
+            subtitle: LearningSession.enabled
+                ? 'Draf dari layanan AI server perlu ditinjau Guru.'
+                : 'Generator demo lokal.',
           ),
           TeacherPanel(
             child: Column(
@@ -705,9 +721,7 @@ class _MaterialGeneratorPageState extends State<MaterialGeneratorPage> {
                 ),
                 const SizedBox(height: AppTokens.space24),
                 BacaButton(
-                  label: _generating
-                      ? 'Menyiapkan draf…'
-                      : 'Buat draf simulasi',
+                  label: _generating ? 'Menyiapkan draf…' : 'Buat draf',
                   icon: Icons.auto_awesome_rounded,
                   onPressed: _generating ? null : _generate,
                 ),
@@ -745,7 +759,7 @@ class _MaterialGeneratorPageState extends State<MaterialGeneratorPage> {
           if (drafts.isEmpty)
             TeacherPanel(
               child: EmptyState(
-                message: 'Belum ada draf. Isi tema lalu buat simulasi.',
+                message: 'Belum ada draf. Isi tema lalu buat draf.',
                 icon: Icons.auto_awesome_outlined,
               ),
             )
@@ -757,20 +771,36 @@ class _MaterialGeneratorPageState extends State<MaterialGeneratorPage> {
   }
 
   Future<void> _generate() async {
+    if (LearningSession.enabled) {
+      await apiAction(
+        context,
+        () => AdminApi.generate('materi', {
+          'aspek': _aspect,
+          'tingkat': _level,
+          'tema': _theme.text.trim(),
+          'jumlah': 1,
+        }),
+      );
+      return;
+    }
+
     setState(() => _generating = true);
     await Future<void>.delayed(const Duration(milliseconds: 450));
     if (!mounted) return;
     final theme = _theme.text.trim().isEmpty
         ? 'kegiatan sehari-hari'
         : _theme.text.trim();
-    TeacherDemoStore.instance.saveMaterial(
-      title: '${aspectLabel(_aspect)} bertema $theme',
-      aspect: _aspect,
-      level: _level,
-      content: _aspect == 'suku_kata'
-          ? 'ba bi bu be bo • ca ci cu ce co'
-          : 'Materi contoh tentang $theme.',
-      fromAi: true,
+    apiAction(
+      context,
+      () => AdminApi.saveMaterial(
+        title: '${aspectLabel(_aspect)} bertema $theme',
+        aspect: _aspect,
+        level: _level,
+        content: _aspect == 'suku_kata'
+            ? 'ba bi bu be bo • ca ci cu ce co'
+            : 'Materi contoh tentang $theme.',
+        fromAi: true,
+      ),
     );
     setState(() => _generating = false);
   }
@@ -836,9 +866,9 @@ class _DraftCard extends StatelessWidget {
             children: [
               Expanded(
                 child: FilledButton.icon(
-                  onPressed: () => TeacherDemoStore.instance.setMaterialStatus(
-                    item.id,
-                    'aktif',
+                  onPressed: () => apiAction(
+                    context,
+                    () => AdminApi.materialStatus(item.id, 'aktif'),
                   ),
                   icon: const Icon(Icons.check_rounded),
                   label: const Text('Setujui'),
@@ -854,9 +884,9 @@ class _DraftCard extends StatelessWidget {
               const SizedBox(width: AppTokens.space12),
               Expanded(
                 child: OutlinedButton.icon(
-                  onPressed: () => TeacherDemoStore.instance.setMaterialStatus(
-                    item.id,
-                    'arsip',
+                  onPressed: () => apiAction(
+                    context,
+                    () => AdminApi.materialStatus(item.id, 'arsip'),
                   ),
                   icon: const Icon(Icons.close_rounded),
                   label: const Text('Tolak'),

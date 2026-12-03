@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\Process\Process;
+use Symfony\Component\Process\ExecutableFinder;
 
 class RecordingController
 {
@@ -23,7 +24,9 @@ class RecordingController
         $studentQuery = DB::table('students')->where('user_id', $request->user()->id)->where('status', 'aktif');
         abort_unless((clone $studentQuery)->value('parent_consent'), 403, 'Persetujuan wali diperlukan.');
         $file = $request->file('file');
-        $probe = new Process(['ffprobe', '-v', 'error', '-protocol_whitelist', 'file', '-show_entries', 'stream=codec_type:format=duration', '-of', 'json', $file->getRealPath()]);
+        $binary = (new ExecutableFinder)->find('ffprobe');
+        abort_unless($binary, 503, 'Layanan pemeriksaan audio belum tersedia.');
+        $probe = new Process([$binary, '-v', 'error', '-protocol_whitelist', 'file', '-show_entries', 'stream=codec_type:format=duration', '-of', 'json', $file->getRealPath()]);
         $probe->setTimeout(8)->run();
         abort_if($probe->getExitCode() === 127, 503, 'Layanan pemeriksaan audio belum tersedia.');
         $info = json_decode($probe->getOutput(), true);
@@ -124,7 +127,7 @@ class RecordingController
 
     public function stream(Request $request, int $id)
     {
-        $path = $this->owned($request)->where('r.id', $id)->value('r.private_storage_path');
+        $path = $this->owned($request)->where('r.id', $id)->where('s.parent_consent', true)->where('r.parent_consent_snapshot', true)->value('r.private_storage_path');
         abort_unless($path && Storage::disk('local')->exists($path), 404);
 
         return response()->file(Storage::disk('local')->path($path), ['Cache-Control' => 'private, no-store']);

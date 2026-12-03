@@ -1,0 +1,26 @@
+{
+  "microphoneInput": "Synthetic WAV; no physical microphone claim",
+  "checks": [
+    {
+      "name": "Edge loads actual oral prompt from API",
+      "result": "PASS"
+    },
+    {
+      "name": "Edge permission denial",
+      "result": "PASS"
+    },
+    {
+      "name": "Edge capture stops microphone tracks",
+      "result": "PASS"
+    },
+    {
+      "name": "Edge replay stops on route exit",
+      "result": "PASS"
+    },
+    {
+      "name": "Edge no unhandled errors",
+      "result": "PASS"
+    }
+  ],
+  "runtimeErrors": []
+}

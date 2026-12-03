@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import '../../app/app_router.dart';
 import '../../app/app_session.dart';
 import '../../features/student/student_demo_store.dart';
@@ -6,9 +8,12 @@ import 'bacatepat_api.dart';
 
 /// Enable the live data source by supplying the API origin at build time.
 abstract final class LearningSession {
-  static const enabled = String.fromEnvironment('API_BASE_URL') != '';
+  static const enabled =
+      String.fromEnvironment('API_BASE_URL') != '' ||
+      (kReleaseMode && !bool.fromEnvironment('BACATEPAT_DEMO'));
   static final api = BacaTepatApi();
   static int _generation = 0;
+  static int get generation => _generation;
   static bool busy = false;
 
   static Future<void> login(
@@ -61,6 +66,7 @@ abstract final class LearningSession {
     }
     TeacherDemoStore.instance.loadAccount(data);
     StudentDemoStore.instance.loadAccount(data);
+    TeacherDemoStore.instance.accountLoaded();
   }
 
   static void clear() {

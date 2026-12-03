@@ -64,7 +64,13 @@ class TeacherPageHeading extends StatelessWidget {
                 ],
               ),
             ),
-            if (action != null) ...[const SizedBox(width: 12), action!],
+            if (action != null) ...[
+              const SizedBox(width: 12),
+              if (MediaQuery.textScalerOf(context).scale(16) > 24)
+                Flexible(child: action!)
+              else
+                action!,
+            ],
           ],
         ),
       ],

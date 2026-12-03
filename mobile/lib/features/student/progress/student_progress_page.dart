@@ -293,8 +293,9 @@ class _LevelCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 8),
-          const Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          const Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            runSpacing: 8,
             children: [
               Text(
                 'Dasar',

@@ -18,7 +18,7 @@ class LearningDataController
                 ->join('classes as c', 's.current_class_id', '=', 'c.id')
                 ->when($teacher, fn ($q) => $q->where('c.teacher_id', $user->id),
                     fn ($q) => $q->where('s.user_id', $user->id)->where('s.status', 'aktif'))
-                ->get(['s.id', 's.user_id', 'u.name', 'u.username', 's.current_class_id', 's.status', 's.guardian_name', 's.parent_consent', 's.ai_consent']);
+                ->get(['s.id', 's.user_id', 'u.name', 'u.username', 's.current_class_id', 's.status', 's.guardian_name', 's.parent_consent', 's.ai_consent', 's.teacher_support_required']);
             abort_if(! $teacher && $students->isEmpty(), 403);
             $classes = DB::table('classes')->when($teacher, fn ($q) => $q->where('teacher_id', $user->id),
                 fn ($q) => $q->where('id', $students->first()->current_class_id))->get(['id', 'teacher_id', 'name', 'grade', 'school_year']);
@@ -26,10 +26,10 @@ class LearningDataController
             $scoped = fn ($table) => DB::table($table)->whereIn('student_id', $students->pluck('id'))
                 ->when($teacher, fn ($q) => $q->whereIn($table.'.class_id', $classes->pluck('id')));
             $materials = DB::table('materials')->where('teacher_id', $owner->id)->when(! $teacher, fn ($q) => $q->where('status', 'active'))
-                ->get(['id', 'aspect_code', 'level', 'title', 'content', 'status']);
+                ->get(['id', 'aspect_code', 'level', 'title', 'content', 'status', 'ai_generated']);
             $questions = DB::table('questions')->where('teacher_id', $owner->id)
                 ->when(! $teacher, fn ($q) => $q->whereIn('material_id', $materials->pluck('id'))->where('review_status', 'approved')->whereIn('usage_scope', ['practice', 'both']))
-                ->get(['id', 'material_id', 'aspect_code', 'level', 'question_type', 'usage_scope', 'prompt', 'stimulus_text', 'target_text', 'hint', 'review_status']);
+                ->get(['id', 'material_id', 'aspect_code', 'level', 'question_type', 'usage_scope', 'prompt', 'stimulus_text', 'target_text', 'hint', 'explanation', 'review_status']);
             $options = DB::table('question_options')->whereIn('question_id', $questions->pluck('id'))->orderBy('position')
                 ->get($teacher ? ['question_id', 'option_text', 'is_correct'] : ['question_id', 'option_text'])->groupBy('question_id');
             foreach ($questions as $row) {
@@ -51,7 +51,8 @@ class LearningDataController
                 ->leftJoin('audio_evaluations as e', 'e.recording_id', '=', 'r.id')
                 ->whereIn('s.id', $students->pluck('id'))->where('s.parent_consent', true)->where('r.parent_consent_snapshot', true)
                 ->when($teacher, fn ($query) => $query->whereIn(DB::raw('COALESCE(p.class_id,d.class_id)'), $classes->pluck('id')))
-                ->get(['r.id', 'r.student_id', 'r.target_text_snapshot', 'r.duration_seconds', 'r.status', 'r.ai_consent_snapshot', 'q.aspect_code', 'e.accuracy_score', 'e.fluency_score', 'e.comment', 'e.advice']);
+                ->selectSub(DB::table('audio_evaluation_revisions')->selectRaw('MAX(revision_no)')->whereColumn('evaluation_id', 'e.id'), 'revision')
+                ->addSelect(['e.id as evaluation_id', 'r.id', 'r.student_id', 'r.target_text_snapshot', 'r.duration_seconds', 'r.status', 'r.ai_consent_snapshot', 'q.aspect_code', 'e.accuracy_score', 'e.fluency_score', 'e.comment', 'e.advice'])->get();
 
             return ['data' => [
                 'teacher' => ['id' => $owner->id, 'name' => $owner->name, 'email' => $teacher ? $owner->email : null, 'retention' => $teacher ? $owner->audio_retention_days : null],
@@ -63,6 +64,7 @@ class LearningDataController
                     ->orderByDesc('finished_at')->get(),
                 'mastery' => $scoped('mastery_history')->orderBy('recorded_at')->orderBy('id')->get(),
                 'recommendations' => $scoped('recommendations')->where('status', 'active')->get(),
+                'dismissed_support' => DB::table('support_followups as f')->join('mastery_history as h', 'h.id', '=', 'f.history_id')->whereIn('h.student_id', $students->pluck('id'))->pluck('h.id'),
                 'gaps' => $scoped('material_gaps')->whereNull('resolved_at')->get(),
             ]];
         });

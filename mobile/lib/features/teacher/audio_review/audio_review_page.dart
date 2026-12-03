@@ -1,3 +1,11 @@
+import 'package:audioplayers/audioplayers.dart';
+
+import '../../../core/api/learning_session.dart';
+import '../../../core/api/admin_api.dart';
+import '../../../core/audio/recording_service.dart';
+import '../../../core/components/api_action.dart';
+import '../../../app/learning_route_observer.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -15,7 +23,8 @@ class AudioReviewPage extends StatefulWidget {
   State<AudioReviewPage> createState() => _AudioReviewPageState();
 }
 
-class _AudioReviewPageState extends State<AudioReviewPage> {
+class _AudioReviewPageState extends State<AudioReviewPage>
+    with RouteAware, WidgetsBindingObserver {
   final _formKey = GlobalKey<FormState>();
   final _accuracy = TextEditingController();
   final _fluency = TextEditingController();
@@ -25,10 +34,41 @@ class _AudioReviewPageState extends State<AudioReviewPage> {
   bool _playing = false;
   int _elapsed = 0;
   Timer? _timer;
+  RecordingService? _audio;
+  StreamSubscription<Duration>? _position;
+  StreamSubscription<void>? _ended;
+  StreamSubscription<PlayerState>? _playerStates;
+  final _analyses = <int, Future<Map<String, dynamic>>>{};
+  bool _editing = false;
+  bool _playBusy = false;
+  ModalRoute<void>? _route;
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final route = ModalRoute.of<void>(context);
+    if (_route != route) {
+      learningRouteObserver.unsubscribe(this);
+      _route = route;
+      if (route != null) learningRouteObserver.subscribe(this, route);
+    }
+  }
+
+  @override
+  void didPushNext() => _stopAudio();
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) _stopAudio();
+  }
+
+  void _stopAudio() {
+    unawaited(_audio?.stopPlayback() ?? Future.value());
+    if (mounted) setState(() => _playing = false);
+  }
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     final store = TeacherDemoStore.instance;
     final pending = store.accessibleRecordings.where((item) {
       final student = store.studentById(item.studentId);
@@ -48,7 +88,19 @@ class _AudioReviewPageState extends State<AudioReviewPage> {
   }
 
   @override
+  void didUpdateWidget(covariant AudioReviewPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _analyses.clear();
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    learningRouteObserver.unsubscribe(this);
+    _playerStates?.cancel();
+    _position?.cancel();
+    _ended?.cancel();
+    unawaited(_audio?.dispose() ?? Future.value());
     _timer?.cancel();
     _accuracy.dispose();
     _fluency.dispose();
@@ -182,6 +234,8 @@ class _AudioReviewPageState extends State<AudioReviewPage> {
                 onTap: () {
                   _timer?.cancel();
                   setState(() {
+                    _stopAudio();
+                    _editing = false;
                     _selectedId = recording.id;
                     _playing = false;
                     _elapsed = 0;
@@ -236,7 +290,7 @@ class _AudioReviewPageState extends State<AudioReviewPage> {
               Center(
                 child: IconButton.filled(
                   key: const ValueKey('toggle-audio-preview'),
-                  tooltip: _playing ? 'Jeda simulasi' : 'Putar simulasi',
+                  tooltip: _playing ? 'Hentikan rekaman' : 'Putar rekaman',
                   onPressed: recording.parentConsent ? _togglePlayback : null,
                   icon: Icon(
                     _playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
@@ -273,7 +327,9 @@ class _AudioReviewPageState extends State<AudioReviewPage> {
               ),
               const SizedBox(height: AppTokens.space8),
               Text(
-                'Simulasi rekaman · belum memutar berkas audio.',
+                LearningSession.enabled
+                    ? 'Rekaman privat siswa. Putar untuk menilai.'
+                    : 'Rekaman demo. Berkas tidak tersedia.',
                 style: const TextStyle(
                   fontSize: 10,
                   color: AppTokens.mutedText,
@@ -287,7 +343,7 @@ class _AudioReviewPageState extends State<AudioReviewPage> {
           title: recording.status == 'dievaluasi'
               ? 'Evaluasi Guru tersimpan'
               : null,
-          child: recording.status == 'dievaluasi'
+          child: recording.status == 'dievaluasi' && !_editing
               ? Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -299,8 +355,7 @@ class _AudioReviewPageState extends State<AudioReviewPage> {
                     Text('Saran: ${recording.advice}'),
                     const SizedBox(height: AppTokens.space12),
                     OutlinedButton.icon(
-                      onPressed: () =>
-                          setState(() => recording.status = 'terkirim'),
+                      onPressed: () => setState(() => _editing = true),
                       icon: const Icon(Icons.edit_outlined),
                       label: const Text('Ubah evaluasi'),
                     ),
@@ -344,6 +399,69 @@ class _AudioReviewPageState extends State<AudioReviewPage> {
     DemoRecording recording,
     DemoStudent student,
   ) {
+    if (LearningSession.enabled) {
+      return FutureBuilder<Map<String, dynamic>>(
+        future: _analyses.putIfAbsent(
+          recording.id,
+          () => LearningSession.api.request('guru/rekaman/${recording.id}'),
+        ),
+        builder: (context, snapshot) {
+          if (snapshot.connectionState != ConnectionState.done) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          if (snapshot.hasError) {
+            return TeacherPanel(
+              child: Column(
+                children: [
+                  Text('${snapshot.error}'),
+                  TextButton(
+                    onPressed: () =>
+                        setState(() => _analyses.remove(recording.id)),
+                    child: const Text('Coba lagi'),
+                  ),
+                ],
+              ),
+            );
+          }
+          final analysis = snapshot.data?['data']?['analisis'];
+          return TeacherPanel(
+            title: 'Analisis otomatis',
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  analysis == null
+                      ? 'Analisis otomatis belum tersedia. Penilaian dilakukan oleh Guru.'
+                      : 'Status: ${analysis['status']}',
+                ),
+                if (analysis?['status'] == 'succeeded') ...[
+                  Text('Transkrip: ${analysis['transcript'] ?? "?"}'),
+                  Text(
+                    'Kemiripan: ${analysis['similarity_score'] ?? "?"}% (bukan nilai resmi)',
+                  ),
+                ],
+                if (analysis?['status'] == 'failed')
+                  TextButton(
+                    onPressed: () async {
+                      final saved = await apiAction(
+                        context,
+                        () => AdminApi.mutate(
+                          'guru/rekaman/${recording.id}/analisis-ulang',
+                          {},
+                        ),
+                      );
+                      if (saved && mounted) {
+                        setState(() => _analyses.remove(recording.id));
+                      }
+                    },
+                    child: const Text('Analisis ulang'),
+                  ),
+              ],
+            ),
+          );
+        },
+      );
+    }
     if (!recording.parentConsent || !student.parentConsent) {
       return const TeacherPanel(
         child: Text(
@@ -509,22 +627,25 @@ class _AudioReviewPageState extends State<AudioReviewPage> {
     ),
   );
 
-  Widget _scoreField(TextEditingController controller, String label) =>
-      TextFormField(
-        controller: controller,
-        keyboardType: TextInputType.number,
-        inputFormatters: [
-          FilteringTextInputFormatter.digitsOnly,
-          LengthLimitingTextInputFormatter(3),
-        ],
-        decoration: InputDecoration(labelText: label, suffixText: '/ 100'),
-        validator: (value) {
-          final score = int.tryParse(value ?? '');
-          return score == null || score < 0 || score > 100
-              ? 'Isi 0–100.'
-              : null;
-        },
-      );
+  Widget _scoreField(
+    TextEditingController controller,
+    String label,
+  ) => TextFormField(
+    key: ValueKey(
+      controller == _accuracy ? 'evaluation-accuracy' : 'evaluation-fluency',
+    ),
+    controller: controller,
+    keyboardType: TextInputType.number,
+    inputFormatters: [
+      FilteringTextInputFormatter.digitsOnly,
+      LengthLimitingTextInputFormatter(3),
+    ],
+    decoration: InputDecoration(labelText: label, suffixText: '/ 100'),
+    validator: (value) {
+      final score = int.tryParse(value ?? '');
+      return score == null || score < 0 || score > 100 ? 'Isi 0–100.' : null;
+    },
+  );
 
   void _loadEvaluation(DemoRecording recording) {
     _accuracy.text = recording.accuracyScore?.toString() ?? '';
@@ -533,8 +654,28 @@ class _AudioReviewPageState extends State<AudioReviewPage> {
     _advice.text = recording.advice;
   }
 
-  void _saveEvaluation(DemoRecording recording) {
+  Future<void> _saveEvaluation(DemoRecording recording) async {
     if (!_formKey.currentState!.validate()) return;
+    if (LearningSession.enabled) {
+      final saved = await apiAction(
+        context,
+        () => AdminApi.mutate(
+          recording.evaluationId == null
+              ? 'guru/rekaman/${recording.id}/evaluasi'
+              : 'guru/evaluasi/${recording.evaluationId}',
+          {
+            'nilai_ketepatan': int.parse(_accuracy.text),
+            'nilai_kelancaran': int.parse(_fluency.text),
+            'komentar': _comment.text.trim(),
+            'saran': _advice.text.trim(),
+            if (recording.evaluationId != null) 'revision': recording.revision,
+          },
+          method: recording.evaluationId == null ? 'POST' : 'PUT',
+        ),
+      );
+      if (saved && mounted) setState(() => _editing = false);
+      return;
+    }
     TeacherDemoStore.instance.saveEvaluation(
       recordingId: recording.id,
       accuracy: int.parse(_accuracy.text),
@@ -544,7 +685,51 @@ class _AudioReviewPageState extends State<AudioReviewPage> {
     );
   }
 
-  void _togglePlayback() {
+  Future<void> _togglePlayback() async {
+    if (LearningSession.enabled) {
+      if (_playBusy || _selectedId == null) return;
+      if (_playing) {
+        _stopAudio();
+        return;
+      }
+      final selected = _selectedId;
+      setState(() => _playBusy = true);
+      final saved = await apiAction(context, () async {
+        final bytes = await LearningSession.api.download(
+          'guru/rekaman/$selected/audio',
+        );
+        if (!mounted || selected != _selectedId || _route?.isCurrent == false) {
+          return;
+        }
+        if (_audio == null) {
+          _audio = RecordingService();
+          _playerStates = _audio!.playback.onPlayerStateChanged.listen((state) {
+            if (mounted) {
+              setState(() => _playing = state == PlayerState.playing);
+            }
+          });
+          _position = _audio!.playback.onPositionChanged.listen((position) {
+            if (mounted) setState(() => _elapsed = position.inSeconds);
+          });
+          _ended = _audio!.playback.onPlayerComplete.listen((_) {
+            if (mounted) setState(() => _playing = false);
+          });
+        }
+        await _audio!.play(
+          bytes,
+          mimeType: bytes.length > 12 && bytes[0] == 82 && bytes[1] == 73
+              ? 'audio/wav'
+              : 'audio/mp4',
+        );
+      });
+      if (mounted) {
+        setState(() {
+          _playing = saved && selected == _selectedId;
+          _playBusy = false;
+        });
+      }
+      return;
+    }
     final matches = TeacherDemoStore.instance.recordings.where(
       (item) => item.id == _selectedId,
     );

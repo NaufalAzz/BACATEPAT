@@ -26,15 +26,16 @@ class Capture:
         self.failures = []
         self.network = []
         self.browser = subprocess.Popen([
-            str(Path(os.environ['LOCALAPPDATA']) / 'Google/Chrome/Application/chrome.exe'),
+            os.environ.get('CAPTURE_BROWSER_EXECUTABLE',str(Path(os.environ['LOCALAPPDATA']) / 'Google/Chrome/Application/chrome.exe')),
             '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
             '--remote-allow-origins=http://localhost', '--remote-debugging-port=9363',
-            '--user-data-dir=' + str(ROOT / '.dart_tool/mobile-screenshot-chrome'), URL,
+            '--user-data-dir=' + os.environ.get('CAPTURE_BROWSER_PROFILE',str(ROOT / '.dart_tool/mobile-screenshot-chrome')),
+            *json.loads(os.environ.get('CAPTURE_CHROME_ARGS','[]')), URL,
         ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=subprocess.CREATE_NO_WINDOW)
         for _ in range(100):
             try:
                 pages = json.load(urllib.request.urlopen('http://127.0.0.1:9363/json'))
-                page = next(p for p in pages if '/visual-capture/' in p.get('url', ''))
+                page = next(p for p in pages if p.get('url', '').startswith(URL))
                 self.ws = websocket.create_connection(page['webSocketDebuggerUrl'], origin='http://localhost', timeout=45)
                 break
             except (OSError, StopIteration):

@@ -1,3 +1,6 @@
+import '../../../core/api/admin_api.dart';
+import '../../../core/components/api_action.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_tokens.dart';
@@ -84,7 +87,7 @@ class ClassesPage extends StatelessWidget {
                     ),
                   );
                 } else {
-                  store.deleteClass(item.id);
+                  apiAction(context, () => AdminApi.deleteClass(item.id));
                 }
               },
             ),
@@ -248,7 +251,7 @@ class _ClassFormPageState extends State<ClassFormPage> {
     );
   }
 
-  void _save() {
+  Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
     final store = TeacherDemoStore.instance;
     final name = _name.text.trim();
@@ -263,7 +266,11 @@ class _ClassFormPageState extends State<ClassFormPage> {
       );
       return;
     }
-    store.saveClass(id: widget.classId, name: name, grade: _grade);
+    final saved = await apiAction(
+      context,
+      () => AdminApi.saveClass(id: widget.classId, name: name, grade: _grade),
+    );
+    if (!saved || !mounted) return;
     Navigator.maybePop(context);
   }
 }
@@ -387,7 +394,7 @@ class _ClassCard extends StatelessWidget {
                           ),
                         );
                       } else {
-                        store.deleteClass(id);
+                        apiAction(context, () => AdminApi.deleteClass(id));
                       }
                     } else {
                       onEdit();

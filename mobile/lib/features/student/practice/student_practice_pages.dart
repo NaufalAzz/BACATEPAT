@@ -1,3 +1,5 @@
+import '../../../core/audio/recording_request.dart';
+
 import 'dart:math';
 
 import '../../../core/api/learning_session.dart';
@@ -401,7 +403,7 @@ class StudentMaterialDetailPage extends StatelessWidget {
           q.usage != 'diagnostik',
     );
     final hasPracticeQuestions = LearningSession.enabled
-        ? catalog.isNotEmpty && catalog.every((q) => q.type == 'Pilihan ganda')
+        ? catalog.isNotEmpty
         : store.practiceQuestionsForMaterial(material.id).isNotEmpty;
     final contentLines = material.content.split('\n');
     return SingleChildScrollView(
@@ -553,6 +555,7 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
   int? _remoteId;
   bool _busy = false;
   bool _correctSelection = false;
+  bool _resumedAnswer = false;
   Future<void>? _loading;
   Future<void> _startRemote() async {
     final material = _material!;
@@ -572,7 +575,8 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
           picture: r['stimulus'] ?? '',
           aspect: material.aspect,
           level: material.level,
-          type: 'Pilihan ganda',
+          type: r['tipe'] == 'oral_reading' ? 'Baca lisan' : 'Pilihan ganda',
+          targetText: r['teks_target'],
           choices: List<String>.from(r['opsi']),
           hint:
               TeacherDemoStore.instance.questions
@@ -583,6 +587,25 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
           correctFeedback: 'Bagus, jawabanmu tepat!',
         ),
     ];
+    final rows = data['soal'] as List;
+    final next = rows.indexWhere((row) => row['terkirim'] != true);
+    _questionIndex = next < 0 ? _questions.length - 1 : next;
+    _selected = next < 0 ? 0 : null;
+    _resumedAnswer = next < 0;
+  }
+
+  Future<void> _recordOral() async {
+    final q = _questions[_questionIndex];
+    final sent = await Navigator.pushNamed(
+      context,
+      '/siswa/rekaman',
+      arguments: RecordingRequest(
+        questionId: q.id,
+        attemptId: _remoteId!,
+        targetText: q.targetText ?? '',
+      ),
+    );
+    if (sent == true && mounted) setState(() => _selected = 0);
   }
 
   Future<void> _choose(int index) async {
@@ -624,6 +647,7 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
   int _correct = 0;
   int? _selected;
   bool _finished = false;
+  bool _waitingTeacher = false;
   PracticeAttempt? _attempt;
   final List<PracticeAnswerRecord> _answers = [];
 
@@ -856,6 +880,19 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
                     ),
                   ),
                 const SizedBox(height: AppTokens.space16),
+                if (LearningSession.enabled &&
+                    question.type == 'Baca lisan') ...[
+                  Text(
+                    question.targetText ?? '',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(fontSize: 28),
+                  ),
+                  FilledButton.icon(
+                    onPressed: answered ? null : _recordOral,
+                    icon: const Icon(Icons.mic_none_rounded),
+                    label: Text(answered ? 'Rekaman terkirim' : 'Rekam bacaan'),
+                  ),
+                ],
                 GridView.count(
                   crossAxisCount: 2,
                   shrinkWrap: true,
@@ -875,7 +912,9 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
                       ),
                   ],
                 ),
-                if (answered) ...[
+                if (answered &&
+                    !_resumedAnswer &&
+                    question.type != 'Baca lisan') ...[
                   const SizedBox(height: AppTokens.space12),
                   Text(
                     _isRight
@@ -930,15 +969,16 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
       if (_questionIndex + 1 == _questions.length) {
         _busy = true;
         try {
-          await LearningSession.api.request(
+          final finish = await LearningSession.api.request(
             'siswa/latihan/$_remoteId/selesai',
             body: {},
           );
           await LearningSession.refresh();
           if (!mounted) return;
-          _attempt = StudentDemoStore.instance.practiceHistory.firstWhere(
-            (a) => a.id == _remoteId,
-          );
+          _waitingTeacher = finish['data']['status'] == 'waiting_teacher';
+          _attempt = StudentDemoStore.instance.practiceHistory
+              .where((a) => a.id == _remoteId)
+              .firstOrNull;
           setState(() => _finished = true);
         } on ApiError catch (e) {
           if (mounted) {
@@ -982,14 +1022,31 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
     setState(() {
       _questionIndex++;
       _selected = null;
+      _resumedAnswer = false;
     });
   }
 
   Widget _result(BuildContext context) {
+    if (_waitingTeacher) {
+      return ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          const StudentPageHeading(
+            title: 'Rekaman terkirim',
+            subtitle: 'Menunggu penilaian Guru. Nilai belum tersedia.',
+          ),
+          StudentAction(
+            label: 'Kembali ke latihan',
+            icon: Icons.arrow_back,
+            onPressed: () => Navigator.pop(context),
+          ),
+        ],
+      );
+    }
     final attempt = _attempt;
     final score = attempt?.score ?? 0;
-    final correct = attempt?.answers.where((a) => a.isCorrect).length ?? 0;
-    final total = attempt?.answers.length ?? _questions.length;
+    final correct = attempt?.correctCount ?? 0;
+    final total = attempt?.answeredQuestionCount ?? _questions.length;
     final stars = score >= 85
         ? 3
         : score >= 60
@@ -1091,9 +1148,9 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
                           AppTokens.radiusRound,
                         ),
                       ),
-                      child: const Text(
-                        'DIKUASAI',
-                        style: TextStyle(
+                      child: Text(
+                        score >= 80 ? 'DIKUASAI' : 'TERUS BERLATIH',
+                        style: const TextStyle(
                           fontSize: 8.5,
                           letterSpacing: 0.6,
                           fontWeight: FontWeight.w900,

@@ -1,3 +1,8 @@
+import '../../../core/api/learning_session.dart';
+import '../../../core/api/bacatepat_api.dart';
+import '../../../core/components/api_action.dart';
+import '../../../core/audio/recording_request.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_tokens.dart';
@@ -14,15 +19,109 @@ class StudentDiagnosticPage extends StatefulWidget {
 }
 
 class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
-  late final DemoDiagnostic? _diagnostic;
-  late final List<DemoQuestion> _items;
-  late final List<int?> _answers;
+  late DemoDiagnostic? _diagnostic;
+  late List<DemoQuestion> _items;
+  late List<int?> _answers;
   late final DateTime _startedAt;
-  late final bool _completedAlready;
+  late bool _completedAlready;
   final _scrollController = ScrollController();
   int _index = 0;
   bool _complete = false;
   DiagnosticAttempt? _attempt;
+
+  Future<void>? _loading;
+  int? _remoteId;
+  List<dynamic> _snapshot = [];
+  Map<String, dynamic>? _remoteResult;
+  Future<void> _loadRemote() async {
+    final active =
+        (await LearningSession.api.request('siswa/diagnostik/aktif'))['data']
+            as List;
+    final results =
+        (await LearningSession.api.request('siswa/diagnostik/hasil'))['data']
+            as List;
+    if (!mounted) return;
+    _diagnostic = null;
+    _items = [];
+    _answers = [];
+    _completedAlready = false;
+    if (active.isEmpty) return;
+    for (final test in active) {
+      try {
+        final response = await LearningSession.api.request(
+          'siswa/diagnostik/mulai',
+          body: {'tes_id': test['id']},
+        );
+        if (!mounted) return;
+        final data = response['data'];
+        _remoteId = data['hasil_id'];
+        _snapshot = data['soal'];
+        _diagnostic = DemoDiagnostic(
+          id: test['id'],
+          title: test['judul'],
+          classId: StudentDemoStore.instance.student.classId,
+          questionIds: [],
+        );
+        _items = [
+          for (final row in _snapshot)
+            DemoQuestion(
+              id: row['soal_id'],
+              prompt: row['pertanyaan'],
+              aspect: row['aspek'] ?? '',
+              level: row['tingkat'] ?? 1,
+              picture: row['stimulus'] ?? '',
+              type: row['tipe'] == 'oral_reading'
+                  ? 'Baca lisan'
+                  : 'Pilihan ganda',
+              targetText: row['teks_target'],
+              choices: List<String>.from(row['opsi']),
+            ),
+        ];
+        _answers = [
+          for (final row in _snapshot)
+            row['terkirim'] == true
+                ? (row['tipe'] == 'oral_reading'
+                      ? 0
+                      : (row['opsi'] as List).indexOf(row['jawaban']))
+                : null,
+        ];
+        _index = _answers.indexWhere((a) => a == null);
+        if (_index < 0) _index = 0;
+        return;
+      } on ApiError catch (error) {
+        if (error.status != 409) rethrow;
+        // Completed/waiting attempts are returned by the history endpoint, never re-scored on device.
+        _completedAlready = results.isNotEmpty;
+      }
+    }
+    _completedAlready = true;
+  }
+
+  Future<void> _chooseRemote(int choice) async {
+    final item = _items[_index];
+    final saved = await apiAction(context, () async {
+      await LearningSession.api.request(
+        'siswa/diagnostik/hasil/$_remoteId/jawaban',
+        body: {'soal_id': item.id, 'jawaban': item.choices[choice]},
+      );
+    });
+    if (saved && mounted) setState(() => _answers[_index] = choice);
+  }
+
+  Future<void> _record() async {
+    final q = _items[_index];
+    final sent = await Navigator.pushNamed(
+      context,
+      '/siswa/rekaman',
+      arguments: RecordingRequest(
+        questionId: q.id,
+        attemptId: _remoteId!,
+        targetText: q.targetText ?? '',
+        diagnostic: true,
+      ),
+    );
+    if (sent == true && mounted) setState(() => _answers[_index] = 0);
+  }
 
   @override
   void initState() {
@@ -34,14 +133,15 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
         _diagnostic != null &&
         StudentDemoStore.instance.attemptForDiagnostic(
               student.id,
-              _diagnostic.id,
+              _diagnostic!.id,
             ) !=
             null;
     _items = _diagnostic == null || _completedAlready
         ? const []
-        : teacherStore.diagnosticQuestionsFor(_diagnostic);
+        : teacherStore.diagnosticQuestionsFor(_diagnostic!);
     _answers = List<int?>.filled(_items.length, null);
     _startedAt = DateTime.now();
+    if (LearningSession.enabled) _loading = _loadRemote();
   }
 
   @override
@@ -52,6 +152,31 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
 
   @override
   Widget build(BuildContext context) {
+    if (LearningSession.enabled && _loading != null) {
+      return FutureBuilder<void>(
+        future: _loading,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState != ConnectionState.done) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          if (snapshot.hasError) {
+            return ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                StudentEmptyState(message: '${snapshot.error}'),
+                TextButton(
+                  onPressed: () => setState(() => _loading = _loadRemote()),
+                  child: const Text('Coba lagi'),
+                ),
+              ],
+            );
+          }
+          if (_complete) return _result(context);
+          if (_diagnostic == null || _items.isEmpty) return _empty(context);
+          return _question(context);
+        },
+      );
+    }
     if (_complete) return _result(context);
     if (_diagnostic == null || _items.isEmpty) return _empty(context);
     return _question(context);
@@ -106,10 +231,7 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
               Expanded(
                 child: Text(
                   'Soal ${_index + 1} dari ${_items.length}',
-                  style: const TextStyle(
-                    fontSize: 13,
-                    color: AppTokens.text,
-                  ),
+                  style: const TextStyle(fontSize: 13, color: AppTokens.text),
                 ),
               ),
               Text(
@@ -164,6 +286,18 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
                   ),
                 ],
                 const SizedBox(height: AppTokens.space16),
+                if (LearningSession.enabled && item.type == 'Baca lisan') ...[
+                  Text(
+                    item.targetText ?? '',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(fontSize: 28),
+                  ),
+                  FilledButton.icon(
+                    onPressed: answered ? null : _record,
+                    icon: const Icon(Icons.mic_none_rounded),
+                    label: Text(answered ? 'Rekaman terkirim' : 'Rekam bacaan'),
+                  ),
+                ],
                 Row(
                   children: [
                     for (var i = 0; i < item.choices.length; i++) ...[
@@ -174,7 +308,10 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
                           text: item.choices[i],
                           selected: _answers[_index] == i,
                           correct: item.correctAnswerIndex == i,
-                          onTap: () => setState(() => _answers[_index] = i),
+                          enabled: !answered,
+                          onTap: () => LearningSession.enabled
+                              ? _chooseRemote(i)
+                              : setState(() => _answers[_index] = i),
                         ),
                       ),
                     ],
@@ -183,7 +320,7 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
               ],
             ),
           ),
-          if (answered) ...[
+          if (answered && !LearningSession.enabled) ...[
             const SizedBox(height: AppTokens.space12),
             Text(
               _answers[_index] == item.correctAnswerIndex
@@ -218,10 +355,7 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
                 onPressed: _previous,
                 child: const Text(
                   'Sebelumnya',
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: AppTokens.secondary,
-                  ),
+                  style: TextStyle(fontSize: 12, color: AppTokens.secondary),
                 ),
               ),
             ),
@@ -230,7 +364,19 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
     );
   }
 
-  void _next() {
+  Future<void> _next() async {
+    if (LearningSession.enabled && _index == _items.length - 1) {
+      final saved = await apiAction(context, () async {
+        final result = await LearningSession.api.request(
+          'siswa/diagnostik/hasil/$_remoteId/selesai',
+          body: {},
+        );
+        _remoteResult = result['data'];
+        await LearningSession.refresh();
+      });
+      if (saved && mounted) setState(() => _complete = true);
+      return;
+    }
     if (_index < _items.length - 1) {
       setState(() => _index++);
       _scrollToQuestionStart();
@@ -303,7 +449,12 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
   }
 
   Widget _result(BuildContext context) {
-    final scores = _attempt!.aspectScores;
+    final scores = LearningSession.enabled
+        ? <String, int>{
+            for (final e in (_remoteResult?['skor'] as Map? ?? {}).entries)
+              if (e.value != null) e.key.toString(): (e.value as num).round(),
+          }
+        : _attempt!.aspectScores;
     return ListView(
       controller: _scrollController,
       padding: const EdgeInsets.fromLTRB(
@@ -329,8 +480,14 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
           ),
         ),
         const SizedBox(height: AppTokens.space16),
-        const Center(
-          child: _SummaryBadge(label: 'Menunggu penilaian'),
+        Center(
+          child: _SummaryBadge(
+            label:
+                LearningSession.enabled &&
+                    _remoteResult?['status'] == 'completed'
+                ? 'Hasil tersimpan'
+                : 'Menunggu penilaian',
+          ),
         ),
         const SizedBox(height: AppTokens.space12),
         const Text(
@@ -345,7 +502,7 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
         ),
         const SizedBox(height: AppTokens.space8),
         const Text(
-          'Bu Andini dapat melihat rincian hasilmu.\nKerjakan latihan berikutnya, ya.',
+          'Guru dapat melihat rincian hasilmu.\nKerjakan latihan berikutnya, ya.',
           textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: 13,
@@ -361,7 +518,8 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
               _SummaryRow(
                 icon: Icons.check_box_outlined,
                 tint: AppTokens.primary,
-                title: '${_attempt!.answers.length} soal objektif',
+                title:
+                    '${LearningSession.enabled ? _items.where((q) => q.type == "Pilihan ganda").length : _attempt!.answers.length} soal objektif',
                 subtitle: 'Sudah dinilai otomatis',
                 badge: 'Selesai',
                 badgeColor: AppTokens.mint,
@@ -422,10 +580,11 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
                 'kata',
                 'kalimat',
               ])
-                StudentProgressBar(
-                  label: aspectLabel(aspect),
-                  value: scores[aspect] ?? 0,
-                ),
+                if (!LearningSession.enabled || scores.containsKey(aspect))
+                  StudentProgressBar(
+                    label: aspectLabel(aspect),
+                    value: scores[aspect] ?? 0,
+                  ),
             ],
           ),
         ),
@@ -434,8 +593,7 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
           key: const ValueKey('diagnostic-finish'),
           label: 'Kembali ke beranda',
           icon: Icons.home_outlined,
-          onPressed: () =>
-              Navigator.pushReplacementNamed(context, '/siswa'),
+          onPressed: () => Navigator.pushReplacementNamed(context, '/siswa'),
         ),
         Center(
           child: TextButton(

@@ -1,0 +1,52 @@
+import 'package:flutter/material.dart';
+
+import '../api/bacatepat_api.dart';
+
+bool _running = false;
+
+Future<bool> apiAction(
+  BuildContext context,
+  Future<void> Function() action,
+) async {
+  if (_running) return false;
+  _running = true;
+  final entry = OverlayEntry(
+    builder: (_) => BlockSemantics(
+      child: Stack(
+        children: [
+          ModalBarrier(dismissible: false, color: Colors.black26),
+          Center(
+            child: Semantics(
+              label: 'Menyimpan perubahan',
+              liveRegion: true,
+              child: CircularProgressIndicator(),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+  Overlay.of(context, rootOverlay: true).insert(entry);
+  try {
+    await action();
+    return true;
+  } catch (error) {
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            error is ApiError
+                ? error.message
+                : error is StateError
+                ? error.message
+                : 'Perubahan belum tersimpan. Periksa data dan coba lagi.',
+          ),
+        ),
+      );
+    }
+    return false;
+  } finally {
+    entry.remove();
+    _running = false;
+  }
+}

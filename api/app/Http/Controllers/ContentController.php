@@ -51,10 +51,10 @@ class ContentController
     public function material(Request $request, ?int $id = null)
     {
         $data = $request->validate(['judul' => 'required|string|max:150', 'aspek' => 'required|exists:learning_aspects,code',
-            'tingkat_kesulitan' => 'required|integer|between:1,3', 'konten' => 'required|string|max:100000']);
+            'tingkat_kesulitan' => 'required|integer|between:1,3', 'konten' => 'required|string|max:100000', 'status' => 'sometimes|in:aktif']);
         $values = ['title' => $data['judul'], 'aspect_code' => $data['aspek'], 'level' => $data['tingkat_kesulitan'], 'content' => $data['konten']];
         if ($id === null) {
-            $id = DB::table('materials')->insertGetId($values + ['teacher_id' => $request->user()->id]);
+            $id = DB::table('materials')->insertGetId($values + ['teacher_id' => $request->user()->id, 'status' => isset($data['status']) ? 'active' : 'draft']);
 
             return response()->json(['data' => ['id' => $id]], 201);
         }
@@ -98,6 +98,7 @@ class ContentController
     {
         $data = $request->validate(['aspek' => 'required|exists:learning_aspects,code', 'tingkat_kesulitan' => 'required|integer|between:1,3',
             'tipe' => 'required|in:pilihan_ganda,baca_lisan', 'penggunaan' => 'required|in:diagnostik,latihan,keduanya',
+            'stimulus' => 'nullable|string|max:2000', 'petunjuk' => 'nullable|string|max:4000', 'umpan_balik' => 'nullable|string|max:4000',
             'pertanyaan' => 'required|string|max:10000', 'opsi_jawaban' => 'required_if:tipe,pilihan_ganda|array|min:2|max:10',
             'opsi_jawaban.*' => 'required|string|max:500|distinct', 'kunci_jawaban' => 'required_if:tipe,pilihan_ganda|string|max:500',
             'teks_target' => 'required_if:tipe,baca_lisan|string|max:500',
@@ -108,6 +109,7 @@ class ContentController
         return DB::transaction(function () use ($data, $request, $oral, $id) {
             $create = $id === null;
             $values = ['teacher_id' => $request->user()->id, 'aspect_code' => $data['aspek'],
+                'stimulus_text' => $data['stimulus'] ?? null, 'hint' => $data['petunjuk'] ?? null, 'explanation' => $data['umpan_balik'] ?? null,
                 'material_id' => $data['materi_id'] ?? null, 'level' => $data['tingkat_kesulitan'], 'prompt' => $data['pertanyaan'],
                 'question_type' => $oral ? 'oral_reading' : 'multiple_choice', 'target_text' => $oral ? $data['teks_target'] : null,
                 'usage_scope' => ['diagnostik' => 'diagnostic', 'latihan' => 'practice', 'keduanya' => 'both'][$data['penggunaan']]];
@@ -116,10 +118,12 @@ class ContentController
             } else {
                 $owned = $this->owned('questions', $request)->where('id', $id);
                 $owned->lockForUpdate()->firstOrFail();
-                abort_if(DB::table('diagnostic_test_questions as t')->join('diagnostic_tests as d', 'd.id', '=', 't.diagnostic_test_id')
-                    ->where('t.question_id', $id)->where('d.status', 'active')->exists(), 409, 'Soal dipakai tes aktif.');
-                $owned->update($values + ['review_status' => 'draft', 'reviewed_at' => null, 'reviewed_by_teacher_id' => null]);
-                DB::table('question_options')->where('question_id', $id)->delete();
+                if ($this->questionReferenced($id)) {
+                    $id = DB::table('questions')->insertGetId($values);
+                } else {
+                    $owned->update($values + ['review_status' => 'draft', 'reviewed_at' => null, 'reviewed_by_teacher_id' => null]);
+                    DB::table('question_options')->where('question_id', $id)->delete();
+                }
             }
             if (! $oral) {
                 foreach (array_values($data['opsi_jawaban']) as $index => $text) {
@@ -131,15 +135,35 @@ class ContentController
         });
     }
 
+    private function questionReferenced(int $id): bool
+    {
+        foreach (['diagnostic_test_questions', 'diagnostic_attempt_answers', 'practice_attempt_answers'] as $table) {
+            if (DB::table($table)->where('question_id', $id)->exists()) return true;
+        }
+        return false;
+    }
+
     public function review(Request $request, int $id)
     {
-        $data = $request->validate(['status_review' => 'required|in:disetujui,ditolak']);
-        $question = $this->owned('questions', $request)->where('id', $id);
-        abort_unless($question->exists(), 404);
-        $question->update(['review_status' => $data['status_review'] === 'disetujui' ? 'approved' : 'rejected',
-            'reviewed_at' => now(), 'reviewed_by_teacher_id' => $request->user()->id]);
-
-        return ['success' => true];
+        $data = $request->validate(['status_review' => 'required|in:disetujui,ditolak,nonaktif,draf']);
+        return DB::transaction(function () use ($request, $id, $data) {
+            $question = $this->owned('questions', $request)->where('id', $id);
+            $row = $question->lockForUpdate()->firstOrFail();
+            $status = ['disetujui'=>'approved','ditolak'=>'rejected','nonaktif'=>'inactive','draf'=>'draft'][$data['status_review']];
+            $values = ['review_status' => $status, 'reviewed_at' => now(), 'reviewed_by_teacher_id' => $request->user()->id];
+            if ($this->questionReferenced($id) && $row->review_status !== $status) {
+                $copy = (array) $row;
+                unset($copy['id'], $copy['created_at'], $copy['updated_at']);
+                $newId = DB::table('questions')->insertGetId(array_replace($copy, $values));
+                foreach (DB::table('question_options')->where('question_id', $id)->get() as $option) {
+                    $copy = (array) $option; unset($copy['id']); $copy['question_id'] = $newId;
+                    DB::table('question_options')->insert($copy);
+                }
+                return ['success' => true, 'data' => ['id' => $newId]];
+            }
+            $question->update($values);
+            return ['success' => true, 'data' => ['id' => $id]];
+        });
     }
 
     public function tests(Request $request)

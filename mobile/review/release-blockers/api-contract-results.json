@@ -1,0 +1,275 @@
+[
+  {
+    "method": "POST",
+    "path": "auth/login",
+    "expected": 200,
+    "actual": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "POST",
+    "path": "guru/kelas",
+    "expected": 201,
+    "actual": 201,
+    "result": "PASS"
+  },
+  {
+    "method": "POST",
+    "path": "guru/siswa",
+    "expected": 201,
+    "actual": 201,
+    "result": "PASS"
+  },
+  {
+    "method": "GET",
+    "path": "guru/siswa/900235",
+    "expected": 200,
+    "actual": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "POST",
+    "path": "guru/siswa",
+    "expected": 422,
+    "actual": 422,
+    "result": "PASS"
+  },
+  {
+    "method": "POST",
+    "path": "guru/materi",
+    "expected": 201,
+    "actual": 201,
+    "result": "PASS"
+  },
+  {
+    "method": "POST",
+    "path": "guru/soal",
+    "expected": 201,
+    "actual": 201,
+    "result": "PASS"
+  },
+  {
+    "method": "PATCH",
+    "path": "guru/soal/900687/review",
+    "expected": 200,
+    "actual": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "POST",
+    "path": "guru/soal",
+    "expected": 201,
+    "actual": 201,
+    "result": "PASS"
+  },
+  {
+    "method": "PATCH",
+    "path": "guru/soal/900688/review",
+    "expected": 200,
+    "actual": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "POST",
+    "path": "guru/soal",
+    "expected": 201,
+    "actual": 201,
+    "result": "PASS"
+  },
+  {
+    "method": "PATCH",
+    "path": "guru/soal/900689/review",
+    "expected": 200,
+    "actual": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "POST",
+    "path": "guru/soal",
+    "expected": 201,
+    "actual": 201,
+    "result": "PASS"
+  },
+  {
+    "method": "PATCH",
+    "path": "guru/soal/900690/review",
+    "expected": 200,
+    "actual": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "POST",
+    "path": "guru/soal",
+    "expected": 201,
+    "actual": 201,
+    "result": "PASS"
+  },
+  {
+    "method": "PATCH",
+    "path": "guru/soal/900691/review",
+    "expected": 200,
+    "actual": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "POST",
+    "path": "guru/diagnostik",
+    "expected": 201,
+    "actual": 201,
+    "result": "PASS"
+  },
+  {
+    "method": "PATCH",
+    "path": "guru/diagnostik/900816/status",
+    "expected": 200,
+    "actual": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "PATCH",
+    "path": "guru/siswa/900235/pendampingan",
+    "expected": 200,
+    "actual": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "GET",
+    "path": "guru/siswa/900235",
+    "expected": 200,
+    "actual": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "PATCH",
+    "path": "guru/siswa/900235/pendampingan",
+    "expected": 200,
+    "actual": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "PUT",
+    "path": "guru/siswa/900235/rekomendasi",
+    "expected": 200,
+    "actual": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "POST",
+    "path": "guru/ai/materi",
+    "expected": 503,
+    "actual": 503,
+    "result": "PASS"
+  },
+  {
+    "method": "POST",
+    "path": "guru/kelas",
+    "expected": 422,
+    "actual": 422,
+    "result": "PASS"
+  },
+  {
+    "method": "GET",
+    "path": "guru/siswa",
+    "expected": 401,
+    "actual": 401,
+    "result": "PASS"
+  },
+  {
+    "method": "POST",
+    "path": "auth/login",
+    "expected": 200,
+    "actual": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "POST",
+    "path": "guru/kelas",
+    "expected": 403,
+    "actual": 403,
+    "result": "PASS"
+  },
+  {
+    "method": "GET",
+    "path": "guru/rekaman",
+    "expected": 403,
+    "actual": 403,
+    "result": "PASS"
+  },
+  {
+    "method": "GET",
+    "path": "siswa/diagnostik/aktif",
+    "expected": 200,
+    "actual": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "POST",
+    "path": "siswa/diagnostik/mulai",
+    "expected": 201,
+    "actual": 201,
+    "result": "PASS"
+  },
+  {
+    "method": "POST",
+    "path": "siswa/diagnostik/hasil/900917/selesai",
+    "expected": 422,
+    "actual": 422,
+    "result": "PASS"
+  },
+  {
+    "method": "POST",
+    "path": "siswa/diagnostik/hasil/900917/jawaban",
+    "expected": 422,
+    "actual": 422,
+    "result": "PASS"
+  },
+  {
+    "method": "GET",
+    "path": "siswa/diagnostik/hasil/900917/soal",
+    "expected": 200,
+    "actual": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "GET",
+    "path": "siswa/latihan/hasil/999999999/soal",
+    "expected": 404,
+    "actual": 404,
+    "result": "PASS"
+  },
+  {
+    "method": "POST",
+    "path": "auth/logout",
+    "expected": 200,
+    "actual": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "POST",
+    "path": "auth/login",
+    "expected": 200,
+    "actual": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "POST",
+    "path": "siswa/diagnostik/mulai",
+    "expected": 200,
+    "actual": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "POST",
+    "path": "auth/logout",
+    "expected": 200,
+    "actual": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "POST",
+    "path": "auth/logout",
+    "expected": 200,
+    "actual": 200,
+    "result": "PASS"
+  }
+]

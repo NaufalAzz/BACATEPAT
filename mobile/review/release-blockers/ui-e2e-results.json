@@ -1,0 +1,1013 @@
+{
+  "microphoneInput": "Synthetic WAV through real browser getUserMedia; not a physical device test",
+  "checks": [
+    {
+      "name": "Teacher API login",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "name": "Empty admin form rejected",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "name": "Failed admin save retains form",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "name": "Admin POST persisted in database",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "name": "Persisted student survives reload/login",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "name": "Active diagnostic loads actual API questions",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "name": "Diagnostic completed on server",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "name": "Microphone permission denial reported",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "name": "Missing microphone error recovery (injected NotFoundError)",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "name": "Cancel stops microphone tracks",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "name": "Recording excludes concurrent Sofia playback",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "name": "Real capture stream stops into replayable WAV",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "name": "Replay and rapid replay keep UI responsive",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "name": "Single playback and stopped capture tracks",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "name": "Oral attempt waits for teacher, no fabricated score",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "name": "Recording actually stored by API",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "name": "Uploaded audio is valid mono 16 kHz PCM WAV",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "name": "Teacher private audio request authenticated and played",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "name": "Teacher evaluation persists actual scores",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "name": "Report exports a real PDF",
+      "result": "PASS",
+      "detail": null
+    },
+    {
+      "name": "No Flutter errors in actual integrated flows",
+      "result": "PASS",
+      "detail": []
+    },
+    {
+      "name": "No unhandled JavaScript exceptions",
+      "result": "PASS",
+      "detail": []
+    }
+  ],
+  "runtimeErrors": [],
+  "networkErrors": [
+    {
+      "requestId": "13188.36",
+      "timestamp": 4829.75883,
+      "type": "Fetch",
+      "errorText": "net::ERR_INTERNET_DISCONNECTED",
+      "canceled": false
+    }
+  ],
+  "requests": [
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/flutter_bootstrap.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/manifest.json",
+      "method": "GET"
+    },
+    {
+      "url": "https://www.gstatic.com/flutter-canvaskit/a804b261645ef8c13eb3d5c44a5c2fb0340c5539/chromium/canvaskit.wasm",
+      "method": "GET"
+    },
+    {
+      "url": "https://www.gstatic.com/flutter-canvaskit/a804b261645ef8c13eb3d5c44a5c2fb0340c5539/chromium/canvaskit.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/main.dart.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/icons/Icon-192.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/FontManifest.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/fonts/MaterialIcons-Regular.otf",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/fonts/Arimo-Variable.ttf",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/fonts/Andika-Regular.ttf",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/fonts/Andika-Bold.ttf",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/fonts/NunitoSans-Variable.ttf",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/packages/cupertino_icons/assets/CupertinoIcons.ttf",
+      "method": "GET"
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/AssetManifest.bin.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/welcome-books.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/brand-student.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/brand-teacher.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/login",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/login",
+      "method": "OPTIONS"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "method": "OPTIONS"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/guru-nav-home.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/guru-nav-students.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/guru-nav-classes.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/guru-nav-book.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/guru-nav-more.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/guru/siswa",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/guru/siswa",
+      "method": "OPTIONS"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/guru/siswa",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/flutter_bootstrap.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/manifest.json",
+      "method": "GET"
+    },
+    {
+      "url": "https://www.gstatic.com/flutter-canvaskit/a804b261645ef8c13eb3d5c44a5c2fb0340c5539/chromium/canvaskit.wasm",
+      "method": "GET"
+    },
+    {
+      "url": "https://www.gstatic.com/flutter-canvaskit/a804b261645ef8c13eb3d5c44a5c2fb0340c5539/chromium/canvaskit.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/main.dart.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/favicon.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/icons/Icon-192.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/FontManifest.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/fonts/MaterialIcons-Regular.otf",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/fonts/Arimo-Variable.ttf",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/fonts/Andika-Regular.ttf",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/fonts/Andika-Bold.ttf",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/fonts/NunitoSans-Variable.ttf",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/packages/cupertino_icons/assets/CupertinoIcons.ttf",
+      "method": "GET"
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/AssetManifest.bin.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/welcome-books.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/brand-student.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/brand-teacher.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/login",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/guru-nav-home.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/guru-nav-students.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/guru-nav-classes.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/guru-nav-book.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/guru-nav-more.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/login",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/siswa-nav-home.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/siswa-nav-book.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/siswa-nav-progress.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/siswa-nav-profile.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/learner-avatar.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/diagnostik/aktif",
+      "method": "OPTIONS"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/diagnostik/aktif",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/diagnostik/hasil",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/diagnostik/hasil",
+      "method": "OPTIONS"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/diagnostik/mulai",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/diagnostik/mulai",
+      "method": "OPTIONS"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/diagnostik/hasil/900917/jawaban",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/diagnostik/hasil/900917/jawaban",
+      "method": "OPTIONS"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/diagnostik/hasil/900917/jawaban",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/diagnostik/hasil/900917/jawaban",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/diagnostik/hasil/900917/jawaban",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/diagnostik/hasil/900917/selesai",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/diagnostik/hasil/900917/selesai",
+      "method": "OPTIONS"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/latihan/mulai",
+      "method": "OPTIONS"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/latihan/mulai",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/audio/alphabet/catalog.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/audio/alphabet/words/b.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/audio/alphabet/words/b.mp3?v=e045b94b3bace01eb4f0f8592627d903cb245fce2d783099912bc9df39c425de",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/favicon.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/rekaman",
+      "method": "OPTIONS"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/rekaman",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/latihan/904034/selesai",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/latihan/904034/selesai",
+      "method": "OPTIONS"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/login",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/guru/rekaman/908006",
+      "method": "OPTIONS"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/recording-wave.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/guru/rekaman/908006",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/guru/rekaman/908011",
+      "method": "OPTIONS"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/guru/rekaman/908011",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/guru/rekaman/908011/audio",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/guru/rekaman/908011/audio",
+      "method": "OPTIONS"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/guru/rekaman/908011/evaluasi",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/guru/rekaman/908011/evaluasi",
+      "method": "OPTIONS"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/guru/rekaman/908011",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/guru/laporan/siswa/900201?dari=2026-11-03&sampai=2026-12-03",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/guru/laporan/siswa/900201?dari=2026-11-03&sampai=2026-12-03",
+      "method": "OPTIONS"
+    }
+  ],
+  "responses": [
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/flutter_bootstrap.js",
+      "status": 200
+    },
+    {
+      "url": "https://www.gstatic.com/flutter-canvaskit/a804b261645ef8c13eb3d5c44a5c2fb0340c5539/chromium/canvaskit.wasm",
+      "status": 200
+    },
+    {
+      "url": "https://www.gstatic.com/flutter-canvaskit/a804b261645ef8c13eb3d5c44a5c2fb0340c5539/chromium/canvaskit.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/manifest.json",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/icons/Icon-192.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/main.dart.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/FontManifest.json",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/fonts/MaterialIcons-Regular.otf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/fonts/Arimo-Variable.ttf",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/fonts/Andika-Regular.ttf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/fonts/Andika-Bold.ttf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/fonts/NunitoSans-Variable.ttf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/packages/cupertino_icons/assets/CupertinoIcons.ttf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/AssetManifest.bin.json",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/welcome-books.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/brand-student.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/brand-teacher.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/login",
+      "status": 204
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "status": 204
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/guru-nav-home.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/guru-nav-students.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/guru-nav-classes.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/guru-nav-book.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/guru-nav-more.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/guru/siswa",
+      "status": 204
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/guru/siswa",
+      "status": 201
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/flutter_bootstrap.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/manifest.json",
+      "status": 200
+    },
+    {
+      "url": "https://www.gstatic.com/flutter-canvaskit/a804b261645ef8c13eb3d5c44a5c2fb0340c5539/chromium/canvaskit.js",
+      "status": 200
+    },
+    {
+      "url": "https://www.gstatic.com/flutter-canvaskit/a804b261645ef8c13eb3d5c44a5c2fb0340c5539/chromium/canvaskit.wasm",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/icons/Icon-192.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/favicon.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/main.dart.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/FontManifest.json",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/fonts/MaterialIcons-Regular.otf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/fonts/Arimo-Variable.ttf",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/fonts/Andika-Regular.ttf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/fonts/Andika-Bold.ttf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/fonts/NunitoSans-Variable.ttf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/packages/cupertino_icons/assets/CupertinoIcons.ttf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/AssetManifest.bin.json",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/welcome-books.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/brand-student.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/brand-teacher.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/guru-nav-home.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/guru-nav-students.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/guru-nav-classes.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/guru-nav-book.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/guru-nav-more.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/siswa-nav-home.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/siswa-nav-book.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/siswa-nav-progress.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/siswa-nav-profile.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/learner-avatar.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/diagnostik/aktif",
+      "status": 204
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/diagnostik/aktif",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/diagnostik/hasil",
+      "status": 204
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/diagnostik/hasil",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/diagnostik/mulai",
+      "status": 204
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/diagnostik/mulai",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/diagnostik/hasil/900917/jawaban",
+      "status": 204
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/diagnostik/hasil/900917/jawaban",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/diagnostik/hasil/900917/jawaban",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/diagnostik/hasil/900917/jawaban",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/diagnostik/hasil/900917/jawaban",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/diagnostik/hasil/900917/selesai",
+      "status": 204
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/diagnostik/hasil/900917/selesai",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/latihan/mulai",
+      "status": 204
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/latihan/mulai",
+      "status": 201
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/audio/alphabet/catalog.json",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/audio/alphabet/words/b.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/audio/alphabet/words/b.mp3?v=e045b94b3bace01eb4f0f8592627d903cb245fce2d783099912bc9df39c425de",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/favicon.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/rekaman",
+      "status": 204
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/rekaman",
+      "status": 201
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/latihan/904034/selesai",
+      "status": 204
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/latihan/904034/selesai",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/recording-wave.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/guru/rekaman/908006",
+      "status": 204
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/guru/rekaman/908006",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/guru/rekaman/908011",
+      "status": 204
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/guru/rekaman/908011",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/guru/rekaman/908011/audio",
+      "status": 204
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/guru/rekaman/908011/audio",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/guru/rekaman/908011/evaluasi",
+      "status": 204
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/guru/rekaman/908011/evaluasi",
+      "status": 201
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/guru/rekaman/908011",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/guru/laporan/siswa/900201?dari=2026-11-03&sampai=2026-12-03",
+      "status": 204
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/guru/laporan/siswa/900201?dari=2026-11-03&sampai=2026-12-03",
+      "status": 200
+    }
+  ]
+}

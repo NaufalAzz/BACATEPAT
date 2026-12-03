@@ -25,7 +25,8 @@ class StudentAdminController
     public function create(Request $request)
     {
         $data = $request->validate(['nama' => 'required|string|max:100', 'username' => 'required|string|max:50|unique:users',
-            'password' => 'required|string|min:8|max:72', 'kelas_id' => 'required|integer', 'nis' => 'nullable|string|max:20|unique:students,student_number', 'nama_wali' => 'required|string|max:100']);
+            'password' => 'required|string|min:8|max:72', 'kelas_id' => 'required|integer', 'nis' => 'nullable|string|max:20|unique:students,student_number', 'nama_wali' => 'required|string|max:100',
+            'persetujuan_wali' => 'sometimes|boolean', 'persetujuan_ai' => 'sometimes|boolean']);
         try {
             return DB::transaction(function () use ($request, $data) {
                 $class = $this->ownedClass($request, $data['kelas_id']);
@@ -34,12 +35,26 @@ class StudentAdminController
                 $student = DB::table('students')->insertGetId(['user_id' => $user, 'current_class_id' => $class->id,
                     'guardian_name' => $data['nama_wali'], 'student_number' => $data['nis'] ?? null]);
                 $this->addMembership($student, $class->id, $request->user()->id);
+                $this->recordConsent($request, $student, $data);
 
                 return response()->json(['data' => ['siswa_id' => $student, 'user_id' => $user, 'nama' => $data['nama'], 'kelas' => $class->name]], 201);
             });
         } catch (UniqueConstraintViolationException) {
             abort(422, 'Nama pengguna atau NIS sudah dipakai.');
         }
+    }
+
+    private function recordConsent(Request $request, int $id, array $data): void
+    {
+        if (!array_key_exists('persetujuan_wali', $data)) return;
+        $parent = $data['persetujuan_wali'];
+        $ai = $data['persetujuan_ai'] ?? false;
+        abort_if($ai && !$parent, 422, 'Izin AI memerlukan persetujuan wali.');
+        $flags = ['parent_consent' => $parent, 'ai_consent' => $ai];
+        DB::table('students')->where('id', $id)->update($flags + ['consent_recorded_at' => now()]);
+        DB::table('student_consent_events')->insert($flags + ['student_id' => $id,
+            'guardian_name_snapshot' => $data['nama_wali'], 'recorded_at' => now(),
+            'recorded_by_teacher_id' => $request->user()->id]);
     }
 
     public function detail(Request $request, int $id)
@@ -53,7 +68,8 @@ class StudentAdminController
     public function edit(Request $request, int $id)
     {
         $data = $request->validate(['nama' => 'required|string|max:100', 'username' => 'required|string|max:50',
-            'nama_wali' => 'required|string|max:100', 'nis' => 'nullable|string|max:20']);
+            'nama_wali' => 'required|string|max:100', 'nis' => 'nullable|string|max:20',
+            'kelas_id' => 'sometimes|integer', 'persetujuan_wali' => 'sometimes|boolean', 'persetujuan_ai' => 'sometimes|boolean']);
         try {
             return DB::transaction(function () use ($request, $id, $data) {
                 $student = $this->owned($request, $id);
@@ -65,6 +81,13 @@ class StudentAdminController
                         'parent_consent' => false, 'ai_consent' => false, 'recorded_at' => now(), 'recorded_by_teacher_id' => $request->user()->id]);
                 }
                 DB::table('students')->where('id', $id)->update($profile);
+                if (isset($data['kelas_id']) && $data['kelas_id'] != $student->current_class_id) {
+                    $class = $this->ownedClass($request, $data['kelas_id']);
+                    DB::table('student_class_memberships')->where('student_id', $id)->whereNull('ended_at')->update(['ended_at' => now()]);
+                    $this->addMembership($id, $class->id, $request->user()->id);
+                    DB::table('students')->where('id', $id)->update(['current_class_id' => $class->id]);
+                }
+                $this->recordConsent($request, $id, $data);
 
                 return ['success' => true];
             });

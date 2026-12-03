@@ -386,19 +386,22 @@ class _LoginPageState extends State<LoginPage> {
                 ),
               ),
             ),
-            TextButton(
-              key: const ValueKey('login-toggle-role'),
-              onPressed: () => _selectRole(!_isTeacher),
-              style: TextButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 2),
-                minimumSize: const Size(48, 36),
-              ),
-              child: Text(
-                _isTeacher ? 'Buka demo Siswa  ›' : 'Buka demo Guru  ›',
-                style: const TextStyle(
-                  color: AppTokens.secondary,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
+            Flexible(
+              flex: MediaQuery.textScalerOf(context).scale(16) > 24 ? 1 : 0,
+              child: TextButton(
+                key: const ValueKey('login-toggle-role'),
+                onPressed: () => _selectRole(!_isTeacher),
+                style: TextButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 2),
+                  minimumSize: const Size(48, 36),
+                ),
+                child: Text(
+                  _isTeacher ? 'Buka demo Siswa  ›' : 'Buka demo Guru  ›',
+                  style: const TextStyle(
+                    color: AppTokens.secondary,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
             ),

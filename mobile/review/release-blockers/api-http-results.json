@@ -1,0 +1,571 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Existing diagnostic/practice/recording/evaluation/persistence workflow",
+    "Empty/short/injection/wrong-role credentials rejected",
+    "Anonymous/invalid bearer rejected"
+  ],
+  "requests": [
+    {
+      "path": "auth/login",
+      "method": "POST",
+      "status": 200,
+      "milliseconds": 353
+    },
+    {
+      "path": "guru/kelas",
+      "method": "POST",
+      "status": 201,
+      "milliseconds": 262
+    },
+    {
+      "path": "guru/siswa",
+      "method": "POST",
+      "status": 201,
+      "milliseconds": 500
+    },
+    {
+      "path": "auth/login",
+      "method": "POST",
+      "status": 200,
+      "milliseconds": 475
+    },
+    {
+      "path": "auth/me",
+      "method": "GET",
+      "status": 200,
+      "milliseconds": 240
+    },
+    {
+      "path": "guru/siswa",
+      "method": "GET",
+      "status": 403,
+      "milliseconds": 257
+    },
+    {
+      "path": "guru/soal",
+      "method": "POST",
+      "status": 201,
+      "milliseconds": 262
+    },
+    {
+      "path": "guru/soal/900692/review",
+      "method": "PATCH",
+      "status": 200,
+      "milliseconds": 284
+    },
+    {
+      "path": "guru/soal",
+      "method": "POST",
+      "status": 201,
+      "milliseconds": 273
+    },
+    {
+      "path": "guru/soal/900693/review",
+      "method": "PATCH",
+      "status": 200,
+      "milliseconds": 258
+    },
+    {
+      "path": "guru/soal",
+      "method": "POST",
+      "status": 201,
+      "milliseconds": 273
+    },
+    {
+      "path": "guru/soal/900694/review",
+      "method": "PATCH",
+      "status": 200,
+      "milliseconds": 284
+    },
+    {
+      "path": "guru/soal",
+      "method": "POST",
+      "status": 201,
+      "milliseconds": 286
+    },
+    {
+      "path": "guru/soal/900695/review",
+      "method": "PATCH",
+      "status": 200,
+      "milliseconds": 262
+    },
+    {
+      "path": "guru/diagnostik",
+      "method": "POST",
+      "status": 201,
+      "milliseconds": 285
+    },
+    {
+      "path": "guru/diagnostik/900817/status",
+      "method": "PATCH",
+      "status": 200,
+      "milliseconds": 253
+    },
+    {
+      "path": "siswa/diagnostik/mulai",
+      "method": "POST",
+      "status": 201,
+      "milliseconds": 290
+    },
+    {
+      "path": "siswa/diagnostik/hasil/900918/selesai",
+      "method": "POST",
+      "status": 422,
+      "milliseconds": 272
+    },
+    {
+      "path": "siswa/diagnostik/mulai",
+      "method": "POST",
+      "status": 200,
+      "milliseconds": 290
+    },
+    {
+      "path": "siswa/diagnostik/hasil/900918/jawaban",
+      "method": "POST",
+      "status": 200,
+      "milliseconds": 288
+    },
+    {
+      "path": "siswa/diagnostik/hasil/900918/jawaban",
+      "method": "POST",
+      "status": 200,
+      "milliseconds": 262
+    },
+    {
+      "path": "siswa/diagnostik/hasil/900918/jawaban",
+      "method": "POST",
+      "status": 200,
+      "milliseconds": 279
+    },
+    {
+      "path": "siswa/diagnostik/hasil/900918/jawaban",
+      "method": "POST",
+      "status": 200,
+      "milliseconds": 296
+    },
+    {
+      "path": "siswa/diagnostik/hasil/900918/selesai",
+      "method": "POST",
+      "status": 200,
+      "milliseconds": 273
+    },
+    {
+      "path": "siswa/diagnostik/hasil/900918/selesai",
+      "method": "POST",
+      "status": 200,
+      "milliseconds": 275
+    },
+    {
+      "path": "guru/materi",
+      "method": "POST",
+      "status": 201,
+      "milliseconds": 287
+    },
+    {
+      "path": "guru/materi/900530/status",
+      "method": "PATCH",
+      "status": 200,
+      "milliseconds": 280
+    },
+    {
+      "path": "guru/soal",
+      "method": "POST",
+      "status": 201,
+      "milliseconds": 319
+    },
+    {
+      "path": "guru/soal/900696/review",
+      "method": "PATCH",
+      "status": 200,
+      "milliseconds": 285
+    },
+    {
+      "path": "siswa/latihan/mulai",
+      "method": "POST",
+      "status": 201,
+      "milliseconds": 299
+    },
+    {
+      "path": "siswa/latihan/904030/jawaban",
+      "method": "POST",
+      "status": 200,
+      "milliseconds": 330
+    },
+    {
+      "path": "siswa/latihan/904030/selesai",
+      "method": "POST",
+      "status": 200,
+      "milliseconds": 263
+    },
+    {
+      "path": "siswa/perkembangan",
+      "method": "GET",
+      "status": 200,
+      "milliseconds": 274
+    },
+    {
+      "path": "siswa/latihan/mulai",
+      "method": "POST",
+      "status": 201,
+      "milliseconds": 280
+    },
+    {
+      "path": "siswa/latihan/904031/jawaban",
+      "method": "POST",
+      "status": 200,
+      "milliseconds": 282
+    },
+    {
+      "path": "siswa/latihan/904031/selesai",
+      "method": "POST",
+      "status": 200,
+      "milliseconds": 282
+    },
+    {
+      "path": "siswa/latihan/mulai",
+      "method": "POST",
+      "status": 201,
+      "milliseconds": 288
+    },
+    {
+      "path": "siswa/latihan/904032/jawaban",
+      "method": "POST",
+      "status": 200,
+      "milliseconds": 322
+    },
+    {
+      "path": "siswa/latihan/904032/selesai",
+      "method": "POST",
+      "status": 200,
+      "milliseconds": 261
+    },
+    {
+      "path": "guru/pendampingan?kelas_id=900117",
+      "method": "GET",
+      "status": 200,
+      "milliseconds": 288
+    },
+    {
+      "path": "guru/siswa/900237/pendampingan",
+      "method": "PATCH",
+      "status": 200,
+      "milliseconds": 266
+    },
+    {
+      "path": "guru/pendampingan?kelas_id=900117",
+      "method": "GET",
+      "status": 200,
+      "milliseconds": 261
+    },
+    {
+      "path": "guru/siswa/900237/rekomendasi",
+      "method": "PUT",
+      "status": 200,
+      "milliseconds": 289
+    },
+    {
+      "path": "siswa/beranda",
+      "method": "GET",
+      "status": 200,
+      "milliseconds": 307
+    },
+    {
+      "path": "guru/laporan/kelas/900117",
+      "method": "GET",
+      "status": 200,
+      "milliseconds": 439
+    },
+    {
+      "path": "guru/ai/materi",
+      "method": "POST",
+      "status": 503,
+      "milliseconds": 324
+    },
+    {
+      "path": "guru/materi",
+      "method": "POST",
+      "status": 201,
+      "milliseconds": 264
+    },
+    {
+      "path": "guru/materi/900531/status",
+      "method": "PATCH",
+      "status": 200,
+      "milliseconds": 280
+    },
+    {
+      "path": "guru/soal",
+      "method": "POST",
+      "status": 201,
+      "milliseconds": 320
+    },
+    {
+      "path": "guru/soal/900697/review",
+      "method": "PATCH",
+      "status": 200,
+      "milliseconds": 282
+    },
+    {
+      "path": "siswa/latihan/mulai",
+      "method": "POST",
+      "status": 201,
+      "milliseconds": 282
+    },
+    {
+      "path": "siswa/rekaman",
+      "method": "POST",
+      "status": 403,
+      "milliseconds": 307
+    },
+    {
+      "path": "guru/siswa/900237/persetujuan",
+      "method": "PUT",
+      "status": 200,
+      "milliseconds": 254
+    },
+    {
+      "path": "siswa/rekaman",
+      "method": "POST",
+      "status": 201,
+      "milliseconds": 1378
+    },
+    {
+      "path": "siswa/latihan/904033/selesai",
+      "method": "POST",
+      "status": 200,
+      "milliseconds": 244
+    },
+    {
+      "path": "guru/rekaman/908010/evaluasi",
+      "method": "POST",
+      "status": 201,
+      "milliseconds": 281
+    },
+    {
+      "path": "siswa/latihan/904033/selesai",
+      "method": "POST",
+      "status": 200,
+      "milliseconds": 239
+    },
+    {
+      "path": "guru/evaluasi/908108",
+      "method": "PUT",
+      "status": 200,
+      "milliseconds": 314
+    },
+    {
+      "path": "guru/evaluasi/908108",
+      "method": "PUT",
+      "status": 200,
+      "milliseconds": 267
+    },
+    {
+      "path": "guru/evaluasi/908108",
+      "method": "PUT",
+      "status": 409,
+      "milliseconds": 279
+    },
+    {
+      "path": "guru/evaluasi/908108",
+      "method": "PUT",
+      "status": 403,
+      "milliseconds": 289
+    },
+    {
+      "path": "siswa/latihan/904033/selesai",
+      "method": "POST",
+      "status": 200,
+      "milliseconds": 320
+    },
+    {
+      "path": "siswa/evaluasi",
+      "method": "GET",
+      "status": 200,
+      "milliseconds": 313
+    },
+    {
+      "path": "guru/dashboard",
+      "method": "GET",
+      "status": 200,
+      "milliseconds": 288
+    },
+    {
+      "path": "guru/siswa/900237/diagnostik",
+      "method": "GET",
+      "status": 200,
+      "milliseconds": 279
+    },
+    {
+      "path": "guru/siswa/900237/latihan",
+      "method": "GET",
+      "status": 200,
+      "milliseconds": 303
+    },
+    {
+      "path": "guru/siswa/900237/evaluasi",
+      "method": "GET",
+      "status": 200,
+      "milliseconds": 266
+    },
+    {
+      "path": "guru/siswa/900237/evaluasi",
+      "method": "GET",
+      "status": 403,
+      "milliseconds": 255
+    },
+    {
+      "path": "auth/logout",
+      "method": "POST",
+      "status": 200,
+      "milliseconds": 296
+    },
+    {
+      "path": "auth/me",
+      "method": "GET",
+      "status": 401,
+      "milliseconds": 252
+    },
+    {
+      "path": "auth/login",
+      "method": "POST",
+      "status": 200,
+      "milliseconds": 485
+    },
+    {
+      "path": "siswa/latihan/riwayat",
+      "method": "GET",
+      "status": 200,
+      "milliseconds": 258
+    },
+    {
+      "path": "guru/siswa",
+      "method": "POST",
+      "status": 201,
+      "milliseconds": 472
+    },
+    {
+      "path": "auth/login",
+      "method": "POST",
+      "status": 200,
+      "milliseconds": 504
+    },
+    {
+      "path": "auth/me",
+      "method": "GET",
+      "status": 200,
+      "milliseconds": 294
+    },
+    {
+      "path": "siswa/latihan/riwayat",
+      "method": "GET",
+      "status": 200,
+      "milliseconds": 272
+    },
+    {
+      "path": "siswa/evaluasi",
+      "method": "GET",
+      "status": 200,
+      "milliseconds": 237
+    },
+    {
+      "path": "auth/learning-data",
+      "method": "GET",
+      "status": 200,
+      "milliseconds": 286
+    },
+    {
+      "path": "auth/learning-data",
+      "method": "GET",
+      "status": 200,
+      "milliseconds": 275
+    },
+    {
+      "path": "siswa/latihan/904033/selesai",
+      "method": "POST",
+      "status": 404,
+      "milliseconds": 260
+    },
+    {
+      "path": "auth/logout",
+      "method": "POST",
+      "status": 200,
+      "milliseconds": 259
+    },
+    {
+      "path": "auth/me",
+      "method": "GET",
+      "status": 401,
+      "milliseconds": 252
+    },
+    {
+      "path": "auth/logout",
+      "method": "POST",
+      "status": 200,
+      "milliseconds": 262
+    },
+    {
+      "path": "auth/me",
+      "method": "GET",
+      "status": 401,
+      "milliseconds": 240
+    },
+    {
+      "path": "auth/logout",
+      "method": "POST",
+      "status": 429,
+      "milliseconds": 310
+    },
+    {
+      "path": "auth/logout",
+      "method": "POST",
+      "status": 200,
+      "milliseconds": 277
+    },
+    {
+      "path": "auth/me",
+      "method": "GET",
+      "status": 401,
+      "milliseconds": 292
+    },
+    {
+      "path": "auth/login",
+      "method": "POST",
+      "status": 422,
+      "milliseconds": 239
+    },
+    {
+      "path": "auth/login",
+      "method": "POST",
+      "status": 422,
+      "milliseconds": 276
+    },
+    {
+      "path": "auth/login",
+      "method": "POST",
+      "status": 401,
+      "milliseconds": 320
+    },
+    {
+      "path": "auth/login",
+      "method": "POST",
+      "status": 403,
+      "milliseconds": 415
+    },
+    {
+      "path": "auth/me",
+      "method": "GET",
+      "status": 401,
+      "milliseconds": 281
+    },
+    {
+      "path": "guru/siswa",
+      "method": "GET",
+      "status": 401,
+      "milliseconds": 229
+    }
+  ],
+  "database": "bacatepat_qa_20261203",
+  "databasePort": 3308,
+  "externalAIRequests": false
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "sample": "body",
+    "foreground": "173B40",
+    "background": "FBF8F0",
+    "ratio": 11.4,
+    "normalTextAA": true,
+    "largeTextAA": true
+  },
+  {
+    "sample": "muted",
+    "foreground": "566D72",
+    "background": "FBF8F0",
+    "ratio": 5.17,
+    "normalTextAA": true,
+    "largeTextAA": true
+  },
+  {
+    "sample": "primary button",
+    "foreground": "FFFFFF",
+    "background": "176F63",
+    "ratio": 6.02,
+    "normalTextAA": true,
+    "largeTextAA": true
+  },
+  {
+    "sample": "teacher button",
+    "foreground": "FFFFFF",
+    "background": "315F8F",
+    "ratio": 6.64,
+    "normalTextAA": true,
+    "largeTextAA": true
+  },
+  {
+    "sample": "coral dark text",
+    "foreground": "AE4B38",
+    "background": "FFFEFA",
+    "ratio": 5.39,
+    "normalTextAA": true,
+    "largeTextAA": true
+  },
+  {
+    "sample": "warning numeric metric",
+    "foreground": "C77F1E",
+    "background": "FFFEFA",
+    "ratio": 3.21,
+    "normalTextAA": false,
+    "largeTextAA": true
+  },
+  {
+    "sample": "coral action sample",
+    "foreground": "FFFFFF",
+    "background": "D8674A",
+    "ratio": 3.52,
+    "normalTextAA": false,
+    "largeTextAA": true
+  },
+  {
+    "sample": "practice result small text (Colors.white70 over primary)",
+    "foreground": "B9D4D0",
+    "background": "176F63",
+    "ratio": 3.84,
+    "normalTextAA": false,
+    "largeTextAA": true,
+    "source": "lib/features/student/practice/student_practice_pages.dart",
+    "appliesTo": "9pt nilai / 11.5pt result guidance"
+  }
+]

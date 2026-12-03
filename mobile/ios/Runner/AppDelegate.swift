@@ -13,6 +13,9 @@ import AVFoundation
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "BacaReportExport") {
+      ReportExportPlugin.register(with: registrar)
+    }
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "BacaAlphabetAudio") {
       AlphabetAudioPlugin.register(with: registrar)
     }
@@ -77,5 +80,45 @@ final class AlphabetAudioPlugin: NSObject, FlutterPlugin, AVAudioPlayerDelegate 
     guard self.player === player else { return }
     stop()
     channel.invokeMethod("failed", arguments: ["request": request, "code": "ios-decode-failed"])
+  }
+}
+
+final class ReportExportPlugin: NSObject, FlutterPlugin, UIDocumentPickerDelegate {
+  private let registrar: FlutterPluginRegistrar
+  private var pending: FlutterResult?
+  private var file: URL?
+  init(_ registrar: FlutterPluginRegistrar) { self.registrar = registrar }
+  static func register(with registrar: FlutterPluginRegistrar) {
+    let channel = FlutterMethodChannel(name: "bacatepat/report_export", binaryMessenger: registrar.messenger())
+    registrar.addMethodCallDelegate(ReportExportPlugin(registrar), channel: channel)
+  }
+  func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
+    guard call.method == "save" else { result(FlutterMethodNotImplemented); return }
+    guard pending == nil, let args = call.arguments as? [String: Any], let bytes = args["bytes"] as? FlutterStandardTypedData,
+          bytes.data.count <= 10_000_000, let presenter = registrar.viewController() else {
+      result(FlutterError(code:"export_unavailable",message:"Penyimpanan belum tersedia.",details:nil)); return
+    }
+    do {
+      let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory:true)
+      try FileManager.default.createDirectory(at:directory,withIntermediateDirectories:true)
+      let name = ((args["name"] as? String) ?? "laporan.pdf") as NSString
+      let url = directory.appendingPathComponent(name.lastPathComponent)
+      try bytes.data.write(to:url,options:.atomic)
+      file=url; pending=result
+      let picker: UIDocumentPickerViewController
+      if #available(iOS 14.0, *) { picker = UIDocumentPickerViewController(forExporting:[url],asCopy:true) }
+      else { picker = UIDocumentPickerViewController(url:url,in:.exportToService) }
+      picker.delegate=self
+      presenter.present(picker,animated:true)
+    } catch { result(FlutterError(code:"export_failed",message:error.localizedDescription,details:nil)) }
+  }
+  func documentPicker(_ controller:UIDocumentPickerViewController,didPickDocumentsAt urls:[URL]) { finish(nil) }
+  func documentPickerWasCancelled(_ controller:UIDocumentPickerViewController) {
+    finish(FlutterError(code:"cancelled",message:"Penyimpanan dibatalkan.",details:nil))
+  }
+  private func finish(_ error: FlutterError?) {
+    if let file { try? FileManager.default.removeItem(at:file.deletingLastPathComponent()) }
+    file=nil
+    let callback=pending; pending=nil; callback?(error)
   }
 }

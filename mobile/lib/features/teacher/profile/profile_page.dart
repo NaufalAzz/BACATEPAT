@@ -1,3 +1,6 @@
+import '../../../core/api/admin_api.dart';
+import '../../../core/components/api_action.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../../core/api/learning_session.dart';
@@ -85,17 +88,13 @@ class _ProfilePageState extends State<ProfilePage> {
                   Slider(
                     key: const ValueKey('reference-audio-retention'),
                     value: _retention,
-                    min: 90,
+                    min: 1,
                     max: 180,
-                    divisions: 3,
+                    divisions: 179,
                     onChanged: (value) => update(() => _retention = value),
-                    onChangeEnd: (value) {
-                      store.updateProfile(
-                        name: _name.text,
-                        email: _email.text,
-                        retentionDays: value.round(),
-                      );
-                      setState(() {});
+                    onChangeEnd: (value) async {
+                      await _saveRetention(value);
+                      if (context.mounted) update(() {});
                     },
                   ),
                 ],
@@ -266,17 +265,12 @@ class _ProfilePageState extends State<ProfilePage> {
                     Slider(
                       key: const ValueKey('audio-retention'),
                       value: _retention,
-                      min: 90,
+                      min: 1,
                       max: 180,
-                      divisions: 3,
+                      divisions: 179,
                       label: '${_retention.round()} hari',
                       onChanged: (value) => setState(() => _retention = value),
-                      onChangeEnd: (value) =>
-                          TeacherDemoStore.instance.updateProfile(
-                            name: _name.text,
-                            email: _email.text,
-                            retentionDays: value.round(),
-                          ),
+                      onChangeEnd: _saveRetention,
                     ),
                   ],
                 ),
@@ -330,30 +324,63 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 
-  void _save() {
+  Future<void> _saveRetention(double value) async {
+    await apiAction(
+      context,
+      () => AdminApi.updateProfile(
+        name: _name.text,
+        email: _email.text,
+        retentionDays: value.round(),
+      ),
+    );
+    if (mounted) {
+      setState(
+        () => _retention = TeacherDemoStore.instance.audioRetentionDays
+            .toDouble(),
+      );
+    }
+  }
+
+  Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
-    TeacherDemoStore.instance.updateProfile(
-      name: _name.text.trim(),
-      email: _email.text.trim(),
-      retentionDays: _retention.round(),
+    final saved = await apiAction(
+      context,
+      () => AdminApi.updateProfile(
+        name: _name.text.trim(),
+        email: _email.text.trim(),
+        retentionDays: _retention.round(),
+      ),
     );
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Profil pratinjau diperbarui.')),
-    );
+    if (!saved || !mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Profil tersimpan.')));
   }
 
   void _changePassword(BuildContext context) {
     final password = TextEditingController();
+    final old = TextEditingController();
     showDialog<void>(
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: const Text('Ganti kata sandi'),
-        content: TextField(
-          controller: password,
-          obscureText: true,
-          decoration: const InputDecoration(
-            labelText: 'Kata sandi baru (minimal 8 karakter)',
-          ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: old,
+              obscureText: true,
+              decoration: const InputDecoration(
+                labelText: 'Kata sandi saat ini',
+              ),
+            ),
+            TextField(
+              controller: password,
+              obscureText: true,
+              decoration: const InputDecoration(
+                labelText: 'Kata sandi baru (minimal 8 karakter)',
+              ),
+            ),
+          ],
         ),
         actions: [
           TextButton(
@@ -361,8 +388,8 @@ class _ProfilePageState extends State<ProfilePage> {
             child: const Text('Batal'),
           ),
           FilledButton(
-            onPressed: () {
-              if (password.text.length < 8) {
+            onPressed: () async {
+              if (password.text.length < 8 || old.text.isEmpty) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
                     content: Text('Kata sandi minimal 8 karakter.'),
@@ -370,17 +397,23 @@ class _ProfilePageState extends State<ProfilePage> {
                 );
                 return;
               }
+              final saved = await apiAction(
+                dialogContext,
+                () => AdminApi.password(old.text, password.text),
+              );
+              if (!saved || !dialogContext.mounted || !context.mounted) return;
               Navigator.pop(dialogContext);
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Perubahan kata sandi disimulasikan.'),
-                ),
+                const SnackBar(content: Text('Kata sandi diperbarui.')),
               );
             },
             child: const Text('Simpan'),
           ),
         ],
       ),
-    ).whenComplete(password.dispose);
+    ).whenComplete(() {
+      password.dispose();
+      old.dispose();
+    });
   }
 }

@@ -1,3 +1,7 @@
+import '../../../core/api/learning_session.dart';
+import '../../../core/api/admin_api.dart';
+import '../../../core/components/api_action.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_tokens.dart';
@@ -153,34 +157,12 @@ class _QuestionsPageState extends State<QuestionsPage> {
       _editQuestion(context, item);
       return;
     }
-    if (action == 'delete') {
-      if (!store.deleteQuestion(item.id)) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Soal sudah digunakan tes dan tidak dapat dihapus.'),
-          ),
-        );
-      }
-      return;
-    }
-    final changed = store.setQuestionStatus(item.id, action);
-    if (!changed && action == 'disetujui') {
-      final issues = item
-          .validationIssues(materials: store.materials)
-          .join(' ');
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(issues)));
-    } else if (changed &&
-        store.questionIsReferenced(item.id) &&
-        action != item.status) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Versi yang dipakai tes tetap utuh; status perubahan dibuat sebagai versi baru.',
-          ),
-        ),
-      );
-    }
+    apiAction(
+      context,
+      () => action == 'delete'
+          ? AdminApi.deleteQuestion(item.id)
+          : AdminApi.questionStatus(item.id, action),
+    );
   }
 
   Widget _filter<T>(
@@ -480,7 +462,7 @@ class _QuestionEditorDialogState extends State<_QuestionEditorDialog> {
     );
   }
 
-  void _save() {
+  Future<void> _save() async {
     if (_prompt.text.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Pertanyaan atau instruksi harus diisi.')),
@@ -488,21 +470,25 @@ class _QuestionEditorDialogState extends State<_QuestionEditorDialog> {
       return;
     }
     final item = widget.question;
-    final savedId = TeacherDemoStore.instance.saveQuestion(
-      id: item?.id,
-      prompt: _prompt.text,
-      aspect: _aspect,
-      level: _level,
-      type: _type,
-      materialId: _materialId,
-      picture: _picture.text,
-      choices: _choices.map((controller) => controller.text).toList(),
-      correctAnswerIndex: _answer,
-      hint: _hint.text,
-      correctFeedback: _feedback.text,
-      targetText: _target.text,
-      usage: _usage,
-    );
+    var savedId = -1;
+    final saved = await apiAction(context, () async {
+      savedId = await AdminApi.saveQuestion(
+        id: item?.id,
+        prompt: _prompt.text,
+        aspect: _aspect,
+        level: _level,
+        type: _type,
+        materialId: _materialId,
+        picture: _picture.text,
+        choices: _choices.map((controller) => controller.text).toList(),
+        correctAnswerIndex: _answer,
+        hint: _hint.text,
+        correctFeedback: _feedback.text,
+        targetText: _target.text,
+        usage: _usage,
+      );
+    });
+    if (!saved || !mounted) return;
     final forked = item != null && savedId != item.id;
     Navigator.pop(context);
     if (forked) {
@@ -725,7 +711,7 @@ class _QuestionGeneratorPageState extends State<QuestionGeneratorPage> {
                     key: const ValueKey('generate-question'),
                     onPressed: _generate,
                     icon: const Icon(Icons.auto_awesome_rounded),
-                    label: const Text('Buat draf simulasi'),
+                    label: const Text('Buat draf'),
                   ),
                 ),
               ],
@@ -781,18 +767,10 @@ class _QuestionGeneratorPageState extends State<QuestionGeneratorPage> {
                         child: const Text('Lengkapi / edit'),
                       ),
                       FilledButton(
-                        onPressed: () {
-                          final approved = TeacherDemoStore.instance
-                              .setQuestionStatus(item.id, 'disetujui');
-                          if (!approved) {
-                            final issues = item.validationIssues(
-                              materials: TeacherDemoStore.instance.materials,
-                            );
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(content: Text(issues.join(' '))),
-                            );
-                          }
-                        },
+                        onPressed: () => apiAction(
+                          context,
+                          () => AdminApi.questionStatus(item.id, 'disetujui'),
+                        ),
                         child: const Text('Setujui soal'),
                       ),
                     ],
@@ -806,7 +784,21 @@ class _QuestionGeneratorPageState extends State<QuestionGeneratorPage> {
     );
   }
 
-  void _generate() {
+  Future<void> _generate() async {
+    if (LearningSession.enabled) {
+      await apiAction(
+        context,
+        () => AdminApi.generate('soal', {
+          'aspek': _aspect,
+          'tingkat': _level,
+          'tema': _topic.text.trim(),
+          'jumlah': 1,
+          'tipe': _type == 'Baca lisan' ? 'baca_lisan' : 'pilihan_ganda',
+        }),
+      );
+      return;
+    }
+
     final theme = _topic.text.trim().isEmpty
         ? 'benda di sekitar'
         : _topic.text.trim();

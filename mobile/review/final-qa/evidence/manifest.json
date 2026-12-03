@@ -1,0 +1,244 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "devicePixelRatio": 2,
+  "source": "BacaTepatApp, existing demo mode, Chrome release web rendering",
+  "inventory": [
+    {
+      "id": "W0",
+      "title": "Pembuka",
+      "path": "/welcome",
+      "role": "public",
+      "group": "Akun"
+    },
+    {
+      "id": "G1",
+      "title": "Login Guru",
+      "path": "/guru/login",
+      "role": "guru",
+      "group": "Akun"
+    },
+    {
+      "id": "G2",
+      "title": "Dashboard",
+      "path": "/guru",
+      "role": "guru",
+      "group": "Ringkasan"
+    },
+    {
+      "id": "G3",
+      "title": "Data Siswa",
+      "path": "/guru/siswa",
+      "role": "guru",
+      "group": "Siswa"
+    },
+    {
+      "id": "G4",
+      "title": "Tambah/Ubah Siswa",
+      "path": "/guru/siswa/form",
+      "role": "guru",
+      "group": "Siswa"
+    },
+    {
+      "id": "G5",
+      "title": "Data Kelas",
+      "path": "/guru/kelas",
+      "role": "guru",
+      "group": "Kelas"
+    },
+    {
+      "id": "G6",
+      "title": "Bank Materi",
+      "path": "/guru/materi",
+      "role": "guru",
+      "group": "Materi"
+    },
+    {
+      "id": "G7",
+      "title": "Tambah Materi",
+      "path": "/guru/materi/tambah",
+      "role": "guru",
+      "group": "Materi"
+    },
+    {
+      "id": "G8",
+      "title": "Generator Materi AI",
+      "path": "/guru/materi/generator",
+      "role": "guru",
+      "group": "Materi"
+    },
+    {
+      "id": "G9",
+      "title": "Bank Soal",
+      "path": "/guru/soal",
+      "role": "guru",
+      "group": "Soal"
+    },
+    {
+      "id": "G10",
+      "title": "Generator Soal AI",
+      "path": "/guru/soal/generator",
+      "role": "guru",
+      "group": "Soal"
+    },
+    {
+      "id": "G11",
+      "title": "Tes Diagnostik",
+      "path": "/guru/diagnostik",
+      "role": "guru",
+      "group": "Diagnostik"
+    },
+    {
+      "id": "G12",
+      "title": "Hasil Diagnostik",
+      "path": "/guru/diagnostik/hasil",
+      "role": "guru",
+      "group": "Diagnostik"
+    },
+    {
+      "id": "G13",
+      "title": "Evaluasi Rekaman",
+      "path": "/guru/rekaman",
+      "role": "guru",
+      "group": "Evaluasi"
+    },
+    {
+      "id": "G14",
+      "title": "Detail Siswa",
+      "path": "/guru/siswa/detail",
+      "role": "guru",
+      "group": "Siswa"
+    },
+    {
+      "id": "G15",
+      "title": "Grafik Perkembangan",
+      "path": "/guru/perkembangan",
+      "role": "guru",
+      "group": "Laporan"
+    },
+    {
+      "id": "G16",
+      "title": "Laporan",
+      "path": "/guru/laporan",
+      "role": "guru",
+      "group": "Laporan"
+    },
+    {
+      "id": "G17",
+      "title": "Profil",
+      "path": "/guru/profil",
+      "role": "guru",
+      "group": "Akun"
+    },
+    {
+      "id": "G18",
+      "title": "Tambah Kelas",
+      "path": "/guru/kelas/form",
+      "role": "guru",
+      "group": "Kelas"
+    },
+    {
+      "id": "G19",
+      "title": "Buat Tes Diagnostik",
+      "path": "/guru/diagnostik/tambah",
+      "role": "guru",
+      "group": "Diagnostik"
+    },
+    {
+      "id": "S11",
+      "title": "Kenali Huruf",
+      "path": "/siswa/latihan/kenali-huruf",
+      "role": "siswa",
+      "group": "Belajar"
+    },
+    {
+      "id": "S1",
+      "title": "Login Siswa",
+      "path": "/siswa/login",
+      "role": "siswa",
+      "group": "Akun"
+    },
+    {
+      "id": "S2",
+      "title": "Beranda",
+      "path": "/siswa",
+      "role": "siswa",
+      "group": "Beranda"
+    },
+    {
+      "id": "S3",
+      "title": "Tes Diagnostik",
+      "path": "/siswa/diagnostik",
+      "role": "siswa",
+      "group": "Belajar"
+    },
+    {
+      "id": "S4",
+      "title": "Latihan Membaca",
+      "path": "/siswa/latihan",
+      "role": "siswa",
+      "group": "Belajar"
+    },
+    {
+      "id": "S5",
+      "title": "Detail Materi",
+      "path": "/siswa/latihan/materi",
+      "role": "siswa",
+      "group": "Belajar"
+    },
+    {
+      "id": "S6",
+      "title": "Pengerjaan Latihan",
+      "path": "/siswa/latihan/kerjakan",
+      "role": "siswa",
+      "group": "Belajar"
+    },
+    {
+      "id": "S7",
+      "title": "Rekaman Suara",
+      "path": "/siswa/rekaman",
+      "role": "siswa",
+      "group": "Belajar"
+    },
+    {
+      "id": "S8",
+      "title": "Hasil Evaluasi",
+      "path": "/siswa/evaluasi",
+      "role": "siswa",
+      "group": "Perkembangan"
+    },
+    {
+      "id": "S9",
+      "title": "Perkembangan Saya",
+      "path": "/siswa/perkembangan",
+      "role": "siswa",
+      "group": "Perkembangan"
+    },
+    {
+      "id": "S10",
+      "title": "Profil",
+      "path": "/siswa/profil",
+      "role": "siswa",
+      "group": "Akun"
+    }
+  ],
+  "screenshots": [
+    {
+      "role": "siswa",
+      "group": "Belajar",
+      "path": "/siswa/diagnostik",
+      "id": "S3",
+      "title": "Diagnostik",
+      "file": "siswa/belajar/h02-active-diagnostic-empty-ui.png",
+      "width": 780,
+      "height": 1688,
+      "fullPage": false,
+      "segments": [],
+      "sha256": "a52e01497fa3f657f146bf04354e6deeb2e69174ffca1754d6329b706d3c23e3"
+    }
+  ],
+  "failures": [],
+  "networkFailures": []
+}

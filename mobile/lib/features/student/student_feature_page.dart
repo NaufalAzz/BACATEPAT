@@ -1,3 +1,10 @@
+// Fresh page widgets rebuild existing elements when the account cache notifies.
+// ignore_for_file: prefer_const_constructors
+
+import '../../core/components/account_refresh.dart';
+import '../../app/app_session.dart';
+import '../../core/audio/recording_request.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../app/navigation_plan.dart';
@@ -17,30 +24,38 @@ class StudentFeatureBody extends StatelessWidget {
   final Object? arguments;
 
   @override
-  Widget build(BuildContext context) => AnimatedBuilder(
-    animation: Listenable.merge([
-      StudentDemoStore.instance,
-      // Consent and Teacher evaluations are shared with the Teacher preview data.
-      TeacherDemoStore.instance,
-    ]),
-    builder: (context, _) => switch (screen.id) {
-      'S2' => const StudentDashboardPage(),
-      'S3' => const StudentDiagnosticPage(),
-      'S4' => const StudentPracticeListPage(),
-      'S11' => const AlphabetPage(),
-      'S5' => StudentMaterialDetailPage(
-        materialId: arguments is int ? arguments as int : null,
-      ),
-      'S6' => StudentExercisePage(
-        materialId: arguments is int ? arguments as int : null,
-      ),
-      'S7' => StudentRecordingPage(
-        targetText: arguments is String ? arguments as String : null,
-      ),
-      'S8' => const StudentEvaluationPage(),
-      'S9' => const StudentProgressPage(),
-      'S10' => const StudentProfilePage(),
-      _ => const Center(child: Text('Halaman Siswa tidak ditemukan.')),
-    },
+  Widget build(BuildContext context) => AccountRefresh(
+    child: AnimatedBuilder(
+      animation: Listenable.merge([
+        StudentDemoStore.instance,
+        // Consent and Teacher evaluations are shared with the Teacher preview data.
+        TeacherDemoStore.instance,
+      ]),
+      builder: (context, _) {
+        if (AppSession.role != AppRole.student) return const SizedBox.shrink();
+        return switch (screen.id) {
+          'S2' => StudentDashboardPage(),
+          'S3' => StudentDiagnosticPage(),
+          'S4' => StudentPracticeListPage(),
+          'S11' => AlphabetPage(),
+          'S5' => StudentMaterialDetailPage(
+            materialId: arguments is int ? arguments as int : null,
+          ),
+          'S6' => StudentExercisePage(
+            materialId: arguments is int ? arguments as int : null,
+          ),
+          'S7' => StudentRecordingPage(
+            targetText: arguments is String ? arguments as String : null,
+            request: arguments is RecordingRequest
+                ? arguments as RecordingRequest
+                : null,
+          ),
+          'S8' => StudentEvaluationPage(),
+          'S9' => StudentProgressPage(),
+          'S10' => StudentProfilePage(),
+          _ => const Center(child: Text('Halaman Siswa tidak ditemukan.')),
+        };
+      },
+    ),
   );
 }

@@ -1,0 +1,11 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "devicePixelRatio": 2,
+  "source": "Actual Flutter web rendering, QA API, real getUserMedia with labelled synthetic WAV input",
+  "screenshots": [
+    "recording-actual.png"
+  ]
+}

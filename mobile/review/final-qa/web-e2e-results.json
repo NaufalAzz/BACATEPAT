@@ -1,0 +1,3062 @@
+{
+  "routes": [
+    {
+      "id": "W0",
+      "path": "/welcome",
+      "role": "public",
+      "pass": true,
+      "errors": [],
+      "millisecondsIncludingHarnessWait": 3818
+    },
+    {
+      "id": "G1",
+      "path": "/guru/login",
+      "role": "guru",
+      "pass": true,
+      "errors": [],
+      "millisecondsIncludingHarnessWait": 894
+    },
+    {
+      "id": "G2",
+      "path": "/guru",
+      "role": "guru",
+      "pass": true,
+      "errors": [],
+      "millisecondsIncludingHarnessWait": 945
+    },
+    {
+      "id": "G3",
+      "path": "/guru/siswa",
+      "role": "guru",
+      "pass": true,
+      "errors": [],
+      "millisecondsIncludingHarnessWait": 915
+    },
+    {
+      "id": "G4",
+      "path": "/guru/siswa/form",
+      "role": "guru",
+      "pass": true,
+      "errors": [],
+      "millisecondsIncludingHarnessWait": 890
+    },
+    {
+      "id": "G5",
+      "path": "/guru/kelas",
+      "role": "guru",
+      "pass": true,
+      "errors": [],
+      "millisecondsIncludingHarnessWait": 896
+    },
+    {
+      "id": "G6",
+      "path": "/guru/materi",
+      "role": "guru",
+      "pass": true,
+      "errors": [],
+      "millisecondsIncludingHarnessWait": 909
+    },
+    {
+      "id": "G7",
+      "path": "/guru/materi/tambah",
+      "role": "guru",
+      "pass": true,
+      "errors": [],
+      "millisecondsIncludingHarnessWait": 885
+    },
+    {
+      "id": "G8",
+      "path": "/guru/materi/generator",
+      "role": "guru",
+      "pass": true,
+      "errors": [],
+      "millisecondsIncludingHarnessWait": 884
+    },
+    {
+      "id": "G9",
+      "path": "/guru/soal",
+      "role": "guru",
+      "pass": true,
+      "errors": [],
+      "millisecondsIncludingHarnessWait": 916
+    },
+    {
+      "id": "G10",
+      "path": "/guru/soal/generator",
+      "role": "guru",
+      "pass": true,
+      "errors": [],
+      "millisecondsIncludingHarnessWait": 894
+    },
+    {
+      "id": "G11",
+      "path": "/guru/diagnostik",
+      "role": "guru",
+      "pass": true,
+      "errors": [],
+      "millisecondsIncludingHarnessWait": 881
+    },
+    {
+      "id": "G12",
+      "path": "/guru/diagnostik/hasil",
+      "role": "guru",
+      "pass": true,
+      "errors": [],
+      "millisecondsIncludingHarnessWait": 876
+    },
+    {
+      "id": "G13",
+      "path": "/guru/rekaman",
+      "role": "guru",
+      "pass": true,
+      "errors": [],
+      "millisecondsIncludingHarnessWait": 900
+    },
+    {
+      "id": "G14",
+      "path": "/guru/siswa/detail",
+      "role": "guru",
+      "pass": true,
+      "errors": [],
+      "millisecondsIncludingHarnessWait": 883
+    },
+    {
+      "id": "G15",
+      "path": "/guru/perkembangan",
+      "role": "guru",
+      "pass": true,
+      "errors": [],
+      "millisecondsIncludingHarnessWait": 880
+    },
+    {
+      "id": "G16",
+      "path": "/guru/laporan",
+      "role": "guru",
+      "pass": true,
+      "errors": [],
+      "millisecondsIncludingHarnessWait": 888
+    },
+    {
+      "id": "G17",
+      "path": "/guru/profil",
+      "role": "guru",
+      "pass": true,
+      "errors": [],
+      "millisecondsIncludingHarnessWait": 918
+    },
+    {
+      "id": "G18",
+      "path": "/guru/kelas/form",
+      "role": "guru",
+      "pass": true,
+      "errors": [],
+      "millisecondsIncludingHarnessWait": 877
+    },
+    {
+      "id": "G19",
+      "path": "/guru/diagnostik/tambah",
+      "role": "guru",
+      "pass": true,
+      "errors": [],
+      "millisecondsIncludingHarnessWait": 893
+    },
+    {
+      "id": "S11",
+      "path": "/siswa/latihan/kenali-huruf",
+      "role": "siswa",
+      "pass": true,
+      "errors": [],
+      "millisecondsIncludingHarnessWait": 962
+    },
+    {
+      "id": "S1",
+      "path": "/siswa/login",
+      "role": "siswa",
+      "pass": true,
+      "errors": [],
+      "millisecondsIncludingHarnessWait": 885
+    },
+    {
+      "id": "S2",
+      "path": "/siswa",
+      "role": "siswa",
+      "pass": true,
+      "errors": [],
+      "millisecondsIncludingHarnessWait": 937
+    },
+    {
+      "id": "S3",
+      "path": "/siswa/diagnostik",
+      "role": "siswa",
+      "pass": true,
+      "errors": [],
+      "millisecondsIncludingHarnessWait": 881
+    },
+    {
+      "id": "S4",
+      "path": "/siswa/latihan",
+      "role": "siswa",
+      "pass": true,
+      "errors": [],
+      "millisecondsIncludingHarnessWait": 886
+    },
+    {
+      "id": "S5",
+      "path": "/siswa/latihan/materi",
+      "role": "siswa",
+      "pass": true,
+      "errors": [],
+      "millisecondsIncludingHarnessWait": 878
+    },
+    {
+      "id": "S6",
+      "path": "/siswa/latihan/kerjakan",
+      "role": "siswa",
+      "pass": true,
+      "errors": [],
+      "millisecondsIncludingHarnessWait": 1112
+    },
+    {
+      "id": "S7",
+      "path": "/siswa/rekaman",
+      "role": "siswa",
+      "pass": true,
+      "errors": [],
+      "millisecondsIncludingHarnessWait": 1048
+    },
+    {
+      "id": "S8",
+      "path": "/siswa/evaluasi",
+      "role": "siswa",
+      "pass": true,
+      "errors": [],
+      "millisecondsIncludingHarnessWait": 876
+    },
+    {
+      "id": "S9",
+      "path": "/siswa/perkembangan",
+      "role": "siswa",
+      "pass": true,
+      "errors": [],
+      "millisecondsIncludingHarnessWait": 885
+    },
+    {
+      "id": "S10",
+      "path": "/siswa/profil",
+      "role": "siswa",
+      "pass": true,
+      "errors": [],
+      "millisecondsIncludingHarnessWait": 883
+    }
+  ],
+  "clips": [
+    {
+      "id": "a",
+      "pass": true
+    },
+    {
+      "id": "a-word",
+      "pass": true
+    },
+    {
+      "id": "b",
+      "pass": true
+    },
+    {
+      "id": "b-word",
+      "pass": true
+    },
+    {
+      "id": "c",
+      "pass": true
+    },
+    {
+      "id": "c-word",
+      "pass": true
+    },
+    {
+      "id": "d",
+      "pass": true
+    },
+    {
+      "id": "d-word",
+      "pass": true
+    },
+    {
+      "id": "e",
+      "pass": true
+    },
+    {
+      "id": "e-word",
+      "pass": true
+    },
+    {
+      "id": "f",
+      "pass": true
+    },
+    {
+      "id": "f-word",
+      "pass": true
+    },
+    {
+      "id": "g",
+      "pass": true
+    },
+    {
+      "id": "g-word",
+      "pass": true
+    },
+    {
+      "id": "h",
+      "pass": true
+    },
+    {
+      "id": "h-word",
+      "pass": true
+    },
+    {
+      "id": "i",
+      "pass": true
+    },
+    {
+      "id": "i-word",
+      "pass": true
+    },
+    {
+      "id": "j",
+      "pass": true
+    },
+    {
+      "id": "j-word",
+      "pass": true
+    },
+    {
+      "id": "k",
+      "pass": true
+    },
+    {
+      "id": "k-word",
+      "pass": true
+    },
+    {
+      "id": "l",
+      "pass": true
+    },
+    {
+      "id": "l-word",
+      "pass": true
+    },
+    {
+      "id": "m",
+      "pass": true
+    },
+    {
+      "id": "m-word",
+      "pass": true
+    },
+    {
+      "id": "n",
+      "pass": true
+    },
+    {
+      "id": "n-word",
+      "pass": true
+    },
+    {
+      "id": "o",
+      "pass": true
+    },
+    {
+      "id": "o-word",
+      "pass": true
+    },
+    {
+      "id": "p",
+      "pass": true
+    },
+    {
+      "id": "p-word",
+      "pass": true
+    },
+    {
+      "id": "q",
+      "pass": true
+    },
+    {
+      "id": "q-word",
+      "pass": true
+    },
+    {
+      "id": "r",
+      "pass": true
+    },
+    {
+      "id": "r-word",
+      "pass": true
+    },
+    {
+      "id": "s",
+      "pass": true
+    },
+    {
+      "id": "s-word",
+      "pass": true
+    },
+    {
+      "id": "t",
+      "pass": true
+    },
+    {
+      "id": "t-word",
+      "pass": true
+    },
+    {
+      "id": "u",
+      "pass": true
+    },
+    {
+      "id": "u-word",
+      "pass": true
+    },
+    {
+      "id": "v",
+      "pass": true
+    },
+    {
+      "id": "v-word",
+      "pass": true
+    },
+    {
+      "id": "w",
+      "pass": true
+    },
+    {
+      "id": "w-word",
+      "pass": true
+    },
+    {
+      "id": "x",
+      "pass": true
+    },
+    {
+      "id": "x-word",
+      "pass": true
+    },
+    {
+      "id": "y",
+      "pass": true
+    },
+    {
+      "id": "y-word",
+      "pass": true
+    },
+    {
+      "id": "z",
+      "pass": true
+    },
+    {
+      "id": "z-word",
+      "pass": true
+    }
+  ],
+  "checks": [
+    "No autoplay on route entry",
+    "Replay/rapid selection: max one playing",
+    "Route cleanup stops playback",
+    "Playback rate and volume unchanged",
+    "Vowel/consonant filters and filtered navigation",
+    "Live API invalid login feedback",
+    "Live API invalid login feedback",
+    "Injected HTTP500: informative feedback, no stuck loading",
+    "Offline: informative feedback, no stuck loading",
+    "15-second client timeout recovers controls",
+    "Live Flutter web login -> API -> MySQL student home",
+    "Connection recovery and throttled network login",
+    "Live account profile navigation"
+  ],
+  "status": "PASS",
+  "readySeconds": 3.96,
+  "performanceBefore": {
+    "metrics": [
+      {
+        "name": "Timestamp",
+        "value": 45687.639041
+      },
+      {
+        "name": "AudioHandlers",
+        "value": 0
+      },
+      {
+        "name": "AudioWorkletProcessors",
+        "value": 0
+      },
+      {
+        "name": "Documents",
+        "value": 1
+      },
+      {
+        "name": "Frames",
+        "value": 1
+      },
+      {
+        "name": "JSEventListeners",
+        "value": 33
+      },
+      {
+        "name": "LayoutObjects",
+        "value": 17
+      },
+      {
+        "name": "MediaKeySessions",
+        "value": 0
+      },
+      {
+        "name": "MediaKeys",
+        "value": 0
+      },
+      {
+        "name": "Nodes",
+        "value": 67
+      },
+      {
+        "name": "Resources",
+        "value": 1
+      },
+      {
+        "name": "ContextLifecycleStateObservers",
+        "value": 5
+      },
+      {
+        "name": "V8PerContextDatas",
+        "value": 1
+      },
+      {
+        "name": "WorkerGlobalScopes",
+        "value": 0
+      },
+      {
+        "name": "UACSSResources",
+        "value": 0
+      },
+      {
+        "name": "RTCPeerConnections",
+        "value": 0
+      },
+      {
+        "name": "ResourceFetchers",
+        "value": 1
+      },
+      {
+        "name": "AdSubframes",
+        "value": 0
+      },
+      {
+        "name": "DetachedScriptStates",
+        "value": 0
+      },
+      {
+        "name": "ArrayBufferContents",
+        "value": 27
+      },
+      {
+        "name": "LayoutCount",
+        "value": 0
+      },
+      {
+        "name": "RecalcStyleCount",
+        "value": 0
+      },
+      {
+        "name": "LayoutDuration",
+        "value": 0
+      },
+      {
+        "name": "RecalcStyleDuration",
+        "value": 0
+      },
+      {
+        "name": "DevToolsCommandDuration",
+        "value": 3.3e-05
+      },
+      {
+        "name": "ScriptDuration",
+        "value": 0
+      },
+      {
+        "name": "V8CompileDuration",
+        "value": 0
+      },
+      {
+        "name": "TaskDuration",
+        "value": 4.5e-05
+      },
+      {
+        "name": "TaskOtherDuration",
+        "value": 1.2e-05
+      },
+      {
+        "name": "ThreadTime",
+        "value": 0
+      },
+      {
+        "name": "ProcessTime",
+        "value": 1.703125
+      },
+      {
+        "name": "JSHeapUsedSize",
+        "value": 16610652
+      },
+      {
+        "name": "JSHeapTotalSize",
+        "value": 27451392
+      },
+      {
+        "name": "FirstMeaningfulPaint",
+        "value": 45685.524278
+      },
+      {
+        "name": "DomContentLoaded",
+        "value": 45684.516994
+      },
+      {
+        "name": "NavigationStart",
+        "value": 45684.483925
+      }
+    ]
+  },
+  "networkFailures": [
+    {
+      "requestId": "9640.30",
+      "timestamp": 45933.491391,
+      "type": "Fetch",
+      "errorText": "net::ERR_INTERNET_DISCONNECTED",
+      "canceled": false
+    }
+  ],
+  "requests": [
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/manifest.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/flutter_bootstrap.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/manifest.json",
+      "method": "GET"
+    },
+    {
+      "url": "https://www.gstatic.com/flutter-canvaskit/a804b261645ef8c13eb3d5c44a5c2fb0340c5539/chromium/canvaskit.wasm",
+      "method": "GET"
+    },
+    {
+      "url": "https://www.gstatic.com/flutter-canvaskit/a804b261645ef8c13eb3d5c44a5c2fb0340c5539/chromium/canvaskit.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/main.dart.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/icons/Icon-192.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/FontManifest.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/fonts/MaterialIcons-Regular.otf",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/fonts/Arimo-Variable.ttf",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/fonts/Andika-Regular.ttf",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/fonts/Andika-Bold.ttf",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/fonts/NunitoSans-Variable.ttf",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/packages/cupertino_icons/assets/CupertinoIcons.ttf",
+      "method": "GET"
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/AssetManifest.bin.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/welcome-books.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/brand-student.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/brand-teacher.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/guru-nav-home.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/guru-nav-students.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/guru-nav-classes.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/guru-nav-book.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/guru-nav-more.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/recording-wave.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/account-lock.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/arrow-right.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/account-logout.png",
+      "method": "GET"
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notosanssymbols/v43/rP2up3q65FkAtHfwd-eIS2brbDN6gxP34F9jRRCe4W3gfQ8gb_VFRkzrbQ.woff2",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/catalog.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/mark-student.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/apple.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/a.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/b.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/c.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/a.mp3?v=7a1438f9d31c8ebd0d8e6d0355bcf4e5f6c700208f2aac5541424538f59c9892",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/b.mp3?v=da7dc124a5d2724dbb462d2ed6454d134647f990754af3165f20937c3960b2dc",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/c.mp3?v=17a807bcc2ee5eb559e6cc9edcd18ef8cfda8a441b18d67a2d3b7cdde8b660b7",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/siswa-nav-home.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/siswa-nav-book.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/siswa-nav-progress.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/siswa-nav-profile.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/learner-avatar.png",
+      "method": "GET"
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notocoloremoji/v32/Yq6P-KqIXTD0t4D9z1ESnKM3-HpFabsE4tq3luCC7p-aXxcn.3.woff2",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/illustrations/reading-book.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/latihan/mulai",
+      "method": "OPTIONS"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/latihan/mulai",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/a.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/b.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/c.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/a.mp3?v=7a1438f9d31c8ebd0d8e6d0355bcf4e5f6c700208f2aac5541424538f59c9892",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/b.mp3?v=da7dc124a5d2724dbb462d2ed6454d134647f990754af3165f20937c3960b2dc",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/c.mp3?v=17a807bcc2ee5eb559e6cc9edcd18ef8cfda8a441b18d67a2d3b7cdde8b660b7",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/a.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/a.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/b.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/favicon.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/c.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/a.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/a.mp3?v=12424219a1e515b04490ce835ae77dee9baaf95919a0acbcd00aa0e9960722f4",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/b.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/b.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/c.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/d.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/d.mp3?v=46a62372d2edc57f825e576c23fa99a02ecb5587507fe2e62b3e6ee9d10071dc",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/b.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/b.mp3?v=e045b94b3bace01eb4f0f8592627d903cb245fce2d783099912bc9df39c425de",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/c.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/c.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/d.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/e.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/e.mp3?v=96411aa612ff875fa4f4e3a89e331edaf2c82d1d8dc1154b3b41cc6d6bdde38f",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/c.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/c.mp3?v=2387426480aa8b95647e5c23538a4fa1442d43c82d0431e0c274cac2f4543a8e",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/d.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/d.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/e.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/f.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/f.mp3?v=9b52f5b44d2d5bb73511c0a66f3184e05036a294f70fbcf7372da70e315f8ded",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/d.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/d.mp3?v=41d96b1f2ec5b4cc152ecb0fe22662224d718b48fa6f42ee13a49dbfb3283f80",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/e.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/e.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/f.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/g.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/g.mp3?v=8823cfe6c4ce586f40f1f241c81423483f6bee0d142d21b06d99316180c811e6",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/e.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/e.mp3?v=ece60cb89a6009c5377275138cfe6dd031009de0ad1e95cb1a11c25eb30f60ad",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/f.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/f.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/g.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/h.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/h.mp3?v=31158c4f059b38cf8cbcf9e32e10bc818deaa4b3991e4dcaddc0128ab7916f37",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/f.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/f.mp3?v=fa9b75a5b815356e3c9efe2e3e18b5fd11fa384b833b1f90f40510bb10deb2d7",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/g.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/g.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/h.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/i.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/i.mp3?v=fe0e46ed8a8a100601e0b5a4abd97cbffb0fd7db9feec2ef2bbc9db13a73c0ba",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/g.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/g.mp3?v=81b75e523539e142004789c7a62e63df0edacaf344a3ccb805190a9fcf374c44",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/h.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/h.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/i.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/j.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/j.mp3?v=47df922c365668c249ddc0e2285ff017c1d15fcb5a326421ae22aacacd78d030",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/h.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/h.mp3?v=eecd0deef80f9cd4bc273f7532ce5c9cf359d17155df1e6997a72098476735fe",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/i.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/i.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/j.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/k.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/k.mp3?v=33ca45c3a58626a15d4fb7bba80826aa9313dc085832b67eca39fc7c4393d1f0",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/i.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/i.mp3?v=6b693c44d1df11e61056b5720ab03b97676332fc016ae7d9cb2632abb491904b",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/j.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/j.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/k.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/l.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/l.mp3?v=c8ba15b88b228e8c1f252f7c5fc9fd378414161c11057ee9026e7740d88d9348",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/j.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/j.mp3?v=8e57d01eb1016e00c14672857b8d63c122625ec4a66f77c762b2940ef3c9e50f",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/k.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/k.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/l.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/m.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/m.mp3?v=6575e68a3bad5cddd56854fe3dfd79968ccdf3a09c93b23d1db31e7bdf166685",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/k.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/k.mp3?v=3f169ef83000dbcbee40e7287e29e8db1a17ecb73ff52901ee26696c360f7d76",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/l.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/l.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/m.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/n.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/n.mp3?v=1511dcce29c22abd7fa0b2f601a14adcd80f2c5c22b8f3d6cc766b5b0ec27475",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/l.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/l.mp3?v=df03cdc752fbe0235d7dbd643306812135a1a3d9e2d2f5b50e71dba9d0fa1852",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/m.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/m.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/n.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/o.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/o.mp3?v=231724bb91ba1eb00ceaa93b60195a9b9cbe999f7558803c9a94ecba8f0aaf5a",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/m.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/m.mp3?v=bc76ca12dd8b454f1b785136e6cde172c643d7f57b82be2d099e6e6ab6ee0d20",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/n.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/n.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/o.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/p.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/p.mp3?v=8cef29264de09338b55bead1f816f2bb7fea724b11f2b71e0850405ef3aced6f",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/n.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/n.mp3?v=e15dacb90ba9d289dd19c3dc104144590b1b756c3c4cca76d020b4c7cc442fec",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/o.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/o.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/p.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/q.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/q.mp3?v=d5b2a834da4ce7b3365278db4cbc072734e6606c394ece53a4750dd1ed8229d8",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/o.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/o.mp3?v=2e0ff6b746f355228ca5e2a67287a73478708254232e7548b9e7aaeee7f1e012",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/p.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/p.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/q.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/r.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/r.mp3?v=abccccc3e44148315e8ff719d3fa7c3a5c71efad09bb326e3c82722adb422d9b",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/p.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/p.mp3?v=df958aabb2fcebe74c9d9f292763f7e4b3c9779c1b00fac6dbe87315135c91cf",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/q.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/q.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/r.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/s.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/s.mp3?v=b31bf4771dedc02f462d9e74e4af8c43c0846b304da9029efa1a1cddf79dc8e4",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/q.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/q.mp3?v=79165ea901d0c6cc17285d8029981e534b81f49e4cb26be27a394b0549f15508",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/r.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/r.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/s.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/t.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/t.mp3?v=44195a0c4a11c6002c4e58377529382402cb56d390a470733ebe7768632210ed",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/r.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/r.mp3?v=402e6673bb4366f500b61503855a6e628d05ef07460de9d0cc3a3888710af31a",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/s.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/s.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/t.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/u.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/u.mp3?v=df839aa44af365c7671480b04530938deccca7f981536585543a1b834f788a1c",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/s.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/s.mp3?v=074a809b22a9497e7ff22a6c0cc358a394654a67a2920852b8721523acbace6a",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/t.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/t.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/u.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/v.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/v.mp3?v=eb244d0e1810dfd31a35b8c846756d0d357eb909faca010ea3d3fa3203702f6d",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/t.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/t.mp3?v=a0feed7790c068d353d85e307646dfd2116f09cd3a4f06b981094aab9c48b705",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/u.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/u.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/v.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/w.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/w.mp3?v=0ce4de3e41c9b110042ffc335beb3030ac6264a0760838fcbc3a73f4d7fb35fc",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/u.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/u.mp3?v=76f2abe0e93a047a32dca8cf77298727e71b100d0fa98700a2efb5814574fc31",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/v.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/v.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/w.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/x.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/x.mp3?v=a69aac3d7acc5f558547c405548e7a84911ad40f3fc74b972f9188a61149a373",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/v.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/v.mp3?v=97021a4f22906aac57b3e21724b11ee6e64a0d4f5868c1248dbb770c27b49d23",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/w.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/w.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/x.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/y.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/y.mp3?v=3e84b17d7f3e4bbe8e9e7f7b827100bc194424273386f97709241ca006e49808",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/w.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/w.mp3?v=1220f372ad4d906dbfccc43557d2a1f39d945e312527cb9d092d798db47d0d7c",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/x.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/x.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/y.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/z.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/z.mp3?v=99a3fc49bb074547109e8e62287a8cfedc2f95f298631fa3924a7a76cdef8bb2",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/x.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/x.mp3?v=cbca471f5779f08fa744d55d56053e9d7236df60274b65fe4c2a1b26394aa89d",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/y.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/y.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/z.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/y.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/y.mp3?v=c0cacf54e99fe91dbb16539ec6ca76a3ebf4a2979d6a3862f2af22c765af5dca",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/z.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/z.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/z.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/z.mp3?v=f65618d8eec59b90bea73de41d114bf1c84b6ae91e7260e7429de90db81840b7",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/z.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/z.mp3?v=99a3fc49bb074547109e8e62287a8cfedc2f95f298631fa3924a7a76cdef8bb2",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/z.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/z.mp3?v=99a3fc49bb074547109e8e62287a8cfedc2f95f298631fa3924a7a76cdef8bb2",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/y.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/y.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/z.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/y.mp3?v=3e84b17d7f3e4bbe8e9e7f7b827100bc194424273386f97709241ca006e49808",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/z.mp3?v=99a3fc49bb074547109e8e62287a8cfedc2f95f298631fa3924a7a76cdef8bb2",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/y.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/y.mp3?v=c0cacf54e99fe91dbb16539ec6ca76a3ebf4a2979d6a3862f2af22c765af5dca",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/a.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/b.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/c.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/a.mp3?v=7a1438f9d31c8ebd0d8e6d0355bcf4e5f6c700208f2aac5541424538f59c9892",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/b.mp3?v=da7dc124a5d2724dbb462d2ed6454d134647f990754af3165f20937c3960b2dc",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/c.mp3?v=17a807bcc2ee5eb559e6cc9edcd18ef8cfda8a441b18d67a2d3b7cdde8b660b7",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/a.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/e.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/i.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/e.mp3?v=96411aa612ff875fa4f4e3a89e331edaf2c82d1d8dc1154b3b41cc6d6bdde38f",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/i.mp3?v=fe0e46ed8a8a100601e0b5a4abd97cbffb0fd7db9feec2ef2bbc9db13a73c0ba",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/e.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/e.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/i.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/o.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/o.mp3?v=231724bb91ba1eb00ceaa93b60195a9b9cbe999f7558803c9a94ecba8f0aaf5a",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/b.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/c.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/d.mp3",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/b.mp3?v=da7dc124a5d2724dbb462d2ed6454d134647f990754af3165f20937c3960b2dc",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/c.mp3?v=17a807bcc2ee5eb559e6cc9edcd18ef8cfda8a441b18d67a2d3b7cdde8b660b7",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/d.mp3?v=46a62372d2edc57f825e576c23fa99a02ecb5587507fe2e62b3e6ee9d10071dc",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/login",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/login",
+      "method": "OPTIONS"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/manifest.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/",
+      "method": "GET"
+    },
+    {
+      "url": "https://www.gstatic.com/flutter-canvaskit/a804b261645ef8c13eb3d5c44a5c2fb0340c5539/chromium/canvaskit.wasm",
+      "method": "GET"
+    },
+    {
+      "url": "https://www.gstatic.com/flutter-canvaskit/a804b261645ef8c13eb3d5c44a5c2fb0340c5539/chromium/canvaskit.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/main.dart.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/icons/Icon-192.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/flutter_bootstrap.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/manifest.json",
+      "method": "GET"
+    },
+    {
+      "url": "https://www.gstatic.com/flutter-canvaskit/a804b261645ef8c13eb3d5c44a5c2fb0340c5539/chromium/canvaskit.wasm",
+      "method": "GET"
+    },
+    {
+      "url": "https://www.gstatic.com/flutter-canvaskit/a804b261645ef8c13eb3d5c44a5c2fb0340c5539/chromium/canvaskit.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/main.dart.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/icons/Icon-192.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/FontManifest.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/fonts/MaterialIcons-Regular.otf",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/fonts/Arimo-Variable.ttf",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/fonts/Andika-Regular.ttf",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/fonts/Andika-Bold.ttf",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/fonts/NunitoSans-Variable.ttf",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/packages/cupertino_icons/assets/CupertinoIcons.ttf",
+      "method": "GET"
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/AssetManifest.bin.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/welcome-books.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/brand-student.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/login",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/login",
+      "method": "OPTIONS"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/login",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/login",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/login",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/login",
+      "method": "POST"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "method": "OPTIONS"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/siswa-nav-home.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/siswa-nav-book.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/siswa-nav-progress.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/siswa-nav-profile.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/learner-avatar.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/account-lock.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/arrow-right.png",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/account-logout.png",
+      "method": "GET"
+    }
+  ],
+  "responses": [
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/manifest.json",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/flutter_bootstrap.js",
+      "status": 200
+    },
+    {
+      "url": "https://www.gstatic.com/flutter-canvaskit/a804b261645ef8c13eb3d5c44a5c2fb0340c5539/chromium/canvaskit.wasm",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/manifest.json",
+      "status": 200
+    },
+    {
+      "url": "https://www.gstatic.com/flutter-canvaskit/a804b261645ef8c13eb3d5c44a5c2fb0340c5539/chromium/canvaskit.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/icons/Icon-192.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/main.dart.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/FontManifest.json",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/fonts/MaterialIcons-Regular.otf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/fonts/Arimo-Variable.ttf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/fonts/Andika-Regular.ttf",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/fonts/Andika-Bold.ttf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/fonts/NunitoSans-Variable.ttf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/packages/cupertino_icons/assets/CupertinoIcons.ttf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/AssetManifest.bin.json",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/welcome-books.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/brand-student.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/brand-teacher.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/guru-nav-home.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/guru-nav-students.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/guru-nav-classes.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/guru-nav-book.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/guru-nav-more.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/recording-wave.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/account-lock.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/arrow-right.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/account-logout.png",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notosanssymbols/v43/rP2up3q65FkAtHfwd-eIS2brbDN6gxP34F9jRRCe4W3gfQ8gb_VFRkzrbQ.woff2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/catalog.json",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/mark-student.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/apple.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/a.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/b.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/c.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/a.mp3?v=7a1438f9d31c8ebd0d8e6d0355bcf4e5f6c700208f2aac5541424538f59c9892",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/b.mp3?v=da7dc124a5d2724dbb462d2ed6454d134647f990754af3165f20937c3960b2dc",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/c.mp3?v=17a807bcc2ee5eb559e6cc9edcd18ef8cfda8a441b18d67a2d3b7cdde8b660b7",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/siswa-nav-home.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/siswa-nav-book.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/siswa-nav-progress.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/siswa-nav-profile.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/learner-avatar.png",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/notocoloremoji/v32/Yq6P-KqIXTD0t4D9z1ESnKM3-HpFabsE4tq3luCC7p-aXxcn.3.woff2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/illustrations/reading-book.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/latihan/mulai",
+      "status": 204
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/latihan/mulai",
+      "status": 401
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/a.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/b.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/c.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/a.mp3?v=7a1438f9d31c8ebd0d8e6d0355bcf4e5f6c700208f2aac5541424538f59c9892",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/b.mp3?v=da7dc124a5d2724dbb462d2ed6454d134647f990754af3165f20937c3960b2dc",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/c.mp3?v=17a807bcc2ee5eb559e6cc9edcd18ef8cfda8a441b18d67a2d3b7cdde8b660b7",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/a.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/a.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/b.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/favicon.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/c.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/a.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/a.mp3?v=12424219a1e515b04490ce835ae77dee9baaf95919a0acbcd00aa0e9960722f4",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/b.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/b.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/c.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/d.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/d.mp3?v=46a62372d2edc57f825e576c23fa99a02ecb5587507fe2e62b3e6ee9d10071dc",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/b.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/b.mp3?v=e045b94b3bace01eb4f0f8592627d903cb245fce2d783099912bc9df39c425de",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/c.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/c.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/d.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/e.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/e.mp3?v=96411aa612ff875fa4f4e3a89e331edaf2c82d1d8dc1154b3b41cc6d6bdde38f",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/c.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/c.mp3?v=2387426480aa8b95647e5c23538a4fa1442d43c82d0431e0c274cac2f4543a8e",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/d.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/d.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/e.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/f.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/f.mp3?v=9b52f5b44d2d5bb73511c0a66f3184e05036a294f70fbcf7372da70e315f8ded",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/d.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/d.mp3?v=41d96b1f2ec5b4cc152ecb0fe22662224d718b48fa6f42ee13a49dbfb3283f80",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/e.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/e.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/f.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/g.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/g.mp3?v=8823cfe6c4ce586f40f1f241c81423483f6bee0d142d21b06d99316180c811e6",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/e.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/e.mp3?v=ece60cb89a6009c5377275138cfe6dd031009de0ad1e95cb1a11c25eb30f60ad",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/f.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/f.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/g.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/h.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/h.mp3?v=31158c4f059b38cf8cbcf9e32e10bc818deaa4b3991e4dcaddc0128ab7916f37",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/f.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/f.mp3?v=fa9b75a5b815356e3c9efe2e3e18b5fd11fa384b833b1f90f40510bb10deb2d7",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/g.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/g.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/h.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/i.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/i.mp3?v=fe0e46ed8a8a100601e0b5a4abd97cbffb0fd7db9feec2ef2bbc9db13a73c0ba",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/g.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/g.mp3?v=81b75e523539e142004789c7a62e63df0edacaf344a3ccb805190a9fcf374c44",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/h.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/h.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/i.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/j.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/j.mp3?v=47df922c365668c249ddc0e2285ff017c1d15fcb5a326421ae22aacacd78d030",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/h.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/h.mp3?v=eecd0deef80f9cd4bc273f7532ce5c9cf359d17155df1e6997a72098476735fe",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/i.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/i.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/j.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/k.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/k.mp3?v=33ca45c3a58626a15d4fb7bba80826aa9313dc085832b67eca39fc7c4393d1f0",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/i.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/i.mp3?v=6b693c44d1df11e61056b5720ab03b97676332fc016ae7d9cb2632abb491904b",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/j.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/j.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/k.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/l.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/l.mp3?v=c8ba15b88b228e8c1f252f7c5fc9fd378414161c11057ee9026e7740d88d9348",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/j.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/j.mp3?v=8e57d01eb1016e00c14672857b8d63c122625ec4a66f77c762b2940ef3c9e50f",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/k.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/k.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/l.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/m.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/m.mp3?v=6575e68a3bad5cddd56854fe3dfd79968ccdf3a09c93b23d1db31e7bdf166685",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/k.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/k.mp3?v=3f169ef83000dbcbee40e7287e29e8db1a17ecb73ff52901ee26696c360f7d76",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/l.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/l.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/m.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/n.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/n.mp3?v=1511dcce29c22abd7fa0b2f601a14adcd80f2c5c22b8f3d6cc766b5b0ec27475",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/l.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/l.mp3?v=df03cdc752fbe0235d7dbd643306812135a1a3d9e2d2f5b50e71dba9d0fa1852",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/m.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/m.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/n.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/o.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/o.mp3?v=231724bb91ba1eb00ceaa93b60195a9b9cbe999f7558803c9a94ecba8f0aaf5a",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/m.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/m.mp3?v=bc76ca12dd8b454f1b785136e6cde172c643d7f57b82be2d099e6e6ab6ee0d20",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/n.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/n.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/o.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/p.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/p.mp3?v=8cef29264de09338b55bead1f816f2bb7fea724b11f2b71e0850405ef3aced6f",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/n.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/n.mp3?v=e15dacb90ba9d289dd19c3dc104144590b1b756c3c4cca76d020b4c7cc442fec",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/o.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/o.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/p.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/q.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/q.mp3?v=d5b2a834da4ce7b3365278db4cbc072734e6606c394ece53a4750dd1ed8229d8",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/o.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/o.mp3?v=2e0ff6b746f355228ca5e2a67287a73478708254232e7548b9e7aaeee7f1e012",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/p.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/p.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/q.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/r.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/r.mp3?v=abccccc3e44148315e8ff719d3fa7c3a5c71efad09bb326e3c82722adb422d9b",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/p.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/p.mp3?v=df958aabb2fcebe74c9d9f292763f7e4b3c9779c1b00fac6dbe87315135c91cf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/q.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/q.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/r.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/s.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/s.mp3?v=b31bf4771dedc02f462d9e74e4af8c43c0846b304da9029efa1a1cddf79dc8e4",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/q.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/q.mp3?v=79165ea901d0c6cc17285d8029981e534b81f49e4cb26be27a394b0549f15508",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/r.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/r.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/s.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/t.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/t.mp3?v=44195a0c4a11c6002c4e58377529382402cb56d390a470733ebe7768632210ed",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/r.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/r.mp3?v=402e6673bb4366f500b61503855a6e628d05ef07460de9d0cc3a3888710af31a",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/s.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/s.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/t.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/u.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/u.mp3?v=df839aa44af365c7671480b04530938deccca7f981536585543a1b834f788a1c",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/s.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/s.mp3?v=074a809b22a9497e7ff22a6c0cc358a394654a67a2920852b8721523acbace6a",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/t.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/t.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/u.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/v.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/v.mp3?v=eb244d0e1810dfd31a35b8c846756d0d357eb909faca010ea3d3fa3203702f6d",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/t.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/t.mp3?v=a0feed7790c068d353d85e307646dfd2116f09cd3a4f06b981094aab9c48b705",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/u.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/u.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/v.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/w.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/w.mp3?v=0ce4de3e41c9b110042ffc335beb3030ac6264a0760838fcbc3a73f4d7fb35fc",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/u.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/u.mp3?v=76f2abe0e93a047a32dca8cf77298727e71b100d0fa98700a2efb5814574fc31",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/v.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/v.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/w.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/x.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/x.mp3?v=a69aac3d7acc5f558547c405548e7a84911ad40f3fc74b972f9188a61149a373",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/v.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/v.mp3?v=97021a4f22906aac57b3e21724b11ee6e64a0d4f5868c1248dbb770c27b49d23",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/w.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/w.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/x.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/y.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/y.mp3?v=3e84b17d7f3e4bbe8e9e7f7b827100bc194424273386f97709241ca006e49808",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/w.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/w.mp3?v=1220f372ad4d906dbfccc43557d2a1f39d945e312527cb9d092d798db47d0d7c",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/x.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/x.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/y.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/z.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/z.mp3?v=99a3fc49bb074547109e8e62287a8cfedc2f95f298631fa3924a7a76cdef8bb2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/x.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/x.mp3?v=cbca471f5779f08fa744d55d56053e9d7236df60274b65fe4c2a1b26394aa89d",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/y.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/y.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/z.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/y.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/y.mp3?v=c0cacf54e99fe91dbb16539ec6ca76a3ebf4a2979d6a3862f2af22c765af5dca",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/z.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/z.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/z.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/z.mp3?v=f65618d8eec59b90bea73de41d114bf1c84b6ae91e7260e7429de90db81840b7",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/z.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/z.mp3?v=99a3fc49bb074547109e8e62287a8cfedc2f95f298631fa3924a7a76cdef8bb2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/z.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/z.mp3?v=99a3fc49bb074547109e8e62287a8cfedc2f95f298631fa3924a7a76cdef8bb2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/y.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/y.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/z.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/y.mp3?v=3e84b17d7f3e4bbe8e9e7f7b827100bc194424273386f97709241ca006e49808",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/z.mp3?v=99a3fc49bb074547109e8e62287a8cfedc2f95f298631fa3924a7a76cdef8bb2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/y.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/words/y.mp3?v=c0cacf54e99fe91dbb16539ec6ca76a3ebf4a2979d6a3862f2af22c765af5dca",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/a.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/b.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/c.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/a.mp3?v=7a1438f9d31c8ebd0d8e6d0355bcf4e5f6c700208f2aac5541424538f59c9892",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/b.mp3?v=da7dc124a5d2724dbb462d2ed6454d134647f990754af3165f20937c3960b2dc",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/c.mp3?v=17a807bcc2ee5eb559e6cc9edcd18ef8cfda8a441b18d67a2d3b7cdde8b660b7",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/a.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/e.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/i.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/e.mp3?v=96411aa612ff875fa4f4e3a89e331edaf2c82d1d8dc1154b3b41cc6d6bdde38f",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/i.mp3?v=fe0e46ed8a8a100601e0b5a4abd97cbffb0fd7db9feec2ef2bbc9db13a73c0ba",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/e.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/e.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/i.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/o.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/o.mp3?v=231724bb91ba1eb00ceaa93b60195a9b9cbe999f7558803c9a94ecba8f0aaf5a",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/b.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/c.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/d.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/b.mp3?v=da7dc124a5d2724dbb462d2ed6454d134647f990754af3165f20937c3960b2dc",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/c.mp3?v=17a807bcc2ee5eb559e6cc9edcd18ef8cfda8a441b18d67a2d3b7cdde8b660b7",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/audio/alphabet/letters/d.mp3?v=46a62372d2edc57f825e576c23fa99a02ecb5587507fe2e62b3e6ee9d10071dc",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/login",
+      "status": 204
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/login",
+      "status": 401
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/manifest.json",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/flutter_bootstrap.js",
+      "status": 200
+    },
+    {
+      "url": "https://www.gstatic.com/flutter-canvaskit/a804b261645ef8c13eb3d5c44a5c2fb0340c5539/chromium/canvaskit.wasm",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/manifest.json",
+      "status": 200
+    },
+    {
+      "url": "https://www.gstatic.com/flutter-canvaskit/a804b261645ef8c13eb3d5c44a5c2fb0340c5539/chromium/canvaskit.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/icons/Icon-192.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/main.dart.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/FontManifest.json",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/fonts/MaterialIcons-Regular.otf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/fonts/Arimo-Variable.ttf",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/fonts/Andika-Regular.ttf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/fonts/Andika-Bold.ttf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/fonts/NunitoSans-Variable.ttf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/packages/cupertino_icons/assets/CupertinoIcons.ttf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/AssetManifest.bin.json",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/welcome-books.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/brand-student.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/login",
+      "status": 204
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/login",
+      "status": 401
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/login",
+      "status": 500
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/login",
+      "status": 401
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "status": 204
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/siswa-nav-home.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/siswa-nav-book.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/siswa-nav-progress.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/siswa-nav-profile.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/learner-avatar.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/account-lock.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/arrow-right.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/final-qa-web/assets/assets/images/reference/account-logout.png",
+      "status": 200
+    }
+  ],
+  "runtimeErrors": [],
+  "seconds": 45.1
+}

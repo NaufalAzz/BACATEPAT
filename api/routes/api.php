@@ -88,6 +88,7 @@ Route::middleware(['auth:sanctum', 'throttle:60,1'])->group(function () {
     });
 
     Route::prefix('siswa')->middleware(RequireRole::class.':siswa')->group(function () {
+        Route::get('{kind}/hasil/{id}/soal', [ActivityController::class, 'snapshot'])->whereIn('kind', ['diagnostik', 'latihan']);
         Route::get('beranda', StudentOverviewController::class);
 
         Route::get('diagnostik/aktif', [DiagnosticController::class, 'active']);

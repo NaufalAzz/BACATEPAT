@@ -65,7 +65,7 @@ path = f"siswa/diagnostik/hasil/{attempt['hasil_id']}"
 call("POST", path + "/selesai", {}, student, 422)
 assert attempt == call("POST", "siswa/diagnostik/mulai", {"tes_id": test}, student)["data"]
 for question in attempt["soal"]:
-    assert set(question) == {"id","soal_id","pertanyaan","teks_target","stimulus","tipe","jawaban","opsi","terkirim"}
+    assert set(question) == {"id","soal_id","pertanyaan","teks_target","stimulus","tipe","jawaban","opsi","terkirim","aspek","tingkat"}
     call("POST", path + "/jawaban", {"soal_id": question["soal_id"], "jawaban": "A"}, student)
 result = call("POST", path + "/selesai", {}, student)["data"]
 assert result["status"] == "completed" and all(v == 100 for v in result["skor"].values())

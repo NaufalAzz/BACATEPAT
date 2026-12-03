@@ -1,0 +1,113 @@
+{
+  "totals": {
+    "PASS": 17,
+    "FAIL": 2,
+    "SKIP": 7
+  },
+  "gates": [
+    [
+      "Analyzer",
+      "PASS"
+    ],
+    [
+      "Flutter automated suite",
+      "PASS"
+    ],
+    [
+      "248 responsive renders",
+      "PASS"
+    ],
+    [
+      "12 sampled semantics guidelines",
+      "PASS"
+    ],
+    [
+      "Live API diagnostic/practice/evaluation flow",
+      "PASS"
+    ],
+    [
+      "Cross-class ownership",
+      "PASS"
+    ],
+    [
+      "Recording retention",
+      "PASS"
+    ],
+    [
+      "AI worker mocked",
+      "PASS"
+    ],
+    [
+      "Missing FFprobe recovery",
+      "PASS"
+    ],
+    [
+      "31 Chrome route renders",
+      "PASS"
+    ],
+    [
+      "52 Chrome local MP3 playbacks",
+      "PASS"
+    ],
+    [
+      "52 Edge local MP3 media probe",
+      "PASS"
+    ],
+    [
+      "Chrome interaction/error recovery",
+      "PASS"
+    ],
+    [
+      "Live teacher empty form validation",
+      "PASS"
+    ],
+    [
+      "Web release build",
+      "PASS"
+    ],
+    [
+      "APK debug build",
+      "PASS"
+    ],
+    [
+      "Protected audio/fonts/tokens/routes",
+      "PASS"
+    ],
+    [
+      "UI student save persists to API",
+      "FAIL"
+    ],
+    [
+      "API diagnostic available in Flutter",
+      "FAIL"
+    ],
+    [
+      "Native device execution",
+      "SKIP"
+    ],
+    [
+      "iOS build/device",
+      "SKIP"
+    ],
+    [
+      "TalkBack/VoiceOver/NVDA",
+      "SKIP"
+    ],
+    [
+      "All buttons and every modal permutation",
+      "SKIP"
+    ],
+    [
+      "Native microphone end-to-end",
+      "SKIP"
+    ],
+    [
+      "Sustained memory/jank/load soak",
+      "SKIP"
+    ],
+    [
+      "Full WCAG conformance",
+      "SKIP"
+    ]
+  ]
+}

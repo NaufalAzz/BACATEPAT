@@ -1,0 +1,74 @@
+[
+  {
+    "route": "/siswa/login",
+    "guideline": "android-48dp",
+    "pass": true,
+    "reason": null
+  },
+  {
+    "route": "/siswa/login",
+    "guideline": "ios-44pt",
+    "pass": true,
+    "reason": null
+  },
+  {
+    "route": "/siswa/login",
+    "guideline": "labels",
+    "pass": true,
+    "reason": null
+  },
+  {
+    "route": "/guru",
+    "guideline": "android-48dp",
+    "pass": true,
+    "reason": null
+  },
+  {
+    "route": "/guru",
+    "guideline": "ios-44pt",
+    "pass": true,
+    "reason": null
+  },
+  {
+    "route": "/guru",
+    "guideline": "labels",
+    "pass": true,
+    "reason": null
+  },
+  {
+    "route": "/siswa/latihan/kenali-huruf",
+    "guideline": "android-48dp",
+    "pass": true,
+    "reason": null
+  },
+  {
+    "route": "/siswa/latihan/kenali-huruf",
+    "guideline": "ios-44pt",
+    "pass": true,
+    "reason": null
+  },
+  {
+    "route": "/siswa/latihan/kenali-huruf",
+    "guideline": "labels",
+    "pass": true,
+    "reason": null
+  },
+  {
+    "route": "/siswa/profil",
+    "guideline": "android-48dp",
+    "pass": true,
+    "reason": null
+  },
+  {
+    "route": "/siswa/profil",
+    "guideline": "ios-44pt",
+    "pass": true,
+    "reason": null
+  },
+  {
+    "route": "/siswa/profil",
+    "guideline": "labels",
+    "pass": true,
+    "reason": null
+  }
+]

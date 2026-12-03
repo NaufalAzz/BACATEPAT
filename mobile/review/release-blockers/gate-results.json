@@ -1,0 +1,92 @@
+{
+  "totals": {
+    "PASS": 11,
+    "FAIL": 0,
+    "SKIP": 7
+  },
+  "gates": [
+    [
+      "Administrasi API/persistensi",
+      "PASS"
+    ],
+    [
+      "Diagnostik UI aktual",
+      "PASS"
+    ],
+    [
+      "Recording web Chrome/Edge",
+      "PASS"
+    ],
+    [
+      "Authorization/retention/FFprobe/AI mocked",
+      "PASS"
+    ],
+    [
+      "Alur HTTP existing",
+      "PASS"
+    ],
+    [
+      "Regresi Flutter/responsif",
+      "PASS"
+    ],
+    [
+      "Analyzer dan PHP lint",
+      "PASS"
+    ],
+    [
+      "Web release aplikasi utama",
+      "PASS"
+    ],
+    [
+      "APK debug QA",
+      "PASS"
+    ],
+    [
+      "Perlindungan audio/desain/route",
+      "PASS"
+    ],
+    [
+      "Recovery UI dan single playback",
+      "PASS"
+    ],
+    [
+      "Native device execution",
+      "SKIP",
+      "AVD API37 tersedia, tetapi dua boot read-only gagal: minimum commit RAM 4096 MB, tersisa 3769 lalu 3527 MB. Tidak ada perangkat Android fisik terhubung."
+    ],
+    [
+      "iOS build/device",
+      "SKIP",
+      "Host Windows tidak menyediakan Xcode atau perangkat iOS."
+    ],
+    [
+      "TalkBack/VoiceOver/NVDA",
+      "SKIP",
+      "Audit pembaca layar manual belum dijalankan. Semantics otomatis hanya sampel."
+    ],
+    [
+      "All buttons and every modal permutation",
+      "SKIP",
+      "22 cek UI Chrome, 5 cek Edge dan suite Flutter memperluas cakupan; kombinasi seluruh tombol/modal pada semua role belum exhaustif."
+    ],
+    [
+      "Native microphone end-to-end",
+      "SKIP",
+      "Capture web diuji dengan WAV sintetis. Emulator gagal boot; capture ucapan manusia Android/iOS belum diuji."
+    ],
+    [
+      "Sustained memory/jank/load soak",
+      "SKIP",
+      "Tidak ada soak panjang atau bukti ketiadaan memory leak. Kegagalan RAM emulator adalah kendala host, bukan hasil profiler aplikasi."
+    ],
+    [
+      "Full WCAG conformance",
+      "SKIP",
+      "248 render responsif dan 12 sampel guideline tidak membuktikan kepatuhan penuh WCAG 2.2 AA."
+    ]
+  ],
+  "emulatorBootstrap": {
+    "FAIL": 2,
+    "applicationExecuted": false
+  }
+}

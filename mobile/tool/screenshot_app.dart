@@ -47,8 +47,8 @@ void main() {
     final store = TeacherDemoStore.instance;
     if (role.toDart == 'guru') {
       AppSession.startTeacher(
-        user: store.demoTeacherId!,
-        teacher: store.demoTeacherId!,
+        user: AppSession.userId ?? store.demoTeacherId!,
+        teacher: AppSession.teacherId ?? store.demoTeacherId!,
       );
     } else if (role.toDart.startsWith('siswa')) {
       final studentId = int.tryParse(role.toDart.split(':').last) ?? 1;

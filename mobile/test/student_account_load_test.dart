@@ -18,6 +18,7 @@ void main() {
       'aspect_code': 'kata',
       'question_count': count,
       'answer_count': answers,
+      'correct_count': answers == null ? null : answers - 1,
       'score': '70.00',
       'started_at': '2026-11-20 09:00:00',
       'finished_at': '2026-11-20 09:01:00',
@@ -40,5 +41,7 @@ void main() {
       0,
     ]);
     expect(store.allPracticeHistory.first.score, 70);
+    expect(store.allPracticeHistory[1].answeredQuestionCount, 3);
+    expect(store.allPracticeHistory[1].correctCount, 2);
   });
 }

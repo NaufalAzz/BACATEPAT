@@ -191,10 +191,15 @@ class DashboardPage extends StatelessWidget {
                         style: TextStyle(fontSize: 22),
                       ),
                     ),
-                    TextButton(
-                      onPressed: () =>
-                          Navigator.pushNamed(context, '/guru/siswa'),
-                      child: const Text('Lihat siswa'),
+                    Flexible(
+                      flex: MediaQuery.textScalerOf(context).scale(16) > 24
+                          ? 1
+                          : 0,
+                      child: TextButton(
+                        onPressed: () =>
+                            Navigator.pushNamed(context, '/guru/siswa'),
+                        child: const Text('Lihat siswa'),
+                      ),
                     ),
                   ],
                 ),

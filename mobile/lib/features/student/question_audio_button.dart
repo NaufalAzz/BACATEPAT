@@ -1,3 +1,5 @@
+import '../../core/audio/audio_focus.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -46,6 +48,10 @@ class _QuestionAudioButtonState extends State<QuestionAudioButton>
   @override
   void initState() {
     super.initState();
+    LearningAudioFocus.register(this, () async {
+      unawaited(_stop());
+      await _engine.stop();
+    });
     WidgetsBinding.instance.addObserver(this);
     _bindEngine();
   }
@@ -118,6 +124,7 @@ class _QuestionAudioButtonState extends State<QuestionAudioButton>
 
   @override
   void dispose() {
+    LearningAudioFocus.unregister(this);
     WidgetsBinding.instance.removeObserver(this);
     learningRouteObserver.unsubscribe(this);
     _watchdog?.cancel();
@@ -162,6 +169,8 @@ class _QuestionAudioButtonState extends State<QuestionAudioButton>
     });
     _operations = _operations.then((_) async {
       try {
+        await LearningAudioFocus.claim(this);
+        if (!_isCurrent(requestId)) return;
         final supported = await _engine.supportsIndonesian();
         if (!_isCurrent(requestId)) return;
         if (!supported) {
@@ -253,10 +262,12 @@ class _QuestionAudioButtonState extends State<QuestionAudioButton>
                   key: const ValueKey('question-audio-button'),
                   onTap: _toggle,
                   borderRadius: BorderRadius.circular(24),
-                  child: SizedBox(
+                  child: Container(
                     width: 136,
-                    height: 112,
+                    constraints: const BoxConstraints(minHeight: 112),
+                    padding: const EdgeInsets.symmetric(vertical: 20),
                     child: Column(
+                      mainAxisSize: MainAxisSize.min,
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         if (_isStarting)
