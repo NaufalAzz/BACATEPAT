@@ -4,6 +4,23 @@ import {LocalAudio,wavBlob,Microphone,resample} from '../src/audio.js';
 import {Api,ApiError} from '../src/api.js';
 import {escape} from '../src/ui.js';
 import {config} from '../tool/build.mjs';
+import {shouldShowSignature,paintSignature} from '../src/welcome-motion.js';
+test('final signature frame lands on measured destination without a spatial jump',()=>{
+  const context=new Proxy({},{get:()=>()=>{},set:()=>true});
+  const target={x:804,y:48,width:174,height:174*98/346};
+  const draw=t=>paintSignature(context,{width:1440,height:900,t,logo:{},target});
+  assert.deepEqual(draw(1),target);
+  const before=draw(.999);
+  assert.ok(Math.abs(before.x-target.x)<.01&&Math.abs(before.y-target.y)<.01);
+  const portrait={x:108,y:420,width:174,height:174*98/346};
+  assert.deepEqual(paintSignature(context,{width:390,height:844,t:1,logo:{},target:portrait}),portrait);
+});
+test('signature only intercepts first unauthenticated root entry',()=>{
+  assert.equal(shouldShowSignature({route:'/',token:'',seen:false}),true);
+  for(const route of ['/login/siswa','/siswa/huruf','/guru/rekaman'])assert.equal(shouldShowSignature({route,token:'',seen:false}),false);
+  assert.equal(shouldShowSignature({route:'/',token:'session',seen:false}),false);
+  assert.equal(shouldShowSignature({route:'/',token:'',seen:true}),false);
+});
 class Player {constructor(){this.paused=true;this.attrs={};}play(){this.paused=false;return Promise.resolve();}pause(){this.paused=true;}removeAttribute(){}load(){}}
 
 test('play rejection preserves decoder error after media error event',async()=>{const p=new Player();p.play=()=>{p.error={code:4};p.onerror();return Promise.reject(new Error('No supported source'));};const a=new LocalAudio(()=>p);await a.play('/missing.mp3');assert.equal(a.state,'error');assert.match(a.error,/kode 4/);a.stop();assert.equal(a.state,'idle');});

@@ -6,7 +6,13 @@ import '../core/components/reference_design.dart';
 import '../core/theme/app_tokens.dart';
 
 class RoleSelectionPage extends StatefulWidget {
-  const RoleSelectionPage({super.key});
+  const RoleSelectionPage({
+    super.key,
+    this.brandAnchor,
+    this.introductionActive = false,
+  });
+  final GlobalKey? brandAnchor;
+  final bool introductionActive;
   @override
   State<RoleSelectionPage> createState() => _RoleSelectionPageState();
 }
@@ -16,7 +22,20 @@ class _RoleSelectionPageState extends State<RoleSelectionPage> {
   @override
   void initState() {
     super.initState();
+    if (!widget.introductionActive) _startTimer();
+  }
+
+  void _startTimer() {
+    _finish?.cancel();
     _finish = Timer(const Duration(seconds: 5), () => _open(false));
+  }
+
+  @override
+  void didUpdateWidget(RoleSelectionPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.introductionActive && !widget.introductionActive) {
+      _startTimer();
+    }
   }
 
   void _open(bool teacher) {
@@ -77,7 +96,15 @@ class _RoleSelectionPageState extends State<RoleSelectionPage> {
                           ),
                         ),
                         const SizedBox(height: 14),
-                        const Center(child: ReferenceBrand(size: 44)),
+                        Center(
+                          child: Opacity(
+                            opacity: widget.introductionActive ? 0 : 1,
+                            child: ReferenceBrand(
+                              key: widget.brandAnchor,
+                              size: 44,
+                            ),
+                          ),
+                        ),
                         const SizedBox(height: 28),
                         const Text(
                           'Belajar membaca, setahap demi setahap',

@@ -1,0 +1,192 @@
+[
+  {
+    "name": "Chrome first entry/inert/skip focus",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome completion and restored focus",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome measured frame sample",
+    "status": "PASS",
+    "detail": {
+      "frames": 263,
+      "p95": 16.799999999999955,
+      "over33": 0,
+      "longTasks": []
+    }
+  },
+  {
+    "name": "Chrome repeat entry bypass",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome keyboard skip",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome direct login bypass",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome authenticated session bypass",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome reduced motion no moving letters",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome reduced motion completes",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome responsive 320x568",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome responsive 390x844",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome responsive 768x1024",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome responsive 1200x800",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome navigation cleans overlay",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome pagehide cleanup handler",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome no autoplay audio",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome console clean",
+    "status": "PASS",
+    "detail": []
+  },
+  {
+    "name": "Chrome missing logo fails open to destination",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge first entry/inert/skip focus",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge completion and restored focus",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge measured frame sample",
+    "status": "PASS",
+    "detail": {
+      "frames": 263,
+      "p95": 16.700000000000728,
+      "over33": 0,
+      "longTasks": []
+    }
+  },
+  {
+    "name": "Edge repeat entry bypass",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge keyboard skip",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge direct login bypass",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge authenticated session bypass",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge reduced motion no moving letters",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge reduced motion completes",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge responsive 320x568",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge responsive 390x844",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge responsive 768x1024",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge responsive 1200x800",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge navigation cleans overlay",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge pagehide cleanup handler",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge no autoplay audio",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge console clean",
+    "status": "PASS",
+    "detail": []
+  },
+  {
+    "name": "Edge missing logo fails open to destination",
+    "status": "PASS",
+    "detail": null
+  }
+]

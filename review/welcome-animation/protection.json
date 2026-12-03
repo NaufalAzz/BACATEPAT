@@ -1,0 +1,32 @@
+{
+  "changedExistingProductFiles": [
+    "web/src/app.js",
+    "web/src/styles.css",
+    "mobile/lib/app/app_router.dart"
+  ],
+  "onlyExpectedFilesChanged": true,
+  "protectedExistingFilesUnchanged": 140,
+  "backendFilesChanged": [],
+  "audio": {
+    "source": {
+      "PASS": 52,
+      "FAIL": 0,
+      "mismatches": []
+    },
+    "web": {
+      "PASS": 52,
+      "FAIL": 0,
+      "mismatches": []
+    },
+    "flutter": {
+      "PASS": 52,
+      "FAIL": 0,
+      "mismatches": []
+    }
+  },
+  "webRoutePatterns": 31,
+  "mobilePlannedRoutes": 30,
+  "mobileWelcomeRouteUnchanged": true,
+  "note": "No new route; original navigation_plan.dart and audio helpers byte-identical.",
+  "mobileTotalRoutes": 31
+}

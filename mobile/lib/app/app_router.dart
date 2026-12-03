@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../core/components/route_message_page.dart';
 import '../features/auth/login_page.dart';
 import 'role_selection_page.dart';
+import 'signature_welcome.dart';
 import '../features/student/student_shell.dart';
 import '../features/teacher/teacher_shell.dart';
 import '../features/teacher/teacher_demo_store.dart';
@@ -22,7 +23,14 @@ abstract final class AppRouter {
     if (settings.name == '/welcome') {
       return MaterialPageRoute<void>(
         settings: settings,
-        builder: (_) => const RoleSelectionPage(),
+        builder: (_) => AppSession.role == null
+            ? SignatureWelcome(
+                destination: (_, anchor, active) => RoleSelectionPage(
+                  brandAnchor: anchor,
+                  introductionActive: active,
+                ),
+              )
+            : const RoleSelectionPage(),
       );
     }
 

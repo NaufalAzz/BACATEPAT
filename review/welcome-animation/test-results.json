@@ -1,0 +1,33 @@
+{
+  "webUnit": {
+    "PASS": 17,
+    "FAIL": 0
+  },
+  "flutterWelcomeWidget": {
+    "PASS": 10,
+    "FAIL": 0
+  },
+  "flutterExistingWelcomeRegression": {
+    "PASS": 2,
+    "FAIL": 0
+  },
+  "realBrowsers": {
+    "PASS": 36,
+    "FAIL": 0
+  },
+  "flutterWebRender": {
+    "PASS": 2,
+    "FAIL": 0
+  },
+  "checksPASS": 67,
+  "tools": {
+    "webLint": "PASS",
+    "webBuildQA": "PASS",
+    "flutterAnalyzer": "PASS",
+    "flutterWebBuildQA": "PASS"
+  },
+  "nativeAndroid": "SKIP: no physical device",
+  "nativeIOS": "SKIP: Windows/no iOS device",
+  "manualScreenReader": "SKIP: no NVDA/VoiceOver run",
+  "release": "HOLD"
+}

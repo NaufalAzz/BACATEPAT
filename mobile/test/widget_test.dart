@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/app/app.dart';
+import 'package:mobile/app/signature_welcome.dart';
 import 'package:mobile/app/app_router.dart';
 import 'package:mobile/app/app_session.dart';
 import 'package:mobile/app/navigation_plan.dart';
@@ -12,7 +13,11 @@ import 'package:mobile/features/student/student_demo_store.dart';
 import 'package:mobile/features/teacher/teacher_demo_store.dart';
 
 void main() {
-  setUp(AppSession.end);
+  setUp(() {
+    AppSession.end();
+    // The one-entry overlay has its own lifecycle tests.
+    SignatureWelcome.hasPlayed = true;
+  });
 
   testWidgets('cold app launch shows Welcome before automatic login', (
     tester,

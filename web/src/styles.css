@@ -69,3 +69,11 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
 @media(max-width:740px){.home-grid{margin-top:28px}.sidebar .caption{margin-bottom:0}.class-tabs button{padding-inline:16px}.searchbar input{min-width:160px}.searchbar>.btn{min-height:56px}.review-page .fullbar{margin-bottom:42px}.review-page .review-tabs{margin-top:36px}.class-grid .tile{line-height:66px}.hero{min-height:340px}.hero .btn:before,.hero .btn:after{top:-20px}}
 
 @media(min-width:1251px){.example img{transform:translate(39px,6px) scale(1.2)}.letter-panel{padding-bottom:24px}}
+
+/* Letter pairs converge into the two white fields of the original brand mark. */
+.signature-open{overflow:hidden}
+.signature{position:fixed;inset:0;z-index:10000;overflow:hidden;isolation:isolate}
+.signature canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.signature-skip{position:absolute;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));min-width:104px;min-height:48px;padding:12px 18px;border:1px solid var(--accent);background:transparent;color:var(--deep);font:inherit;font-weight:700;cursor:pointer;display:flex;gap:20px;align-items:center;justify-content:center;transition:background .15s,transform .15s}
+.signature-skip:hover{background:var(--soft)}.signature-skip:active{transform:scale(.97)}.signature-skip:focus-visible{outline:3px solid var(--deep);outline-offset:5px}
+@media(prefers-reduced-motion:reduce){.signature-skip{transition:none}}
