@@ -1,0 +1,474 @@
+{
+  "PASS": 52,
+  "FAIL": 0,
+  "files": [
+    {
+      "path": "assets/audio/alphabet/letters/a.mp3",
+      "expected": "7a1438f9d31c8ebd0d8e6d0355bcf4e5f6c700208f2aac5541424538f59c9892",
+      "actual": {
+        "source": "7a1438f9d31c8ebd0d8e6d0355bcf4e5f6c700208f2aac5541424538f59c9892",
+        "web": "7a1438f9d31c8ebd0d8e6d0355bcf4e5f6c700208f2aac5541424538f59c9892",
+        "apkDebug": "7a1438f9d31c8ebd0d8e6d0355bcf4e5f6c700208f2aac5541424538f59c9892"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/letters/b.mp3",
+      "expected": "da7dc124a5d2724dbb462d2ed6454d134647f990754af3165f20937c3960b2dc",
+      "actual": {
+        "source": "da7dc124a5d2724dbb462d2ed6454d134647f990754af3165f20937c3960b2dc",
+        "web": "da7dc124a5d2724dbb462d2ed6454d134647f990754af3165f20937c3960b2dc",
+        "apkDebug": "da7dc124a5d2724dbb462d2ed6454d134647f990754af3165f20937c3960b2dc"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/letters/c.mp3",
+      "expected": "17a807bcc2ee5eb559e6cc9edcd18ef8cfda8a441b18d67a2d3b7cdde8b660b7",
+      "actual": {
+        "source": "17a807bcc2ee5eb559e6cc9edcd18ef8cfda8a441b18d67a2d3b7cdde8b660b7",
+        "web": "17a807bcc2ee5eb559e6cc9edcd18ef8cfda8a441b18d67a2d3b7cdde8b660b7",
+        "apkDebug": "17a807bcc2ee5eb559e6cc9edcd18ef8cfda8a441b18d67a2d3b7cdde8b660b7"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/letters/d.mp3",
+      "expected": "46a62372d2edc57f825e576c23fa99a02ecb5587507fe2e62b3e6ee9d10071dc",
+      "actual": {
+        "source": "46a62372d2edc57f825e576c23fa99a02ecb5587507fe2e62b3e6ee9d10071dc",
+        "web": "46a62372d2edc57f825e576c23fa99a02ecb5587507fe2e62b3e6ee9d10071dc",
+        "apkDebug": "46a62372d2edc57f825e576c23fa99a02ecb5587507fe2e62b3e6ee9d10071dc"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/letters/e.mp3",
+      "expected": "96411aa612ff875fa4f4e3a89e331edaf2c82d1d8dc1154b3b41cc6d6bdde38f",
+      "actual": {
+        "source": "96411aa612ff875fa4f4e3a89e331edaf2c82d1d8dc1154b3b41cc6d6bdde38f",
+        "web": "96411aa612ff875fa4f4e3a89e331edaf2c82d1d8dc1154b3b41cc6d6bdde38f",
+        "apkDebug": "96411aa612ff875fa4f4e3a89e331edaf2c82d1d8dc1154b3b41cc6d6bdde38f"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/letters/f.mp3",
+      "expected": "9b52f5b44d2d5bb73511c0a66f3184e05036a294f70fbcf7372da70e315f8ded",
+      "actual": {
+        "source": "9b52f5b44d2d5bb73511c0a66f3184e05036a294f70fbcf7372da70e315f8ded",
+        "web": "9b52f5b44d2d5bb73511c0a66f3184e05036a294f70fbcf7372da70e315f8ded",
+        "apkDebug": "9b52f5b44d2d5bb73511c0a66f3184e05036a294f70fbcf7372da70e315f8ded"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/letters/g.mp3",
+      "expected": "8823cfe6c4ce586f40f1f241c81423483f6bee0d142d21b06d99316180c811e6",
+      "actual": {
+        "source": "8823cfe6c4ce586f40f1f241c81423483f6bee0d142d21b06d99316180c811e6",
+        "web": "8823cfe6c4ce586f40f1f241c81423483f6bee0d142d21b06d99316180c811e6",
+        "apkDebug": "8823cfe6c4ce586f40f1f241c81423483f6bee0d142d21b06d99316180c811e6"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/letters/h.mp3",
+      "expected": "31158c4f059b38cf8cbcf9e32e10bc818deaa4b3991e4dcaddc0128ab7916f37",
+      "actual": {
+        "source": "31158c4f059b38cf8cbcf9e32e10bc818deaa4b3991e4dcaddc0128ab7916f37",
+        "web": "31158c4f059b38cf8cbcf9e32e10bc818deaa4b3991e4dcaddc0128ab7916f37",
+        "apkDebug": "31158c4f059b38cf8cbcf9e32e10bc818deaa4b3991e4dcaddc0128ab7916f37"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/letters/i.mp3",
+      "expected": "fe0e46ed8a8a100601e0b5a4abd97cbffb0fd7db9feec2ef2bbc9db13a73c0ba",
+      "actual": {
+        "source": "fe0e46ed8a8a100601e0b5a4abd97cbffb0fd7db9feec2ef2bbc9db13a73c0ba",
+        "web": "fe0e46ed8a8a100601e0b5a4abd97cbffb0fd7db9feec2ef2bbc9db13a73c0ba",
+        "apkDebug": "fe0e46ed8a8a100601e0b5a4abd97cbffb0fd7db9feec2ef2bbc9db13a73c0ba"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/letters/j.mp3",
+      "expected": "47df922c365668c249ddc0e2285ff017c1d15fcb5a326421ae22aacacd78d030",
+      "actual": {
+        "source": "47df922c365668c249ddc0e2285ff017c1d15fcb5a326421ae22aacacd78d030",
+        "web": "47df922c365668c249ddc0e2285ff017c1d15fcb5a326421ae22aacacd78d030",
+        "apkDebug": "47df922c365668c249ddc0e2285ff017c1d15fcb5a326421ae22aacacd78d030"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/letters/k.mp3",
+      "expected": "33ca45c3a58626a15d4fb7bba80826aa9313dc085832b67eca39fc7c4393d1f0",
+      "actual": {
+        "source": "33ca45c3a58626a15d4fb7bba80826aa9313dc085832b67eca39fc7c4393d1f0",
+        "web": "33ca45c3a58626a15d4fb7bba80826aa9313dc085832b67eca39fc7c4393d1f0",
+        "apkDebug": "33ca45c3a58626a15d4fb7bba80826aa9313dc085832b67eca39fc7c4393d1f0"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/letters/l.mp3",
+      "expected": "c8ba15b88b228e8c1f252f7c5fc9fd378414161c11057ee9026e7740d88d9348",
+      "actual": {
+        "source": "c8ba15b88b228e8c1f252f7c5fc9fd378414161c11057ee9026e7740d88d9348",
+        "web": "c8ba15b88b228e8c1f252f7c5fc9fd378414161c11057ee9026e7740d88d9348",
+        "apkDebug": "c8ba15b88b228e8c1f252f7c5fc9fd378414161c11057ee9026e7740d88d9348"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/letters/m.mp3",
+      "expected": "6575e68a3bad5cddd56854fe3dfd79968ccdf3a09c93b23d1db31e7bdf166685",
+      "actual": {
+        "source": "6575e68a3bad5cddd56854fe3dfd79968ccdf3a09c93b23d1db31e7bdf166685",
+        "web": "6575e68a3bad5cddd56854fe3dfd79968ccdf3a09c93b23d1db31e7bdf166685",
+        "apkDebug": "6575e68a3bad5cddd56854fe3dfd79968ccdf3a09c93b23d1db31e7bdf166685"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/letters/n.mp3",
+      "expected": "1511dcce29c22abd7fa0b2f601a14adcd80f2c5c22b8f3d6cc766b5b0ec27475",
+      "actual": {
+        "source": "1511dcce29c22abd7fa0b2f601a14adcd80f2c5c22b8f3d6cc766b5b0ec27475",
+        "web": "1511dcce29c22abd7fa0b2f601a14adcd80f2c5c22b8f3d6cc766b5b0ec27475",
+        "apkDebug": "1511dcce29c22abd7fa0b2f601a14adcd80f2c5c22b8f3d6cc766b5b0ec27475"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/letters/o.mp3",
+      "expected": "231724bb91ba1eb00ceaa93b60195a9b9cbe999f7558803c9a94ecba8f0aaf5a",
+      "actual": {
+        "source": "231724bb91ba1eb00ceaa93b60195a9b9cbe999f7558803c9a94ecba8f0aaf5a",
+        "web": "231724bb91ba1eb00ceaa93b60195a9b9cbe999f7558803c9a94ecba8f0aaf5a",
+        "apkDebug": "231724bb91ba1eb00ceaa93b60195a9b9cbe999f7558803c9a94ecba8f0aaf5a"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/letters/p.mp3",
+      "expected": "8cef29264de09338b55bead1f816f2bb7fea724b11f2b71e0850405ef3aced6f",
+      "actual": {
+        "source": "8cef29264de09338b55bead1f816f2bb7fea724b11f2b71e0850405ef3aced6f",
+        "web": "8cef29264de09338b55bead1f816f2bb7fea724b11f2b71e0850405ef3aced6f",
+        "apkDebug": "8cef29264de09338b55bead1f816f2bb7fea724b11f2b71e0850405ef3aced6f"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/letters/q.mp3",
+      "expected": "d5b2a834da4ce7b3365278db4cbc072734e6606c394ece53a4750dd1ed8229d8",
+      "actual": {
+        "source": "d5b2a834da4ce7b3365278db4cbc072734e6606c394ece53a4750dd1ed8229d8",
+        "web": "d5b2a834da4ce7b3365278db4cbc072734e6606c394ece53a4750dd1ed8229d8",
+        "apkDebug": "d5b2a834da4ce7b3365278db4cbc072734e6606c394ece53a4750dd1ed8229d8"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/letters/r.mp3",
+      "expected": "abccccc3e44148315e8ff719d3fa7c3a5c71efad09bb326e3c82722adb422d9b",
+      "actual": {
+        "source": "abccccc3e44148315e8ff719d3fa7c3a5c71efad09bb326e3c82722adb422d9b",
+        "web": "abccccc3e44148315e8ff719d3fa7c3a5c71efad09bb326e3c82722adb422d9b",
+        "apkDebug": "abccccc3e44148315e8ff719d3fa7c3a5c71efad09bb326e3c82722adb422d9b"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/letters/s.mp3",
+      "expected": "b31bf4771dedc02f462d9e74e4af8c43c0846b304da9029efa1a1cddf79dc8e4",
+      "actual": {
+        "source": "b31bf4771dedc02f462d9e74e4af8c43c0846b304da9029efa1a1cddf79dc8e4",
+        "web": "b31bf4771dedc02f462d9e74e4af8c43c0846b304da9029efa1a1cddf79dc8e4",
+        "apkDebug": "b31bf4771dedc02f462d9e74e4af8c43c0846b304da9029efa1a1cddf79dc8e4"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/letters/t.mp3",
+      "expected": "44195a0c4a11c6002c4e58377529382402cb56d390a470733ebe7768632210ed",
+      "actual": {
+        "source": "44195a0c4a11c6002c4e58377529382402cb56d390a470733ebe7768632210ed",
+        "web": "44195a0c4a11c6002c4e58377529382402cb56d390a470733ebe7768632210ed",
+        "apkDebug": "44195a0c4a11c6002c4e58377529382402cb56d390a470733ebe7768632210ed"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/letters/u.mp3",
+      "expected": "df839aa44af365c7671480b04530938deccca7f981536585543a1b834f788a1c",
+      "actual": {
+        "source": "df839aa44af365c7671480b04530938deccca7f981536585543a1b834f788a1c",
+        "web": "df839aa44af365c7671480b04530938deccca7f981536585543a1b834f788a1c",
+        "apkDebug": "df839aa44af365c7671480b04530938deccca7f981536585543a1b834f788a1c"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/letters/v.mp3",
+      "expected": "eb244d0e1810dfd31a35b8c846756d0d357eb909faca010ea3d3fa3203702f6d",
+      "actual": {
+        "source": "eb244d0e1810dfd31a35b8c846756d0d357eb909faca010ea3d3fa3203702f6d",
+        "web": "eb244d0e1810dfd31a35b8c846756d0d357eb909faca010ea3d3fa3203702f6d",
+        "apkDebug": "eb244d0e1810dfd31a35b8c846756d0d357eb909faca010ea3d3fa3203702f6d"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/letters/w.mp3",
+      "expected": "0ce4de3e41c9b110042ffc335beb3030ac6264a0760838fcbc3a73f4d7fb35fc",
+      "actual": {
+        "source": "0ce4de3e41c9b110042ffc335beb3030ac6264a0760838fcbc3a73f4d7fb35fc",
+        "web": "0ce4de3e41c9b110042ffc335beb3030ac6264a0760838fcbc3a73f4d7fb35fc",
+        "apkDebug": "0ce4de3e41c9b110042ffc335beb3030ac6264a0760838fcbc3a73f4d7fb35fc"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/letters/x.mp3",
+      "expected": "a69aac3d7acc5f558547c405548e7a84911ad40f3fc74b972f9188a61149a373",
+      "actual": {
+        "source": "a69aac3d7acc5f558547c405548e7a84911ad40f3fc74b972f9188a61149a373",
+        "web": "a69aac3d7acc5f558547c405548e7a84911ad40f3fc74b972f9188a61149a373",
+        "apkDebug": "a69aac3d7acc5f558547c405548e7a84911ad40f3fc74b972f9188a61149a373"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/letters/y.mp3",
+      "expected": "3e84b17d7f3e4bbe8e9e7f7b827100bc194424273386f97709241ca006e49808",
+      "actual": {
+        "source": "3e84b17d7f3e4bbe8e9e7f7b827100bc194424273386f97709241ca006e49808",
+        "web": "3e84b17d7f3e4bbe8e9e7f7b827100bc194424273386f97709241ca006e49808",
+        "apkDebug": "3e84b17d7f3e4bbe8e9e7f7b827100bc194424273386f97709241ca006e49808"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/letters/z.mp3",
+      "expected": "99a3fc49bb074547109e8e62287a8cfedc2f95f298631fa3924a7a76cdef8bb2",
+      "actual": {
+        "source": "99a3fc49bb074547109e8e62287a8cfedc2f95f298631fa3924a7a76cdef8bb2",
+        "web": "99a3fc49bb074547109e8e62287a8cfedc2f95f298631fa3924a7a76cdef8bb2",
+        "apkDebug": "99a3fc49bb074547109e8e62287a8cfedc2f95f298631fa3924a7a76cdef8bb2"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/words/a.mp3",
+      "expected": "12424219a1e515b04490ce835ae77dee9baaf95919a0acbcd00aa0e9960722f4",
+      "actual": {
+        "source": "12424219a1e515b04490ce835ae77dee9baaf95919a0acbcd00aa0e9960722f4",
+        "web": "12424219a1e515b04490ce835ae77dee9baaf95919a0acbcd00aa0e9960722f4",
+        "apkDebug": "12424219a1e515b04490ce835ae77dee9baaf95919a0acbcd00aa0e9960722f4"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/words/b.mp3",
+      "expected": "e045b94b3bace01eb4f0f8592627d903cb245fce2d783099912bc9df39c425de",
+      "actual": {
+        "source": "e045b94b3bace01eb4f0f8592627d903cb245fce2d783099912bc9df39c425de",
+        "web": "e045b94b3bace01eb4f0f8592627d903cb245fce2d783099912bc9df39c425de",
+        "apkDebug": "e045b94b3bace01eb4f0f8592627d903cb245fce2d783099912bc9df39c425de"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/words/c.mp3",
+      "expected": "2387426480aa8b95647e5c23538a4fa1442d43c82d0431e0c274cac2f4543a8e",
+      "actual": {
+        "source": "2387426480aa8b95647e5c23538a4fa1442d43c82d0431e0c274cac2f4543a8e",
+        "web": "2387426480aa8b95647e5c23538a4fa1442d43c82d0431e0c274cac2f4543a8e",
+        "apkDebug": "2387426480aa8b95647e5c23538a4fa1442d43c82d0431e0c274cac2f4543a8e"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/words/d.mp3",
+      "expected": "41d96b1f2ec5b4cc152ecb0fe22662224d718b48fa6f42ee13a49dbfb3283f80",
+      "actual": {
+        "source": "41d96b1f2ec5b4cc152ecb0fe22662224d718b48fa6f42ee13a49dbfb3283f80",
+        "web": "41d96b1f2ec5b4cc152ecb0fe22662224d718b48fa6f42ee13a49dbfb3283f80",
+        "apkDebug": "41d96b1f2ec5b4cc152ecb0fe22662224d718b48fa6f42ee13a49dbfb3283f80"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/words/e.mp3",
+      "expected": "ece60cb89a6009c5377275138cfe6dd031009de0ad1e95cb1a11c25eb30f60ad",
+      "actual": {
+        "source": "ece60cb89a6009c5377275138cfe6dd031009de0ad1e95cb1a11c25eb30f60ad",
+        "web": "ece60cb89a6009c5377275138cfe6dd031009de0ad1e95cb1a11c25eb30f60ad",
+        "apkDebug": "ece60cb89a6009c5377275138cfe6dd031009de0ad1e95cb1a11c25eb30f60ad"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/words/f.mp3",
+      "expected": "fa9b75a5b815356e3c9efe2e3e18b5fd11fa384b833b1f90f40510bb10deb2d7",
+      "actual": {
+        "source": "fa9b75a5b815356e3c9efe2e3e18b5fd11fa384b833b1f90f40510bb10deb2d7",
+        "web": "fa9b75a5b815356e3c9efe2e3e18b5fd11fa384b833b1f90f40510bb10deb2d7",
+        "apkDebug": "fa9b75a5b815356e3c9efe2e3e18b5fd11fa384b833b1f90f40510bb10deb2d7"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/words/g.mp3",
+      "expected": "81b75e523539e142004789c7a62e63df0edacaf344a3ccb805190a9fcf374c44",
+      "actual": {
+        "source": "81b75e523539e142004789c7a62e63df0edacaf344a3ccb805190a9fcf374c44",
+        "web": "81b75e523539e142004789c7a62e63df0edacaf344a3ccb805190a9fcf374c44",
+        "apkDebug": "81b75e523539e142004789c7a62e63df0edacaf344a3ccb805190a9fcf374c44"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/words/h.mp3",
+      "expected": "eecd0deef80f9cd4bc273f7532ce5c9cf359d17155df1e6997a72098476735fe",
+      "actual": {
+        "source": "eecd0deef80f9cd4bc273f7532ce5c9cf359d17155df1e6997a72098476735fe",
+        "web": "eecd0deef80f9cd4bc273f7532ce5c9cf359d17155df1e6997a72098476735fe",
+        "apkDebug": "eecd0deef80f9cd4bc273f7532ce5c9cf359d17155df1e6997a72098476735fe"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/words/i.mp3",
+      "expected": "6b693c44d1df11e61056b5720ab03b97676332fc016ae7d9cb2632abb491904b",
+      "actual": {
+        "source": "6b693c44d1df11e61056b5720ab03b97676332fc016ae7d9cb2632abb491904b",
+        "web": "6b693c44d1df11e61056b5720ab03b97676332fc016ae7d9cb2632abb491904b",
+        "apkDebug": "6b693c44d1df11e61056b5720ab03b97676332fc016ae7d9cb2632abb491904b"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/words/j.mp3",
+      "expected": "8e57d01eb1016e00c14672857b8d63c122625ec4a66f77c762b2940ef3c9e50f",
+      "actual": {
+        "source": "8e57d01eb1016e00c14672857b8d63c122625ec4a66f77c762b2940ef3c9e50f",
+        "web": "8e57d01eb1016e00c14672857b8d63c122625ec4a66f77c762b2940ef3c9e50f",
+        "apkDebug": "8e57d01eb1016e00c14672857b8d63c122625ec4a66f77c762b2940ef3c9e50f"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/words/k.mp3",
+      "expected": "3f169ef83000dbcbee40e7287e29e8db1a17ecb73ff52901ee26696c360f7d76",
+      "actual": {
+        "source": "3f169ef83000dbcbee40e7287e29e8db1a17ecb73ff52901ee26696c360f7d76",
+        "web": "3f169ef83000dbcbee40e7287e29e8db1a17ecb73ff52901ee26696c360f7d76",
+        "apkDebug": "3f169ef83000dbcbee40e7287e29e8db1a17ecb73ff52901ee26696c360f7d76"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/words/l.mp3",
+      "expected": "df03cdc752fbe0235d7dbd643306812135a1a3d9e2d2f5b50e71dba9d0fa1852",
+      "actual": {
+        "source": "df03cdc752fbe0235d7dbd643306812135a1a3d9e2d2f5b50e71dba9d0fa1852",
+        "web": "df03cdc752fbe0235d7dbd643306812135a1a3d9e2d2f5b50e71dba9d0fa1852",
+        "apkDebug": "df03cdc752fbe0235d7dbd643306812135a1a3d9e2d2f5b50e71dba9d0fa1852"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/words/m.mp3",
+      "expected": "bc76ca12dd8b454f1b785136e6cde172c643d7f57b82be2d099e6e6ab6ee0d20",
+      "actual": {
+        "source": "bc76ca12dd8b454f1b785136e6cde172c643d7f57b82be2d099e6e6ab6ee0d20",
+        "web": "bc76ca12dd8b454f1b785136e6cde172c643d7f57b82be2d099e6e6ab6ee0d20",
+        "apkDebug": "bc76ca12dd8b454f1b785136e6cde172c643d7f57b82be2d099e6e6ab6ee0d20"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/words/n.mp3",
+      "expected": "e15dacb90ba9d289dd19c3dc104144590b1b756c3c4cca76d020b4c7cc442fec",
+      "actual": {
+        "source": "e15dacb90ba9d289dd19c3dc104144590b1b756c3c4cca76d020b4c7cc442fec",
+        "web": "e15dacb90ba9d289dd19c3dc104144590b1b756c3c4cca76d020b4c7cc442fec",
+        "apkDebug": "e15dacb90ba9d289dd19c3dc104144590b1b756c3c4cca76d020b4c7cc442fec"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/words/o.mp3",
+      "expected": "2e0ff6b746f355228ca5e2a67287a73478708254232e7548b9e7aaeee7f1e012",
+      "actual": {
+        "source": "2e0ff6b746f355228ca5e2a67287a73478708254232e7548b9e7aaeee7f1e012",
+        "web": "2e0ff6b746f355228ca5e2a67287a73478708254232e7548b9e7aaeee7f1e012",
+        "apkDebug": "2e0ff6b746f355228ca5e2a67287a73478708254232e7548b9e7aaeee7f1e012"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/words/p.mp3",
+      "expected": "df958aabb2fcebe74c9d9f292763f7e4b3c9779c1b00fac6dbe87315135c91cf",
+      "actual": {
+        "source": "df958aabb2fcebe74c9d9f292763f7e4b3c9779c1b00fac6dbe87315135c91cf",
+        "web": "df958aabb2fcebe74c9d9f292763f7e4b3c9779c1b00fac6dbe87315135c91cf",
+        "apkDebug": "df958aabb2fcebe74c9d9f292763f7e4b3c9779c1b00fac6dbe87315135c91cf"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/words/q.mp3",
+      "expected": "79165ea901d0c6cc17285d8029981e534b81f49e4cb26be27a394b0549f15508",
+      "actual": {
+        "source": "79165ea901d0c6cc17285d8029981e534b81f49e4cb26be27a394b0549f15508",
+        "web": "79165ea901d0c6cc17285d8029981e534b81f49e4cb26be27a394b0549f15508",
+        "apkDebug": "79165ea901d0c6cc17285d8029981e534b81f49e4cb26be27a394b0549f15508"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/words/r.mp3",
+      "expected": "402e6673bb4366f500b61503855a6e628d05ef07460de9d0cc3a3888710af31a",
+      "actual": {
+        "source": "402e6673bb4366f500b61503855a6e628d05ef07460de9d0cc3a3888710af31a",
+        "web": "402e6673bb4366f500b61503855a6e628d05ef07460de9d0cc3a3888710af31a",
+        "apkDebug": "402e6673bb4366f500b61503855a6e628d05ef07460de9d0cc3a3888710af31a"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/words/s.mp3",
+      "expected": "074a809b22a9497e7ff22a6c0cc358a394654a67a2920852b8721523acbace6a",
+      "actual": {
+        "source": "074a809b22a9497e7ff22a6c0cc358a394654a67a2920852b8721523acbace6a",
+        "web": "074a809b22a9497e7ff22a6c0cc358a394654a67a2920852b8721523acbace6a",
+        "apkDebug": "074a809b22a9497e7ff22a6c0cc358a394654a67a2920852b8721523acbace6a"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/words/t.mp3",
+      "expected": "a0feed7790c068d353d85e307646dfd2116f09cd3a4f06b981094aab9c48b705",
+      "actual": {
+        "source": "a0feed7790c068d353d85e307646dfd2116f09cd3a4f06b981094aab9c48b705",
+        "web": "a0feed7790c068d353d85e307646dfd2116f09cd3a4f06b981094aab9c48b705",
+        "apkDebug": "a0feed7790c068d353d85e307646dfd2116f09cd3a4f06b981094aab9c48b705"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/words/u.mp3",
+      "expected": "76f2abe0e93a047a32dca8cf77298727e71b100d0fa98700a2efb5814574fc31",
+      "actual": {
+        "source": "76f2abe0e93a047a32dca8cf77298727e71b100d0fa98700a2efb5814574fc31",
+        "web": "76f2abe0e93a047a32dca8cf77298727e71b100d0fa98700a2efb5814574fc31",
+        "apkDebug": "76f2abe0e93a047a32dca8cf77298727e71b100d0fa98700a2efb5814574fc31"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/words/v.mp3",
+      "expected": "97021a4f22906aac57b3e21724b11ee6e64a0d4f5868c1248dbb770c27b49d23",
+      "actual": {
+        "source": "97021a4f22906aac57b3e21724b11ee6e64a0d4f5868c1248dbb770c27b49d23",
+        "web": "97021a4f22906aac57b3e21724b11ee6e64a0d4f5868c1248dbb770c27b49d23",
+        "apkDebug": "97021a4f22906aac57b3e21724b11ee6e64a0d4f5868c1248dbb770c27b49d23"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/words/w.mp3",
+      "expected": "1220f372ad4d906dbfccc43557d2a1f39d945e312527cb9d092d798db47d0d7c",
+      "actual": {
+        "source": "1220f372ad4d906dbfccc43557d2a1f39d945e312527cb9d092d798db47d0d7c",
+        "web": "1220f372ad4d906dbfccc43557d2a1f39d945e312527cb9d092d798db47d0d7c",
+        "apkDebug": "1220f372ad4d906dbfccc43557d2a1f39d945e312527cb9d092d798db47d0d7c"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/words/x.mp3",
+      "expected": "cbca471f5779f08fa744d55d56053e9d7236df60274b65fe4c2a1b26394aa89d",
+      "actual": {
+        "source": "cbca471f5779f08fa744d55d56053e9d7236df60274b65fe4c2a1b26394aa89d",
+        "web": "cbca471f5779f08fa744d55d56053e9d7236df60274b65fe4c2a1b26394aa89d",
+        "apkDebug": "cbca471f5779f08fa744d55d56053e9d7236df60274b65fe4c2a1b26394aa89d"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/words/y.mp3",
+      "expected": "c0cacf54e99fe91dbb16539ec6ca76a3ebf4a2979d6a3862f2af22c765af5dca",
+      "actual": {
+        "source": "c0cacf54e99fe91dbb16539ec6ca76a3ebf4a2979d6a3862f2af22c765af5dca",
+        "web": "c0cacf54e99fe91dbb16539ec6ca76a3ebf4a2979d6a3862f2af22c765af5dca",
+        "apkDebug": "c0cacf54e99fe91dbb16539ec6ca76a3ebf4a2979d6a3862f2af22c765af5dca"
+      }
+    },
+    {
+      "path": "assets/audio/alphabet/words/z.mp3",
+      "expected": "f65618d8eec59b90bea73de41d114bf1c84b6ae91e7260e7429de90db81840b7",
+      "actual": {
+        "source": "f65618d8eec59b90bea73de41d114bf1c84b6ae91e7260e7429de90db81840b7",
+        "web": "f65618d8eec59b90bea73de41d114bf1c84b6ae91e7260e7429de90db81840b7",
+        "apkDebug": "f65618d8eec59b90bea73de41d114bf1c84b6ae91e7260e7429de90db81840b7"
+      }
+    }
+  ]
+}

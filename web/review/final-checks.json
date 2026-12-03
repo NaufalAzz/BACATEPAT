@@ -1,0 +1,192 @@
+[
+  {
+    "name": "Existing AI unavailable state reports actual server 503 without fake output",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Refined class grid no overflow 320",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Refined class grid no overflow 390",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Refined class grid no overflow 768",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Refined class grid no overflow 1280",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Refined class grid no overflow 1366",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Refined class grid no overflow 1440",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Refined class grid no overflow 1920",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Actual empty class shows empty state",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Refined page no overflow /siswa/latihan 320",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Refined page no overflow /siswa/latihan 360",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Refined page no overflow /siswa/latihan 390",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Refined page no overflow /siswa/latihan 768",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Refined page no overflow /siswa/latihan 1024",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Refined page no overflow /siswa/latihan 1280",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Refined page no overflow /siswa/latihan 1366",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Refined page no overflow /siswa/latihan 1440",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Refined page no overflow /siswa/latihan 1920",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Refined page no overflow /siswa/kemajuan 320",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Refined page no overflow /siswa/kemajuan 360",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Refined page no overflow /siswa/kemajuan 390",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Refined page no overflow /siswa/kemajuan 768",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Refined page no overflow /siswa/kemajuan 1024",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Refined page no overflow /siswa/kemajuan 1280",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Refined page no overflow /siswa/kemajuan 1366",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Refined page no overflow /siswa/kemajuan 1440",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Refined page no overflow /siswa/kemajuan 1920",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Diagnostic history tab reads real completed server results",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Browser permission denial is visible and recoverable",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Navigating away stops real microphone tracks",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Injected HTTP 500 produces actual recovery UI",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "HTTP 500 retry uses real API successfully",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Actual 30-second client timeout closes loading with retry",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Timeout recovery returns actual progress data",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Missing runtime config fails visibly without unhandled exception",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Restored runtime config recovers",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Local Arimo actually loaded",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "No unhandled exception",
+    "status": "PASS",
+    "detail": []
+  }
+]

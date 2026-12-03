@@ -65,7 +65,8 @@ def main():
     call('POST','auth/logout',{},token)
     call('POST','auth/logout',{},teacher)
     (OUT/'fixture.json').write_text(json.dumps({'student':student,'username':name,'class':cls,'material':material,'oral':oral,'diagnostic':diag,'questions':ids},indent=2),encoding='utf-8')
-try: main()
-finally:
-    (OUT/'api-contract-results.json').write_text(json.dumps(checks,indent=2),encoding='utf-8')
-    print(json.dumps({'PASS':sum(c['result']=='PASS' for c in checks),'FAIL':sum(c['result']=='FAIL' for c in checks)}))
+if __name__ == '__main__':
+    try: main()
+    finally:
+        (OUT/'api-contract-results.json').write_text(json.dumps(checks,indent=2),encoding='utf-8')
+        print(json.dumps({'PASS':sum(c['result']=='PASS' for c in checks),'FAIL':sum(c['result']=='FAIL' for c in checks)}))

@@ -1,0 +1,27 @@
+{
+  "checkedOn": "2026-12-03",
+  "provider": "Libra-TTS",
+  "generatorVersion": "0.1.1",
+  "model": "Ekam/Libra-TTS",
+  "modelRevision": "a29b9e64155bffd08966f180502ca412cb358c92",
+  "catalogVoice": "sofia",
+  "language": "id",
+  "licenseSha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+  "noticeSha256": "18163b362a198e4602f82dcddeeab413b90d27375b668796644e57084e796567",
+  "sources": [
+    "https://github.com/ekambrar100/Libra-TTS/blob/main/LICENSE",
+    "https://huggingface.co/Ekam/Libra-TTS",
+    "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice"
+  ],
+  "status": {
+    "codeLicense": "VERIFIED",
+    "publishedModelLicense": "VERIFIED",
+    "voiceIdentification": "VERIFIED",
+    "voiceRights": "UNCERTAIN",
+    "datasetRights": "UNCERTAIN",
+    "outputRights": "UNCERTAIN",
+    "publicReleaseClearance": "BLOCKED"
+  },
+  "pinnedRemoteReverification": "Pinned local LICENSE/provenance retained; current upstream pages reviewed. Earlier pinned web URL access failed.",
+  "audioModified": false
+}

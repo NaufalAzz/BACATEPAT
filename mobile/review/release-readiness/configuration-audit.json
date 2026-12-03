@@ -1,0 +1,20 @@
+{
+  "audioCount": 52,
+  "protectedChanges": [],
+  "localEnvironment": {
+    "environment": "local",
+    "debugEnabled": true,
+    "appKeyConfigured": true,
+    "databasePasswordConfigured": false,
+    "appUrlUsesHttps": false,
+    "productionDeploymentInspected": false,
+    "envSha256": "99d0153a82076f8be08bdc3e44d3942c27647a1ace862cf5472592fe05d8259e"
+  },
+  "keyPropertiesAvailable": false,
+  "version": "1.0.0+1",
+  "debugApplicationId": "com.example.mobile",
+  "releaseApplicationId": "Owner-approved BACATEPAT_APPLICATION_ID required",
+  "debugApk": "mobile\\build\\app\\outputs\\flutter-apk\\app-debug.apk",
+  "debugApkSha256": "80e5bcbaf792ec8cac145fb2f3e2f416dd1b6974749370cd852c4d611306d4eb",
+  "releaseApkCreated": false
+}

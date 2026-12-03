@@ -1,0 +1,46 @@
+[
+  {
+    "page": "09-siswa-profil.png",
+    "identityHeight": 254.1875,
+    "sizes": [
+      {
+        "width": 320,
+        "noOverflow": true
+      },
+      {
+        "width": 390,
+        "noOverflow": true
+      },
+      {
+        "width": 768,
+        "noOverflow": true
+      },
+      {
+        "width": 1440,
+        "noOverflow": true
+      }
+    ]
+  },
+  {
+    "page": "16-guru-profil.png",
+    "identityHeight": 298.1875,
+    "sizes": [
+      {
+        "width": 320,
+        "noOverflow": true
+      },
+      {
+        "width": 390,
+        "noOverflow": true
+      },
+      {
+        "width": 768,
+        "noOverflow": true
+      },
+      {
+        "width": 1440,
+        "noOverflow": true
+      }
+    ]
+  }
+]

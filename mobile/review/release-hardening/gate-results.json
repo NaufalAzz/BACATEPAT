@@ -1,0 +1,40 @@
+{
+  "releaseReady": false,
+  "structuredTests": {
+    "PASS": 75,
+    "FAIL": 0
+  },
+  "regressionSuites": {
+    "PASS": 2,
+    "FAIL": 0
+  },
+  "phpLint": {
+    "PASS": 11,
+    "FAIL": 0
+  },
+  "audioSha256": {
+    "PASS": 52,
+    "FAIL": 0
+  },
+  "userEnvUnchanged": true,
+  "retentionActive": false,
+  "userDataDeleted": false,
+  "realEmailsSent": false,
+  "releaseArtifactsBuilt": false,
+  "blocked": [
+    "Owner retention/child-data/metadata/backup/re-record policy approval",
+    "Owner permanent app ID and signing identity decision",
+    "Production hosting, TLS/CORS, DB/mail credentials and delivery proof",
+    "Official release signing credentials/positive certificate verification",
+    "Sofia voice/dataset/output public-distribution clearance"
+  ],
+  "skipped": [
+    "Native device execution",
+    "iOS build/device",
+    "TalkBack/VoiceOver/NVDA",
+    "All buttons and every modal permutation",
+    "Native microphone end-to-end",
+    "Sustained memory/jank/load soak",
+    "Full WCAG conformance"
+  ]
+}

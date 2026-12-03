@@ -1,0 +1,95 @@
+{
+  "recorded_at": "2026-12-03T10:52:22.232130+00:00",
+  "automated": {
+    "PASS": 355,
+    "FAIL": 0,
+    "SKIP": 5
+  },
+  "suites": [
+    {
+      "suite": "integration-results",
+      "PASS": 15,
+      "FAIL": 0
+    },
+    {
+      "suite": "chrome-functional",
+      "PASS": 83,
+      "FAIL": 0
+    },
+    {
+      "suite": "edge-functional",
+      "PASS": 64,
+      "FAIL": 0
+    },
+    {
+      "suite": "extra-results",
+      "PASS": 88,
+      "FAIL": 0
+    },
+    {
+      "suite": "cross-platform-results",
+      "PASS": 7,
+      "FAIL": 0
+    },
+    {
+      "suite": "cross-admin-results",
+      "PASS": 5,
+      "FAIL": 0
+    },
+    {
+      "suite": "final-checks",
+      "PASS": 38,
+      "FAIL": 0
+    },
+    {
+      "suite": "protection-results",
+      "PASS": 6,
+      "FAIL": 0
+    },
+    {
+      "suite": "build-smoke",
+      "PASS": 20,
+      "FAIL": 0
+    },
+    {
+      "suite": "admin-actions",
+      "PASS": 14,
+      "FAIL": 0
+    }
+  ],
+  "unit_actual_session": {
+    "command": "npm test",
+    "PASS": 15,
+    "FAIL": 0
+  },
+  "SKIP": [
+    "Real production URLs/HTTPS hosting configuration",
+    "Successful external AI generation (disabled in QA)",
+    "Physical Android/iOS devices",
+    "Safari/real mobile hardware browser",
+    "Full manual screen-reader/accessibility audit"
+  ],
+  "manual_contrast": {
+    "PASS": 1,
+    "FAIL": 2,
+    "pairs": [
+      [
+        "#677f84",
+        "#faf8ef",
+        3.99
+      ],
+      [
+        "#627b97",
+        "#f5f8fd",
+        4.11
+      ],
+      [
+        "#ffffff",
+        "#197267",
+        5.76
+      ]
+    ]
+  },
+  "references_compared": 17,
+  "public_release": "HOLD"
+}

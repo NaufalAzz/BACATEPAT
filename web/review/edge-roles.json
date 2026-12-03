@@ -1,0 +1,106 @@
+[
+  {
+    "name": "Edge renders /guru/ringkasan",
+    "status": "PASS"
+  },
+  {
+    "name": "Edge renders /guru/siswa",
+    "status": "PASS"
+  },
+  {
+    "name": "Edge renders /guru/kelas",
+    "status": "PASS"
+  },
+  {
+    "name": "Edge renders /guru/materi",
+    "status": "PASS"
+  },
+  {
+    "name": "Edge renders /guru/soal",
+    "status": "PASS"
+  },
+  {
+    "name": "Edge renders /guru/diagnostik",
+    "status": "PASS"
+  },
+  {
+    "name": "Edge renders /guru/rekaman",
+    "status": "PASS"
+  },
+  {
+    "name": "Edge renders /guru/lainnya",
+    "status": "PASS"
+  },
+  {
+    "name": "Edge renders /guru/profil",
+    "status": "PASS"
+  },
+  {
+    "name": "Edge renders /guru/perkembangan",
+    "status": "PASS"
+  },
+  {
+    "name": "Edge renders /guru/laporan",
+    "status": "PASS"
+  },
+  {
+    "name": "Edge renders /guru/pendampingan",
+    "status": "PASS"
+  },
+  {
+    "name": "Edge renders /guru/formulir/kelas",
+    "status": "PASS"
+  },
+  {
+    "name": "Edge renders /guru/formulir/siswa",
+    "status": "PASS"
+  },
+  {
+    "name": "Edge renders /guru/formulir/materi",
+    "status": "PASS"
+  },
+  {
+    "name": "Edge renders /guru/formulir/soal",
+    "status": "PASS"
+  },
+  {
+    "name": "Edge renders /guru/formulir/diagnostik",
+    "status": "PASS"
+  },
+  {
+    "name": "Edge renders /guru/siswa/900244",
+    "status": "PASS"
+  },
+  {
+    "name": "Edge renders /guru/kelas/900120",
+    "status": "PASS"
+  },
+  {
+    "name": "Edge renders /guru/materi/900534",
+    "status": "PASS"
+  },
+  {
+    "name": "Edge renders /guru/soal/900708",
+    "status": "PASS"
+  },
+  {
+    "name": "Edge renders /guru/diagnostik/900820",
+    "status": "PASS"
+  },
+  {
+    "name": "Edge captures actual microphone stream into ready WAV",
+    "status": "PASS"
+  },
+  {
+    "name": "Edge replays actual local recorded blob",
+    "status": "PASS"
+  },
+  {
+    "name": "Edge route cleanup stops recording replay",
+    "status": "PASS"
+  },
+  {
+    "name": "Edge roles have no unhandled exception",
+    "status": "PASS"
+  }
+]

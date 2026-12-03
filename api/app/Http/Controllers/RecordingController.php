@@ -49,7 +49,8 @@ class RecordingController
                 $id = DB::table('voice_recordings')->insertGetId(['student_id' => $student->id, 'question_id' => $data['soal_id'],
                     $kind.'_attempt_id' => $attemptId, 'target_text_snapshot' => $answer->target_text_snapshot, 'private_storage_path' => $path,
                     'mime_type' => $file->getMimeType(), 'size_bytes' => $file->getSize(), 'duration_seconds' => (int) round($duration),
-                    'parent_consent_snapshot' => true, 'ai_consent_snapshot' => $student->ai_consent, 'submitted_at' => now()]);
+                    'parent_consent_snapshot' => true, 'ai_consent_snapshot' => $student->ai_consent, 'submitted_at' => now(),
+                    'delete_after' => app(\App\Services\RecordingRetention::class)->pendingDeadline()]);
                 DB::table($kind.'_attempt_answers')->where('id', $answer->id)->update(['answered_at' => now()]);
                 if ($student->ai_consent && in_array($answer->aspect_code, ['kata', 'kalimat'], true) &&
                     config('services.learning_ai.audio_model') && config('services.learning_ai.key')) {
@@ -130,7 +131,9 @@ class RecordingController
         $path = $this->owned($request)->where('r.id', $id)->where('s.parent_consent', true)->where('r.parent_consent_snapshot', true)->value('r.private_storage_path');
         abort_unless($path && Storage::disk('local')->exists($path), 404);
 
-        return response()->file(Storage::disk('local')->path($path), ['Cache-Control' => 'private, no-store']);
+        return response()->file(Storage::disk('local')->path($path), [
+            'Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff',
+        ])->setPrivate();
     }
 
     private function scores(Request $request): array
@@ -197,7 +200,9 @@ class RecordingController
             $score = ($values['accuracy_score'] + $values['fluency_score']) / 2;
             $answers = DB::table($kind.'_attempt_answers')->where($kind.'_attempt_id', $attemptId);
             (clone $answers)->where('question_id', $row->question_id)->update(['score' => $score]);
-            DB::table('voice_recordings')->where('id', $id)->update(['status' => 'evaluated', 'delete_after' => today()->addDays((int) $request->user()->audio_retention_days)]);
+            DB::table('voice_recordings')->where('id', $id)->update(['status' => 'evaluated',
+                'delete_after' => app(\App\Services\RecordingRetention::class)->reviewedDeadline((int) $request->user()->audio_retention_days),
+                'retention_notified_at' => null, 'retention_notice_for' => null, 'retention_notice_days' => null]);
             if ($attempt->status === 'waiting_teacher' && ! (clone $answers)->whereNull('score')->exists()) {
                 $scores = $answers->get()->groupBy('aspect_code')->map(fn ($rows) => round($rows->avg('score'), 2));
                 if ($kind === 'diagnostic') {

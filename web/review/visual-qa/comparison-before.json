@@ -1,0 +1,130 @@
+[
+  {
+    "reference": "01-pembuka.png",
+    "mae": 12.859,
+    "viewport": [
+      1440,
+      1200
+    ]
+  },
+  {
+    "reference": "02-login-siswa.png",
+    "mae": 4.969,
+    "viewport": [
+      1440,
+      1200
+    ]
+  },
+  {
+    "reference": "03-login-guru.png",
+    "mae": 4.912,
+    "viewport": [
+      1440,
+      1200
+    ]
+  },
+  {
+    "reference": "04-siswa-beranda.png",
+    "mae": 6.591,
+    "viewport": [
+      1440,
+      1200
+    ]
+  },
+  {
+    "reference": "05-siswa-daftar-latihan.png",
+    "mae": 6.363,
+    "viewport": [
+      1440,
+      1200
+    ]
+  },
+  {
+    "reference": "06-siswa-kenali-huruf.png",
+    "mae": 5.873,
+    "viewport": [
+      1440,
+      1200
+    ]
+  },
+  {
+    "reference": "08-siswa-kemajuan.png",
+    "mae": 5.298,
+    "viewport": [
+      1440,
+      1200
+    ]
+  },
+  {
+    "reference": "09-siswa-profil.png",
+    "mae": 2.708,
+    "viewport": [
+      1440,
+      1200
+    ]
+  },
+  {
+    "reference": "10-guru-ringkasan.png",
+    "mae": 5.642,
+    "viewport": [
+      1440,
+      1200
+    ]
+  },
+  {
+    "reference": "11-guru-data-siswa.png",
+    "mae": 7.725,
+    "viewport": [
+      1440,
+      1200
+    ]
+  },
+  {
+    "reference": "12-guru-data-kelas.png",
+    "mae": 13.057,
+    "viewport": [
+      1440,
+      1200
+    ]
+  },
+  {
+    "reference": "13-guru-bank-materi.png",
+    "mae": 7.535,
+    "viewport": [
+      1440,
+      1200
+    ]
+  },
+  {
+    "reference": "14-guru-evaluasi-rekaman.png",
+    "mae": 11.574,
+    "viewport": [
+      1440,
+      1200
+    ]
+  },
+  {
+    "reference": "15-guru-menu-lainnya.png",
+    "mae": 7.499,
+    "viewport": [
+      1440,
+      1200
+    ]
+  },
+  {
+    "reference": "16-guru-profil.png",
+    "mae": 8.065,
+    "viewport": [
+      1440,
+      1200
+    ]
+  },
+  {
+    "reference": "17-guru-formulir.png",
+    "mae": 10.532,
+    "viewport": [
+      1440,
+      1200
+    ]
+  }
+]

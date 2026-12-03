@@ -1,0 +1,80 @@
+{
+  "database": "bacatepat_qa_20261203:3308",
+  "checks": [
+    {
+      "name": "QA database is explicitly isolated on port 3308",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Teacher login and bearer session",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Wrong password rejected",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Teacher cannot use student role endpoints",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Class validation runs server side",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Class create/update persists through fresh GET",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Student cannot access teacher administration",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Diagnostic with four approved aspects created and activated",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Student receives actual immutable question snapshot",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Invalid answer rejected by server",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Teacher material/diagnostic writes visible to student shared contract",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Data persists after new login",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "52 MP3 source and served website bytes identical",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "FFprobe validates all 52 actual MP3 files",
+      "status": "PASS",
+      "detail": "52/52"
+    },
+    {
+      "name": "Logout revokes bearer token",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

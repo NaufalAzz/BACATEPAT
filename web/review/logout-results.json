@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Actual UI logout clears local token",
+    "status": "PASS"
+  },
+  {
+    "name": "Actual UI logout revokes server token",
+    "status": "PASS"
+  },
+  {
+    "name": "Offline logout still removes local credentials and private UI",
+    "status": "PASS"
+  },
+  {
+    "name": "Offline message does not falsely claim remote revocation",
+    "status": "PASS"
+  },
+  {
+    "name": "No unhandled exception",
+    "status": "PASS"
+  }
+]

@@ -15,7 +15,7 @@ if (getenv('BACATEPAT_INTEGRATION_TEST') !== '1' ||
 $path = 'database/migrations/2026_12_03_000001_persist_teacher_support_flag.php';
 $digest = function () {
     $tables = [];
-    foreach (Schema::getTableListing() as $table) {
+    foreach (Schema::getTableListing(DB::connection()->getDatabaseName(), false) as $table) {
         if ($table === 'migrations') continue;
         $rows = DB::table($table)->get()->map(function ($row) {
             $row = (array) $row;

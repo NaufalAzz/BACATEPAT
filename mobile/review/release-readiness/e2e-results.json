@@ -1,0 +1,264 @@
+{
+  "microphone": "Synthetic WAV through real browser capture; not human/native validation",
+  "checks": [
+    {
+      "name": "Diagnostic answers submitted through UI to actual server",
+      "result": "PASS"
+    },
+    {
+      "name": "Real browser capture/replay with ended microphone tracks",
+      "result": "PASS"
+    },
+    {
+      "name": "Uploaded oral attempt waits for actual teacher",
+      "result": "PASS"
+    },
+    {
+      "name": "Teacher UI evaluation persisted on server",
+      "result": "PASS"
+    },
+    {
+      "name": "Student sees actual teacher comment and scores after fresh login",
+      "result": "PASS"
+    },
+    {
+      "name": "Student results survive reload/login",
+      "result": "PASS"
+    },
+    {
+      "name": "No Flutter error or unhandled JavaScript exception",
+      "result": "PASS"
+    }
+  ],
+  "runtimeErrors": [],
+  "responses": [
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/flutter_bootstrap.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/manifest.json",
+      "status": 200
+    },
+    {
+      "url": "https://www.gstatic.com/flutter-canvaskit/a804b261645ef8c13eb3d5c44a5c2fb0340c5539/chromium/canvaskit.wasm",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/icons/Icon-192.png",
+      "status": 200
+    },
+    {
+      "url": "https://www.gstatic.com/flutter-canvaskit/a804b261645ef8c13eb3d5c44a5c2fb0340c5539/chromium/canvaskit.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/main.dart.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/FontManifest.json",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/fonts/MaterialIcons-Regular.otf",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/fonts/Arimo-Variable.ttf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/fonts/Andika-Regular.ttf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/fonts/Andika-Bold.ttf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/fonts/NunitoSans-Variable.ttf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/packages/cupertino_icons/assets/CupertinoIcons.ttf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/AssetManifest.bin.json",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/welcome-books.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/brand-student.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/login",
+      "status": 204
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "status": 204
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/siswa-nav-home.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/siswa-nav-book.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/siswa-nav-progress.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/siswa-nav-profile.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/learner-avatar.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/flutter_bootstrap.js",
+      "status": 200
+    },
+    {
+      "url": "https://www.gstatic.com/flutter-canvaskit/a804b261645ef8c13eb3d5c44a5c2fb0340c5539/chromium/canvaskit.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/manifest.json",
+      "status": 200
+    },
+    {
+      "url": "https://www.gstatic.com/flutter-canvaskit/a804b261645ef8c13eb3d5c44a5c2fb0340c5539/chromium/canvaskit.wasm",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/icons/Icon-192.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/favicon.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/main.dart.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/FontManifest.json",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/fonts/MaterialIcons-Regular.otf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/fonts/Arimo-Variable.ttf",
+      "status": 200
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/fonts/Andika-Regular.ttf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/fonts/Andika-Bold.ttf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/fonts/NunitoSans-Variable.ttf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/packages/cupertino_icons/assets/CupertinoIcons.ttf",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/AssetManifest.bin.json",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/welcome-books.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/brand-student.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/siswa-nav-home.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/siswa-nav-book.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/siswa-nav-progress.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/siswa-nav-profile.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/learner-avatar.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "status": 200
+    }
+  ]
+}

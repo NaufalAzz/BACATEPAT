@@ -1,0 +1,7 @@
+dist/
+.cache/
+.env
+node_modules/
+review/fixture.json
+__pycache__/
+*.pyc

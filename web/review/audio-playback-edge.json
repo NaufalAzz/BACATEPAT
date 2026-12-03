@@ -1,0 +1,262 @@
+[
+  {
+    "path": "audio/alphabet/letters/a.mp3",
+    "ok": true,
+    "duration": 0.8
+  },
+  {
+    "path": "audio/alphabet/letters/b.mp3",
+    "ok": true,
+    "duration": 0.88
+  },
+  {
+    "path": "audio/alphabet/letters/c.mp3",
+    "ok": true,
+    "duration": 0.88
+  },
+  {
+    "path": "audio/alphabet/letters/d.mp3",
+    "ok": true,
+    "duration": 0.96
+  },
+  {
+    "path": "audio/alphabet/letters/e.mp3",
+    "ok": true,
+    "duration": 0.88
+  },
+  {
+    "path": "audio/alphabet/letters/f.mp3",
+    "ok": true,
+    "duration": 0.96
+  },
+  {
+    "path": "audio/alphabet/letters/g.mp3",
+    "ok": true,
+    "duration": 0.96
+  },
+  {
+    "path": "audio/alphabet/letters/h.mp3",
+    "ok": true,
+    "duration": 0.72
+  },
+  {
+    "path": "audio/alphabet/letters/i.mp3",
+    "ok": true,
+    "duration": 0.88
+  },
+  {
+    "path": "audio/alphabet/letters/j.mp3",
+    "ok": true,
+    "duration": 0.96
+  },
+  {
+    "path": "audio/alphabet/letters/k.mp3",
+    "ok": true,
+    "duration": 1.04
+  },
+  {
+    "path": "audio/alphabet/letters/l.mp3",
+    "ok": true,
+    "duration": 0.8
+  },
+  {
+    "path": "audio/alphabet/letters/m.mp3",
+    "ok": true,
+    "duration": 0.8
+  },
+  {
+    "path": "audio/alphabet/letters/n.mp3",
+    "ok": true,
+    "duration": 0.88
+  },
+  {
+    "path": "audio/alphabet/letters/o.mp3",
+    "ok": true,
+    "duration": 0.8
+  },
+  {
+    "path": "audio/alphabet/letters/p.mp3",
+    "ok": true,
+    "duration": 0.88
+  },
+  {
+    "path": "audio/alphabet/letters/q.mp3",
+    "ok": true,
+    "duration": 0.96
+  },
+  {
+    "path": "audio/alphabet/letters/r.mp3",
+    "ok": true,
+    "duration": 0.8
+  },
+  {
+    "path": "audio/alphabet/letters/s.mp3",
+    "ok": true,
+    "duration": 1.04
+  },
+  {
+    "path": "audio/alphabet/letters/t.mp3",
+    "ok": true,
+    "duration": 0.96
+  },
+  {
+    "path": "audio/alphabet/letters/u.mp3",
+    "ok": true,
+    "duration": 0.8
+  },
+  {
+    "path": "audio/alphabet/letters/v.mp3",
+    "ok": true,
+    "duration": 1.04
+  },
+  {
+    "path": "audio/alphabet/letters/w.mp3",
+    "ok": true,
+    "duration": 1.04
+  },
+  {
+    "path": "audio/alphabet/letters/x.mp3",
+    "ok": true,
+    "duration": 1.04
+  },
+  {
+    "path": "audio/alphabet/letters/y.mp3",
+    "ok": true,
+    "duration": 0.88
+  },
+  {
+    "path": "audio/alphabet/letters/z.mp3",
+    "ok": true,
+    "duration": 1.12
+  },
+  {
+    "path": "audio/alphabet/words/a.mp3",
+    "ok": true,
+    "duration": 0.96
+  },
+  {
+    "path": "audio/alphabet/words/b.mp3",
+    "ok": true,
+    "duration": 1.12
+  },
+  {
+    "path": "audio/alphabet/words/c.mp3",
+    "ok": true,
+    "duration": 1.12
+  },
+  {
+    "path": "audio/alphabet/words/d.mp3",
+    "ok": true,
+    "duration": 1.04
+  },
+  {
+    "path": "audio/alphabet/words/e.mp3",
+    "ok": true,
+    "duration": 1.2
+  },
+  {
+    "path": "audio/alphabet/words/f.mp3",
+    "ok": true,
+    "duration": 1.04
+  },
+  {
+    "path": "audio/alphabet/words/g.mp3",
+    "ok": true,
+    "duration": 1.36
+  },
+  {
+    "path": "audio/alphabet/words/h.mp3",
+    "ok": true,
+    "duration": 1.2
+  },
+  {
+    "path": "audio/alphabet/words/i.mp3",
+    "ok": true,
+    "duration": 1.12
+  },
+  {
+    "path": "audio/alphabet/words/j.mp3",
+    "ok": true,
+    "duration": 1.12
+  },
+  {
+    "path": "audio/alphabet/words/k.mp3",
+    "ok": true,
+    "duration": 1.28
+  },
+  {
+    "path": "audio/alphabet/words/l.mp3",
+    "ok": true,
+    "duration": 1.2
+  },
+  {
+    "path": "audio/alphabet/words/m.mp3",
+    "ok": true,
+    "duration": 1.04
+  },
+  {
+    "path": "audio/alphabet/words/n.mp3",
+    "ok": true,
+    "duration": 1.2
+  },
+  {
+    "path": "audio/alphabet/words/o.mp3",
+    "ok": true,
+    "duration": 1.04
+  },
+  {
+    "path": "audio/alphabet/words/p.mp3",
+    "ok": true,
+    "duration": 1.04
+  },
+  {
+    "path": "audio/alphabet/words/q.mp3",
+    "ok": true,
+    "duration": 1.2
+  },
+  {
+    "path": "audio/alphabet/words/r.mp3",
+    "ok": true,
+    "duration": 1.2
+  },
+  {
+    "path": "audio/alphabet/words/s.mp3",
+    "ok": true,
+    "duration": 1.36
+  },
+  {
+    "path": "audio/alphabet/words/t.mp3",
+    "ok": true,
+    "duration": 0.96
+  },
+  {
+    "path": "audio/alphabet/words/u.mp3",
+    "ok": true,
+    "duration": 1.04
+  },
+  {
+    "path": "audio/alphabet/words/v.mp3",
+    "ok": true,
+    "duration": 1.04
+  },
+  {
+    "path": "audio/alphabet/words/w.mp3",
+    "ok": true,
+    "duration": 1.12
+  },
+  {
+    "path": "audio/alphabet/words/x.mp3",
+    "ok": true,
+    "duration": 1.04
+  },
+  {
+    "path": "audio/alphabet/words/y.mp3",
+    "ok": true,
+    "duration": 1.12
+  },
+  {
+    "path": "audio/alphabet/words/z.mp3",
+    "ok": true,
+    "duration": 1.2
+  }
+]

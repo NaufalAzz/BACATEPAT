@@ -1,0 +1,417 @@
+[
+  {
+    "name": "Chrome actual student login",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no autoplay before click",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome vowel filter has 5 letters",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome consonant filter has 21 letters",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome filter navigation advances to C",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome local letter playback",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome local word playback independent",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome route /siswa/beranda",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome route /siswa/latihan",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome route /siswa/diagnostik",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome route /siswa/kemajuan",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome route /siswa/riwayat",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome route /siswa/evaluasi",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome route /siswa/profil",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome diagnostic submitted through UI with server closure",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Explicit recording consent enforced",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Browser microphone produces a real ready recording",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Actual microphone WAV upload accepted by FFprobe, attempt waits teacher",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Student recording endpoint rejects role access",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher sees latest student upload",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher private recording playback works with bearer fetch",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher evaluation submitted through actual form",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Class form saves persistently in shared database",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome route /guru/soal",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome route /guru/diagnostik",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome route /guru/perkembangan",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome route /guru/laporan",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome route /guru/pendampingan",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome route /guru/siswa/900244",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome route /guru/kelas/900120",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome route /guru/materi/900534",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome route /guru/soal/900708",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome route /guru/diagnostik/900820",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Student receives actual teacher scores after new login",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/beranda 320x844",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/beranda 360x844",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/beranda 390x844",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/beranda 768x1024",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/beranda 1024x768",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/beranda 1280x720",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/beranda 1366x768",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/beranda 1440x900",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/beranda 1920x1080",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/latihan 320x844",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/latihan 360x844",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/latihan 390x844",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/latihan 768x1024",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/latihan 1024x768",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/latihan 1280x720",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/latihan 1366x768",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/latihan 1440x900",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/latihan 1920x1080",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/huruf 320x844",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/huruf 360x844",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/huruf 390x844",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/huruf 768x1024",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/huruf 1024x768",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/huruf 1280x720",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/huruf 1366x768",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/huruf 1440x900",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/huruf 1920x1080",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/kemajuan 320x844",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/kemajuan 360x844",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/kemajuan 390x844",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/kemajuan 768x1024",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/kemajuan 1024x768",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/kemajuan 1280x720",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/kemajuan 1366x768",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/kemajuan 1440x900",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/kemajuan 1920x1080",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/profil 320x844",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/profil 360x844",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/profil 390x844",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/profil 768x1024",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/profil 1024x768",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/profil 1280x720",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/profil 1366x768",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/profil 1440x900",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no overflow /siswa/profil 1920x1080",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome reading preferences functional",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome offline offers actual retry",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome reconnect retry recovers",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Chrome no unhandled JS exception",
+    "status": "PASS",
+    "detail": []
+  }
+]

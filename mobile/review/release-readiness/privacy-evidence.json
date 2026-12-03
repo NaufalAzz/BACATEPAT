@@ -1,0 +1,9 @@
+{
+  "database": "isolated QA on port 3308",
+  "queryReadOnly": true,
+  "pendingFilesWithoutExpiry": 2,
+  "uploadControllerSetsDeleteAfter": false,
+  "retentionSchedulerRequiresDeleteAfter": true,
+  "policyChanged": false,
+  "userRecordingsDeleted": false
+}

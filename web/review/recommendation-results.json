@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Actual teacher recommendation appears on student home",
+    "status": "PASS"
+  },
+  {
+    "name": "Recommendation UI has no unhandled exception",
+    "status": "PASS"
+  }
+]

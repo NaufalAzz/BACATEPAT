@@ -1,0 +1,446 @@
+[
+  {
+    "name": "Material UI form persists and publishes",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Multiple choice UI form preserves options and key",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Question approval UI uses server review state",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Oral UI form has target and no invented multiple-choice key",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Diagnostic UI form persists actual selected question IDs",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Private audio cache protection preserved through website proxy",
+    "status": "PASS",
+    "detail": {
+      "status": 200,
+      "cache": "no-store, private",
+      "type": "audio/x-wav"
+    }
+  },
+  {
+    "name": "Private playback works after abort/cleanup hardening",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/ringkasan 320",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/ringkasan 390",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/ringkasan 768",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/ringkasan 1280",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/ringkasan 1366",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/ringkasan 1440",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/ringkasan 1920",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/siswa 320",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/siswa 390",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/siswa 768",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/siswa 1280",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/siswa 1366",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/siswa 1440",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/siswa 1920",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/kelas 320",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/kelas 390",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/kelas 768",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/kelas 1280",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/kelas 1366",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/kelas 1440",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/kelas 1920",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/materi 320",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/materi 390",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/materi 768",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/materi 1280",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/materi 1366",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/materi 1440",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/materi 1920",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/rekaman 320",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/rekaman 390",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/rekaman 768",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/rekaman 1280",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/rekaman 1366",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/rekaman 1440",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/rekaman 1920",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/lainnya 320",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/lainnya 390",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/lainnya 768",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/lainnya 1280",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/lainnya 1366",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/lainnya 1440",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/lainnya 1920",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/profil 320",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/profil 390",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/profil 768",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/profil 1280",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/profil 1366",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/profil 1440",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/profil 1920",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/formulir/materi 320",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/formulir/materi 390",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/formulir/materi 768",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/formulir/materi 1280",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/formulir/materi 1366",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/formulir/materi 1440",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/formulir/materi 1920",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/formulir/soal 320",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/formulir/soal 390",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/formulir/soal 768",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/formulir/soal 1280",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/formulir/soal 1366",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/formulir/soal 1440",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/formulir/soal 1920",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/formulir/diagnostik 320",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/formulir/diagnostik 390",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/formulir/diagnostik 768",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/formulir/diagnostik 1280",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/formulir/diagnostik 1366",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/formulir/diagnostik 1440",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher no overflow /guru/formulir/diagnostik 1920",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Native dialog places keyboard focus inside dialog",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Escape closes dialog",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Rapid card changes keep one active actual media element",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Leaving alphabet stops all prior media",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Client route guard returns student to permitted role",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Private recording endpoint rejects student bearer",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Dev server excludes private/tool path /review/fixture.json",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Dev server excludes private/tool path /.env",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Dev server excludes private/tool path /tool/integration_qa.mjs",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Dev server excludes private/tool path /test/core.test.mjs",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "No unhandled exception",
+    "status": "PASS",
+    "detail": []
+  }
+]

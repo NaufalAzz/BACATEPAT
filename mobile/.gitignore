@@ -46,6 +46,7 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+/config/*.local.json
 
 mobile/review/edge-profile/
 mobile/review/edge-profile-welcome-cold/

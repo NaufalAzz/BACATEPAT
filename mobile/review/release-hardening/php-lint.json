@@ -1,0 +1,46 @@
+[
+  {
+    "file": "api/config/recordings.php",
+    "status": "PASS"
+  },
+  {
+    "file": "api/config/mail.php",
+    "status": "PASS"
+  },
+  {
+    "file": "api/app/Services/RecordingRetention.php",
+    "status": "PASS"
+  },
+  {
+    "file": "api/app/Services/ProductionConfiguration.php",
+    "status": "PASS"
+  },
+  {
+    "file": "api/app/Mail/RecordingExpiryNotice.php",
+    "status": "PASS"
+  },
+  {
+    "file": "api/app/Http/Controllers/RecordingController.php",
+    "status": "PASS"
+  },
+  {
+    "file": "api/app/Providers/AppServiceProvider.php",
+    "status": "PASS"
+  },
+  {
+    "file": "api/routes/console.php",
+    "status": "PASS"
+  },
+  {
+    "file": "api/database/migrations/2026_12_03_000002_add_recording_retention_notice.php",
+    "status": "PASS"
+  },
+  {
+    "file": "api/tests/release_hardening.php",
+    "status": "PASS"
+  },
+  {
+    "file": "api/tests/audio_retention.php",
+    "status": "PASS"
+  }
+]

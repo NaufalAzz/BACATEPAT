@@ -1,0 +1,369 @@
+{
+  "scope": "180-second headless Chrome sample; JS heap only, not total Flutter/native memory",
+  "samples": [
+    {
+      "seconds": 3.01,
+      "route": "/siswa",
+      "jsHeapUsed": 26459152,
+      "jsHeapTotal": 44265472
+    },
+    {
+      "seconds": 6.02,
+      "route": "/siswa/evaluasi",
+      "jsHeapUsed": 23401084,
+      "jsHeapTotal": 45314048
+    },
+    {
+      "seconds": 9.06,
+      "route": "/siswa/profil",
+      "jsHeapUsed": 31507656,
+      "jsHeapTotal": 45314048
+    },
+    {
+      "seconds": 12.07,
+      "route": "/siswa",
+      "jsHeapUsed": 37987692,
+      "jsHeapTotal": 50294784
+    },
+    {
+      "seconds": 15.09,
+      "route": "/siswa/evaluasi",
+      "jsHeapUsed": 31808960,
+      "jsHeapTotal": 51081216
+    },
+    {
+      "seconds": 18.1,
+      "route": "/siswa/profil",
+      "jsHeapUsed": 28254020,
+      "jsHeapTotal": 57372672
+    },
+    {
+      "seconds": 21.12,
+      "route": "/siswa",
+      "jsHeapUsed": 34804368,
+      "jsHeapTotal": 57372672
+    },
+    {
+      "seconds": 24.13,
+      "route": "/siswa/evaluasi",
+      "jsHeapUsed": 25237176,
+      "jsHeapTotal": 28274688
+    },
+    {
+      "seconds": 27.15,
+      "route": "/siswa/profil",
+      "jsHeapUsed": 27675764,
+      "jsHeapTotal": 32206848
+    },
+    {
+      "seconds": 30.16,
+      "route": "/siswa",
+      "jsHeapUsed": 28385904,
+      "jsHeapTotal": 36139008
+    },
+    {
+      "seconds": 33.17,
+      "route": "/siswa/evaluasi",
+      "jsHeapUsed": 25290084,
+      "jsHeapTotal": 29847552
+    },
+    {
+      "seconds": 36.19,
+      "route": "/siswa/profil",
+      "jsHeapUsed": 27291312,
+      "jsHeapTotal": 32993280
+    },
+    {
+      "seconds": 39.21,
+      "route": "/siswa",
+      "jsHeapUsed": 30118008,
+      "jsHeapTotal": 35876864
+    },
+    {
+      "seconds": 42.22,
+      "route": "/siswa/evaluasi",
+      "jsHeapUsed": 29600152,
+      "jsHeapTotal": 39022592
+    },
+    {
+      "seconds": 45.23,
+      "route": "/siswa/profil",
+      "jsHeapUsed": 30298840,
+      "jsHeapTotal": 39546880
+    },
+    {
+      "seconds": 48.25,
+      "route": "/siswa",
+      "jsHeapUsed": 26212312,
+      "jsHeapTotal": 40857600
+    },
+    {
+      "seconds": 51.26,
+      "route": "/siswa/evaluasi",
+      "jsHeapUsed": 31871476,
+      "jsHeapTotal": 42430464
+    },
+    {
+      "seconds": 54.27,
+      "route": "/siswa/profil",
+      "jsHeapUsed": 32649956,
+      "jsHeapTotal": 46100480
+    },
+    {
+      "seconds": 57.29,
+      "route": "/siswa",
+      "jsHeapUsed": 32284764,
+      "jsHeapTotal": 48459776
+    },
+    {
+      "seconds": 60.3,
+      "route": "/siswa/evaluasi",
+      "jsHeapUsed": 31383908,
+      "jsHeapTotal": 49508352
+    },
+    {
+      "seconds": 63.32,
+      "route": "/siswa/profil",
+      "jsHeapUsed": 31541636,
+      "jsHeapTotal": 49508352
+    },
+    {
+      "seconds": 66.33,
+      "route": "/siswa",
+      "jsHeapUsed": 31793632,
+      "jsHeapTotal": 49770496
+    },
+    {
+      "seconds": 69.34,
+      "route": "/siswa/evaluasi",
+      "jsHeapUsed": 26747444,
+      "jsHeapTotal": 50032640
+    },
+    {
+      "seconds": 72.36,
+      "route": "/siswa/profil",
+      "jsHeapUsed": 33626980,
+      "jsHeapTotal": 50032640
+    },
+    {
+      "seconds": 75.37,
+      "route": "/siswa",
+      "jsHeapUsed": 39874588,
+      "jsHeapTotal": 54751232
+    },
+    {
+      "seconds": 78.39,
+      "route": "/siswa/evaluasi",
+      "jsHeapUsed": 32859704,
+      "jsHeapTotal": 56324096
+    },
+    {
+      "seconds": 81.4,
+      "route": "/siswa/profil",
+      "jsHeapUsed": 39407800,
+      "jsHeapTotal": 60518400
+    },
+    {
+      "seconds": 84.41,
+      "route": "/siswa",
+      "jsHeapUsed": 34707596,
+      "jsHeapTotal": 62615552
+    },
+    {
+      "seconds": 87.43,
+      "route": "/siswa/evaluasi",
+      "jsHeapUsed": 40040348,
+      "jsHeapTotal": 62615552
+    },
+    {
+      "seconds": 90.44,
+      "route": "/siswa/profil",
+      "jsHeapUsed": 35247100,
+      "jsHeapTotal": 62877696
+    },
+    {
+      "seconds": 93.46,
+      "route": "/siswa",
+      "jsHeapUsed": 41608916,
+      "jsHeapTotal": 62877696
+    },
+    {
+      "seconds": 96.47,
+      "route": "/siswa/evaluasi",
+      "jsHeapUsed": 36207236,
+      "jsHeapTotal": 62877696
+    },
+    {
+      "seconds": 99.48,
+      "route": "/siswa/profil",
+      "jsHeapUsed": 42592048,
+      "jsHeapTotal": 62877696
+    },
+    {
+      "seconds": 102.5,
+      "route": "/siswa",
+      "jsHeapUsed": 37227960,
+      "jsHeapTotal": 63926272
+    },
+    {
+      "seconds": 105.51,
+      "route": "/siswa/evaluasi",
+      "jsHeapUsed": 42492036,
+      "jsHeapTotal": 63926272
+    },
+    {
+      "seconds": 108.53,
+      "route": "/siswa/profil",
+      "jsHeapUsed": 36342288,
+      "jsHeapTotal": 67596288
+    },
+    {
+      "seconds": 111.54,
+      "route": "/siswa",
+      "jsHeapUsed": 27855072,
+      "jsHeapTotal": 66547712
+    },
+    {
+      "seconds": 114.56,
+      "route": "/siswa/evaluasi",
+      "jsHeapUsed": 33786068,
+      "jsHeapTotal": 66547712
+    },
+    {
+      "seconds": 117.58,
+      "route": "/siswa/profil",
+      "jsHeapUsed": 40832176,
+      "jsHeapTotal": 67072000
+    },
+    {
+      "seconds": 120.59,
+      "route": "/siswa",
+      "jsHeapUsed": 29609444,
+      "jsHeapTotal": 63664128
+    },
+    {
+      "seconds": 123.61,
+      "route": "/siswa/evaluasi",
+      "jsHeapUsed": 35051696,
+      "jsHeapTotal": 63664128
+    },
+    {
+      "seconds": 126.62,
+      "route": "/siswa/profil",
+      "jsHeapUsed": 42021356,
+      "jsHeapTotal": 63664128
+    },
+    {
+      "seconds": 129.63,
+      "route": "/siswa",
+      "jsHeapUsed": 48277296,
+      "jsHeapTotal": 67858432
+    },
+    {
+      "seconds": 132.66,
+      "route": "/siswa/evaluasi",
+      "jsHeapUsed": 53552872,
+      "jsHeapTotal": 72839168
+    },
+    {
+      "seconds": 135.67,
+      "route": "/siswa/profil",
+      "jsHeapUsed": 36422632,
+      "jsHeapTotal": 74674176
+    },
+    {
+      "seconds": 138.69,
+      "route": "/siswa",
+      "jsHeapUsed": 42700652,
+      "jsHeapTotal": 75198464
+    },
+    {
+      "seconds": 141.7,
+      "route": "/siswa/evaluasi",
+      "jsHeapUsed": 48066120,
+      "jsHeapTotal": 80441344
+    },
+    {
+      "seconds": 144.71,
+      "route": "/siswa/profil",
+      "jsHeapUsed": 54499328,
+      "jsHeapTotal": 86732800
+    },
+    {
+      "seconds": 147.73,
+      "route": "/siswa",
+      "jsHeapUsed": 38592660,
+      "jsHeapTotal": 89878528
+    },
+    {
+      "seconds": 150.74,
+      "route": "/siswa/evaluasi",
+      "jsHeapUsed": 43930500,
+      "jsHeapTotal": 89878528
+    },
+    {
+      "seconds": 153.76,
+      "route": "/siswa/profil",
+      "jsHeapUsed": 50276348,
+      "jsHeapTotal": 89878528
+    },
+    {
+      "seconds": 156.77,
+      "route": "/siswa",
+      "jsHeapUsed": 56312916,
+      "jsHeapTotal": 89878528
+    },
+    {
+      "seconds": 159.79,
+      "route": "/siswa/evaluasi",
+      "jsHeapUsed": 39115452,
+      "jsHeapTotal": 92762112
+    },
+    {
+      "seconds": 162.8,
+      "route": "/siswa/profil",
+      "jsHeapUsed": 45778904,
+      "jsHeapTotal": 92762112
+    },
+    {
+      "seconds": 165.81,
+      "route": "/siswa",
+      "jsHeapUsed": 28536924,
+      "jsHeapTotal": 90664960
+    },
+    {
+      "seconds": 168.83,
+      "route": "/siswa/evaluasi",
+      "jsHeapUsed": 34080180,
+      "jsHeapTotal": 90664960
+    },
+    {
+      "seconds": 171.84,
+      "route": "/siswa/profil",
+      "jsHeapUsed": 40704028,
+      "jsHeapTotal": 90927104
+    },
+    {
+      "seconds": 174.86,
+      "route": "/siswa",
+      "jsHeapUsed": 47308048,
+      "jsHeapTotal": 90927104
+    },
+    {
+      "seconds": 177.87,
+      "route": "/siswa/evaluasi",
+      "jsHeapUsed": 52657680,
+      "jsHeapTotal": 91189248
+    },
+    {
+      "seconds": 180.88,
+      "route": "/siswa/profil",
+      "jsHeapUsed": 32686332,
+      "jsHeapTotal": 93548544
+    }
+  ],
+  "status": "PASS",
+  "navigations": 60,
+  "runtimeErrors": [],
+  "httpErrors": []
+}

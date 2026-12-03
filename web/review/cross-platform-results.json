@@ -1,0 +1,44 @@
+{
+  "mobileBundle": "existing build/release-blockers-web (unchanged)",
+  "transport": "QA-only CDP redirects 8008 API requests to existing Laravel worker 8009, same DB port3308; no mocked responses",
+  "checks": [
+    {
+      "name": "Frozen Flutter bundle authenticates on shared QA backend",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Website teacher evaluation is rendered in frozen mobile UI",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Frozen mobile microphone/replay/upload stores actual pending attempt",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Mobile upload appears in website teacher review",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Website teacher grades recording captured by frozen mobile UI",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Cross-client round trip returns real updated feedback to mobile",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "No unhandled exception in either frontend",
+      "status": "PASS",
+      "detail": {
+        "mobile": [],
+        "website": []
+      }
+    }
+  ]
+}

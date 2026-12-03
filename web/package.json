@@ -1,0 +1,14 @@
+{
+  "name": "bacatepat-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node tool/server.mjs",
+    "build": "node tool/build.mjs",
+    "preview": "node tool/server.mjs --release",
+    "test": "node --test test/core.test.mjs",
+    "lint": "node tool/check.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,88 @@
+[
+  {
+    "route": "/siswa/beranda",
+    "rendered": true
+  },
+  {
+    "route": "/siswa/latihan",
+    "rendered": true
+  },
+  {
+    "route": "/siswa/huruf",
+    "rendered": true
+  },
+  {
+    "route": "/siswa/kemajuan",
+    "rendered": true
+  },
+  {
+    "route": "/siswa/profil",
+    "rendered": true
+  },
+  {
+    "width": 320,
+    "route": "/siswa/profil",
+    "noOverflow": true
+  },
+  {
+    "width": 390,
+    "route": "/siswa/profil",
+    "noOverflow": true
+  },
+  {
+    "width": 768,
+    "route": "/siswa/profil",
+    "noOverflow": true
+  },
+  {
+    "width": 1280,
+    "route": "/siswa/profil",
+    "noOverflow": true
+  },
+  {
+    "width": 1366,
+    "route": "/siswa/profil",
+    "noOverflow": true
+  },
+  {
+    "width": 1920,
+    "route": "/siswa/profil",
+    "noOverflow": true
+  },
+  {
+    "route": "/guru/ringkasan",
+    "rendered": true
+  },
+  {
+    "route": "/guru/siswa",
+    "rendered": true
+  },
+  {
+    "route": "/guru/kelas",
+    "rendered": true
+  },
+  {
+    "route": "/guru/materi",
+    "rendered": true
+  },
+  {
+    "route": "/guru/rekaman",
+    "rendered": true
+  },
+  {
+    "route": "/guru/lainnya",
+    "rendered": true
+  },
+  {
+    "route": "/guru/profil",
+    "rendered": true
+  },
+  {
+    "route": "/guru/formulir/kelas",
+    "rendered": true
+  },
+  {
+    "unhandledExceptions": [],
+    "networkFailures": []
+  }
+]

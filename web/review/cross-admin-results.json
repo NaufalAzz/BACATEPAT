@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Website admin updates student through actual form",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Mobile completed practice score is rendered on website",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Website admin update visible in mobile after fresh login",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Website diagnostic progress rendered in frozen mobile UI",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "No unhandled exception",
+    "status": "PASS",
+    "detail": ""
+  }
+]

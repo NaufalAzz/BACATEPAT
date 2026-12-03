@@ -1,0 +1,105 @@
+{
+  "totals": {
+    "PASS": 10,
+    "FAIL": 2,
+    "SKIP": 9
+  },
+  "gates": [
+    {
+      "name": "API contract 39 checks",
+      "status": "PASS"
+    },
+    {
+      "name": "Web student-to-teacher-to-student round trip",
+      "status": "PASS"
+    },
+    {
+      "name": "Migration rollback/reapply data integrity",
+      "status": "PASS"
+    },
+    {
+      "name": "QA backup restore incl manual flag",
+      "status": "PASS"
+    },
+    {
+      "name": "Release rejects missing signing credentials",
+      "status": "PASS"
+    },
+    {
+      "name": "Debug APK build and certificate inspection",
+      "status": "PASS"
+    },
+    {
+      "name": "52 Sofia SHA-256 source/web/APK",
+      "status": "PASS"
+    },
+    {
+      "name": "Visual assets and 31 route protection",
+      "status": "PASS"
+    },
+    {
+      "name": "PHP/Python syntax",
+      "status": "PASS"
+    },
+    {
+      "name": "180-second bounded Chrome navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "Distribution release artifact",
+      "status": "FAIL",
+      "reason": "Owner signing credentials, approved application ID and production HTTPS API unavailable."
+    },
+    {
+      "name": "Bounded retention for unevaluated recordings",
+      "status": "FAIL",
+      "reason": "Existing upload leaves delete_after null; policy and implementation/test required before public distribution."
+    },
+    {
+      "name": "Native device execution",
+      "status": "SKIP",
+      "reason": "AVD API37 tersedia, tetapi dua boot read-only gagal: minimum commit RAM 4096 MB, tersisa 3769 lalu 3527 MB. Tidak ada perangkat Android fisik terhubung."
+    },
+    {
+      "name": "iOS build/device",
+      "status": "SKIP",
+      "reason": "Host Windows tidak menyediakan Xcode atau perangkat iOS."
+    },
+    {
+      "name": "TalkBack/VoiceOver/NVDA",
+      "status": "SKIP",
+      "reason": "Audit pembaca layar manual belum dijalankan. Semantics otomatis hanya sampel."
+    },
+    {
+      "name": "All buttons and every modal permutation",
+      "status": "SKIP",
+      "reason": "22 cek UI Chrome, 5 cek Edge dan suite Flutter memperluas cakupan; kombinasi seluruh tombol/modal pada semua role belum exhaustif."
+    },
+    {
+      "name": "Native microphone end-to-end",
+      "status": "SKIP",
+      "reason": "Capture web diuji dengan WAV sintetis. Emulator gagal boot; capture ucapan manusia Android/iOS belum diuji."
+    },
+    {
+      "name": "Sustained memory/jank/load soak",
+      "status": "SKIP",
+      "reason": "Tidak ada soak panjang atau bukti ketiadaan memory leak. Kegagalan RAM emulator adalah kendala host, bukan hasil profiler aplikasi."
+    },
+    {
+      "name": "Full WCAG conformance",
+      "status": "SKIP",
+      "reason": "248 render responsif dan 12 sampel guideline tidak membuktikan kepatuhan penuh WCAG 2.2 AA."
+    },
+    {
+      "name": "Production infrastructure/TLS/environment runtime",
+      "status": "SKIP",
+      "reason": "Only local environment inspected; no production deployment access."
+    },
+    {
+      "name": "Sofia voice/output distribution clearance",
+      "status": "SKIP",
+      "reason": "Apache code/model verified; explicit voice/output rights not independently established."
+    }
+  ],
+  "releaseReady": false
+}

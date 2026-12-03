@@ -1,0 +1,12 @@
+file:///C:/laragon/www/BACATEPAT/web/tool/build.mjs:29
+      let u;try{u=new URL(value);}catch{throw Error(`${key} wajib berupa URL HTTPS production.`);}
+                                              ^
+
+Error: PUBLIC_SITE_URL wajib berupa URL HTTPS production.
+    at config (file:///C:/laragon/www/BACATEPAT/web/tool/build.mjs:29:47)
+    at file:///C:/laragon/www/BACATEPAT/web/tool/build.mjs:36:13
+    at ModuleJob.run (node:internal/modules/esm/module_job:234:25)
+    at async ModuleLoader.import (node:internal/modules/esm/loader:473:24)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:123:5)
+
+Node.js v20.18.0

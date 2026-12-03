@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import argparse
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'mobile/review/release-readiness'
@@ -34,22 +35,24 @@ def php(action):
     return json.loads(result.stdout)
 
 
-def main():
+def main(resume=False):
     OUT.mkdir(parents=True, exist_ok=True)
     PRIVATE.mkdir(parents=True, exist_ok=True)
-    assert not mysql(f"SHOW DATABASES LIKE '{CLONE}';".encode()).strip(), 'Clone exists; refusing to overwrite.'
+    exists = bool(mysql(f"SHOW DATABASES LIKE '{CLONE}';".encode()).strip())
+    assert not exists or resume, 'Clone exists; refusing to overwrite without --resume-clone.'
     source_dump = PRIVATE / 'qa-before.sql'
     backup(SOURCE, source_dump)
-    mysql(f'CREATE DATABASE `{CLONE}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;'.encode())
+    if not exists:
+        mysql(f'CREATE DATABASE `{CLONE}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;'.encode())
     mysql(source_dump.read_bytes(), CLONE)
-    initial = php('fingerprint')
     flags = php('prepare')
+    prepared = php('fingerprint')
     prepared_dump = PRIVATE / 'qa-support-before-rollback.sql'
     backup(CLONE, prepared_dump)
     result = php('cycle')
     assert all(result[k] for k in ('rollbackPreservesExistingData', 'reapplyPreservesExistingData', 'defaultFalseForExistingRows'))
     mysql(prepared_dump.read_bytes(), CLONE)
-    assert php('fingerprint') == initial
+    assert php('fingerprint') == prepared
     restored = mysql(f'SELECT id FROM students WHERE teacher_support_required=1 ORDER BY id;'.encode(), CLONE)
     assert sorted(int(x) for x in restored.decode().splitlines()[1:]) == sorted(flags['supportTrue'])
     after_source = PRIVATE / 'qa-after.sql'
@@ -67,4 +70,6 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--resume-clone', action='store_true', help='Restore only the fixed readiness clone from a fresh QA backup.')
+    main(parser.parse_args().resume_clone)

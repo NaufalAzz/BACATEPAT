@@ -1,4 +1,6 @@
 import java.util.Properties
+import java.util.Base64
+import java.net.URI
 
 plugins {
     id("com.android.application")
@@ -10,9 +12,14 @@ val releaseKeys = Properties().apply {
     val propertiesFile = rootProject.file("key.properties")
     if (propertiesFile.isFile) propertiesFile.inputStream().use { load(it) }
 }
+mapOf("storeFile" to "BACATEPAT_KEYSTORE_FILE", "storePassword" to "BACATEPAT_KEYSTORE_PASSWORD",
+    "keyAlias" to "BACATEPAT_KEY_ALIAS", "keyPassword" to "BACATEPAT_KEY_PASSWORD").forEach { (key, variable) ->
+    providers.environmentVariable(variable).orNull?.takeIf { it.isNotBlank() }?.let { releaseKeys.setProperty(key, it) }
+}
 val releaseKeysComplete = listOf("storeFile", "storePassword", "keyAlias", "keyPassword")
     .all { !releaseKeys.getProperty(it).isNullOrBlank() }
 val productionApplicationId = providers.gradleProperty("BACATEPAT_APPLICATION_ID").orNull
+    ?: providers.environmentVariable("BACATEPAT_APPLICATION_ID").orNull
 
 android {
     namespace = "com.example.mobile"
@@ -74,6 +81,17 @@ gradle.taskGraph.whenReady {
         }
         check(!productionApplicationId.isNullOrBlank() && !productionApplicationId.startsWith("com.example.")) {
             "Release blocked: set -PBACATEPAT_APPLICATION_ID to the approved application ID."
+        }
+        val defines = (findProperty("dart-defines") as? String).orEmpty()
+            .split(',').filter { it.isNotBlank() }
+            .map { String(Base64.getDecoder().decode(it), Charsets.UTF_8) }
+        val apiUrl = defines.firstOrNull { it.startsWith("API_BASE_URL=") }
+            ?.substringAfter('=')?.let { URI(it) }
+        check(apiUrl != null && apiUrl.scheme == "https" && !apiUrl.host.isNullOrBlank() &&
+            apiUrl.host !in listOf("localhost", "127.0.0.1", "10.0.2.2", "::1") &&
+            apiUrl.userInfo == null && apiUrl.query == null && apiUrl.fragment == null &&
+            apiUrl.path.trimEnd('/').endsWith("/api/v1") && "BACATEPAT_DEMO=true" !in defines) {
+            "Release blocked: supply a live HTTPS API_BASE_URL ending /api/v1; demo and loopback origins are prohibited."
         }
     }
 }

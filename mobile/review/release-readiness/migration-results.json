@@ -1,0 +1,18 @@
+{
+  "rollbackPreservesExistingData": true,
+  "reapplyPreservesExistingData": true,
+  "defaultFalseForExistingRows": true,
+  "rollbackDropsNewFlagValues": true,
+  "tables": 30,
+  "backupRestoresAllExistingData": true,
+  "backupRestoresNewFlagValues": true,
+  "sourceQaUnchanged": true,
+  "userDatabaseAccessed": false,
+  "clone": "bacatepat_qa_readiness_20261203",
+  "privateBackup": "mobile\\.dart_tool\\release-readiness\\qa-support-before-rollback.sql",
+  "backupSha256": "9eb992c8a633de9009d09038cf07e19c9dd61e673e704b4d5b782d307affac00",
+  "checks": {
+    "PASS": 7,
+    "FAIL": 0
+  }
+}

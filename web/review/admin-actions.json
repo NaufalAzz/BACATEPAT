@@ -1,0 +1,77 @@
+[
+  {
+    "name": "Student search crosses pagination through actual server query",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher resets only dedicated QA student password",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Invalid AI consent cannot bypass guardian consent",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Guardian consent remains actual true, AI false",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Recommendation saved through actual teacher form",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Support flag saved on server",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Support action can be reversed",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Teacher profile form saves actual API response",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Preference switches have 44px pointer targets",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Invalid report period blocked before download",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Actual filtered server PDF downloads successfully",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "Date range sent to existing report endpoint",
+    "status": "PASS",
+    "detail": [
+      {
+        "url": "http://127.0.0.1:5174/api/v1/guru/laporan/kelas/900101?dari=2026-12-03&sampai=2026-12-03",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "name": "Question AI form follows actual contract and unavailable recovery",
+    "status": "PASS",
+    "detail": ""
+  },
+  {
+    "name": "No unhandled exception",
+    "status": "PASS",
+    "detail": []
+  }
+]

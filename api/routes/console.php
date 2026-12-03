@@ -4,31 +4,35 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Schedule;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 
-Artisan::command('rekaman:retensi', function () {
-    DB::table('voice_recordings')->whereNotNull('private_storage_path')
-        ->whereDate('delete_after', '<=', today())->chunkById(100, function ($records) {
-            foreach ($records as $record) {
-                DB::transaction(function () use ($record) {
-                    $query = DB::table('voice_recordings')->where('id', $record->id)
-                        ->whereDate('delete_after', '<=', today())->whereNotNull('private_storage_path');
-                    $row = $query->lockForUpdate()->first();
-                    if (! $row) {
-                        return;
-                    }
-                    $disk = Storage::disk('local');
-                    if ($disk->exists($row->private_storage_path) && ! $disk->delete($row->private_storage_path)) {
-                        throw new RuntimeException('Penghapusan file rekaman gagal.');
-                    }
-                    $query->update(['private_storage_path' => null, 'status' => 'file_deleted', 'file_deleted_at' => now()]);
-                });
-            }
-        });
-})->purpose('Hapus berkas audio privat yang melewati tanggal retensi.');
+Artisan::command('rekaman:retensi {--dry-run} {--execute} {--notify}', function () {
+    if ($this->option('dry-run') && ($this->option('execute') || $this->option('notify'))) {
+        $this->error('Use dry-run alone; it never sends notifications or deletes files.');
+        return 1;
+    }
+    try {
+        $report = app(\App\Services\RecordingRetention::class)->run((bool) $this->option('execute'), (bool) $this->option('notify'));
+        $this->line(json_encode($report, JSON_THROW_ON_ERROR));
+        return 0;
+    } catch (\Throwable $error) {
+        $this->error($error->getMessage());
+        return 1;
+    }
+})->purpose('Preview retention by default; approved execution requires explicit flags.');
 
-Schedule::command('rekaman:retensi')->daily()->withoutOverlapping();
+$retentionCommand = 'rekaman:retensi';
+if (config('recordings.policy_approved') === true) {
+    if (config('recordings.delete_enabled') === true) $retentionCommand .= ' --execute';
+    if (config('recordings.notify_enabled') === true) $retentionCommand .= ' --notify';
+}
+Schedule::command($retentionCommand)->daily()->withoutOverlapping();
+
+Artisan::command('release:check', function () {
+    $issues = app(\App\Services\ProductionConfiguration::class)->issues();
+    $this->line(json_encode(['ready' => !$issues, 'issues' => $issues], JSON_THROW_ON_ERROR));
+    return $issues ? 1 : 0;
+})->purpose('Validate production configuration without disclosing secrets or changing data.');
 
 Artisan::command('guru:buat {username} {nama}', function () {
     $password = $this->secret('Kata sandi awal (minimal 8 karakter)');

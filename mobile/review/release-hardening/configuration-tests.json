@@ -1,0 +1,62 @@
+{
+  "checks": [
+    {
+      "name": "Default scheduler registers non-destructive retention",
+      "status": "PASS"
+    },
+    {
+      "name": "Approved scheduler adds explicit notify and execute flags",
+      "status": "PASS"
+    },
+    {
+      "name": "Incomplete production fails bootstrap before database access",
+      "status": "PASS"
+    },
+    {
+      "name": "Production diagnostics omit credential values",
+      "status": "PASS"
+    },
+    {
+      "name": "Blank production mobile/web template fails release input validation",
+      "status": "PASS"
+    },
+    {
+      "name": "Unsafe API configuration rejected 5",
+      "status": "PASS"
+    },
+    {
+      "name": "Unsafe API configuration rejected 6",
+      "status": "PASS"
+    },
+    {
+      "name": "Unsafe API configuration rejected 7",
+      "status": "PASS"
+    },
+    {
+      "name": "Unsafe API configuration rejected 8",
+      "status": "PASS"
+    },
+    {
+      "name": "Unsafe API configuration rejected 9",
+      "status": "PASS"
+    },
+    {
+      "name": "Well-formed web build input accepted offline only",
+      "status": "PASS"
+    },
+    {
+      "name": "Demo build prohibited in production wrapper",
+      "status": "PASS"
+    },
+    {
+      "name": "All 52 Sofia files SHA-256 identical",
+      "status": "PASS"
+    },
+    {
+      "name": "Dart UI/routes/Arimo/assets/reference sources unchanged",
+      "status": "PASS"
+    }
+  ],
+  "PASS": 14,
+  "FAIL": 0
+}

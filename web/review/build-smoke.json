@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Built entry loads fingerprinted JS/CSS",
+    "status": "PASS"
+  },
+  {
+    "name": "31 website route patterns exported by actual built module",
+    "status": "PASS"
+  },
+  {
+    "name": "Built welcome headline stays visible 320",
+    "status": "PASS"
+  },
+  {
+    "name": "Built welcome headline stays visible 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Built welcome headline stays visible 768",
+    "status": "PASS"
+  },
+  {
+    "name": "Built welcome headline stays visible 1024",
+    "status": "PASS"
+  },
+  {
+    "name": "Built welcome headline stays visible 1280",
+    "status": "PASS"
+  },
+  {
+    "name": "Built welcome headline stays visible 1366",
+    "status": "PASS"
+  },
+  {
+    "name": "Built welcome headline stays visible 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Built welcome headline stays visible 1920",
+    "status": "PASS"
+  },
+  {
+    "name": "Built artifact authenticates with actual shared API",
+    "status": "PASS"
+  },
+  {
+    "name": "Built alphabet renders all 26 controls",
+    "status": "PASS"
+  },
+  {
+    "name": "Built MP3 assets actually play",
+    "status": "PASS"
+  },
+  {
+    "name": "Built refined progress no overflow 320",
+    "status": "PASS"
+  },
+  {
+    "name": "Built refined progress no overflow 390",
+    "status": "PASS"
+  },
+  {
+    "name": "Built refined progress no overflow 768",
+    "status": "PASS"
+  },
+  {
+    "name": "Built refined progress no overflow 1280",
+    "status": "PASS"
+  },
+  {
+    "name": "Built refined progress no overflow 1440",
+    "status": "PASS"
+  },
+  {
+    "name": "Built refined progress no overflow 1920",
+    "status": "PASS"
+  },
+  {
+    "name": "Built artifact has no unhandled exception",
+    "status": "PASS"
+  }
+]
