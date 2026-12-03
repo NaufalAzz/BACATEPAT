@@ -6,3 +6,6 @@ mobile/review/edge-profile-welcome-cold/
 mobile/.appdata/
 mobile/.dart_tool/
 mobile/build/
+
+# Private database snapshots (accounts, progress, and evaluations).
+database/private/
