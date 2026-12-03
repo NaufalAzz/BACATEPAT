@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Web syntax/source guards",
+    "status": "PASS"
+  },
+  {
+    "name": "Final static QA build",
+    "status": "PASS"
+  },
+  {
+    "name": "Production build refuses missing required URLs",
+    "status": "PASS"
+  }
+]

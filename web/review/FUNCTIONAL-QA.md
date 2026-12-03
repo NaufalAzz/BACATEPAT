@@ -1,5 +1,7 @@
 # Functional QA aktual
 
+> Pembaruan: [Final refinement](refinement/SUMMARY.md) menyelesaikan dua temuan kontras dan menyediakan bukti visual/regresi terbaru. Isi laporan di bawah adalah baseline implementasi sebelum refinement.
+
 | Suite | PASS | FAIL | Bukti |
 |---|---:|---:|---|
 | Unit Node, actual `npm test` run | 15 | 0 | Console run sesi ini; 15 TAP cases |

@@ -1,0 +1,104 @@
+[
+  {
+    "page": "01-pembuka",
+    "beforeMAE": 3.9016,
+    "afterMAE": 3.3559,
+    "delta": -0.5457
+  },
+  {
+    "page": "02-login-siswa",
+    "beforeMAE": 2.7058,
+    "afterMAE": 1.386,
+    "delta": -1.3198
+  },
+  {
+    "page": "03-login-guru",
+    "beforeMAE": 2.9539,
+    "afterMAE": 1.9716,
+    "delta": -0.9823
+  },
+  {
+    "page": "04-siswa-beranda",
+    "beforeMAE": 6.5881,
+    "afterMAE": 3.1726,
+    "delta": -3.4155
+  },
+  {
+    "page": "05-siswa-daftar-latihan",
+    "beforeMAE": 5.8337,
+    "afterMAE": 5.5281,
+    "delta": -0.3056
+  },
+  {
+    "page": "06-siswa-kenali-huruf",
+    "beforeMAE": 3.4898,
+    "afterMAE": 2.1893,
+    "delta": -1.3005
+  },
+  {
+    "page": "07-siswa-pengerjaan-latihan",
+    "beforeMAE": 4.2503,
+    "afterMAE": 3.627,
+    "delta": -0.6233
+  },
+  {
+    "page": "08-siswa-kemajuan",
+    "beforeMAE": 4.3974,
+    "afterMAE": 3.9301,
+    "delta": -0.4673
+  },
+  {
+    "page": "09-siswa-profil",
+    "beforeMAE": 2.186,
+    "afterMAE": 1.5236,
+    "delta": -0.6624
+  },
+  {
+    "page": "10-guru-ringkasan",
+    "beforeMAE": 5.8694,
+    "afterMAE": 5.6108,
+    "delta": -0.2586
+  },
+  {
+    "page": "11-guru-data-siswa",
+    "beforeMAE": 7.6602,
+    "afterMAE": 7.3306,
+    "delta": -0.3296
+  },
+  {
+    "page": "12-guru-data-kelas",
+    "beforeMAE": 14.1125,
+    "afterMAE": 7.6276,
+    "delta": -6.4849
+  },
+  {
+    "page": "13-guru-bank-materi",
+    "beforeMAE": 7.5118,
+    "afterMAE": 7.4275,
+    "delta": -0.0843
+  },
+  {
+    "page": "14-guru-evaluasi-rekaman",
+    "beforeMAE": 10.6651,
+    "afterMAE": 10.0458,
+    "delta": -0.6193
+  },
+  {
+    "page": "15-guru-menu-lainnya",
+    "beforeMAE": 2.3265,
+    "afterMAE": 2.0119,
+    "delta": -0.3146
+  },
+  {
+    "page": "16-guru-profil",
+    "beforeMAE": 2.2722,
+    "afterMAE": 1.9249,
+    "delta": -0.3473
+  },
+  {
+    "page": "17-guru-formulir",
+    "beforeMAE": 8.3955,
+    "afterMAE": 8.1307,
+    "delta": -0.2648
+  }
+]

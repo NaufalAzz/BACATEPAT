@@ -1,0 +1,236 @@
+{
+  "flutter": {
+    "texts": [
+      {
+        "text": "#_ScaffoldSlot.body",
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+      },
+      {
+        "text": "Pilih peran lain",
+        "x": 52,
+        "y": 45,
+        "w": 90.876953125,
+        "h": 18
+      },
+      {
+        "text": "RUANG SISWA",
+        "x": 282.3970718383789,
+        "y": 143.5,
+        "w": 76.6029281616211,
+        "h": 14
+      },
+      {
+        "text": "Selamat datang kembali",
+        "x": 22,
+        "y": 235,
+        "w": 346,
+        "h": 17
+      },
+      {
+        "text": "Siap membaca hari ini?",
+        "x": 22,
+        "y": 264,
+        "w": 346,
+        "h": 40
+      },
+      {
+        "text": "Masukkan nama pengguna dari Gurumu.",
+        "x": 22,
+        "y": 312,
+        "w": 346,
+        "h": 23
+      },
+      {
+        "text": "Nama pengguna",
+        "x": 22,
+        "y": 369,
+        "w": 346,
+        "h": 24
+      },
+      {
+        "text": "#login-username",
+        "x": 22,
+        "y": 399,
+        "w": 346,
+        "h": 54
+      },
+      {
+        "text": "Contoh: andi.1a",
+        "x": 40,
+        "y": 416.193359375,
+        "w": 310,
+        "h": 21
+      },
+      {
+        "text": "Kata sandi",
+        "x": 22,
+        "y": 469,
+        "w": 346,
+        "h": 24
+      },
+      {
+        "text": "#login-password",
+        "x": 22,
+        "y": 499,
+        "w": 346,
+        "h": 54
+      },
+      {
+        "text": "Masukkan kata sandi",
+        "x": 40,
+        "y": 516.193359375,
+        "w": 276,
+        "h": 21
+      },
+      {
+        "text": "Tampilkan kata sandi",
+        "x": 320,
+        "y": 502,
+        "w": 48,
+        "h": 48
+      },
+      {
+        "text": "Lihat",
+        "x": 330.2373046875,
+        "y": 517.5,
+        "w": 27.525390625,
+        "h": 17
+      },
+      {
+        "text": "#login-submit",
+        "x": 22,
+        "y": 571,
+        "w": 346,
+        "h": 56
+      },
+      {
+        "text": "Masuk ke ruang belajar",
+        "x": 94.55859375,
+        "y": 588.5,
+        "w": 164.8828125,
+        "h": 21
+      },
+      {
+        "text": "Gunakan akun dari pengelola",
+        "x": 105.05615234375,
+        "y": 652,
+        "w": 179.8876953125,
+        "h": 18
+      },
+      {
+        "text": "Simulasi kredensial salah",
+        "x": 95.695556640625,
+        "y": 903.5,
+        "w": 101.3115234375,
+        "h": 11
+      },
+      {
+        "text": "Simulasi sesi berakhir",
+        "x": 207.007080078125,
+        "y": 903.5,
+        "w": 87.29736328125,
+        "h": 11
+      },
+      {
+        "text": "Ingin melihat ruang Guru?",
+        "x": 22,
+        "y": 971.5,
+        "w": 252.05029296875,
+        "h": 17
+      },
+      {
+        "text": "#login-toggle-role",
+        "x": 274.05029296875,
+        "y": 956,
+        "w": 93.94970703125,
+        "h": 48
+      },
+      {
+        "text": "Buka demo Guru  \u203a",
+        "x": 276.05029296875,
+        "y": 973,
+        "w": 89.94970703125,
+        "h": 14
+      }
+    ],
+    "scrolls": [
+      {
+        "id": 0,
+        "offset": 0,
+        "max": 184,
+        "viewport": 844,
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+      }
+    ],
+    "errors": []
+  },
+  "errors": [],
+  "responses": [
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/guru-nav-more.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/recording-wave.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/guru/rekaman/908006",
+      "status": 204
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/guru/rekaman/908006",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/guru/rekaman/908017",
+      "status": 204
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/guru/rekaman/908017",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/guru/rekaman/908017/evaluasi",
+      "status": 204
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/guru/rekaman/908017/evaluasi",
+      "status": 201
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/guru/rekaman/908017",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/login",
+      "status": 429
+    }
+  ]
+}

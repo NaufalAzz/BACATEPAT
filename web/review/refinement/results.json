@@ -1,0 +1,39 @@
+{
+  "PASS": 584,
+  "FAIL": 0,
+  "SKIP": 5,
+  "suites": [
+    {
+      "suite": "checks.json",
+      "PASS": 235,
+      "FAIL": 0
+    },
+    {
+      "suite": "interactions.json",
+      "PASS": 319,
+      "FAIL": 0
+    },
+    {
+      "suite": "contrast.json",
+      "PASS": 8,
+      "FAIL": 0
+    },
+    {
+      "suite": "protection.json",
+      "PASS": 3,
+      "FAIL": 0
+    },
+    {
+      "suite": "tooling.json",
+      "PASS": 3,
+      "FAIL": 0
+    },
+    {
+      "suite": "unit-tests.log",
+      "PASS": 16,
+      "FAIL": 0
+    }
+  ],
+  "release": "HOLD",
+  "codeVersion": "2b0cea61dfc6a9b2"
+}

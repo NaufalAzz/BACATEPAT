@@ -1,0 +1,30 @@
+[
+  {
+    "id": "HARNESS",
+    "expected": "Complete current scenario",
+    "status": "FAIL",
+    "actual": "Timeout: docInspect().texts.some(t=>t.text===\"Latihan 2 dari 2\"); ",
+    "trace": "Traceback (most recent call last):\n  File \"C:\\laragon\\www\\BACATEPAT\\web\\tool\\system_acceptance.py\", line 126, in main\n    mobile_route(m,role,exercise,f['material']);m.wait('docInspect().texts.some(t=>t.text===\"Latihan 2 dari 2\")')\n                                                ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\laragon\\www\\BACATEPAT\\web\\tool\\browser_qa.py\", line 59, in wait\n    raise RuntimeError(f'Timeout: {expression}; '+str(self.js('document.body.innerText'))[:800])\nRuntimeError: Timeout: docInspect().texts.some(t=>t.text===\"Latihan 2 dari 2\"); \n"
+  },
+  {
+    "id": "HARNESS",
+    "expected": "Complete current scenario",
+    "status": "FAIL",
+    "actual": "Flutter control unavailable: #recording-908017",
+    "trace": "Traceback (most recent call last):\n  File \"C:\\laragon\\www\\BACATEPAT\\web\\tool\\system_acceptance.py\", line 151, in main\n    mobile_teacher(m);mobile_route(m,'guru:900001','/guru/rekaman');tap(m,'#recording-'+str(f['recording2']))\n                                                                    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\laragon\\www\\BACATEPAT\\web\\tool\\cross_platform_qa.py\", line 18, in tap\n    raise RuntimeError('Flutter control unavailable: '+label)\nRuntimeError: Flutter control unavailable: #recording-908017\n"
+  },
+  {
+    "id": "HARNESS",
+    "expected": "Complete current scenario",
+    "status": "FAIL",
+    "actual": "Flutter control unavailable: #recording-908017",
+    "trace": "Traceback (most recent call last):\n  File \"C:\\laragon\\www\\BACATEPAT\\web\\tool\\system_acceptance.py\", line 162, in main\n    mobile_teacher(m);mobile_route(m,'guru','/guru/rekaman');tap(m,'#recording-'+str(f['recording2']))\n                                                             ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\laragon\\www\\BACATEPAT\\web\\tool\\cross_platform_qa.py\", line 18, in tap\n    raise RuntimeError('Flutter control unavailable: '+label)\nRuntimeError: Flutter control unavailable: #recording-908017\n"
+  },
+  {
+    "id": "HARNESS",
+    "expected": "Complete current scenario",
+    "status": "FAIL",
+    "actual": "Timeout: !docInspect().texts.some(t=>t.text===\"#login-submit\"); ",
+    "trace": "Traceback (most recent call last):\n  File \"C:\\laragon\\www\\BACATEPAT\\web\\tool\\system_acceptance.py\", line 184, in main\n    if not any(r['id']=='T02' for r in ROWS):administration(w,m,f,t,s)\n                                             ~~~~~~~~~~~~~~^^^^^^^^^^^\n  File \"C:\\laragon\\www\\BACATEPAT\\web\\tool\\system_acceptance.py\", line 213, in administration\n    login_mobile(m,f);mobile_route(m,'siswa:'+str(f['student']),'/siswa/profil');m.wait('docInspect().texts.some(t=>t.text==='+json.dumps(name)+')')\n    ~~~~~~~~~~~~^^^^^\n  File \"C:\\laragon\\www\\BACATEPAT\\web\\tool\\cross_platform_qa.py\", line 22, in login_mobile\n    b.js('docNavigate(\"public\",\"/siswa/login\",null)');time.sleep(.6);fill(b,'login-username',f['username']);fill(b,'login-password',f['password']);tap(b,'#login-submit');b.wait('!docInspect().texts.some(t=>t.text===\"#login-submit\")');time.sleep(.6)\n                                                                                                                                                                          ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\laragon\\www\\BACATEPAT\\web\\tool\\browser_qa.py\", line 59, in wait\n    raise RuntimeError(f'Timeout: {expression}; '+str(self.js('document.body.innerText'))[:800])\nRuntimeError: Timeout: !docInspect().texts.some(t=>t.text===\"#login-submit\"); \n"
+  }
+]

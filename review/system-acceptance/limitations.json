@@ -1,0 +1,44 @@
+[
+  {
+    "id": "L01",
+    "name": "Production deployment/HTTPS",
+    "status": "SKIP",
+    "releaseImpact": "BLOCKER production",
+    "evidence": "No owner production URL/hosting credentials; local negative guard baseline already PASS. No deployment attempted."
+  },
+  {
+    "id": "L02",
+    "name": "Successful external AI generation",
+    "status": "SKIP",
+    "releaseImpact": "BLOCKER only if AI success is promised in release scope",
+    "evidence": "QA harness deliberately sets provider key empty. No service purchase or unauthorized provider call."
+  },
+  {
+    "id": "L03",
+    "name": "Physical Android/iOS microphone, lifecycle, storage",
+    "status": "SKIP",
+    "releaseImpact": "BLOCKER cross-platform/native release validation",
+    "evidence": "adb-devices.log has no connected device; host Windows, no Xcode/iOS execution."
+  },
+  {
+    "id": "L04",
+    "name": "Safari and physical mobile browser",
+    "status": "SKIP",
+    "releaseImpact": "BLOCKER claiming Safari/iOS support; unvalidated hardware coverage",
+    "evidence": "Actual local harness uses Chrome/Edge desktop; viewport emulation is not hardware or WebKit."
+  },
+  {
+    "id": "L05",
+    "name": "Manual assistive-technology/full AA acceptance",
+    "status": "SKIP",
+    "releaseImpact": "Accessibility acceptance gap, blocker for full accessibility claims",
+    "evidence": "Baseline AX/keyboard/contrast PASS; no screen-reader participant session."
+  },
+  {
+    "id": "L06",
+    "name": "Real student/teacher/administrator UAT",
+    "status": "SKIP",
+    "releaseImpact": "BLOCKER formal user acceptance sign-off",
+    "evidence": "Only developer/automation execution; no actual participant or signed acceptance supplied."
+  }
+]

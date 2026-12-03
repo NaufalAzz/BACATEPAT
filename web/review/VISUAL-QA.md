@@ -1,5 +1,7 @@
 # Visual comparison desktop
 
+> Pembaruan: [Final refinement](refinement/SUMMARY.md) menyelesaikan dua temuan kontras dan menyediakan bukti visual/regresi terbaru. Isi laporan di bawah adalah baseline implementasi sebelum refinement.
+
 17 PNG referensi, masing-masing 1440×1200, sudah diperiksa individual. Bukti rendering aktual berada di [visual-qa](visual-qa/): 17 screenshot halaman, 17 side-by-side, 17 overlay, 17 diff, [contact sheet](visual-qa/contact-sheet.png), [MAE](visual-qa/comparison.json). Halaman panjang disimpan full-page; comparison memakai crop viewport 1440×1200.
 
 Refinement nyata: proporsi/posisi orbit dan kartu ba/ca, headline pembuka berdasarkan ukuran glyph gambar, split login 43/57, posisi/form login, sidebar dan header, capital/lowercase/label huruf, speaker/wave, filter/grid/navigasi, panel contoh kata, komposisi dua kolom kemajuan, progress materi/kelas, formulir dan evaluasi. Setelah koreksi dilakukan capture/comparison ulang. Font Arimo dan gambar brand/nav/avatar/apple/wave berasal dari aset existing, bukan logo/ilustrasi generik.

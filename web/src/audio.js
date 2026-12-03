@@ -5,7 +5,7 @@ export class LocalAudio extends EventTarget {
   async play(src,key=src){this.stop();const id=this.serial;this.key=key;const p=this.factory();this.player=p;p.preload='metadata';p.src=src;this.update('loading');
     p.onended=()=>{if(id===this.serial)this.update('replay');};
     p.onerror=()=>{if(id===this.serial)this.update('error',`Audio gagal dimuat (kode ${p.error?.code||'tidak diketahui'}). Coba ulang.`);};
-    try{await p.play();if(id===this.serial)this.update('playing');}catch(e){if(id===this.serial)this.update('error',e.name==='NotAllowedError'?'Tekan tombol untuk memutar audio.':`Audio tidak dapat diputar: ${e.message}`);}
+    try{await p.play();if(id===this.serial)this.update('playing');}catch(e){if(id===this.serial)this.update('error',e.name==='NotAllowedError'?'Tekan tombol untuk memutar audio.':p.error?.code?`Audio gagal dimuat (kode ${p.error.code}). Coba ulang.`:`Audio tidak dapat diputar: ${e.message}`);}
   }
   async privateRecording(api,id){this.stop();const ticket=this.serial;this.request=new AbortController();this.key=`recording:${id}`;this.update('loading');try{const b=await api.get(`guru/rekaman/${id}/audio`,{blob:true,signal:this.request.signal});if(ticket!==this.serial)return;const url=URL.createObjectURL(b);await this.play(url,`recording:${id}`);this.url=url;}catch(e){if(ticket===this.serial)this.update('error',e.message);}}
 }

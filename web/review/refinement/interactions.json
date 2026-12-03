@@ -1,0 +1,3493 @@
+[
+  {
+    "name": "Chrome render /login/guru",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome /login/guru 1920x1080",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scroll": 1920,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /login/guru 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1440,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /login/guru 1366x768",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "scroll": 1366,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /login/guru 1280x720",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "scroll": 1280,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /login/guru 1024x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1024,
+        900
+      ],
+      "scroll": 1024,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /login/guru 768x1024",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        768,
+        1024
+      ],
+      "scroll": 768,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /login/guru 360x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        360,
+        844
+      ],
+      "scroll": 360,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /login/guru 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 390,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /login/guru 430x932",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        430,
+        932
+      ],
+      "scroll": 430,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome skip navigation preserves route and focuses main",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome primary button hover",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome pressed feedback",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome required form prevents empty API submission",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome 31 route patterns preserved",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome no autoplay",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome keyboard filter preserves focus",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome keyboard letter preserves focus",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome actual playing wave animation",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome playing waves respect reduced motion",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome actual ended exposes replay",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome independent word playback",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome rapid repeat single playback",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome route exit stops all players",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome actual decoder error shown",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome replay recovers after file load error",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome actual QA oral practice starts",
+    "status": "PASS",
+    "detail": {
+      "status": 200
+    }
+  },
+  {
+    "name": "Chrome render /siswa/kerjakan",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome /siswa/kerjakan 1920x1080",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scroll": 1920,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/kerjakan 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1440,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/kerjakan 1366x768",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "scroll": 1366,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/kerjakan 1280x720",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "scroll": 1280,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/kerjakan 1024x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1024,
+        900
+      ],
+      "scroll": 1024,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/kerjakan 768x1024",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        768,
+        1024
+      ],
+      "scroll": 768,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/kerjakan 360x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        360,
+        844
+      ],
+      "scroll": 345,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/kerjakan 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 375,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/kerjakan 430x932",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        430,
+        932
+      ],
+      "scroll": 430,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome recording indicator follows actual media stream",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome real PCM capture ready and replay enabled",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome microphone replay single player",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome record again clears buffer",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome recording exit cleanup",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome render /siswa/materi/900534",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome /siswa/materi/900534 1920x1080",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scroll": 1920,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/materi/900534 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1440,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/materi/900534 1366x768",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "scroll": 1366,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/materi/900534 1280x720",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "scroll": 1280,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/materi/900534 1024x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1024,
+        900
+      ],
+      "scroll": 1024,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/materi/900534 768x1024",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        768,
+        1024
+      ],
+      "scroll": 768,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/materi/900534 360x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        360,
+        844
+      ],
+      "scroll": 360,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/materi/900534 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 390,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/materi/900534 430x932",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        430,
+        932
+      ],
+      "scroll": 430,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome render /siswa/diagnostik",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome /siswa/diagnostik 1920x1080",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scroll": 1920,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/diagnostik 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1440,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/diagnostik 1366x768",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "scroll": 1366,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/diagnostik 1280x720",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "scroll": 1280,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/diagnostik 1024x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1024,
+        900
+      ],
+      "scroll": 1024,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/diagnostik 768x1024",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        768,
+        1024
+      ],
+      "scroll": 768,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/diagnostik 360x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        360,
+        844
+      ],
+      "scroll": 360,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/diagnostik 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 390,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/diagnostik 430x932",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        430,
+        932
+      ],
+      "scroll": 430,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome render /siswa/riwayat",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome /siswa/riwayat 1920x1080",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scroll": 1920,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/riwayat 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1425,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/riwayat 1366x768",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "scroll": 1351,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/riwayat 1280x720",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "scroll": 1265,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/riwayat 1024x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1024,
+        900
+      ],
+      "scroll": 1009,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/riwayat 768x1024",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        768,
+        1024
+      ],
+      "scroll": 768,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/riwayat 360x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        360,
+        844
+      ],
+      "scroll": 345,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/riwayat 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 375,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/riwayat 430x932",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        430,
+        932
+      ],
+      "scroll": 415,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome render /siswa/evaluasi",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome /siswa/evaluasi 1920x1080",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scroll": 1920,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/evaluasi 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1440,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/evaluasi 1366x768",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "scroll": 1366,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/evaluasi 1280x720",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "scroll": 1280,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/evaluasi 1024x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1024,
+        900
+      ],
+      "scroll": 1024,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/evaluasi 768x1024",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        768,
+        1024
+      ],
+      "scroll": 768,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/evaluasi 360x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        360,
+        844
+      ],
+      "scroll": 360,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/evaluasi 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 390,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /siswa/evaluasi 430x932",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        430,
+        932
+      ],
+      "scroll": 430,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome render /guru/siswa/900244",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome /guru/siswa/900244 1920x1080",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scroll": 1920,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/siswa/900244 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1440,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/siswa/900244 1366x768",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "scroll": 1351,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/siswa/900244 1280x720",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "scroll": 1265,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/siswa/900244 1024x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1024,
+        900
+      ],
+      "scroll": 1009,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/siswa/900244 768x1024",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        768,
+        1024
+      ],
+      "scroll": 768,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/siswa/900244 360x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        360,
+        844
+      ],
+      "scroll": 345,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/siswa/900244 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 375,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/siswa/900244 430x932",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        430,
+        932
+      ],
+      "scroll": 415,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome render /guru/kelas/900120",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome /guru/kelas/900120 1920x1080",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scroll": 1920,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/kelas/900120 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1440,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/kelas/900120 1366x768",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "scroll": 1366,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/kelas/900120 1280x720",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "scroll": 1280,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/kelas/900120 1024x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1024,
+        900
+      ],
+      "scroll": 1024,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/kelas/900120 768x1024",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        768,
+        1024
+      ],
+      "scroll": 768,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/kelas/900120 360x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        360,
+        844
+      ],
+      "scroll": 360,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/kelas/900120 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 390,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/kelas/900120 430x932",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        430,
+        932
+      ],
+      "scroll": 430,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome render /guru/materi/900534",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome /guru/materi/900534 1920x1080",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scroll": 1920,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/materi/900534 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1440,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/materi/900534 1366x768",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "scroll": 1366,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/materi/900534 1280x720",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "scroll": 1280,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/materi/900534 1024x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1024,
+        900
+      ],
+      "scroll": 1024,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/materi/900534 768x1024",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        768,
+        1024
+      ],
+      "scroll": 768,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/materi/900534 360x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        360,
+        844
+      ],
+      "scroll": 360,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/materi/900534 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 390,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/materi/900534 430x932",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        430,
+        932
+      ],
+      "scroll": 430,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome render /guru/soal",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome /guru/soal 1920x1080",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scroll": 1905,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/soal 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1425,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/soal 1366x768",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "scroll": 1351,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/soal 1280x720",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "scroll": 1265,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/soal 1024x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1024,
+        900
+      ],
+      "scroll": 1009,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/soal 768x1024",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        768,
+        1024
+      ],
+      "scroll": 753,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/soal 360x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        360,
+        844
+      ],
+      "scroll": 345,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/soal 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 375,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/soal 430x932",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        430,
+        932
+      ],
+      "scroll": 415,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome render /guru/soal/900708",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome /guru/soal/900708 1920x1080",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scroll": 1920,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/soal/900708 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1440,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/soal/900708 1366x768",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "scroll": 1366,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/soal/900708 1280x720",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "scroll": 1280,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/soal/900708 1024x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1024,
+        900
+      ],
+      "scroll": 1024,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/soal/900708 768x1024",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        768,
+        1024
+      ],
+      "scroll": 768,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/soal/900708 360x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        360,
+        844
+      ],
+      "scroll": 360,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/soal/900708 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 390,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/soal/900708 430x932",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        430,
+        932
+      ],
+      "scroll": 430,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome render /guru/diagnostik",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome /guru/diagnostik 1920x1080",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scroll": 1905,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/diagnostik 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1425,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/diagnostik 1366x768",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "scroll": 1351,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/diagnostik 1280x720",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "scroll": 1265,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/diagnostik 1024x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1024,
+        900
+      ],
+      "scroll": 1009,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/diagnostik 768x1024",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        768,
+        1024
+      ],
+      "scroll": 753,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/diagnostik 360x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        360,
+        844
+      ],
+      "scroll": 345,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/diagnostik 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 375,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/diagnostik 430x932",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        430,
+        932
+      ],
+      "scroll": 415,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome render /guru/diagnostik/900820",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome /guru/diagnostik/900820 1920x1080",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scroll": 1920,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/diagnostik/900820 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1440,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/diagnostik/900820 1366x768",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "scroll": 1366,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/diagnostik/900820 1280x720",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "scroll": 1280,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/diagnostik/900820 1024x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1024,
+        900
+      ],
+      "scroll": 1024,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/diagnostik/900820 768x1024",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        768,
+        1024
+      ],
+      "scroll": 768,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/diagnostik/900820 360x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        360,
+        844
+      ],
+      "scroll": 360,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/diagnostik/900820 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 390,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/diagnostik/900820 430x932",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        430,
+        932
+      ],
+      "scroll": 430,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome render /guru/perkembangan",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome /guru/perkembangan 1920x1080",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scroll": 1920,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/perkembangan 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1440,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/perkembangan 1366x768",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "scroll": 1366,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/perkembangan 1280x720",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "scroll": 1280,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/perkembangan 1024x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1024,
+        900
+      ],
+      "scroll": 1024,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/perkembangan 768x1024",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        768,
+        1024
+      ],
+      "scroll": 768,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/perkembangan 360x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        360,
+        844
+      ],
+      "scroll": 360,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/perkembangan 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 390,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/perkembangan 430x932",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        430,
+        932
+      ],
+      "scroll": 430,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome render /guru/laporan",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome /guru/laporan 1920x1080",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scroll": 1920,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/laporan 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1440,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/laporan 1366x768",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "scroll": 1351,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/laporan 1280x720",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "scroll": 1265,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/laporan 1024x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1024,
+        900
+      ],
+      "scroll": 1024,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/laporan 768x1024",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        768,
+        1024
+      ],
+      "scroll": 768,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/laporan 360x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        360,
+        844
+      ],
+      "scroll": 345,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/laporan 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 375,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/laporan 430x932",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        430,
+        932
+      ],
+      "scroll": 415,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome render /guru/pendampingan",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome /guru/pendampingan 1920x1080",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scroll": 1920,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/pendampingan 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1440,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/pendampingan 1366x768",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "scroll": 1366,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/pendampingan 1280x720",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "scroll": 1280,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/pendampingan 1024x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1024,
+        900
+      ],
+      "scroll": 1024,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/pendampingan 768x1024",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        768,
+        1024
+      ],
+      "scroll": 768,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/pendampingan 360x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        360,
+        844
+      ],
+      "scroll": 360,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/pendampingan 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 390,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/pendampingan 430x932",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        430,
+        932
+      ],
+      "scroll": 430,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome render /guru/formulir/siswa",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome /guru/formulir/siswa 1920x1080",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scroll": 1905,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/formulir/siswa 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1425,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/formulir/siswa 1366x768",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "scroll": 1351,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/formulir/siswa 1280x720",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "scroll": 1265,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/formulir/siswa 1024x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1024,
+        900
+      ],
+      "scroll": 1009,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/formulir/siswa 768x1024",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        768,
+        1024
+      ],
+      "scroll": 753,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/formulir/siswa 360x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        360,
+        844
+      ],
+      "scroll": 345,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/formulir/siswa 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 375,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/formulir/siswa 430x932",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        430,
+        932
+      ],
+      "scroll": 415,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome render /guru/formulir/materi",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome /guru/formulir/materi 1920x1080",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scroll": 1920,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/formulir/materi 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1425,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/formulir/materi 1366x768",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "scroll": 1351,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/formulir/materi 1280x720",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "scroll": 1265,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/formulir/materi 1024x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1024,
+        900
+      ],
+      "scroll": 1009,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/formulir/materi 768x1024",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        768,
+        1024
+      ],
+      "scroll": 753,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/formulir/materi 360x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        360,
+        844
+      ],
+      "scroll": 345,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/formulir/materi 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 375,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/formulir/materi 430x932",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        430,
+        932
+      ],
+      "scroll": 415,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome render /guru/formulir/soal",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome /guru/formulir/soal 1920x1080",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scroll": 1905,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/formulir/soal 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1425,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/formulir/soal 1366x768",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "scroll": 1351,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/formulir/soal 1280x720",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "scroll": 1265,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/formulir/soal 1024x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1024,
+        900
+      ],
+      "scroll": 1009,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/formulir/soal 768x1024",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        768,
+        1024
+      ],
+      "scroll": 753,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/formulir/soal 360x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        360,
+        844
+      ],
+      "scroll": 345,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/formulir/soal 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 375,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/formulir/soal 430x932",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        430,
+        932
+      ],
+      "scroll": 415,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome render /guru/formulir/diagnostik",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome /guru/formulir/diagnostik 1920x1080",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scroll": 1905,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/formulir/diagnostik 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1425,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/formulir/diagnostik 1366x768",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "scroll": 1351,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/formulir/diagnostik 1280x720",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "scroll": 1265,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/formulir/diagnostik 1024x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1024,
+        900
+      ],
+      "scroll": 1009,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/formulir/diagnostik 768x1024",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        768,
+        1024
+      ],
+      "scroll": 753,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/formulir/diagnostik 360x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        360,
+        844
+      ],
+      "scroll": 345,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/formulir/diagnostik 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 375,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome /guru/formulir/diagnostik 430x932",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        430,
+        932
+      ],
+      "scroll": 415,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Chrome dialog fits 1920x1080",
+    "status": "PASS",
+    "detail": {
+      "ok": true,
+      "box": {
+        "x": 690,
+        "y": 310,
+        "width": 540,
+        "height": 460,
+        "top": 310,
+        "right": 1230,
+        "bottom": 770,
+        "left": 690
+      }
+    }
+  },
+  {
+    "name": "Chrome dialog fits 1440x900",
+    "status": "PASS",
+    "detail": {
+      "ok": true,
+      "box": {
+        "x": 450,
+        "y": 220,
+        "width": 540,
+        "height": 460,
+        "top": 220,
+        "right": 990,
+        "bottom": 680,
+        "left": 450
+      }
+    }
+  },
+  {
+    "name": "Chrome dialog fits 1366x768",
+    "status": "PASS",
+    "detail": {
+      "ok": true,
+      "box": {
+        "x": 405.5,
+        "y": 154,
+        "width": 540,
+        "height": 460,
+        "top": 154,
+        "right": 945.5,
+        "bottom": 614,
+        "left": 405.5
+      }
+    }
+  },
+  {
+    "name": "Chrome dialog fits 1280x720",
+    "status": "PASS",
+    "detail": {
+      "ok": true,
+      "box": {
+        "x": 362.5,
+        "y": 130,
+        "width": 540,
+        "height": 460,
+        "top": 130,
+        "right": 902.5,
+        "bottom": 590,
+        "left": 362.5
+      }
+    }
+  },
+  {
+    "name": "Chrome dialog fits 1024x900",
+    "status": "PASS",
+    "detail": {
+      "ok": true,
+      "box": {
+        "x": 242,
+        "y": 220,
+        "width": 540,
+        "height": 460,
+        "top": 220,
+        "right": 782,
+        "bottom": 680,
+        "left": 242
+      }
+    }
+  },
+  {
+    "name": "Chrome dialog fits 768x1024",
+    "status": "PASS",
+    "detail": {
+      "ok": true,
+      "box": {
+        "x": 106.5,
+        "y": 282,
+        "width": 540,
+        "height": 460,
+        "top": 282,
+        "right": 646.5,
+        "bottom": 742,
+        "left": 106.5
+      }
+    }
+  },
+  {
+    "name": "Chrome dialog fits 360x844",
+    "status": "PASS",
+    "detail": {
+      "ok": true,
+      "box": {
+        "x": 19,
+        "y": 193.5,
+        "width": 307,
+        "height": 457,
+        "top": 193.5,
+        "right": 326,
+        "bottom": 650.5,
+        "left": 19
+      }
+    }
+  },
+  {
+    "name": "Chrome dialog fits 390x844",
+    "status": "PASS",
+    "detail": {
+      "ok": true,
+      "box": {
+        "x": 19,
+        "y": 193.5,
+        "width": 337,
+        "height": 457,
+        "top": 193.5,
+        "right": 356,
+        "bottom": 650.5,
+        "left": 19
+      }
+    }
+  },
+  {
+    "name": "Chrome dialog fits 430x932",
+    "status": "PASS",
+    "detail": {
+      "ok": true,
+      "box": {
+        "x": 19,
+        "y": 237.5,
+        "width": 377,
+        "height": 457,
+        "top": 237.5,
+        "right": 396,
+        "bottom": 694.5,
+        "left": 19
+      }
+    }
+  },
+  {
+    "name": "Chrome edit dialog focus returns",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Chrome no unhandled exception",
+    "status": "PASS",
+    "detail": []
+  },
+  {
+    "name": "Edge render /login/guru",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge /login/guru 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1440,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge /login/guru 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 390,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge skip navigation preserves route and focuses main",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge primary button hover",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge pressed feedback",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge required form prevents empty API submission",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge 31 route patterns preserved",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge no autoplay",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge keyboard filter preserves focus",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge keyboard letter preserves focus",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge actual playing wave animation",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge playing waves respect reduced motion",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge actual ended exposes replay",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge independent word playback",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge rapid repeat single playback",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge route exit stops all players",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge actual decoder error shown",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge replay recovers after file load error",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge actual QA oral practice starts",
+    "status": "PASS",
+    "detail": {
+      "status": 200
+    }
+  },
+  {
+    "name": "Edge render /siswa/kerjakan",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge /siswa/kerjakan 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1440,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge /siswa/kerjakan 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 375,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge recording indicator follows actual media stream",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge real PCM capture ready and replay enabled",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge microphone replay single player",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge record again clears buffer",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge recording exit cleanup",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge render /siswa/materi/900534",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge /siswa/materi/900534 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1440,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge /siswa/materi/900534 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 390,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge render /siswa/diagnostik",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge /siswa/diagnostik 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1440,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge /siswa/diagnostik 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 390,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge render /siswa/riwayat",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge /siswa/riwayat 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1425,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge /siswa/riwayat 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 375,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge render /siswa/evaluasi",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge /siswa/evaluasi 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1440,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge /siswa/evaluasi 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 390,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge render /guru/siswa/900244",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge /guru/siswa/900244 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1440,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge /guru/siswa/900244 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 375,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge render /guru/kelas/900120",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge /guru/kelas/900120 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1440,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge /guru/kelas/900120 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 390,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge render /guru/materi/900534",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge /guru/materi/900534 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1440,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge /guru/materi/900534 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 390,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge render /guru/soal",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge /guru/soal 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1425,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge /guru/soal 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 375,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge render /guru/soal/900708",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge /guru/soal/900708 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1440,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge /guru/soal/900708 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 390,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge render /guru/diagnostik",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge /guru/diagnostik 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1425,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge /guru/diagnostik 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 375,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge render /guru/diagnostik/900820",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge /guru/diagnostik/900820 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1440,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge /guru/diagnostik/900820 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 390,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge render /guru/perkembangan",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge /guru/perkembangan 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1440,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge /guru/perkembangan 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 390,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge render /guru/laporan",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge /guru/laporan 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1440,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge /guru/laporan 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 375,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge render /guru/pendampingan",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge /guru/pendampingan 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1440,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge /guru/pendampingan 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 390,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge render /guru/formulir/siswa",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge /guru/formulir/siswa 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1425,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge /guru/formulir/siswa 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 375,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge render /guru/formulir/materi",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge /guru/formulir/materi 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1425,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge /guru/formulir/materi 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 375,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge render /guru/formulir/soal",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge /guru/formulir/soal 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1425,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge /guru/formulir/soal 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 375,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge render /guru/formulir/diagnostik",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge /guru/formulir/diagnostik 1440x900",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scroll": 1425,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge /guru/formulir/diagnostik 390x844",
+    "status": "PASS",
+    "detail": {
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": 375,
+      "noOverflow": true,
+      "offscreen": []
+    }
+  },
+  {
+    "name": "Edge dialog fits 1440x900",
+    "status": "PASS",
+    "detail": {
+      "ok": true,
+      "box": {
+        "x": 450,
+        "y": 220,
+        "width": 540,
+        "height": 460,
+        "top": 220,
+        "right": 990,
+        "bottom": 680,
+        "left": 450
+      }
+    }
+  },
+  {
+    "name": "Edge dialog fits 390x844",
+    "status": "PASS",
+    "detail": {
+      "ok": true,
+      "box": {
+        "x": 19,
+        "y": 193.5,
+        "width": 337,
+        "height": 457,
+        "top": 193.5,
+        "right": 356,
+        "bottom": 650.5,
+        "left": 19
+      }
+    }
+  },
+  {
+    "name": "Edge edit dialog focus returns",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "Edge no unhandled exception",
+    "status": "PASS",
+    "detail": []
+  }
+]

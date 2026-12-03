@@ -1,5 +1,7 @@
 # Website BACATEPAT
 
+> Pembaruan: [Final refinement](refinement/SUMMARY.md) menyelesaikan dua temuan kontras dan menyediakan bukti visual/regresi terbaru. Isi laporan di bawah adalah baseline implementasi sebelum refinement.
+
 3 Desember 2026. **Implementasi lokal tersedia; rilis publik tetap HOLD.** Baseline: [release hardening mobile](../../mobile/review/release-hardening/SUMMARY.md), 75 PASS dan dua suite regresi existing; suite tersebut tidak diulang.
 
 - 17/17 referensi desktop diterapkan, dengan 31 pola route website untuk guru/siswa. Semua pola route dirender dalam pengujian; satu formulir reusable melayani lima jenis data. [Pemetaan](PAGE-MAPPING.md).

@@ -1,0 +1,142 @@
+[
+  {
+    "method": "POST",
+    "path": "auth/login",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "auth/login",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "guru/kelas",
+    "status": 201
+  },
+  {
+    "method": "DELETE",
+    "path": "guru/kelas/900122",
+    "status": 409
+  },
+  {
+    "method": "POST",
+    "path": "guru/siswa",
+    "status": 422
+  },
+  {
+    "method": "GET",
+    "path": "guru/laporan/siswa/900245",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "auth/login",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "guru/dashboard",
+    "status": 403
+  },
+  {
+    "method": "GET",
+    "path": "siswa/beranda",
+    "status": 403
+  },
+  {
+    "method": "GET",
+    "path": "guru/siswa/900245",
+    "status": 404
+  },
+  {
+    "method": "GET",
+    "path": "guru/rekaman/908016/audio",
+    "status": 404
+  },
+  {
+    "method": "GET",
+    "path": "guru/rekaman/908016/audio",
+    "status": 403
+  },
+  {
+    "method": "GET",
+    "path": "guru/rekaman/908016/audio",
+    "status": 401
+  },
+  {
+    "method": "GET",
+    "path": "guru/rekaman/908016/audio",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "guru/rekaman",
+    "status": 200
+  },
+  {
+    "method": "PUT",
+    "path": "guru/evaluasi/908113",
+    "status": 200
+  },
+  {
+    "method": "PUT",
+    "path": "guru/evaluasi/908113",
+    "status": 409
+  },
+  {
+    "method": "PUT",
+    "path": "guru/evaluasi/908113",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "siswa/latihan/904040/selesai",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "auth/logout",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "auth/me",
+    "status": 401
+  },
+  {
+    "method": "POST",
+    "path": "auth/login",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "auth/learning-data",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "auth/logout",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "auth/me",
+    "status": 401
+  },
+  {
+    "method": "POST",
+    "path": "auth/login",
+    "status": 200
+  },
+  {
+    "method": "GET",
+    "path": "guru/rekaman/908016/audio",
+    "status": 200
+  },
+  {
+    "method": "POST",
+    "path": "siswa/rekaman (duplicate closed attempt)",
+    "status": 409
+  }
+]

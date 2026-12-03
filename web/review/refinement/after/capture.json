@@ -1,0 +1,62 @@
+{
+  "states": [
+    {
+      "page": "04-siswa-beranda",
+      "route": "/siswa/beranda"
+    },
+    {
+      "page": "05-siswa-daftar-latihan",
+      "route": "/siswa/latihan"
+    },
+    {
+      "page": "06-siswa-kenali-huruf",
+      "route": "/siswa/huruf"
+    },
+    {
+      "page": "08-siswa-kemajuan",
+      "route": "/siswa/kemajuan"
+    },
+    {
+      "page": "09-siswa-profil",
+      "route": "/siswa/profil"
+    },
+    {
+      "page": "10-guru-ringkasan",
+      "route": "/guru/ringkasan"
+    },
+    {
+      "page": "11-guru-data-siswa",
+      "route": "/guru/siswa"
+    },
+    {
+      "page": "12-guru-data-kelas",
+      "route": "/guru/kelas"
+    },
+    {
+      "page": "13-guru-bank-materi",
+      "route": "/guru/materi"
+    },
+    {
+      "page": "14-guru-evaluasi-rekaman",
+      "route": "/guru/rekaman"
+    },
+    {
+      "page": "15-guru-menu-lainnya",
+      "route": "/guru/lainnya"
+    },
+    {
+      "page": "16-guru-profil",
+      "route": "/guru/profil"
+    },
+    {
+      "page": "17-guru-formulir",
+      "route": "/guru/formulir/kelas"
+    }
+  ],
+  "viewport": [
+    1440,
+    1200
+  ],
+  "exceptions": [],
+  "networkFailures": []
+}

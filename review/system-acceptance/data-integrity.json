@@ -1,0 +1,28 @@
+{
+  "suffix": "696e1e8",
+  "class": 900122,
+  "student": 900245,
+  "user": 900049,
+  "material": 900536,
+  "practiceQuestions": [
+    900715,
+    900716
+  ],
+  "diagnostic": 900822,
+  "diagnosticQuestions": [
+    900717,
+    900718,
+    900719,
+    900720
+  ],
+  "attempt1": 904040,
+  "recording1": 908016,
+  "attempt2": 904041,
+  "recording2": 908017,
+  "diagnosticAttempt": 900922,
+  "finalPracticeRows": "904040\tcompleted\t96.00\n904041\tcompleted\t92.00",
+  "finalDiagnosticRows": "900922\tcompleted\t100.00",
+  "finalEvaluationRows": "908016\t94\t90\n908017\t86\t82",
+  "studentAccounts": 1,
+  "protectedProductFiles": 143
+}

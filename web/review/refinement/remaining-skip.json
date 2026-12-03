@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Real production HTTPS/configuration",
+    "status": "SKIP",
+    "reason": "No owner deployment URL or production credentials. Negative build guard passed; no deployment performed."
+  },
+  {
+    "name": "Successful AI generation",
+    "status": "SKIP",
+    "reason": "QA explicitly disables services.learning_ai.key; no approved provider credentials. Existing 503 recovery remains baseline evidence."
+  },
+  {
+    "name": "Physical Android/iOS",
+    "status": "SKIP",
+    "reason": "adb devices -l returned no devices. No emulator started, no mobile build or modification."
+  },
+  {
+    "name": "Safari/real mobile browser hardware",
+    "status": "SKIP",
+    "reason": "Local Windows Chrome/Edge desktop viewport tests do not validate Safari or physical phone browsers."
+  },
+  {
+    "name": "Full manual screen-reader/AA audit",
+    "status": "SKIP",
+    "reason": "Actual AX tree, keyboard, contrast and reduced-motion checked; interactive screen-reader user testing unavailable."
+  }
+]

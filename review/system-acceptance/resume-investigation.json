@@ -1,0 +1,209 @@
+{
+  "state": {
+    "texts": [
+      {
+        "text": "#_ScaffoldSlot.body",
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 844
+      },
+      {
+        "text": "Kembali",
+        "x": 22,
+        "y": 16,
+        "w": 40,
+        "h": 40
+      },
+      {
+        "text": "Latihan membaca",
+        "x": 66,
+        "y": 26,
+        "w": 242.515625,
+        "h": 20
+      },
+      {
+        "text": "Keluar",
+        "x": 320.515625,
+        "y": 27,
+        "w": 39.484375,
+        "h": 18
+      },
+      {
+        "text": "2 dari 2",
+        "x": 16,
+        "y": 84,
+        "w": 295.16015625,
+        "h": 18
+      },
+      {
+        "text": "+0 bintang",
+        "x": 311.16015625,
+        "y": 84,
+        "w": 62.83984375,
+        "h": 18
+      },
+      {
+        "text": "DENGARKAN DAN PILIH",
+        "x": 16,
+        "y": 138,
+        "w": 358,
+        "h": 18
+      },
+      {
+        "text": "Mana kata yang sesuai?",
+        "x": 16,
+        "y": 164,
+        "w": 358,
+        "h": 32
+      },
+      {
+        "text": "#exercise-audio-1",
+        "x": 16,
+        "y": 222,
+        "w": 358,
+        "h": 112
+      },
+      {
+        "text": "#question-audio-button",
+        "x": 127,
+        "y": 222,
+        "w": 136,
+        "h": 112
+      },
+      {
+        "text": "Putar bunyi",
+        "x": 155.12158203125,
+        "y": 287.5,
+        "w": 79.7568359375,
+        "h": 21
+      },
+      {
+        "text": "Baca kata Buku dengan jelas.",
+        "x": 16,
+        "y": 346,
+        "w": 358,
+        "h": 21
+      },
+      {
+        "text": "Buku",
+        "x": 16,
+        "y": 383,
+        "w": 358,
+        "h": 42
+      },
+      {
+        "text": "Rekam bacaan",
+        "x": 161.88134765625,
+        "y": 440,
+        "w": 92.2373046875,
+        "h": 18
+      },
+      {
+        "text": "#exercise-next",
+        "x": 16,
+        "y": 776,
+        "w": 358,
+        "h": 52
+      },
+      {
+        "text": "Lihat hasil",
+        "x": 163.18212890625,
+        "y": 793,
+        "w": 63.6357421875,
+        "h": 18
+      }
+    ],
+    "scrolls": [
+      {
+        "id": 0,
+        "offset": 0,
+        "max": 0,
+        "viewport": 696,
+        "x": 0,
+        "y": 72,
+        "w": 390,
+        "h": 696
+      },
+      {
+        "id": 1,
+        "offset": 0,
+        "max": 0,
+        "viewport": 0,
+        "x": 16,
+        "y": 473,
+        "w": 358,
+        "h": 0
+      }
+    ],
+    "errors": []
+  },
+  "responses": [
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/AssetManifest.bin.json",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/welcome-books.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/brand-student.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/login",
+      "status": 204
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "status": 204
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/siswa-nav-home.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/siswa-nav-book.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/siswa-nav-progress.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/siswa-nav-profile.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8767/build/release-blockers-web/assets/assets/images/reference/learner-avatar.png",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/auth/learning-data",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/latihan/mulai",
+      "status": 204
+    },
+    {
+      "url": "http://127.0.0.1:8008/api/v1/siswa/latihan/mulai",
+      "status": 200
+    }
+  ],
+  "errors": [],
+  "networkFailures": []
+}

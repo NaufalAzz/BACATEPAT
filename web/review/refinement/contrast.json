@@ -1,0 +1,82 @@
+[
+  {
+    "role": "siswa",
+    "beforeForeground": "#677f84",
+    "beforeBackground": "#faf8ef",
+    "beforeRatio": 3.991013753412096,
+    "foreground": "#5b7378",
+    "background": "#fbf8f0",
+    "afterRatio": 4.746992745165921,
+    "status": "PASS"
+  },
+  {
+    "role": "siswa",
+    "beforeForeground": "#677f84",
+    "beforeBackground": "#faf8ef",
+    "beforeRatio": 3.991013753412096,
+    "foreground": "#5b7378",
+    "background": "#edf6f0",
+    "afterRatio": 4.568121671661148,
+    "status": "PASS"
+  },
+  {
+    "role": "siswa",
+    "beforeForeground": "#677f84",
+    "beforeBackground": "#faf8ef",
+    "beforeRatio": 3.991013753412096,
+    "foreground": "#5b7378",
+    "background": "#fffefa",
+    "afterRatio": 4.992195918691379,
+    "status": "PASS"
+  },
+  {
+    "role": "siswa",
+    "beforeForeground": "#677f84",
+    "beforeBackground": "#faf8ef",
+    "beforeRatio": 3.991013753412096,
+    "foreground": "#5b7378",
+    "background": "#fcfaf5",
+    "afterRatio": 4.829708238254853,
+    "status": "PASS"
+  },
+  {
+    "role": "guru",
+    "beforeForeground": "#627b97",
+    "beforeBackground": "#f5f8fd",
+    "beforeRatio": 4.1104854819008985,
+    "foreground": "#58718d",
+    "background": "#f5f8fc",
+    "afterRatio": 4.737376173489124,
+    "status": "PASS"
+  },
+  {
+    "role": "guru",
+    "beforeForeground": "#627b97",
+    "beforeBackground": "#f5f8fd",
+    "beforeRatio": 4.1104854819008985,
+    "foreground": "#58718d",
+    "background": "#eef4fa",
+    "afterRatio": 4.554998768560208,
+    "status": "PASS"
+  },
+  {
+    "role": "guru",
+    "beforeForeground": "#627b97",
+    "beforeBackground": "#f5f8fd",
+    "beforeRatio": 4.1104854819008985,
+    "foreground": "#58718d",
+    "background": "#fffefa",
+    "afterRatio": 5.000264537423793,
+    "status": "PASS"
+  },
+  {
+    "role": "guru",
+    "beforeForeground": "#627b97",
+    "beforeBackground": "#f5f8fd",
+    "beforeRatio": 4.1104854819008985,
+    "foreground": "#58718d",
+    "background": "#f8faff",
+    "afterRatio": 4.832152823458372,
+    "status": "PASS"
+  }
+]

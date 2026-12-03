@@ -5,6 +5,8 @@ import {Api,ApiError} from '../src/api.js';
 import {escape} from '../src/ui.js';
 import {config} from '../tool/build.mjs';
 class Player {constructor(){this.paused=true;this.attrs={};}play(){this.paused=false;return Promise.resolve();}pause(){this.paused=true;}removeAttribute(){}load(){}}
+
+test('play rejection preserves decoder error after media error event',async()=>{const p=new Player();p.play=()=>{p.error={code:4};p.onerror();return Promise.reject(new Error('No supported source'));};const a=new LocalAudio(()=>p);await a.play('/missing.mp3');assert.equal(a.state,'error');assert.match(a.error,/kode 4/);a.stop();assert.equal(a.state,'idle');});
 test('only latest audio remains active after rapid clicks',async()=>{const players=[],audio=new LocalAudio(()=>{const p=new Player();players.push(p);return p;});await Promise.all(Array.from({length:26},(_,i)=>audio.play(`/${i}.mp3`)));assert.equal(players.filter(p=>!p.paused).length,1);assert.equal(audio.state,'playing');audio.stop();assert.equal(players.filter(p=>!p.paused).length,0);});
 test('stale play promise cannot overwrite current state',async()=>{let resolve;const audio=new LocalAudio(()=>Object.assign(new Player(),{play:()=>new Promise(r=>resolve=r)}));const p=audio.play('/a.mp3');audio.stop();resolve();await p;assert.equal(audio.state,'idle');});
 test('media error includes decoder code and replay can recover',async()=>{const a=new LocalAudio(()=>new Player());await a.play('/missing.mp3');a.player.error={code:4};a.player.onerror();assert.equal(a.state,'error');assert.match(a.error,/4/);await a.play('/b.mp3');a.player.onended();assert.equal(a.state,'replay');});

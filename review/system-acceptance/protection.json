@@ -1,0 +1,318 @@
+{
+  "changedProductFiles": [],
+  "audio": [
+    {
+      "path": "assets/audio/alphabet/letters/a.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/letters/b.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/letters/c.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/letters/d.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/letters/e.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/letters/f.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/letters/g.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/letters/h.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/letters/i.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/letters/j.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/letters/k.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/letters/l.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/letters/m.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/letters/n.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/letters/o.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/letters/p.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/letters/q.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/letters/r.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/letters/s.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/letters/t.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/letters/u.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/letters/v.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/letters/w.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/letters/x.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/letters/y.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/letters/z.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/words/a.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/words/b.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/words/c.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/words/d.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/words/e.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/words/f.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/words/g.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/words/h.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/words/i.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/words/j.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/words/k.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/words/l.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/words/m.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/words/n.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/words/o.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/words/p.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/words/q.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/words/r.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/words/s.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/words/t.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/words/u.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/words/v.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/words/w.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/words/x.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/words/y.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    },
+    {
+      "path": "assets/audio/alphabet/words/z.mp3",
+      "sourceMatches": true,
+      "websiteBundleMatches": true,
+      "frozenFlutterBundleMatches": true
+    }
+  ],
+  "release": "HOLD"
+}

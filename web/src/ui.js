@@ -1,6 +1,6 @@
 export const escape = v => String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const img=(name,cls='icon',alt='')=>`<img class="${cls}" src="/assets/images/reference/${name}.png" alt="${escape(alt)}">`;
-export const arrow='<span class="arrow" aria-hidden="true">→</span>';
+export const arrow='<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>';
 export const speaker='<svg class="speaker" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4Z"/><path d="M15 8a6 6 0 0 1 0 8M18 4a11 11 0 0 1 0 16"/></svg>';
 export const link=(route,label,cls='btn')=>`<a class="${cls}" href="#${escape(route)}">${label}</a>`;
 export const title=(small,big)=>`<header class="page-title"><p class="eyebrow">${escape(small)}</p><h2>${escape(big)}</h2></header>`;
@@ -21,4 +21,4 @@ export function bindForm(form,save,{after,buttonText='Simpan data'}={}) {
   });
 }
 export function formHTML(content,submit='Simpan data'){return `<form>${content}<div class="form-error"></div><button type="submit" class="btn primary wide">${submit}</button></form>`;}
-export function fullHeader(back,label,right=''){return `<div class="fullbar">${link(back,'‹','back')}<strong>${label}</strong>${right||'<span></span>'}</div>`;}
+export function fullHeader(back,label,right=''){return `<div class="fullbar"><a class="back" href="#${escape(back)}" aria-label="Kembali"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a><strong>${label}</strong>${right||'<span></span>'}</div>`;}

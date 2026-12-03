@@ -1,0 +1,13 @@
+{
+  "internalPASS": 30,
+  "internalFAIL": 0,
+  "SKIPgroups": 6,
+  "realUserUAT": "NOT EXECUTED",
+  "release": "HOLD",
+  "newProductBugs": 0,
+  "productFilesChanged": [],
+  "protectedProductFiles": 143,
+  "SofiaSourceAndBothBundlesIdentical": 52,
+  "existingBaselinesNotRerun": true,
+  "qaDatabase": "bacatepat_qa_20261203:3308"
+}

@@ -14,7 +14,7 @@ export const routes=['/','/login/siswa','/login/guru','/siswa/beranda','/siswa/l
 function notice(message){const n=document.querySelector('#notice');n.textContent=message;clearTimeout(notice.timer);notice.timer=setTimeout(()=>n.textContent='',5000);}
 function navigate(path){if(location.hash.slice(1)===path)render();else location.hash=path;}
 async function refresh(){const token=api.token,signal=activeRequest?.signal;const r=await api.get('auth/learning-data',{signal});if(token===api.token&&!signal?.aborted)state.data=r.data;}
-function modal(heading,html){dialog.innerHTML=`<h2>${esc(heading)}</h2>${html}<button class="btn wide" data-close>Tutup</button>`;dialog.querySelector('[data-close]').onclick=()=>dialog.close();dialog.showModal();}
+function modal(heading,html){dialog.innerHTML=`<h2 id="dialog-title">${esc(heading)}</h2>${html}<button class="btn wide" data-close>Tutup</button>`;dialog.querySelector('[data-close]').onclick=()=>dialog.close();dialog.setAttribute('aria-labelledby','dialog-title');dialog.showModal();}
 const ctx={...state,notice,navigate,refresh,modal,get user(){return state.user;},get data(){return state.data;},get route(){return state.route;},isCurrent:epoch=>epoch===state.epoch,epoch:()=>state.epoch};
 function layout(content,teacher=false){
   const role=teacher?'guru':'siswa',nav=teacher?[['ringkasan','Ringkasan','home'],['siswa','Siswa','students'],['kelas','Kelas','classes'],['materi','Materi','book'],['lainnya','Lainnya','more']]:[['beranda','Beranda','home'],['latihan','Latihan','book'],['kemajuan','Kemajuan','progress'],['profil','Profil','profile']];
@@ -46,6 +46,7 @@ async function render(){const epoch=++state.epoch;activeRequest?.abort();activeR
   }catch(e){if(epoch!==state.epoch)return;if(e.status===401){state.user=null;state.data=null;navigate(`/login/${teacher?'guru':'siswa'}`);return;}app.innerHTML=`<main id="main" class="fullpage">${title('Belum dapat membuka halaman','Silakan coba kembali')}${errorHTML(e)}${button('retry','Coba lagi','btn primary')}${link('/','Kembali ke awal','btn')}</main>`;app.querySelector('[data-action=retry]').onclick=render;}
 }
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-global]');if(!b)return;if(b.dataset.global==='logout'){modal('Keluar dari akun?',`<p>Data yang tersimpan di server tetap tersedia.</p>${button('logout-confirm','Keluar','btn primary wide')}`);dialog.querySelector('[data-action=logout-confirm]').onclick=async event=>{event.target.disabled=true;event.target.textContent='Keluar…';let message='Anda telah keluar.';try{await api.post('auth/logout');}catch{message='Keluar dari perangkat. Sesi server belum dapat dicabut karena koneksi gagal.';}finally{api.setToken('');state.user=null;state.data=null;dialog.close();navigate('/');notice(message);}};} });
+document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();const main=document.querySelector('#main');if(main){main.tabIndex=-1;main.focus();main.scrollIntoView({block:'start'});}});
 window.addEventListener('hashchange',render);
 window.addEventListener('pagehide',()=>{audio.stop();mic.cancel();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){audio.stop();if(mic.state==='recording')mic.stop();}});

@@ -1,0 +1,228 @@
+[
+  {
+    "id": "A01",
+    "expected": "Required form prevents empty save",
+    "status": "PASS",
+    "actual": "Native validation blocked empty class"
+  },
+  {
+    "id": "A02",
+    "expected": "Teacher administration create/edit persists in DB",
+    "status": "PASS",
+    "actual": {
+      "class": 900122,
+      "createdAndUpdatedThroughWebsite": true
+    }
+  },
+  {
+    "id": "S01",
+    "expected": "Student login and dashboard use actual account",
+    "status": "PASS",
+    "actual": "Actual website student dashboard rendered"
+  },
+  {
+    "id": "S02",
+    "expected": "Kenali Huruf local letter/word audio can play/replay",
+    "status": "PASS",
+    "actual": "Actual Sofia A/Apel decoded and played; baseline pronunciation approval unchanged"
+  },
+  {
+    "id": "S03",
+    "expected": "First answer persists before switching platforms",
+    "status": "PASS",
+    "actual": {
+      "attempt": 904040,
+      "answered": 1,
+      "remaining": 1
+    }
+  },
+  {
+    "id": "X01",
+    "expected": "Website answer resumes at next question in frozen Flutter",
+    "status": "PASS",
+    "actual": "Actual Flutter UI resumes question 2/2 with same account and practice ID"
+  },
+  {
+    "id": "X02",
+    "expected": "Flutter microphone capture/replay/upload completes real pending practice",
+    "status": "PASS",
+    "actual": {
+      "attempt": 904040,
+      "recording": 908016,
+      "hardware": "Chrome virtual audio input, actual PCM capture"
+    }
+  },
+  {
+    "id": "T01",
+    "expected": "Website teacher plays private recording and saves actual evaluation",
+    "status": "PASS",
+    "actual": {
+      "MC": 100,
+      "oralMean": 90,
+      "practiceMean": 95,
+      "recording": 908016
+    }
+  },
+  {
+    "id": "X03",
+    "expected": "Website teacher feedback returns to Flutter student",
+    "status": "PASS",
+    "actual": "Unique new evaluation comment visible in actual Flutter UI"
+  },
+  {
+    "id": "S04",
+    "expected": "Teacher feedback visible on website after fresh login",
+    "status": "PASS",
+    "actual": "Unique evaluation and scores persisted after logout/login boundary"
+  },
+  {
+    "id": "S05",
+    "expected": "Website captures/replays/uploads actual WAV and waits for teacher",
+    "status": "PASS",
+    "actual": {
+      "attempt": 904041,
+      "recording": 908017,
+      "noAutomatedGrade": true
+    }
+  },
+  {
+    "id": "X04",
+    "expected": "Flutter teacher evaluates website recording",
+    "status": "PASS",
+    "actual": {
+      "MC": 100,
+      "oralMean": 84,
+      "practiceMean": 92
+    }
+  },
+  {
+    "id": "X05",
+    "expected": "Flutter evaluation reaches website student",
+    "status": "PASS",
+    "actual": "Actual cross-platform feedback visible without local simulation"
+  },
+  {
+    "id": "S06",
+    "expected": "Diagnostic completes using server scoring",
+    "status": "PASS",
+    "actual": {
+      "attempt": 900922,
+      "serverScore": 100
+    }
+  },
+  {
+    "id": "X06",
+    "expected": "Website diagnostic progress appears after Flutter login",
+    "status": "PASS",
+    "actual": "Actual Flutter progress contains completed diagnostic score"
+  },
+  {
+    "id": "A03",
+    "expected": "Administration update persists and reaches Flutter profile",
+    "status": "PASS",
+    "actual": "Website name edit visible after actual Flutter login"
+  },
+  {
+    "id": "A04",
+    "expected": "Delete only newly created empty QA class persists",
+    "status": "PASS",
+    "actual": {
+      "deletedEmptyQAFixture": 900123
+    }
+  },
+  {
+    "id": "A05",
+    "expected": "Class with learning history is protected",
+    "status": "PASS",
+    "actual": "Actual DELETE rejected 409; class/student/history retained"
+  },
+  {
+    "id": "A06",
+    "expected": "Duplicate account rejected server-side",
+    "status": "PASS",
+    "actual": "422 validation; one student account remains"
+  },
+  {
+    "id": "T02",
+    "expected": "Teacher report uses actual scoped API PDF",
+    "status": "PASS",
+    "actual": {
+      "bytes": 1909,
+      "format": "PDF"
+    }
+  },
+  {
+    "id": "SEC01",
+    "expected": "Role and cross-teacher boundaries protect student/recording data",
+    "status": "PASS",
+    "actual": "Student->guru 403; guru->siswa 403; other guru 404; anonymous audio 401"
+  },
+  {
+    "id": "SEC02",
+    "expected": "Authorized recording remains private and no-store",
+    "status": "PASS",
+    "actual": {
+      "bytes": 68310,
+      "cacheControl": "no-store, private",
+      "nosniff": "nosniff"
+    }
+  },
+  {
+    "id": "SEC03",
+    "expected": "Stale conflict rejected; identical retry is idempotent",
+    "status": "PASS",
+    "actual": "409 for changed stale revision; identical retry leaves revision unchanged"
+  },
+  {
+    "id": "SEC04",
+    "expected": "Repeat completion does not duplicate results",
+    "status": "PASS",
+    "actual": "One evaluation; two question snapshots; repeated finish preserves completed result"
+  },
+  {
+    "id": "S07",
+    "expected": "Logout revokes session; fresh login retains both completed practices",
+    "status": "PASS",
+    "actual": "Revoked token 401; both completed sessions persist in actual shared DTO"
+  },
+  {
+    "id": "SYS01",
+    "expected": "No unhandled Dart/JavaScript exception",
+    "status": "PASS",
+    "actual": {
+      "website": [],
+      "flutter": []
+    }
+  },
+  {
+    "id": "A07",
+    "expected": "Flutter administration update persists and is visible on website",
+    "status": "PASS",
+    "actual": "Class edited from actual class action menu, then read by website and independent SQL"
+  },
+  {
+    "id": "S08",
+    "expected": "Visible website logout/relogin keeps saved results and other platform session",
+    "status": "PASS",
+    "actual": "Normal logout UI revoked its token (401); fresh UI login retains feedback; Flutter session remains usable"
+  },
+  {
+    "id": "SEC05",
+    "expected": "Repeat upload on completed question is rejected without duplicate row",
+    "status": "PASS",
+    "actual": {
+      "HTTP": 409,
+      "recordingsForFirstAttempt": 1,
+      "totalPracticeAttempts": 2
+    }
+  },
+  {
+    "id": "SYS02",
+    "expected": "Final focused roundtrip has no unhandled exceptions",
+    "status": "PASS",
+    "actual": {
+      "website": [],
+      "flutter": []
+    }
+  }
+]
