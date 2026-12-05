@@ -19,10 +19,10 @@ class SharedDataSeeder extends Seeder
         if (($snapshot['version'] ?? null) !== 1 || !is_array($snapshot['tables'] ?? null)) {
             throw new RuntimeException('Format snapshot tidak didukung.');
         }
-        $excluded = ['migrations', 'personal_access_tokens', 'password_reset_tokens', 'sessions', 'cache', 'cache_locks', 'jobs', 'job_batches', 'failed_jobs'];
+        $excluded = ['learning_audio', 'learning_audio_quota', 'migrations', 'personal_access_tokens', 'password_reset_tokens', 'sessions', 'cache', 'cache_locks', 'jobs', 'job_batches', 'failed_jobs'];
         $available = array_map(fn ($row) => array_values((array) $row)[0], DB::select('SHOW FULL TABLES WHERE Table_type = \'BASE TABLE\''));
         foreach ($available as $table) {
-            if ($table !== 'migrations' && $table !== 'learning_aspects' && DB::table($table)->exists()) {
+            if ($table !== 'learning_audio_quota' && $table !== 'migrations' && $table !== 'learning_aspects' && DB::table($table)->exists()) {
                 throw new RuntimeException('Gunakan database kosong yang baru dimigrasi. Tabel terisi: '.$table);
             }
         }

@@ -6,6 +6,56 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Schedule;
 use Illuminate\Support\Facades\Validator;
 
+Artisan::command('learning-audio:queue {--backfill} {--retry-errors}', function () {
+    $service = app(\App\Services\LearningNarration::class);
+    if ($this->option('backfill')) {
+        foreach (['materials' => 'material', 'questions' => 'question'] as $table => $kind) {
+            foreach (DB::table($table)->orderBy('id')->cursor() as $row) $service->sync($kind, $row->id);
+        }
+        foreach (['practice', 'diagnostic'] as $kind) {
+            foreach (DB::table($kind.'_attempt_answers')->cursor() as $row) {
+                $service->ensure($row->prompt_snapshot);
+                $service->ensure($row->stimulus_text_snapshot ?? '');
+            }
+        }
+    }
+    if ($this->option('retry-errors')) DB::table('learning_audio')->where('status', 'error')->update(['status' => 'pending', 'queued_at' => null, 'error_code' => null]);
+    foreach (DB::table('learning_audio')->whereIn('status', ['pending', 'processing'])->cursor() as $row) $service->enqueue($row->hash);
+    $this->info('Antrean audio diperiksa. Tidak ada request Gemini dari perintah ini.');
+});
+Schedule::command('learning-audio:queue')->everyMinute()->withoutOverlapping();
+
+Artisan::command('learning-audio:cleanup {--execute}', function () {
+    $references = [];
+    $fields = ['materials' => ['content'], 'questions' => ['prompt', 'stimulus_text'],
+        'practice_attempt_answers' => ['prompt_snapshot', 'stimulus_text_snapshot'],
+        'diagnostic_attempt_answers' => ['prompt_snapshot', 'stimulus_text_snapshot']];
+    foreach ($fields as $table => $columns) {
+        foreach (DB::table($table)->select($columns)->cursor() as $row) {
+            foreach ($columns as $column) $references[\App\Services\LearningNarration::hash($row->$column ?? '')] = true;
+        }
+    }
+    $count = 0;
+    foreach (DB::table('learning_audio')->where('updated_at', '<', now()->subDays(7))->whereIn('status', ['ready', 'error'])->cursor() as $row) {
+        if (isset($references[$row->hash])) continue;
+        if ($this->option('execute')) {
+            DB::transaction(function () use ($row, $fields) {
+                $query = DB::table('learning_audio')->where('hash', $row->hash);
+                $locked = $query->lockForUpdate()->first();
+                if (!$locked || $locked->lease) return;
+                foreach ($fields as $table => $columns) {
+                    foreach ($columns as $column) if (DB::table($table)->where($column, $locked->text)->exists()) return;
+                }
+                if (!preg_match('/^[a-f0-9]{64}$/D', $row->hash)) throw new RuntimeException('Invalid audio hash.');
+                if (!\Illuminate\Support\Facades\Storage::disk('local')->deleteDirectory('learning-audio/'.$row->hash)) throw new RuntimeException('Audio cleanup failed.');
+                $query->delete();
+            });
+        }
+        $count++;
+    }
+    $this->info(($this->option('execute') ? 'Dibersihkan: ' : 'Dry-run, kandidat: ').$count);
+});
+
 Artisan::command('rekaman:retensi {--dry-run} {--execute} {--notify}', function () {
     if ($this->option('dry-run') && ($this->option('execute') || $this->option('notify'))) {
         $this->error('Use dry-run alone; it never sends notifications or deletes files.');

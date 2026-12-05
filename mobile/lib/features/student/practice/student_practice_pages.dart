@@ -10,7 +10,7 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../teacher/teacher_demo_store.dart';
 import '../student_demo_store.dart';
-import '../question_audio_button.dart';
+import '../learning_narration_button.dart';
 import '../alphabet/alphabet_audio_controller.dart';
 import '../alphabet/alphabet_data.dart';
 import '../student_widgets.dart';
@@ -491,6 +491,11 @@ class StudentMaterialDetailPage extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppTokens.space12),
+          LearningNarrationButton(
+            path: 'learning-audio/material/${material.id}/content',
+            label: 'Dengarkan materi',
+          ),
+          const SizedBox(height: AppTokens.space12),
           Container(
             padding: const EdgeInsets.all(AppTokens.space14),
             decoration: BoxDecoration(
@@ -940,16 +945,23 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
                   _PracticeAudioButton(
                     key: ValueKey('exercise-audio-$_questionIndex'),
                     clip: clip,
-                  )
-                else
-                  QuestionAudioButton(
-                    key: ValueKey('exercise-audio-$_questionIndex'),
-                    text: question.prompt,
-                    prominent: true,
-                    kind: questionSpeechKindForQuestion(
-                      aspect: question.aspect,
-                      questionType: question.type,
-                    ),
+                  ),
+                LearningNarrationButton(
+                  key: ValueKey('exercise-instruction-audio-$_questionIndex'),
+                  path: _remoteId == null
+                      ? null
+                      : 'learning-audio/practice/${question.id}/instruction?attempt=$_remoteId',
+                  label: 'Dengarkan instruksi',
+                  prominent: !_stimulusClips.containsKey(question.id),
+                ),
+                if (question.picture.isNotEmpty &&
+                    !_stimulusClips.containsKey(question.id))
+                  LearningNarrationButton(
+                    key: ValueKey('exercise-question-audio-$_questionIndex'),
+                    path: _remoteId == null
+                        ? null
+                        : 'learning-audio/practice/${question.id}/question?attempt=$_remoteId',
+                    label: 'Dengarkan soal',
                   ),
                 if (question.picture.isNotEmpty)
                   ReferenceQuestionPicture(question.picture),

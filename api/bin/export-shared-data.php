@@ -9,7 +9,7 @@ $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
 if (!app()->environment(['local', 'testing'])) {
     throw new RuntimeException('Export hanya untuk lingkungan local/testing.');
 }
-$excluded = ['migrations', 'personal_access_tokens', 'password_reset_tokens', 'sessions', 'cache', 'cache_locks', 'jobs', 'job_batches', 'failed_jobs'];
+$excluded = ['learning_audio', 'learning_audio_quota', 'migrations', 'personal_access_tokens', 'password_reset_tokens', 'sessions', 'cache', 'cache_locks', 'jobs', 'job_batches', 'failed_jobs'];
 $directory = dirname(__DIR__, 2).'/database/private';
 if (!is_dir($directory)) mkdir($directory, 0700, true);
 $path = $directory.'/shared-data.json';

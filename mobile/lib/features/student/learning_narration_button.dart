@@ -1,0 +1,327 @@
+import 'dart:async';
+import 'dart:typed_data';
+
+import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/material.dart';
+
+import '../../app/learning_route_observer.dart';
+import '../../core/api/learning_session.dart';
+import '../../core/api/bacatepat_api.dart';
+import '../../core/audio/audio_focus.dart';
+import '../../core/theme/app_tokens.dart';
+
+abstract interface class NarrationPlayback {
+  Stream<void> get completed;
+  Future<void> play(Uint8List bytes);
+  Future<void> pause();
+  Future<void> resume();
+  Future<void> stop();
+  Future<void> dispose();
+}
+
+class StoredNarrationPlayback implements NarrationPlayback {
+  final _player = AudioPlayer();
+  @override
+  Stream<void> get completed => _player.onPlayerComplete;
+  @override
+  Future<void> play(Uint8List bytes) =>
+      _player.play(BytesSource(bytes, mimeType: 'audio/mpeg'));
+  @override
+  Future<void> pause() => _player.pause();
+  @override
+  Future<void> resume() => _player.resume();
+  @override
+  Future<void> stop() => _player.stop();
+  @override
+  Future<void> dispose() => _player.dispose();
+}
+
+class LearningNarrationButton extends StatefulWidget {
+  const LearningNarrationButton({
+    super.key,
+    required this.path,
+    this.label = 'Dengarkan bacaan',
+    this.prominent = false,
+    this.api,
+    this.playback,
+  });
+  final String? path;
+  final String label;
+  final bool prominent;
+  final BacaTepatApi? api;
+  final NarrationPlayback? playback;
+
+  @override
+  State<LearningNarrationButton> createState() =>
+      _LearningNarrationButtonState();
+}
+
+class _LearningNarrationButtonState extends State<LearningNarrationButton>
+    with WidgetsBindingObserver, RouteAware {
+  late final NarrationPlayback _player =
+      widget.playback ?? StoredNarrationPlayback();
+  BacaTepatApi get _api => widget.api ?? LearningSession.api;
+  StreamSubscription<void>? _completed;
+  Future<void> _operations = Future.value();
+  ModalRoute<void>? _route;
+  int _serial = 0;
+  String _state = 'idle', _message = '';
+  bool _loaded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    LearningAudioFocus.register(this, _stop);
+    _completed = _player.completed.listen((_) {
+      if (mounted && _state == 'playing' && LearningAudioFocus.owns(this)) {
+        setState(() {
+          _state = 'replay';
+          _message = 'Bacaan selesai.';
+        });
+      }
+    });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final route = ModalRoute.of(context);
+    if (route != _route) {
+      learningRouteObserver.unsubscribe(this);
+      _route = route;
+      if (route != null) learningRouteObserver.subscribe(this, route);
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant LearningNarrationButton oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.path != widget.path) {
+      unawaited(_stop());
+      _loaded = false;
+    }
+  }
+
+  Future<void> _stop() {
+    _serial++;
+    if (mounted) {
+      setState(() {
+        _state = 'idle';
+        _message = '';
+      });
+    }
+    return _operations = _operations
+        .catchError((Object _) {})
+        .then((_) => _player.stop())
+        .catchError((Object _) {});
+  }
+
+  bool _current(int serial) =>
+      mounted && serial == _serial && LearningAudioFocus.owns(this);
+
+  Future<void> _toggle({bool replay = false}) async {
+    if (_state == 'loading') return;
+    if ((!LearningSession.enabled && widget.api == null) ||
+        widget.path == null) {
+      setState(
+        () => _message = 'Audio belum tersedia. Kamu tetap bisa membaca teks.',
+      );
+      return;
+    }
+    final serial = ++_serial;
+    final wasPlaying = _state == 'playing', wasPaused = _state == 'paused';
+    setState(() {
+      _state = 'loading';
+      _message = 'Memuat audio…';
+    });
+    try {
+      await LearningAudioFocus.claim(this);
+      if (!_current(serial)) return;
+      if (!replay && wasPlaying) {
+        await (_operations = _operations.then((_) => _player.pause()));
+        if (_current(serial)) {
+          setState(() {
+            _state = 'paused';
+            _message = 'Audio dijeda.';
+          });
+        }
+        return;
+      }
+      if (wasPaused && !replay && _loaded) {
+        await (_operations = _operations.then((_) async {
+          if (_current(serial)) await _player.resume();
+        }));
+      } else {
+        final path = widget.path!;
+        await (_operations = _operations
+            .catchError((Object _) {})
+            .then((_) => _player.stop()));
+        if (!_current(serial)) return;
+        final response = await _api.request(path);
+        if (!_current(serial)) return;
+        final data = response['data'] as Map<String, dynamic>;
+        if (data['status'] != 'ready') {
+          setState(() {
+            _state = data['status'] as String? ?? 'unavailable';
+            _message = _state == 'pending'
+                ? 'Audio sedang antre. Kamu tetap bisa belajar; periksa kembali nanti.'
+                : _state == 'error'
+                ? 'Audio gagal disiapkan. Hubungi guru.'
+                : 'Audio belum tersedia. Kamu tetap bisa membaca teks.';
+          });
+          return;
+        }
+        final bytes = await _api.download(
+          '$path${path.contains('?') ? '&' : '?'}file=1&version=${Uri.encodeQueryComponent(data['version'] as String)}',
+        );
+        if (!_current(serial)) return;
+        await (_operations = _operations.catchError((Object _) {}).then((
+          _,
+        ) async {
+          if (!_current(serial)) return;
+          await _player.stop();
+          if (_current(serial)) {
+            await _player.play(bytes);
+          }
+          if (!_current(serial)) await _player.stop();
+        }));
+        _loaded = true;
+      }
+      if (_current(serial)) {
+        setState(() {
+          _state = 'playing';
+          _message = 'Sedang dibacakan.';
+        });
+      }
+    } catch (_) {
+      if (_current(serial)) {
+        setState(() {
+          _state = 'error';
+          _message = 'Audio belum dapat dimuat. Coba lagi.';
+        });
+      }
+    }
+  }
+
+  @override
+  void didPushNext() => unawaited(_stop());
+  @override
+  void didPop() => unawaited(_stop());
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) unawaited(_stop());
+  }
+
+  @override
+  void dispose() {
+    _serial++;
+    WidgetsBinding.instance.removeObserver(this);
+    learningRouteObserver.unsubscribe(this);
+    LearningAudioFocus.unregister(this);
+    unawaited(_completed?.cancel());
+    unawaited(
+      _operations
+          .catchError((Object _) {})
+          .then((_) => _player.dispose())
+          .catchError((Object _) {}),
+    );
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final label = _state == 'playing'
+        ? 'Jeda bacaan'
+        : _state == 'paused'
+        ? 'Lanjutkan bacaan'
+        : widget.label;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Material(
+          color: widget.prominent ? AppTokens.primary : AppTokens.sky,
+          borderRadius: widget.prominent
+              ? const BorderRadius.only(
+                  topLeft: Radius.circular(54),
+                  topRight: Radius.circular(54),
+                  bottomLeft: Radius.circular(16),
+                  bottomRight: Radius.circular(16),
+                )
+              : BorderRadius.circular(AppTokens.radiusLarge),
+          child: InkWell(
+            onTap: _state == 'loading' ? null : _toggle,
+            borderRadius: BorderRadius.circular(24),
+            child: Semantics(
+              button: true,
+              label: label,
+              child: Container(
+                width: widget.prominent ? 136 : null,
+                constraints: widget.prominent
+                    ? const BoxConstraints(minHeight: 112)
+                    : null,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 16,
+                ),
+                child: Flex(
+                  direction: widget.prominent ? Axis.vertical : Axis.horizontal,
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    if (_state == 'loading')
+                      const SizedBox(
+                        width: 24,
+                        height: 24,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    else
+                      Icon(
+                        _state == 'playing'
+                            ? Icons.pause
+                            : Icons.volume_up_outlined,
+                        color: widget.prominent
+                            ? Colors.white
+                            : AppTokens.secondary,
+                      ),
+                    SizedBox(
+                      width: widget.prominent ? 0 : 12,
+                      height: widget.prominent ? 10 : 0,
+                    ),
+                    Flexible(
+                      child: Text(
+                        label,
+                        textAlign: widget.prominent
+                            ? TextAlign.center
+                            : TextAlign.start,
+                        style: TextStyle(
+                          color: widget.prominent
+                              ? Colors.white
+                              : AppTokens.text,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        if (['playing', 'paused', 'replay'].contains(_state))
+          TextButton(
+            onPressed: () => _toggle(replay: true),
+            child: const Text('Ulangi bacaan'),
+          ),
+        if (_message.isNotEmpty)
+          Semantics(
+            liveRegion: true,
+            child: Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(_message),
+            ),
+          ),
+      ],
+    );
+  }
+}

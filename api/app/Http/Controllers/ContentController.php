@@ -55,12 +55,14 @@ class ContentController
         $values = ['title' => $data['judul'], 'aspect_code' => $data['aspek'], 'level' => $data['tingkat_kesulitan'], 'content' => $data['konten']];
         if ($id === null) {
             $id = DB::table('materials')->insertGetId($values + ['teacher_id' => $request->user()->id, 'status' => isset($data['status']) ? 'active' : 'draft']);
+            app(\App\Services\LearningNarration::class)->sync('material', $id);
 
             return response()->json(['data' => ['id' => $id]], 201);
         }
         $owned = $this->owned('materials', $request)->where('id', $id);
         abort_unless($owned->exists(), 404);
         $owned->update($values);
+        app(\App\Services\LearningNarration::class)->sync('material', $id);
 
         return ['data' => ['id' => $id]];
     }
@@ -131,6 +133,8 @@ class ContentController
                 }
             }
 
+            app(\App\Services\LearningNarration::class)->sync('question', $id);
+
             return response()->json(['data' => ['id' => $id]], $create ? 201 : 200);
         });
     }
@@ -159,6 +163,7 @@ class ContentController
                     $copy = (array) $option; unset($copy['id']); $copy['question_id'] = $newId;
                     DB::table('question_options')->insert($copy);
                 }
+                app(\App\Services\LearningNarration::class)->sync('question', $newId);
                 return ['success' => true, 'data' => ['id' => $newId]];
             }
             $question->update($values);

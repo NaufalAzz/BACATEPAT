@@ -30,6 +30,14 @@ return [
     */
 
     'connections' => [
+        'learning_audio' => [
+            'driver' => 'database',
+            'connection' => env('DB_QUEUE_CONNECTION'),
+            'table' => 'jobs',
+            'queue' => 'learning-audio',
+            'retry_after' => 300,
+            'after_commit' => true,
+        ],
 
         'sync' => [
             'driver' => 'sync',

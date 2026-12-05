@@ -1,3 +1,4 @@
+import '../../student/learning_narration_button.dart';
 import '../../../core/api/learning_session.dart';
 import '../../../core/api/admin_api.dart';
 import '../../../core/components/api_action.dart';
@@ -49,6 +50,10 @@ class _MaterialsPageState extends State<MaterialsPage> {
               ),
               const SizedBox(height: 12),
               Text(material.content),
+              LearningNarrationButton(
+                path: 'learning-audio/material/${material.id}/content',
+                label: 'Dengarkan materi',
+              ),
               const SizedBox(height: 16),
               Text('$ready dari ${questions.length} soal siap untuk latihan.'),
               if (questions.isEmpty)

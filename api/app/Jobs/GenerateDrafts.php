@@ -70,6 +70,7 @@ class GenerateDrafts implements ShouldQueue
                 }
                 $ids[] = $id;
             }
+            foreach ($ids as $contentId) app(\App\Services\LearningNarration::class)->sync($material ? 'material' : 'question', $contentId);
             $request->update(['result_ids' => json_encode($ids), 'status' => 'succeeded', 'updated_at' => now()]);
             DB::table('ai_usage_logs')->insert(['teacher_id' => $job->teacher_id, 'job_type' => $material ? 'material_generation' : 'question_generation', 'model_name' => $model,
                 'input_tokens' => $result['usage']['prompt_tokens'] ?? null, 'output_tokens' => $result['usage']['completion_tokens'] ?? null, 'status' => 'succeeded', 'duration_ms' => (int) ((microtime(true) - $started) * 1000)]);

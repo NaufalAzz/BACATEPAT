@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../teacher/teacher_demo_store.dart';
 import '../student_demo_store.dart';
-import '../question_audio_button.dart';
+import '../learning_narration_button.dart';
 import '../student_widgets.dart';
 
 class StudentDiagnosticPage extends StatefulWidget {
@@ -254,14 +254,21 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
             ),
           ),
           const SizedBox(height: AppTokens.space16),
-          QuestionAudioButton(
+          LearningNarrationButton(
             key: ValueKey('diagnostic-audio-$_index'),
-            text: item.prompt,
-            kind: questionSpeechKindForQuestion(
-              aspect: item.aspect,
-              questionType: item.type,
-            ),
+            path: _remoteId == null
+                ? null
+                : 'learning-audio/diagnostic/${item.id}/instruction?attempt=$_remoteId',
+            label: 'Dengarkan instruksi',
           ),
+          if (item.picture.isNotEmpty)
+            LearningNarrationButton(
+              key: ValueKey('diagnostic-question-audio-$_index'),
+              path: _remoteId == null
+                  ? null
+                  : 'learning-audio/diagnostic/${item.id}/question?attempt=$_remoteId',
+              label: 'Dengarkan soal',
+            ),
           const SizedBox(height: AppTokens.space16),
           StudentPanel(
             padding: const EdgeInsets.all(AppTokens.space20),

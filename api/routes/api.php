@@ -20,6 +20,8 @@ Route::get('health', fn () => ['service' => 'bacatepat', 'status' => 'ok']);
 Route::post('auth/login', [AuthController::class, 'login'])->middleware('throttle:login');
 
 Route::middleware(['auth:sanctum', 'throttle:60,1'])->group(function () {
+    Route::get('learning-audio/{kind}/{id}/{part}', [\App\Http\Controllers\LearningAudioController::class, 'show'])
+        ->whereIn('kind', ['material', 'question', 'practice', 'diagnostic'])->whereIn('part', ['content', 'instruction', 'question']);
     Route::get('auth/learning-data', \App\Http\Controllers\LearningDataController::class);
     Route::get('auth/me', [AuthController::class, 'me']);
     Route::post('auth/logout', [AuthController::class, 'logout']);
