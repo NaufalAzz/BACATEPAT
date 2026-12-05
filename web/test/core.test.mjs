@@ -3,6 +3,26 @@ import assert from 'node:assert/strict';
 import {LocalAudio,wavBlob,Microphone,resample} from '../src/audio.js';
 import {Api,ApiError} from '../src/api.js';
 import {escape} from '../src/ui.js';
+import {materialPractice} from '../src/teacher.js';
+import {stimulusClip} from '../src/student.js';
+
+test('latihan hanya menawarkan bunyi untuk huruf dan kata dalam katalog', () => {
+  assert.deepEqual(stimulusClip(' A '), ['letters','a']);
+  assert.deepEqual(stimulusClip('Buku'), ['words','b']);
+  assert.equal(stimulusClip('meja'), null);
+  assert.equal(stimulusClip(null), null);
+  assert.deepEqual(stimulusClip(null, 'audio/alphabet/words/b.mp3'), ['words','b']);
+  assert.equal(stimulusClip(null, '../private.mp3'), null);
+});
+
+test('detail materi menghitung hanya soal latihan terkait yang siap', () => {
+  const material = {id:1, aspect_code:'kata', level:1, status:'active'};
+  const q = {id:7, material_id:1, aspect_code:'kata', level:1, usage_scope:'practice', review_status:'approved', question_type:'oral_reading', target_text:'meja'};
+  const html = materialPractice(material, [q, {...q,id:8,review_status:'draft'}, {...q,id:9,usage_scope:'diagnostic'}, {...q,id:10,material_id:2}]);
+  assert.match(html,/1 dari 2 soal siap/);
+  assert.match(html,/Target bacaan: meja/);
+  assert.match(html,/data-id="8"/);
+});
 import {config} from '../tool/build.mjs';
 import {shouldShowSignature,paintSignature} from '../src/welcome-motion.js';
 test('final signature frame lands on measured destination without a spatial jump',()=>{

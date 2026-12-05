@@ -11,6 +11,8 @@ import '../../../core/theme/app_tokens.dart';
 import '../../teacher/teacher_demo_store.dart';
 import '../student_demo_store.dart';
 import '../question_audio_button.dart';
+import '../alphabet/alphabet_audio_controller.dart';
+import '../alphabet/alphabet_data.dart';
 import '../student_widgets.dart';
 import '../../../core/components/reference_design.dart';
 import '../../../core/components/reference_question_picture.dart';
@@ -549,9 +551,81 @@ class StudentExercisePage extends StatefulWidget {
   State<StudentExercisePage> createState() => _StudentExercisePageState();
 }
 
+(AlphabetLetter, bool)? practiceAudioClip(Object? key) {
+  // shortcut: bundled alphabet clips only, extend when new audio packs ship.
+  if (key is! String) return null;
+  final match = RegExp(r'^audio/alphabet/(letters|words)/([a-z])\.mp3$')
+      .firstMatch(key);
+  if (match == null) return null;
+  return (alphabetLetters[match[2]!.codeUnitAt(0) - 97], match[1] == 'words');
+}
+
+class _PracticeAudioButton extends StatefulWidget {
+  const _PracticeAudioButton({required this.clip, super.key});
+
+  final (AlphabetLetter, bool) clip;
+
+  @override
+  State<_PracticeAudioButton> createState() => _PracticeAudioButtonState();
+}
+
+class _PracticeAudioButtonState extends State<_PracticeAudioButton>
+    with WidgetsBindingObserver {
+  final _audio = AlphabetAudioController();
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) _audio.stop();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _audio.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: _audio,
+    builder: (context, _) {
+      final busy =
+          _audio.state == AlphabetAudioState.loading ||
+          _audio.state == AlphabetAudioState.playing;
+      return Column(
+        children: [
+          OutlinedButton.icon(
+            onPressed: () async {
+              if (busy) {
+                await _audio.stop();
+              } else {
+                await _audio.play(widget.clip.$1, example: widget.clip.$2);
+              }
+            },
+            icon: Icon(busy ? Icons.stop_rounded : Icons.volume_up_rounded),
+            label: Text(busy ? 'Hentikan bunyi' : 'Putar bunyi'),
+          ),
+          if (_audio.state == AlphabetAudioState.error)
+            Semantics(
+              liveRegion: true,
+              child: const Text('Bunyi gagal diputar. Coba lagi.'),
+            ),
+        ],
+      );
+    },
+  );
+}
+
 class _StudentExercisePageState extends State<StudentExercisePage> {
   late final DemoMaterial? _material;
   late List<DemoQuestion> _questions;
+  final _stimulusClips = <int, (AlphabetLetter, bool)>{};
   int? _remoteId;
   bool _busy = false;
   bool _correctSelection = false;
@@ -588,6 +662,12 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
         ),
     ];
     final rows = data['soal'] as List;
+    for (final row in rows) {
+      final clip = practiceAudioClip(row['stimulus_asset_key']);
+      if (clip != null && row['tipe'] == 'multiple_choice') {
+        _stimulusClips[row['soal_id'] as int] = clip;
+      }
+    }
     final next = rows.indexWhere((row) => row['terkirim'] != true);
     _questionIndex = next < 0 ? _questions.length - 1 : next;
     _selected = next < 0 ? 0 : null;
@@ -856,15 +936,21 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
                   ),
                 ),
                 const SizedBox(height: 26),
-                QuestionAudioButton(
-                  key: ValueKey('exercise-audio-$_questionIndex'),
-                  text: question.prompt,
-                  prominent: true,
-                  kind: questionSpeechKindForQuestion(
-                    aspect: question.aspect,
-                    questionType: question.type,
+                if (_stimulusClips[question.id] case final clip?)
+                  _PracticeAudioButton(
+                    key: ValueKey('exercise-audio-$_questionIndex'),
+                    clip: clip,
+                  )
+                else
+                  QuestionAudioButton(
+                    key: ValueKey('exercise-audio-$_questionIndex'),
+                    text: question.prompt,
+                    prominent: true,
+                    kind: questionSpeechKindForQuestion(
+                      aspect: question.aspect,
+                      questionType: question.type,
+                    ),
                   ),
-                ),
                 if (question.picture.isNotEmpty)
                   ReferenceQuestionPicture(question.picture),
                 const SizedBox(height: AppTokens.space12),

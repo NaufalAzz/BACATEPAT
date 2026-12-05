@@ -24,6 +24,72 @@ class _MaterialsPageState extends State<MaterialsPage> {
   String _status = 'Semua status';
   String _query = '';
 
+  Future<void> _showMaterial(DemoMaterial item) => showDialog<void>(
+    context: context,
+    builder: (context) => StatefulBuilder(
+      builder: (context, refresh) {
+        final store = TeacherDemoStore.instance;
+        final material = store.materials.firstWhere((m) => m.id == item.id);
+        final questions = store.questions
+            .where((q) => q.materialId == item.id && q.usage != 'diagnostik')
+            .toList();
+        bool matches(DemoQuestion q) =>
+            q.aspect == material.aspect && q.level == material.level;
+        final ready = questions
+            .where((q) => matches(q) && q.status == 'disetujui')
+            .length;
+        return AlertDialog(
+          title: Text(material.title),
+          scrollable: true,
+          content: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Bab ${aspectLabel(material.aspect)} · Tingkat ${material.level}',
+              ),
+              const SizedBox(height: 12),
+              Text(material.content),
+              const SizedBox(height: 16),
+              Text('$ready dari ${questions.length} soal siap untuk latihan.'),
+              if (questions.isEmpty)
+                const Text('Belum ada soal latihan terkait.'),
+              for (final q in questions) ...[
+                const Divider(),
+                Text('${q.type} · ${q.status}'),
+                Text(q.prompt),
+                if (q.targetText case final target?)
+                  Text('Target bacaan: $target'),
+                for (final choice in q.choices)
+                  Text(
+                    choice == q.correctAnswer
+                        ? '$choice (kunci jawaban)'
+                        : choice,
+                  ),
+                if (q.status == 'draf' && matches(q))
+                  OutlinedButton(
+                    onPressed: () async {
+                      await apiAction(
+                        context,
+                        () => AdminApi.questionStatus(q.id, 'disetujui'),
+                      );
+                      if (context.mounted) refresh(() {});
+                    },
+                    child: const Text('Setujui soal'),
+                  ),
+              ],
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Tutup'),
+            ),
+          ],
+        );
+      },
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final store = TeacherDemoStore.instance;
@@ -125,11 +191,7 @@ class _MaterialsPageState extends State<MaterialsPage> {
               tint: item.aspect == 'huruf'
                   ? AppTokens.sunshine
                   : const Color(0xFFE1EFF5),
-              onTap: () => Navigator.pushNamed(
-                context,
-                '/guru/materi/tambah',
-                arguments: item.id,
-              ),
+              onTap: () => _showMaterial(item),
               trailing: PopupMenuButton<String>(
                 tooltip: 'Aksi materi',
                 icon: const Icon(Icons.arrow_forward, size: 19),
@@ -145,7 +207,7 @@ class _MaterialsPageState extends State<MaterialsPage> {
                       context,
                       () => AdminApi.materialStatus(
                         item.id,
-                        item.status == 'arsip' ? 'aktif' : 'arsip',
+                        item.status == 'aktif' ? 'arsip' : 'aktif',
                       ),
                     );
                   }
@@ -155,7 +217,7 @@ class _MaterialsPageState extends State<MaterialsPage> {
                   PopupMenuItem(
                     value: 'status',
                     child: Text(
-                      item.status == 'arsip' ? 'Aktifkan' : 'Arsipkan',
+                      item.status == 'aktif' ? 'Arsipkan' : 'Aktifkan',
                     ),
                   ),
                 ],
@@ -212,9 +274,9 @@ class _MaterialsPageState extends State<MaterialsPage> {
                           context,
                           () => AdminApi.materialStatus(
                             materials[index].id,
-                            materials[index].status == 'arsip'
-                                ? 'aktif'
-                                : 'arsip',
+                            materials[index].status == 'aktif'
+                                ? 'arsip'
+                                : 'aktif',
                           ),
                         ),
                       ),
@@ -455,7 +517,7 @@ class _MaterialCard extends StatelessWidget {
                   PopupMenuItem(
                     value: 'status',
                     child: Text(
-                      item.status == 'arsip' ? 'Aktifkan' : 'Arsipkan',
+                      item.status == 'aktif' ? 'Arsipkan' : 'Aktifkan',
                     ),
                   ),
                   if (item.status == 'draf')

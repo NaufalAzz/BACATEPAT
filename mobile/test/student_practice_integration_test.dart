@@ -6,6 +6,12 @@ import 'package:mobile/features/teacher/teacher_demo_store.dart';
 import 'package:mobile/app/app_session.dart';
 
 void main() {
+  test('audio latihan memakai rekaman kata dari katalog lokal', () {
+    final clip = practiceAudioClip('audio/alphabet/words/b.mp3');
+    expect(clip?.$1.exampleWord, 'Buku');
+    expect(clip?.$2, isTrue);
+    expect(practiceAudioClip('../private.mp3'), isNull);
+  });
   final teacherStore = TeacherDemoStore.instance;
   final studentStore = StudentDemoStore.instance;
 

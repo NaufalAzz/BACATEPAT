@@ -44,7 +44,7 @@ enum AttemptQuestions: string
     public function present(int $id, bool $audioAllowed): array
     {
         $answers = DB::table($this->value.'_attempt_answers')->where($this->value.'_attempt_id', $id)->orderBy('id')
-            ->get(['id', 'question_id as soal_id', 'aspect_code as aspek', 'level_snapshot as tingkat', 'prompt_snapshot as pertanyaan', 'target_text_snapshot as teks_target', 'stimulus_text_snapshot as stimulus', 'question_type as tipe', 'selected_answer as jawaban', 'answered_at']);
+            ->get(['id', 'question_id as soal_id', 'aspect_code as aspek', 'level_snapshot as tingkat', 'prompt_snapshot as pertanyaan', 'target_text_snapshot as teks_target', 'stimulus_text_snapshot as stimulus', 'stimulus_asset_key_snapshot as stimulus_asset_key', 'question_type as tipe', 'selected_answer as jawaban', 'answered_at']);
         $options = DB::table($this->value.'_answer_options')->whereIn($this->value.'_answer_id', $answers->pluck('id'))
             ->orderBy('position')->get([$this->value.'_answer_id', 'option_text_snapshot'])->groupBy($this->value.'_answer_id');
         foreach ($answers as $answer) {

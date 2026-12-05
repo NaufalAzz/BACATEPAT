@@ -6,6 +6,21 @@ async function action(ctx,save,message='Perubahan tersimpan.'){try{const result=
 function confirm(ctx,heading,description,save){ctx.modal(heading,`<p>${esc(description)}</p>${button('confirm-save','Ya, lanjutkan','btn primary wide')}`);const b=document.querySelector('[data-action=confirm-save]');b.onclick=async()=>{b.disabled=true;try{const previous=location.hash;await save();document.querySelector('dialog').close();ctx.notice('Perubahan tersimpan.');if(location.hash===previous)ctx.navigate(ctx.route);}catch(e){b.insertAdjacentHTML('beforebegin',errorHTML(e));b.disabled=false;}};}
 function detailForm(kind,id){return `/guru/formulir/${kind}${id?`?id=${id}`:''}`;}
 function name(x){return x.title||x.nama||x.nama_kelas||x.name||x.prompt||x.pertanyaan||'';}
+export function materialPractice(material, questions) {
+  const linked = questions.filter(q => q.material_id === material.id && ['practice','both'].includes(q.usage_scope));
+  const matches = q => q.aspect_code === material.aspect_code && Number(q.level) === Number(material.level);
+  const ready = linked.filter(q => matches(q) && q.review_status === 'approved').length;
+  const statuses = {draft:'Draf', approved:'Disetujui', rejected:'Ditolak', inactive:'Nonaktif'};
+  const rows = linked.map((q, index) => `<article class="activity">
+    <small>Soal ${index+1} · ${q.question_type === 'oral_reading' ? 'Baca lisan' : 'Pilihan ganda'} · ${esc(statuses[q.review_status] || q.review_status)}</small>
+    <strong>${esc(q.prompt)}</strong>
+    ${q.stimulus_text ? `<p>${esc(q.stimulus_text)}</p>` : ''}
+    ${q.question_type === 'oral_reading' ? `<p>Target bacaan: ${esc(q.target_text)}</p>` : `<ul>${q.options.map(o => `<li>${esc(o.option_text)}${Number(o.is_correct) ? ' (kunci jawaban)' : ''}</li>`).join('')}</ul>`}
+    ${!matches(q) ? '<p>Aspek atau tingkat berbeda dari materi. Soal ini tidak masuk latihan.</p>' : ''}
+    ${q.review_status === 'draft' && matches(q) ? button('review-linked','Setujui soal','btn outline',`data-id="${Number(q.id)}" aria-label="Setujui soal ${index+1}"`) : ''}
+  </article>`);
+  return `<section class="panel stack"><h3>Soal latihan</h3><p>${ready} dari ${linked.length} soal siap untuk latihan.${material.status !== 'active' ? ' Materi belum aktif untuk siswa.' : ''}</p>${rows.join('') || empty('Belum ada soal latihan yang terhubung ke materi ini.')}</section>`;
+}
 function recordItem(page,x,d){
   if(page==='kelas'){const scores=d.diagnostics.filter(a=>a.class_id===x.id&&a.overall_score!=null).map(a=>Number(a.overall_score));const average=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):null;return listItem(`/guru/kelas/${x.id}`,`Kelas ${x.nama_kelas}`,`${x.jumlah_siswa} siswa · ${average==null?'Belum ada hasil tes':`Rata-rata tes ${average}%`}`,x.nama_kelas,'','',progress(average||0,average==null?'Belum ada hasil diagnostik':'Rata-rata tes diagnostik'));}
   return listItem(`/guru/${page}/${x.id}`,name(x),page==='siswa'?`Kelas ${x.kelas}`:page==='diagnostik'?`Kelas ${d.classes.find(c=>c.id===x.class_id)?.name||''}`:`${aspect[x.aspect_code]||''} · Tingkat ${x.level}`,page==='siswa'?initials(x.nama):(x.aspect_code==='huruf'?'Aa':x.aspect_code==='kata'?'tas':x.aspect_code==='kalimat'?'…':String(x.content||x.prompt||'ba').slice(0,2)),x.status||x.review_status||'');
@@ -46,9 +61,18 @@ export async function teacherPage(ctx,render){const [,,page,idStr]=ctx.route.spl
   if(page==='kelas'&&id){const c=d.classes.find(x=>x.id===id);if(!c)throw Error('Kelas tidak ditemukan.');render(`${title('Ruang belajar',`Kelas ${c.name}`)}${controls([link(detailForm('kelas',id),'Ubah kelas','btn primary'),button('delete','Hapus kelas')])}<div class="list-grid">${d.students.filter(s=>s.current_class_id===id).map(s=>listItem(`/guru/siswa/${s.id}`,s.name,s.username,initials(s.name))).join('')||empty('Belum ada siswa.')}</div>`);document.querySelector('[data-action=delete]').onclick=()=>confirm(ctx,'Hapus kelas?','Kelas dengan siswa atau riwayat tidak dapat dihapus.',async()=>{await ctx.api.request(`guru/kelas/${id}`,{method:'DELETE'});ctx.navigate('/guru/kelas');});return;}
   if(['materi','soal','diagnostik'].includes(page)&&id){
     let x;if(page==='soal'){x=d.questions.find(q=>q.id===id);}else x=(await ctx.api.get(`guru/${page}/${id}`)).data;if(!x)throw Error('Data tidak ditemukan.');
+    if(page==='materi'){
+      render(`${title(`Bab ${aspect[x.aspect_code]} · Tingkat ${x.level}`,name(x))}<div class="stack"><section class="panel stack"><h3>Bacaan</h3><p class="material-content">${esc(x.content)}</p><p>Status materi: ${esc(({active:'Aktif',draft:'Draf',archived:'Arsip'})[x.status] || x.status)}</p>${controls([link(detailForm(page,id),'Ubah data','btn primary'),button('toggle',x.status==='active'?'Arsipkan':'Aktifkan')])}</section>${materialPractice(x,d.questions)}</div>`);
+      document.querySelector('[data-action=toggle]').onclick=()=>action(ctx,()=>ctx.api.patch(`guru/materi/${id}/status`,{status:x.status==='active'?'arsip':'aktif'}));
+      for(const b of document.querySelectorAll('[data-action=review-linked]')) b.onclick=async()=>{
+        b.disabled=true;
+        try { await action(ctx,()=>ctx.api.patch(`guru/soal/${b.dataset.id}/review`,{status_review:'disetujui'})); }
+        finally { b.disabled=false; }
+      };
+      return;
+    }
     const extra=page==='diagnostik'?(await ctx.api.get(`guru/diagnostik/${id}/hasil`)).data:[];
     render(`${title(page==='soal'?'Bank soal':page==='materi'?'Bank materi':'Tes diagnostik',name(x))}<section class="panel stack"><p class="material-content">${esc(x.content||x.prompt||'')}</p>${x.options?`<ul>${x.options.map(o=>`<li>${esc(o.option_text)} ${o.is_correct?'(kunci jawaban)':''}</li>`).join('')}</ul>`:''}<p>Status: ${esc(x.status||x.review_status)}</p>${controls([link(detailForm(page,id),'Ubah data','btn primary'),page==='materi'?button('toggle',x.status==='active'?'Arsipkan':'Aktifkan'):page==='soal'?button('approve','Setujui soal'):button('test-status',x.status==='draft'?'Aktifkan tes':'Selesaikan tes','btn',x.status==='finished'?'disabled':'')])}${page==='soal'?button('delete-question','Hapus soal'):''}${page==='diagnostik'?`<h3>Hasil siswa</h3>${extra.map(s=>`<p>${esc(s.nama)} · ${esc(s.status)} · ${s.skor??'Menunggu'}</p>`).join('')||empty('Belum ada pengerjaan.')}`:''}</section>`);
-    document.querySelector('[data-action=toggle]')?.addEventListener('click',()=>action(ctx,()=>ctx.api.patch(`guru/materi/${id}/status`,{status:x.status==='active'?'arsip':'aktif'})));
     document.querySelector('[data-action=approve]')?.addEventListener('click',()=>action(ctx,async()=>{const r=await ctx.api.patch(`guru/soal/${id}/review`,{status_review:'disetujui'});return `/guru/soal/${r.data.id}`;}));
     document.querySelector('[data-action=test-status]')?.addEventListener('click',()=>confirm(ctx,'Ubah status tes?','Tes aktif hanya dapat diselesaikan. Pastikan soal telah diperiksa.',()=>ctx.api.patch(`guru/diagnostik/${id}/status`,{status:x.status==='draft'?'aktif':'selesai'})));
     document.querySelector('[data-action=delete-question]')?.addEventListener('click',()=>confirm(ctx,'Hapus soal?','Soal yang sudah dipakai akan dilindungi server.',async()=>{await ctx.api.request(`guru/soal/${id}`,{method:'DELETE'});ctx.navigate('/guru/soal');}));return;

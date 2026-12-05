@@ -56,3 +56,50 @@ Artisan::command('guru:buat {username} {nama}', function () {
 
     return 0;
 })->purpose('Buat akun guru melalui terminal server.');
+
+Artisan::command('materi:literasi-awal {username}', function () {
+    $added = DB::transaction(function () {
+        $teacher = DB::table('users')->where('username', $this->argument('username'))
+            ->where('role', 'guru')->where('status', 'aktif')->lockForUpdate()->firstOrFail();
+        $count = 0;
+        foreach (require database_path('data/literasi_awal.php') as [$title, $aspect, $level, $text, $prompt, $choices, $answer, $oral]) {
+            // Abaikan judul yang sudah dimiliki guru agar suntingannya tetap utuh.
+            if (DB::table('materials')->where('teacher_id', $teacher->id)->where('title', $title)->exists()) continue;
+            $base = ['teacher_id' => $teacher->id, 'aspect_code' => $aspect, 'level' => $level, 'ai_generated' => 1];
+            $materialId = DB::table('materials')->insertGetId($base + ['title' => $title, 'content' => $text, 'status' => 'draft']);
+            $question = $base + ['material_id' => $materialId, 'usage_scope' => 'practice', 'review_status' => 'draft'];
+            $questionId = DB::table('questions')->insertGetId($question + ['question_type' => 'multiple_choice', 'prompt' => $prompt]);
+            foreach ($choices as $i => $choice) {
+                DB::table('question_options')->insert(['question_id' => $questionId, 'position' => $i + 1,
+                    'option_text' => $choice, 'is_correct' => $choice === $answer]);
+            }
+            DB::table('questions')->insert($question + ['question_type' => 'oral_reading', 'prompt' => 'Bacalah dengan suara jelas: '.$oral, 'target_text' => $oral]);
+            $count++;
+        }
+        return $count;
+    });
+    $this->info("$added materi draf ditambahkan. Periksa soal di Bank Soal dan aktifkan materi di Bank Materi.");
+})->purpose('Tambahkan paket latihan literasi awal untuk satu guru. Judul yang sudah ada dilewati.');
+
+Artisan::command('materi:menyimak {username}', function () {
+    $added = DB::transaction(function () {
+        $teacher = DB::table('users')->where('username', $this->argument('username'))
+            ->where('role', 'guru')->where('status', 'aktif')->lockForUpdate()->firstOrFail();
+        $title = 'Dengarkan suku kata awal';
+        if (DB::table('materials')->where('teacher_id', $teacher->id)->where('title', $title)->exists()) return false;
+        $base = ['teacher_id' => $teacher->id, 'aspect_code' => 'suku_kata', 'level' => 1, 'ai_generated' => 1];
+        $material = DB::table('materials')->insertGetId($base + ['title' => $title,
+            'content' => 'Putar bunyi, lalu pilih suku kata pertama dari kata yang kamu dengar.', 'status' => 'draft']);
+        foreach ([['b', ['bu', 'ba', 'ku'], 'bu'], ['p', ['pa', 'sang', 'pi'], 'pi'], ['t', ['ti', 'to', 'pi'], 'to']] as [$clip, $choices, $answer]) {
+            $question = DB::table('questions')->insertGetId($base + ['material_id' => $material,
+                'usage_scope' => 'practice', 'review_status' => 'draft', 'question_type' => 'multiple_choice',
+                'prompt' => 'Apa suku kata awal kata yang kamu dengar?', 'stimulus_asset_key' => "audio/alphabet/words/$clip.mp3"]);
+            foreach ($choices as $i => $choice) {
+                DB::table('question_options')->insert(['question_id' => $question, 'position' => $i + 1,
+                    'option_text' => $choice, 'is_correct' => $choice === $answer]);
+            }
+        }
+        return true;
+    });
+    $this->info($added ? 'Materi dan 3 soal menyimak ditambahkan sebagai draf.' : 'Materi sudah ada; tidak diubah.');
+})->purpose('Tambahkan latihan menyimak suku kata awal untuk satu guru.');
