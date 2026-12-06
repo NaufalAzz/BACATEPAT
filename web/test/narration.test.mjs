@@ -1,12 +1,28 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {LocalAudio} from '../src/audio.js';
-import {bindNarration,narrationControl} from '../src/narration.js';
+import {bindNarration,narrationControl,readQuestion} from '../src/narration.js';
 
-function fixture(get) {
+test('automatic reading waits for instruction and cancels on navigation',async()=>{
+  const f=fixture(async(_,options)=>options?.blob?new Blob(['mp3']):{data:{status:'ready',version:'v1'}});
+  let played=0;
+  const read=()=>readQuestion(f.audio,f.a.play.onclick,()=>played++,()=>true,'learning-audio/material/1/content');
+  await read();
+  assert.equal(played,0);
+  f.audio.player.onended();
+  assert.equal(played,1);
+  f.audio.stop();
+  await read();
+  const player=f.audio.player;
+  f.navigate();
+  player.onended();
+  assert.equal(played,1);
+});
+
+function fixture(get, inline = false) {
   const players=[];
   const audio=new LocalAudio(()=>{const player={playCount:0,pauseCount:0,async play(){this.playCount++;},pause(){this.pauseCount++;},removeAttribute(){},load(){}};players.push(player);return player;});
-  const box=()=>({isConnected:true,play:{},replay:{},status:{},querySelector(s){return s.endsWith('play]')&&!s.endsWith('replay]')?this.play:s.endsWith('replay]')?this.replay:this.status;}});
+  const box=()=>({isConnected:true,play:{setAttribute(){},classList:{toggle(){}}},replay:inline?null:{},status:{},querySelector(s){return s.endsWith('play]')&&!s.endsWith('replay]')?this.play:s.endsWith('replay]')?this.replay:this.status;}});
   const a=box(), b=box();let epoch=1;
   const ctx={audio,api:{get},epoch:()=>epoch,isCurrent:n=>n===epoch};
   bindNarration({querySelector:s=>s.includes('"a"')?a:b},ctx,{a:'learning-audio/material/1/content',b:'learning-audio/question/2/instruction?attempt=3'});
@@ -36,6 +52,17 @@ test('pending unavailable error never request audio bytes',async()=>{
     const f=fixture(async(_,options)=>{assert.equal(options,undefined);return {data:{status}};});
     await f.a.play.onclick();assert.equal(f.players.length,0);assert.ok(f.a.status.textContent.length);assert.equal(f.a.play.disabled,false);f.navigate();
   }
+});
+
+test('inline speaker plays when pending audio becomes ready without a second click',async()=>{
+  let requests=0;
+  const f=fixture(async(_,options)=>options?.blob?new Blob(['mp3']):
+    {data:++requests===1?{status:'pending'}:{status:'ready',version:'v1'}},true);
+  await f.a.play.onclick();
+  assert.equal(requests,2);
+  assert.equal(f.audio.state,'playing');
+  assert.match(narrationControl('instruction','Dengarkan instruksi',true),/aria-label="Dengarkan instruksi"/);
+  f.navigate();
 });
 
 test('rapid clicks and route change invalidate pending download',async()=>{

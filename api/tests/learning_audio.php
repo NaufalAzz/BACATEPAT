@@ -19,7 +19,7 @@ $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
 if (getenv('BACATEPAT_INTEGRATION_TEST') !== '1') throw new RuntimeException('QA opt-in required.');
 config(['database.connections.mysql.host' => '127.0.0.1', 'database.connections.mysql.port' => 3308,
     'database.connections.mysql.database' => 'bacatepat_qa_gemini_20261205', 'database.connections.mysql.username' => 'root', 'database.connections.mysql.password' => '',
-    'learning_audio.enabled' => true, 'learning_audio.key' => 'mock-key-not-real',
+    'learning_audio.enabled' => true, 'learning_audio.key' => 'mock-key-not-real', 'learning_audio.supertonic_python' => null,
     'learning_audio.ffmpeg' => getenv('TEST_FFMPEG') ?: 'ffmpeg']);
 $pdo = new PDO('mysql:host=127.0.0.1;port=3308', 'root', '');
 $pdo->exec('CREATE DATABASE IF NOT EXISTS bacatepat_qa_gemini_20261205 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci');

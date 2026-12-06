@@ -42,6 +42,7 @@ class LearningAudioController
             abort_unless($kind === 'material' ? $part === 'content' : in_array($part, ['instruction', 'question']), 404);
             $text = $kind === 'material' ? $row->content : ($part === 'instruction' ? $row->prompt : ($row->stimulus_text ?? ''));
         }
+        if (!$request->boolean('file') && config('learning_audio.supertonic_python')) $audio->ensure($text);
         $state = $audio->status($text);
         if (!$request->boolean('file')) return ['data' => $state];
         abort_unless($state['status'] === 'ready', 409, 'Audio belum tersedia.');

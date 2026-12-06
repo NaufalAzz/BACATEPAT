@@ -12,6 +12,17 @@ class LearningNarration
 {
     public static function hash(string $text): string
     {
+        if (config('learning_audio.supertonic_python')) return self::supertonicHash($text);
+        return self::geminiHash($text);
+    }
+
+    public static function supertonicHash(string $text): string
+    {
+        return hash('sha256', "supertonic-3:id:F1:0.85:steps10:pause0.4\0".$text);
+    }
+
+    private static function geminiHash(string $text): string
+    {
         return hash('sha256', GeminiNarrator::MODEL."\0".GeminiNarrator::VOICE."\0".GeminiNarrator::STYLE."\0".$text);
     }
 
@@ -56,6 +67,7 @@ class LearningNarration
             $q = DB::table('learning_audio')->where('hash', $hash);
             $row = $q->lockForUpdate()->first();
             if (!$row || !in_array($row->status, ['pending', 'processing'])) return;
+            if ($hash !== self::hash($row->text)) return;
             if (DB::table('jobs')->where('queue', 'learning-audio')->where('payload', 'like', '%'.$hash.'%')->exists()) return;
             if ($row->queued_at && CarbonImmutable::parse($row->queued_at)->isAfter(now()->subMinutes(10))) return;
             if ($row->lease_until && CarbonImmutable::parse($row->lease_until)->isFuture()) return;
@@ -101,6 +113,10 @@ class LearningNarration
     {
         if (trim($text) === '') return ['status' => 'unavailable'];
         $row = DB::table('learning_audio')->where('hash', self::hash($text))->first();
+        if ((!$row || $row->status !== 'ready') && config('learning_audio.supertonic_python')) {
+            $legacy = DB::table('learning_audio')->where('hash', self::geminiHash($text))->where('status', 'ready')->first();
+            if ($legacy && Storage::disk('local')->exists('learning-audio/'.$legacy->hash.'/audio.mp3')) $row = $legacy;
+        }
         if (!$row) return ['status' => 'unavailable'];
         $status = $row->status;
         if ($status === 'ready' && !Storage::disk('local')->exists('learning-audio/'.$row->hash.'/audio.mp3')) $status = 'error';

@@ -4,6 +4,9 @@ namespace App\Providers;
 
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Queue\Events\WorkerStarting;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
@@ -18,6 +21,14 @@ class AppServiceProvider extends ServiceProvider
                 throw new \RuntimeException('Production configuration incomplete: '.implode('; ', $issues));
             }
         }
+        Event::listen(WorkerStarting::class, function (WorkerStarting $event) {
+            if ($event->connectionName !== 'learning_audio' || !config('learning_audio.enabled')) return;
+            $narration = app(\App\Services\LearningNarration::class);
+            foreach (DB::table('questions')->where('review_status', 'approved')->select('id', 'prompt', 'stimulus_text')->lazyById() as $question) {
+                $narration->ensure($question->prompt);
+                $narration->ensure($question->stimulus_text ?? '');
+            }
+        });
         RateLimiter::for('login', fn (Request $request) => [
             Limit::perMinute(5)->by('username:'.mb_strtolower((string) $request->string('username'))),
             Limit::perMinute(60)->by('ip:'.$request->ip()),

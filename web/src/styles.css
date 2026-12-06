@@ -77,3 +77,12 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
 .signature-skip{position:absolute;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));min-width:104px;min-height:48px;padding:12px 18px;border:1px solid var(--accent);background:transparent;color:var(--deep);font:inherit;font-weight:700;cursor:pointer;display:flex;gap:20px;align-items:center;justify-content:center;transition:background .15s,transform .15s}
 .signature-skip:hover{background:var(--soft)}.signature-skip:active{transform:scale(.97)}.signature-skip:focus-visible{outline:3px solid var(--deep);outline-offset:5px}
 @media(prefers-reduced-motion:reduce){.signature-skip{transition:none}}
+
+.spoken-text{display:flex;align-items:center;gap:12px}
+.spoken-text>span:first-child{min-width:0;overflow-wrap:anywhere}
+.narration-inline{display:inline-flex;position:relative;flex:none}
+.narration-speaker{display:grid;place-items:center;flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--deep)}
+.narration-speaker .speaker{width:20px;height:20px}
+.narration-speaker:hover,.narration-speaker.is-playing{border-color:var(--accent);background:var(--soft)}
+.narration-speaker:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.narration-message:not(:empty){position:absolute;z-index:1;inset-block-start:100%;inset-inline-end:0;width:15ch;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font-size:.875rem;line-height:1.4;font-weight:400;letter-spacing:normal}

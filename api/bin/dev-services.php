@@ -32,7 +32,7 @@ try {
             if (!$probe->isSuccessful() || !str_contains($probe->getOutput(), 'libmp3lame')) throw new DomainException();
         } catch (Throwable) { throw new DomainException('FFmpeg dengan encoder libmp3lame belum siap. Atur GEMINI_TTS_FFMPEG atau gunakan -Ffmpeg.'); }
         $approved = getenv('BACATEPAT_ENABLE_GENERATION') === '1';
-        if ($approved && (!config('learning_audio.enabled') || !config('learning_audio.key'))) throw new DomainException('Generasi membutuhkan GEMINI_TTS_ENABLED=true dan GEMINI_API_KEY pada backend.');
+        if ($approved && (!config('learning_audio.enabled') || !(config('learning_audio.supertonic_python') || config('learning_audio.key')))) throw new DomainException('Atur SUPERTONIC_PYTHON atau aktifkan Gemini TTS dengan API key.');
         echo json_encode(['ok' => true, 'ffmpeg' => $ffmpeg, 'origins' => config('cors.allowed_origins', []), 'generation' => $approved ? 'ENABLED' : 'HOLD',
             'quota_day' => $quota->day, 'quota_used' => $quota->requests, 'blocked_until' => $quota->blocked_until,
             'reset_at' => App\Services\LearningNarration::nextDay()->toIso8601String()], JSON_THROW_ON_ERROR);

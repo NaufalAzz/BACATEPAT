@@ -9,6 +9,7 @@ use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Symfony\Component\Process\Process;
 
 class GenerateLearningAudio implements ShouldQueue
 {
@@ -25,6 +26,7 @@ class GenerateLearningAudio implements ShouldQueue
             $q = DB::table('learning_audio')->where('hash', $this->hash);
             $row = $q->lockForUpdate()->first();
             if (!$row || in_array($row->status, ['ready', 'error'])) return null;
+            if ($this->hash !== LearningNarration::hash($row->text)) return null;
             if ($row->lease_until && now()->lt($row->lease_until)) return null;
             $q->update(['lease' => $lease, 'lease_until' => now()->addSeconds(240), 'status' => 'processing', 'queued_at' => now()]);
             return $row;
@@ -34,19 +36,32 @@ class GenerateLearningAudio implements ShouldQueue
         $disk = Storage::disk('local'); $directory = 'learning-audio/'.$this->hash;
         $delay = null;
         try {
-            if (!config('learning_audio.key')) throw new \RuntimeException('not_configured');
+            $local = $this->hash === LearningNarration::supertonicHash($row->text);
+            if (!config($local ? 'learning_audio.supertonic_python' : 'learning_audio.key')) throw new \RuntimeException('not_configured');
             $disk->makeDirectory($directory);
             $segments = LearningNarration::segments($row->text);
             $sources = [];
             foreach ($segments as $i => $text) {
                 $path = $directory.'/part-'.$i.'.wav';
                 if (!$disk->exists($path)) {
-                    $delay = $service->reserve($text);
-                    if ($delay) break;
-                    $bytes = $provider->generate($text);
+                    if ($local) {
+                        $wav = $disk->path($directory.'/'.$lease.'.wav');
+                        try {
+                            $process = new Process([config('learning_audio.supertonic_python'), base_path('bin/supertonic-narration.py'), $wav]);
+                            $process->setInput($text)->setTimeout(120)->mustRun();
+                            $bytes = file_get_contents($wav);
+                            if (!$bytes) throw new \RuntimeException('invalid_audio');
+                        } finally {
+                            if (is_file($wav)) unlink($wav);
+                        }
+                    } else {
+                        $delay = $service->reserve($text);
+                        if ($delay) break;
+                        $bytes = $provider->generate($text);
+                    }
                     if (!$disk->put($path, $bytes)) throw new \RuntimeException('storage_failed');
                     // Yield after one request so queued materials share the free quota.
-                    if ($i < count($segments) - 1) { $delay = now()->addSeconds(22); break; }
+                    if ($i < count($segments) - 1) { $delay = now()->addSeconds($local ? 1 : 22); break; }
                 }
                 $sources[] = $disk->path($path);
             }
