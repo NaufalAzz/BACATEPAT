@@ -199,6 +199,8 @@ class StudentChoiceTile extends StatelessWidget {
     required this.correct,
     required this.onTap,
     this.enabled = true,
+    this.largeVisual = false,
+    this.marker,
   });
 
   final String text;
@@ -206,6 +208,8 @@ class StudentChoiceTile extends StatelessWidget {
   final bool correct;
   final VoidCallback? onTap;
   final bool enabled;
+  final bool largeVisual;
+  final String? marker;
 
   @override
   Widget build(BuildContext context) {
@@ -223,22 +227,110 @@ class StudentChoiceTile extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: enabled ? onTap : null,
-        borderRadius: BorderRadius.circular(AppTokens.radiusLarge),
+        borderRadius: largeVisual
+            ? const BorderRadius.only(
+                topLeft: Radius.circular(22),
+                topRight: Radius.circular(22),
+                bottomRight: Radius.circular(22),
+                bottomLeft: Radius.circular(8),
+              )
+            : BorderRadius.circular(AppTokens.radiusLarge),
         child: AnimatedContainer(
           duration: AppTokens.durationFast,
-          height: 80,
+          height: largeVisual ? 122 : 80,
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: background,
-            borderRadius: BorderRadius.circular(AppTokens.radiusLarge),
+            boxShadow: largeVisual
+                ? [
+                    BoxShadow(
+                      color: selected ? border : const Color(0xFFCBDAD5),
+                      offset: const Offset(0, 4),
+                    ),
+                  ]
+                : null,
+            borderRadius: largeVisual
+                ? const BorderRadius.only(
+                    topLeft: Radius.circular(22),
+                    topRight: Radius.circular(22),
+                    bottomRight: Radius.circular(22),
+                    bottomLeft: Radius.circular(8),
+                  )
+                : BorderRadius.circular(AppTokens.radiusLarge),
             border: Border.all(color: border, width: selected ? 1.5 : 1),
           ),
-          child: Text(
-            text,
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.headlineSmall
-                ?.copyWith(fontWeight: FontWeight.w800, color: AppTokens.text),
-          ),
+          child: largeVisual
+              ? Stack(
+                  children: [
+                    if (marker != null)
+                      Positioned(
+                        top: 7,
+                        left: 8,
+                        child: Container(
+                          constraints: const BoxConstraints(minWidth: 22),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 5,
+                            vertical: 3,
+                          ),
+                          decoration: const BoxDecoration(
+                            color: Color(0xFFF8F6EF),
+                            borderRadius: BorderRadius.all(Radius.circular(7)),
+                          ),
+                          child: Text(
+                            marker!,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              fontSize: 10,
+                              color: AppTokens.mutedText,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                      ),
+                    Positioned(
+                      top: 7,
+                      right: 8,
+                      child: Container(
+                        width: 21,
+                        height: 21,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: selected
+                                ? AppTokens.primary
+                                : AppTokens.outline,
+                            width: selected ? 5 : 1,
+                          ),
+                        ),
+                      ),
+                    ),
+                    Center(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(6, 17, 6, 4),
+                        child: Text(
+                          text,
+                          textAlign: TextAlign.center,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: text.length <= 2 ? 48 : 21,
+                            height: 1.1,
+                            fontWeight: FontWeight.w800,
+                            color: AppTokens.text,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                )
+              : Text(
+                  text,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    color: AppTokens.text,
+                  ),
+                ),
         ),
       ),
     );

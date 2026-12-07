@@ -37,8 +37,12 @@ try {
     Start-ServiceProcess 'api' $settings.php @('artisan','serve',"--host=$($settings.apiBind)","--port=$($settings.apiPort)",'--tries=1','--no-reload') (Join-Path $root 'api') $api
     Wait-Http "$api/api/v1/health"
     if ((Invoke-RestMethod "$api/api/v1/health").service -ne 'bacatepat') { throw 'API yang merespons bukan BACATEPAT.' }
-    Start-ServiceProcess 'worker' $settings.php @('bin/dev-services.php','worker') (Join-Path $root 'api') ''
-    Start-ServiceProcess 'scheduler' $settings.php @('artisan','schedule:work') (Join-Path $root 'api') ''
+    if ($settings.generation -eq 'ENABLED') {
+        Start-ServiceProcess 'worker' $settings.php @('artisan','queue:work','learning_audio','--queue=learning-audio','--timeout=210','--tries=0') (Join-Path $root 'api') 'learning_audio:learning-audio (generation ENABLED)'
+    } else {
+        Start-ServiceProcess 'worker' $settings.php @('bin/dev-services.php','worker') (Join-Path $root 'api') 'learning_audio:learning-audio (HOLD)'
+    }
+    Start-ServiceProcess 'scheduler' $settings.php @('artisan','schedule:work') (Join-Path $root 'api') 'Laravel schedule:work'
     Start-ServiceProcess 'web' $settings.node @('tool/server.mjs') (Join-Path $root 'web') "http://127.0.0.1:$($settings.webPort)"
     Wait-Http "http://127.0.0.1:$($settings.webPort)/config.json"
     if ($settings.mobile -eq 'android') {

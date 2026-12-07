@@ -52,15 +52,16 @@ try {
         $probe = new Process([$ffprobe, '-version']);
         $probe->setTimeout(10)->run();
         if (!$probe->isSuccessful()) throw new DomainException('FFprobe tidak dapat dijalankan untuk memvalidasi rekaman.');
-        $approved = getenv('BACATEPAT_ENABLE_GENERATION') === '1';
-        if ($approved && (!config('learning_audio.enabled') || !(config('learning_audio.supertonic_python') || config('learning_audio.key')))) throw new DomainException('Atur SUPERTONIC_PYTHON atau aktifkan Gemini TTS dengan API key.');
+        $forceHold = getenv('BACATEPAT_FORCE_HOLD') === '1';
+        $generationReady = (bool) config('learning_audio.enabled') && (bool) (config('learning_audio.supertonic_python') || config('learning_audio.key'));
+        $approved = !$forceHold && $generationReady;
         echo json_encode(['ok' => true, 'ffmpeg' => $ffmpeg, 'ffprobe' => $ffprobe, 'origins' => config('cors.allowed_origins', []), 'generation' => $approved ? 'ENABLED' : 'HOLD',
             'quota_day' => $quota->day, 'quota_used' => $quota->requests, 'blocked_until' => $quota->blocked_until,
             'reset_at' => App\Services\LearningNarration::nextDay()->toIso8601String()], JSON_THROW_ON_ERROR);
         exit(0);
     }
     if ($mode === 'worker') {
-        if (getenv('BACATEPAT_ENABLE_GENERATION') !== '1') {
+        if (getenv('BACATEPAT_FORCE_HOLD') === '1' || !config('learning_audio.enabled') || !(config('learning_audio.supertonic_python') || config('learning_audio.key'))) {
             echo "Learning audio worker HOLD: antrean tidak diambil sebelum persetujuan generasi.\n";
             while (true) sleep(30);
         }

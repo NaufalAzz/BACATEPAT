@@ -1,7 +1,8 @@
 import {escape as esc, speaker} from './ui.js';
 
-export function narrationControl(id, label = 'Dengarkan bacaan', inline = false) {
+export function narrationControl(id, label = 'Dengarkan bacaan', inline = false, rich = false) {
   if (inline) return `<span class="narration-inline" data-narration="${esc(id)}"><button class="narration-speaker" type="button" data-narration-play aria-label="${esc(label)}" title="${esc(label)}">${speaker}</button><span class="narration-message" role="status" aria-live="polite" data-narration-status></span></span>`;
+  if (rich) return `<div class="practice-narration" data-narration="${esc(id)}"><button class="btn" type="button" aria-label="${esc(label)}" data-narration-play><span class="exercise-audio-icon">${speaker}</span><span class="audio-copy"><small>DENGARKAN</small><strong data-narration-label>${esc(label)}</strong><small>Tekan untuk mendengarkan</small></span></button><button class="btn" type="button" data-narration-replay hidden>Ulangi</button><p role="status" aria-live="polite" data-narration-status></p></div>`;
   return `<div data-narration="${esc(id)}"><button class="btn" type="button" data-narration-play>${speaker} ${esc(label)}</button><button class="btn" type="button" data-narration-replay hidden>Ulangi</button><p role="status" aria-live="polite" data-narration-status></p></div>`;
 }
 
@@ -21,7 +22,9 @@ export function bindNarration(root, ctx, references) {
       const playing = own && ctx.audio.state === 'playing';
       const action = playing ? 'Jeda bacaan' : own && ctx.audio.state === 'paused' ? 'Lanjutkan bacaan' : own && !replay && ctx.audio.state === 'replay' ? 'Ulangi bacaan' : label;
       if (replay) {
-        play.textContent = action;
+        const richLabel = box.classList?.contains('practice-narration') ? box.querySelector('[data-narration-label]') : null;
+        (richLabel || play).textContent = action;
+        if (richLabel) play.classList.toggle('is-playing', playing);
         replay.hidden = !(own && ['playing', 'paused', 'replay'].includes(ctx.audio.state));
       } else {
         play.setAttribute('aria-label', action);

@@ -144,11 +144,18 @@ class ReferenceClassRow extends StatelessWidget {
                   bottomRight: Radius.circular(8),
                 ),
               ),
-              child: Text(
-                name,
-                style: const TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w800,
+              child: Semantics(
+                label: name,
+                child: ExcludeSemantics(
+                  child: Text(
+                    _classMark(name),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -196,4 +203,19 @@ class ReferenceClassRow extends StatelessWidget {
       ),
     ),
   );
+}
+
+String _classMark(String name) {
+  final value = name.trim();
+  if (value.length <= 4) return value;
+  final label = value.replaceFirst(
+    RegExp(r'^kelas\s+', caseSensitive: false),
+    '',
+  );
+  final words = label.split(RegExp(r'\s+'));
+  if (words.first.length <= 4) return words.first.toUpperCase();
+  if (words.length > 1) {
+    return words.take(3).map((word) => word[0]).join().toUpperCase();
+  }
+  return value.characters.take(3).toString().toUpperCase();
 }

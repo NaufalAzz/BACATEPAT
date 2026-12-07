@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('start','stop','status','check')][string]$Action = 'start',
+    [ValidateSet('start','stop','status','check','restart')][string]$Action = 'start',
     [ValidateSet('none','chrome','edge','android')][string]$Mobile = 'none',
     [ValidateSet('usb','lan')][string]$Connection = 'usb',
     [string]$DeviceId,
@@ -8,7 +8,7 @@ param(
     [ValidateRange(1024,65535)][int]$WebPort = 5174,
     [ValidateRange(1024,65535)][int]$MobilePort = 5175,
     [string]$Ffmpeg,
-    [switch]$EnableGeneration
+    [switch]$HoldGeneration
 )
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
@@ -22,6 +22,15 @@ try {
     catch { throw 'Perintah startup lain sedang berjalan. Coba lagi sebentar.' }
     $statePath = Join-Path $runtime 'services.json'
     $state = if (Test-Path $statePath) { Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json } else { $null }
+    if ($Action -eq 'restart' -and (Test-Path (Join-Path $runtime 'settings.json'))) {
+        $previousSettings = Get-Content -LiteralPath (Join-Path $runtime 'settings.json') -Raw | ConvertFrom-Json
+        if ($Mobile -eq 'none' -and $previousSettings.mobile) { $Mobile = $previousSettings.mobile }
+        if (!$DeviceId -and $previousSettings.device) { $DeviceId = $previousSettings.device }
+        if ($Connection -eq 'usb' -and $previousSettings.connection) { $Connection = $previousSettings.connection }
+        if ($ApiPort -eq 8000 -and $previousSettings.apiPort) { $ApiPort = [int]$previousSettings.apiPort }
+        if ($WebPort -eq 5174 -and $previousSettings.webPort) { $WebPort = [int]$previousSettings.webPort }
+        if ($MobilePort -eq 5175 -and $previousSettings.mobilePort) { $MobilePort = [int]$previousSettings.mobilePort }
+    }
     $running = $state -and (Test-OwnedProcess $state.owner)
     if ($Action -eq 'status') {
         if (!$running) { Write-Output 'BACATEPAT: STOPPED'; exit 0 }
@@ -41,13 +50,25 @@ try {
         if (Test-OwnedProcess $state.owner) { throw 'Shutdown belum selesai; proses lain tidak dihentikan. Periksa .runtime/supervisor.err.log.' }
         Write-Output 'Seluruh layanan milik startup BACATEPAT dihentikan.'; exit 0
     }
+    if (($Action -eq 'start' -and !$running) -or $Action -eq 'restart') {
+        $ownedProcessIds = if ($running) { @($state.services | Where-Object { Test-OwnedProcess $_ } | ForEach-Object { [int]$_.id }) } else { @() }
+        $existing = @(Get-CimInstance Win32_Process -Filter "Name = 'php.exe'" | Where-Object {
+            $_.ProcessId -notin $ownedProcessIds -and $_.CommandLine -match '(artisan\s+(schedule:work|schedule:run)|dev-services\.php["\s]+worker|artisan\s+queue:work.*learning.audio)'
+        })
+        if ($existing.Count) { throw "Worker/scheduler PHP di luar supervisor masih aktif (PID $($existing.ProcessId -join ', ')). Startup dibatalkan tanpa menghentikan layanan lain." }
+    }
+    if ($Action -eq 'restart' -and $running) {
+        Set-Content -LiteralPath (Join-Path $runtime 'stop') -Value 'restart'
+        $deadline = (Get-Date).AddSeconds(30)
+        while ((Test-OwnedProcess $state.owner) -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 250 }
+        if (Test-OwnedProcess $state.owner) { throw 'Restart dibatalkan: layanan lama belum berhenti. Proses lain tidak dihentikan.' }
+        $state = Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json
+        foreach ($service in $state.services) { if (Test-OwnedProcess $service) { throw 'Restart dibatalkan karena masih ada proses layanan lama.' } }
+        $running = $false
+        Write-Output 'Layanan lama berhenti; menyalakan konfigurasi terbaru.'
+    }
     if ($running) { Write-Output 'BACATEPAT sudah berjalan. Gunakan .\bacatepat.ps1 status atau stop sebelum mengganti konfigurasi.'; exit 0 }
-    if ($EnableGeneration) { throw 'Generasi tetap HOLD selama perbaikan koneksi. Jalankan tanpa -EnableGeneration.' }
     if ($state) { foreach ($service in $state.services) { if(Test-OwnedProcess $service){throw 'Sisa layanan startup masih aktif. Jalankan .\bacatepat.ps1 stop terlebih dahulu.'} } }
-    $existing = @(Get-CimInstance Win32_Process -Filter "Name = 'php.exe'" | Where-Object {
-        $_.CommandLine -match '(artisan\s+(schedule:work|schedule:run)|dev-services\.php["\s]+worker|artisan\s+queue:work.*learning.audio)'
-    })
-    if ($existing.Count) { throw 'Worker/scheduler PHP sudah berjalan di luar supervisor. Hentikan melalui terminal asal sebelum startup; proses tersebut tidak disentuh.' }
     foreach ($file in @('api/vendor/autoload.php','api/.env','web/tool/server.mjs')) {
         if (!(Test-Path (Join-Path $root $file))) { throw "Dependency belum tersedia: $file" }
     }
@@ -86,9 +107,9 @@ try {
         $listener = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback,$port)
         try { $listener.Start() } catch { throw "Port $port sedang digunakan. Tidak ada proses yang dihentikan." } finally { $listener.Stop() }
     }
-    $oldApproval = $env:BACATEPAT_ENABLE_GENERATION; $oldFfmpeg = $env:GEMINI_TTS_FFMPEG
+    $oldHold = $env:BACATEPAT_FORCE_HOLD; $oldFfmpeg = $env:GEMINI_TTS_FFMPEG
     try {
-        $env:BACATEPAT_ENABLE_GENERATION = if ($EnableGeneration) { '1' } else { '0' }
+        $env:BACATEPAT_FORCE_HOLD = if ($HoldGeneration) { '1' } else { '0' }
         if ($Ffmpeg) { $env:GEMINI_TTS_FFMPEG = $Ffmpeg }
         $preflight = & $php -d display_errors=stderr -d zend.exception_ignore_args=1 (Join-Path $root 'api/bin/dev-services.php') check
         if ($LASTEXITCODE -ne 0) { throw 'Pemeriksaan awal gagal; tidak ada layanan baru yang dijalankan.' }
@@ -114,6 +135,6 @@ try {
         } while ((Get-Date) -lt $deadline)
         Set-Content -LiteralPath (Join-Path $runtime 'stop') -Value 'stop'
         throw 'Startup timeout; shutdown diminta. Periksa .runtime/supervisor.err.log.'
-    } finally { $env:BACATEPAT_ENABLE_GENERATION=$oldApproval; $env:GEMINI_TTS_FFMPEG=$oldFfmpeg }
+    } finally { $env:BACATEPAT_FORCE_HOLD=$oldHold; $env:GEMINI_TTS_FFMPEG=$oldFfmpeg }
 } catch { [Console]::Error.WriteLine($_.Exception.Message); [Console]::Error.WriteLine($_.ScriptStackTrace); exit 1 }
 finally { if ($lock) { $lock.Dispose() } }

@@ -33,5 +33,12 @@ class AppServiceProvider extends ServiceProvider
             Limit::perMinute(5)->by('username:'.mb_strtolower((string) $request->string('username'))),
             Limit::perMinute(60)->by('ip:'.$request->ip()),
         ]);
+        // Keep API throttles in a named, versioned namespace. The previous
+        // implicit throttle key was only the user identifier, so stale timer
+        // entries from older middleware/configuration could poison every API
+        // route for that account. Gemini has its own persistent SQL limiter.
+        RateLimiter::for('api', fn (Request $request) =>
+            Limit::perMinute(60)->by('user:'.(string) $request->user()->getAuthIdentifier())
+        );
     }
 }

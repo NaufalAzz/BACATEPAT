@@ -42,12 +42,16 @@ class LearningNarrationButton extends StatefulWidget {
     required this.path,
     this.label = 'Dengarkan bacaan',
     this.prominent = false,
+    this.wide = false,
+    this.compact = false,
     this.api,
     this.playback,
   });
   final String? path;
   final String label;
   final bool prominent;
+  final bool wide;
+  final bool compact;
   final BacaTepatApi? api;
   final NarrationPlayback? playback;
 
@@ -236,12 +240,45 @@ class _LearningNarrationButtonState extends State<LearningNarrationButton>
         : _state == 'paused'
         ? 'Lanjutkan bacaan'
         : widget.label;
+    if (widget.compact) {
+      return IconButton(
+        tooltip: label,
+        onPressed: _state == 'loading'
+            ? null
+            : () => _toggle(replay: _state == 'replay'),
+        style: IconButton.styleFrom(
+          minimumSize: const Size(48, 48),
+          backgroundColor: AppTokens.sky,
+          foregroundColor: AppTokens.secondary,
+          side: const BorderSide(color: AppTokens.outline),
+        ),
+        icon: _state == 'loading'
+            ? const SizedBox(
+                width: 19,
+                height: 19,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              )
+            : Icon(
+                _state == 'playing'
+                    ? Icons.pause_rounded
+                    : Icons.volume_up_outlined,
+              ),
+      );
+    }
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         Material(
           color: widget.prominent ? AppTokens.primary : AppTokens.sky,
-          borderRadius: widget.prominent
+          clipBehavior: Clip.antiAlias,
+          borderRadius: widget.wide
+              ? const BorderRadius.only(
+                  topLeft: Radius.circular(24),
+                  topRight: Radius.circular(24),
+                  bottomRight: Radius.circular(24),
+                  bottomLeft: Radius.circular(8),
+                )
+              : widget.prominent
               ? const BorderRadius.only(
                   topLeft: Radius.circular(54),
                   topRight: Radius.circular(54),
@@ -256,8 +293,12 @@ class _LearningNarrationButtonState extends State<LearningNarrationButton>
               button: true,
               label: label,
               child: Container(
-                width: widget.prominent ? 136 : null,
-                constraints: widget.prominent
+                width: widget.wide
+                    ? double.infinity
+                    : widget.prominent
+                    ? 136
+                    : null,
+                constraints: widget.prominent || widget.wide
                     ? const BoxConstraints(minHeight: 112)
                     : null,
                 padding: const EdgeInsets.symmetric(
@@ -265,15 +306,35 @@ class _LearningNarrationButtonState extends State<LearningNarrationButton>
                   vertical: 16,
                 ),
                 child: Flex(
-                  direction: widget.prominent ? Axis.vertical : Axis.horizontal,
+                  direction: widget.prominent && !widget.wide
+                      ? Axis.vertical
+                      : Axis.horizontal,
                   mainAxisSize: MainAxisSize.min,
-                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisAlignment: widget.wide
+                      ? MainAxisAlignment.start
+                      : MainAxisAlignment.center,
                   children: [
                     if (_state == 'loading')
                       const SizedBox(
                         width: 24,
                         height: 24,
                         child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    else if (widget.wide)
+                      Container(
+                        width: 54,
+                        height: 54,
+                        decoration: const BoxDecoration(
+                          color: Colors.white,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(
+                          _state == 'playing'
+                              ? Icons.pause_rounded
+                              : Icons.volume_up_outlined,
+                          color: AppTokens.primary,
+                          size: 26,
+                        ),
                       )
                     else
                       Icon(
@@ -285,23 +346,65 @@ class _LearningNarrationButtonState extends State<LearningNarrationButton>
                             : AppTokens.secondary,
                       ),
                     SizedBox(
-                      width: widget.prominent ? 0 : 12,
-                      height: widget.prominent ? 10 : 0,
+                      width: widget.prominent && !widget.wide ? 0 : 12,
+                      height: widget.prominent && !widget.wide ? 10 : 0,
                     ),
-                    Flexible(
-                      child: Text(
-                        label,
-                        textAlign: widget.prominent
-                            ? TextAlign.center
-                            : TextAlign.start,
-                        style: TextStyle(
-                          color: widget.prominent
-                              ? Colors.white
-                              : AppTokens.text,
-                          fontWeight: FontWeight.w700,
+                    if (widget.wide)
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Text(
+                              'DENGARKAN',
+                              style: TextStyle(
+                                color: Color(0xFFD5EEE6),
+                                fontSize: 9,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: 1,
+                              ),
+                            ),
+                            const SizedBox(height: 5),
+                            Text(
+                              label,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 17,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              _state == 'playing'
+                                  ? 'Sedang dibacakan'
+                                  : _state == 'loading'
+                                  ? 'Memuat audio'
+                                  : _state == 'paused'
+                                  ? 'Audio dijeda'
+                                  : 'Tekan untuk mendengarkan',
+                              style: const TextStyle(
+                                color: Color(0xFFD5EEE6),
+                                fontSize: 12,
+                              ),
+                            ),
+                          ],
+                        ),
+                      )
+                    else
+                      Flexible(
+                        child: Text(
+                          label,
+                          textAlign: widget.prominent && !widget.wide
+                              ? TextAlign.center
+                              : TextAlign.start,
+                          style: TextStyle(
+                            color: widget.prominent
+                                ? Colors.white
+                                : AppTokens.text,
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
                       ),
-                    ),
                   ],
                 ),
               ),

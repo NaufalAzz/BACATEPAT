@@ -408,142 +408,434 @@ class StudentMaterialDetailPage extends StatelessWidget {
         ? catalog.isNotEmpty
         : store.practiceQuestionsForMaterial(material.id).isNotEmpty;
     final contentLines = material.content.split('\n');
-    return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(
-        AppTokens.space16,
-        AppTokens.space16,
-        AppTokens.space16,
-        AppTokens.space24,
+    final samples = contentLines
+        .join(' ')
+        .split(RegExp(r'\s+'))
+        .where((word) => RegExp(r'[a-zA-Z0-9]').hasMatch(word))
+        .take(4)
+        .toList();
+    Widget artwork() => Container(
+      constraints: const BoxConstraints(minHeight: 263, maxHeight: 660),
+      decoration: BoxDecoration(
+        color: const Color(0xFF197469),
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(14),
+          topRight: Radius.circular(54),
+          bottomLeft: Radius.circular(14),
+          bottomRight: Radius.circular(14),
+        ),
+        boxShadow: const [
+          BoxShadow(color: Color(0xFFF1B83B), offset: Offset(7, 7)),
+        ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      child: Stack(
+        alignment: Alignment.center,
         children: [
-          Center(
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
-                color: AppTokens.coralSoft,
-                borderRadius: BorderRadius.circular(AppTokens.radiusRound),
-              ),
-              child: Text(
-                '${aspectLabel(material.aspect).toUpperCase()} · TINGKAT ${material.level}',
-                style: const TextStyle(
-                  fontSize: 9,
-                  color: AppTokens.coralDark,
-                  fontWeight: FontWeight.w900,
-                  letterSpacing: 0.6,
-                ),
+          const Positioned(
+            top: 24,
+            left: 20,
+            child: Text(
+              'PILIHAN GURU',
+              style: TextStyle(
+                color: Color(0xFFFFF0B8),
+                fontSize: 10,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 1,
               ),
             ),
           ),
-          const SizedBox(height: AppTokens.space10),
-          Text(
-            material.title,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.w600,
-              height: 1.3,
-              color: AppTokens.text,
+          if (samples.isNotEmpty)
+            Positioned(left: 18, top: 45, child: _PrepWordTag(samples[0])),
+          if (samples.length > 1)
+            Positioned(right: 16, top: 86, child: _PrepWordTag(samples[1])),
+          if (samples.length > 2)
+            Positioned(left: 12, bottom: 75, child: _PrepWordTag(samples[2])),
+          if (samples.length > 3)
+            Positioned(right: 16, bottom: 42, child: _PrepWordTag(samples[3])),
+          Container(
+            width: MediaQuery.sizeOf(context).width >= 800 ? 220 : 150,
+            constraints: BoxConstraints(
+              minHeight: MediaQuery.sizeOf(context).width >= 800 ? 220 : 150,
             ),
-          ),
-          const SizedBox(height: AppTokens.space4),
-          const Text(
-            'Lihat, dengar, lalu baca bersama.',
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 12.5, color: AppTokens.mutedText),
-          ),
-          const SizedBox(height: AppTokens.space16),
-          StudentPanel(
-            padding: const EdgeInsets.all(AppTokens.space20),
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 28),
+            decoration: BoxDecoration(
+              color: const Color(0xFFFFFEFA),
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(110),
+                topRight: Radius.circular(110),
+                bottomLeft: Radius.circular(26),
+                bottomRight: Radius.circular(26),
+              ),
+              boxShadow: const [
+                BoxShadow(color: Color(0xFF0D514B), offset: Offset(0, 6)),
+              ],
+            ),
             child: Column(
+              mainAxisSize: MainAxisSize.min,
               children: [
-                Image.asset(
-                  'assets/illustrations/reading-book.png',
-                  width: 120,
-                  height: 96,
-                  semanticLabel: 'Ilustrasi buku terbuka',
-                ),
-                const SizedBox(height: AppTokens.space12),
                 Text(
-                  contentLines.first.replaceAll(' • ', '   '),
-                  textAlign: TextAlign.center,
+                  'KATA DARI MATERI',
                   style: const TextStyle(
-                    fontSize: 26,
-                    height: 1.5,
-                    fontWeight: FontWeight.w700,
-                    color: AppTokens.text,
+                    color: Color(0xFF176F63),
+                    fontSize: 8,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1.3,
                   ),
                 ),
-                if (contentLines.length > 1) ...[
-                  const SizedBox(height: AppTokens.space8),
+                const SizedBox(height: 12),
+                Text(
+                  samples.isNotEmpty ? samples.first : material.title,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: Color(0xFF173B40),
+                    fontSize: 42,
+                    height: 1.12,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                if (samples.isNotEmpty) ...[
+                  const SizedBox(height: 14),
                   Text(
-                    contentLines.skip(1).join('\n').replaceAll(' • ', '   '),
+                    samples.first.split('').join(' \u00b7 '),
                     textAlign: TextAlign.center,
                     style: const TextStyle(
-                      fontSize: 13,
-                      height: 1.6,
-                      color: AppTokens.mutedText,
+                      color: Color(0xFF5B7378),
+                      fontSize: 12,
                     ),
                   ),
                 ],
               ],
             ),
           ),
-          const SizedBox(height: AppTokens.space12),
-          LearningNarrationButton(
-            path: 'learning-audio/material/${material.id}/content',
-            label: 'Dengarkan materi',
+        ],
+      ),
+    );
+    Widget details() => Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const StudentSectionLabel('Sebelum mulai', color: AppTokens.primary),
+        const SizedBox(height: 8),
+        Text(
+          material.title,
+          style: const TextStyle(
+            fontSize: 34,
+            height: 1.1,
+            letterSpacing: -1.2,
+            fontWeight: FontWeight.w700,
+            color: AppTokens.text,
           ),
-          const SizedBox(height: AppTokens.space12),
-          Container(
-            padding: const EdgeInsets.all(AppTokens.space14),
-            decoration: BoxDecoration(
-              color: AppTokens.sunshine,
-              borderRadius: BorderRadius.circular(AppTokens.radiusLarge),
-              border: Border.all(color: const Color(0xFFEBD78D)),
-            ),
-            child: const Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(
-                  Icons.lightbulb_outline_rounded,
-                  size: 18,
-                  color: AppTokens.warning,
+        ),
+        const SizedBox(height: 12),
+        Text(
+          material.content,
+          style: const TextStyle(
+            fontSize: 15,
+            height: 1.55,
+            color: AppTokens.mutedText,
+          ),
+        ),
+        const SizedBox(height: 18),
+        Row(
+          children: [
+            _PrepMetric(aspectLabel(material.aspect), 'Aspek belajar'),
+            _PrepMetric('Tingkat ${material.level}', 'Tingkat materi'),
+            _PrepMetric('${samples.length}', 'Kata contoh'),
+          ],
+        ),
+        const SizedBox(height: 22),
+        const Text(
+          'Siapkan dirimu',
+          style: TextStyle(
+            fontSize: 21,
+            fontWeight: FontWeight.w700,
+            color: AppTokens.text,
+          ),
+        ),
+        const SizedBox(height: 6),
+        LayoutBuilder(
+          builder: (context, bounds) {
+            final cards = bounds.maxWidth >= 520;
+            final items = [
+              _PrepInstruction(
+                card: cards,
+                number: '01',
+                text: 'Baca petunjuk pada setiap soal dengan teliti.',
+              ),
+              _PrepInstruction(
+                card: cards,
+                number: '02',
+                text: 'Dengarkan materi jika ingin membacanya bersama.',
+              ),
+              _PrepInstruction(
+                card: cards,
+                number: '03',
+                text: 'Pilih jawaban yang menurutmu paling sesuai.',
+              ),
+            ];
+            return cards
+                ? Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      for (var i = 0; i < items.length; i++) ...[
+                        if (i > 0) const SizedBox(width: 12),
+                        Expanded(child: items[i]),
+                      ],
+                    ],
+                  )
+                : Column(children: items);
+          },
+        ),
+        const SizedBox(height: 12),
+        Container(
+          padding: const EdgeInsets.all(14),
+          decoration: const BoxDecoration(
+            color: Color(0xFFFFF0B8),
+            borderRadius: BorderRadius.all(Radius.circular(16)),
+          ),
+          child: const Row(
+            children: [
+              Icon(
+                Icons.volume_up_outlined,
+                color: Color(0xFF806116),
+                size: 21,
+              ),
+              SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  'Audio materi dapat diputar jika sudah tersedia; teks tetap bisa dibaca.',
+                  style: TextStyle(
+                    color: Color(0xFF604D20),
+                    fontSize: 13,
+                    height: 1.4,
+                  ),
                 ),
-                SizedBox(width: AppTokens.space10),
-                Expanded(
-                  child: Text(
-                    'Tunjuk setiap huruf atau kata sambil membacanya. Pelan-pelan saja.',
-                    style: TextStyle(
-                      fontSize: 12.5,
-                      height: 1.45,
-                      color: AppTokens.warning,
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        LearningNarrationButton(
+          path: 'learning-audio/material/${material.id}/content',
+          label: 'Dengarkan materi',
+        ),
+        const SizedBox(height: 16),
+        if (hasPracticeQuestions)
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: () {
+                    if (Navigator.canPop(context)) {
+                      Navigator.pop(context);
+                    } else {
+                      Navigator.pushReplacementNamed(context, '/siswa/latihan');
+                    }
+                  },
+                  icon: const Icon(Icons.chevron_left_rounded),
+                  label: const Text('Nanti dulu'),
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size.fromHeight(
+                      AppTokens.studentButtonHeight,
                     ),
                   ),
                 ),
-              ],
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: StudentAction(
+                  key: const ValueKey('material-start-exercise'),
+                  label: 'Mulai latihan',
+                  icon: Icons.arrow_forward_rounded,
+                  expanded: false,
+                  onPressed: () => Navigator.pushNamed(
+                    context,
+                    '/siswa/latihan/kerjakan',
+                    arguments: material.id,
+                  ),
+                ),
+              ),
+            ],
+          )
+        else ...[
+          const StudentEmptyState(
+            message: 'Latihan untuk materi ini belum tersedia.\nCoba materi lain ya!',
+            icon: Icons.quiz_outlined,
+          ),
+          TextButton.icon(
+            onPressed: () {
+              if (Navigator.canPop(context)) {
+                Navigator.pop(context);
+              } else {
+                Navigator.pushReplacementNamed(context, '/siswa/latihan');
+              }
+            },
+            icon: const Icon(Icons.chevron_left_rounded),
+            label: const Text('Nanti dulu'),
+          ),
+        ],
+      ],
+    );
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final desktop = constraints.maxWidth >= 800;
+        return SingleChildScrollView(
+          padding: EdgeInsets.fromLTRB(
+            desktop ? 36 : 20,
+            20,
+            desktop ? 36 : 20,
+            32,
+          ),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 1180),
+              child: desktop
+                  ? Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Expanded(
+                          flex: 10,
+                          child: AspectRatio(
+                            aspectRatio: .86,
+                            child: artwork(),
+                          ),
+                        ),
+                        const SizedBox(width: 40),
+                        Expanded(flex: 11, child: details()),
+                      ],
+                    )
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        AspectRatio(aspectRatio: 350 / 263, child: artwork()),
+                        const SizedBox(height: 30),
+                        details(),
+                      ],
+                    ),
             ),
           ),
-          const SizedBox(height: AppTokens.space20),
-          if (hasPracticeQuestions)
-            StudentAction(
-              key: const ValueKey('material-start-exercise'),
-              label: 'Mulai latihan',
-              icon: Icons.play_arrow_rounded,
-              onPressed: () => Navigator.pushNamed(
-                context,
-                '/siswa/latihan/kerjakan',
-                arguments: material.id,
-              ),
-            )
-          else
-            StudentEmptyState(
-              message: 'Latihan untuk materi ini belum tersedia.\nCoba materi lain ya!',
-              icon: Icons.quiz_outlined,
+        );
+      },
+    );
+  }
+}
+
+class _PrepWordTag extends StatelessWidget {
+  const _PrepWordTag(this.text);
+  final String text;
+  @override
+  Widget build(BuildContext context) => Container(
+    constraints: const BoxConstraints(maxWidth: 135),
+    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(24),
+      border: Border.all(color: const Color(0x66FFFFFF)),
+    ),
+    child: Text(
+      text,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: const TextStyle(
+        color: Color(0xFFFFFEFA),
+        fontSize: 13,
+        fontWeight: FontWeight.w600,
+      ),
+    ),
+  );
+}
+
+class _PrepMetric extends StatelessWidget {
+  const _PrepMetric(this.value, this.label);
+  final String value;
+  final String label;
+  @override
+  Widget build(BuildContext context) => Expanded(
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 13),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            value,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              color: Color(0xFF0D514B),
+              fontSize: 14,
+              fontWeight: FontWeight.w800,
             ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            label,
+            style: const TextStyle(color: AppTokens.mutedText, fontSize: 10),
+          ),
         ],
       ),
+    ),
+  );
+}
+
+class _PrepInstruction extends StatelessWidget {
+  const _PrepInstruction({
+    required this.number,
+    required this.text,
+    required this.card,
+  });
+  final bool card;
+  final String number;
+  final String text;
+  @override
+  Widget build(BuildContext context) {
+    final desktop = card;
+    final symbol = Container(
+      width: 40,
+      height: 40,
+      decoration: BoxDecoration(
+        color: const Color(0xFFDCEEE5),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Icon(
+        number == '01'
+            ? Icons.menu_book_outlined
+            : number == '02'
+            ? Icons.volume_up_outlined
+            : Icons.check,
+        color: const Color(0xFF176F63),
+        size: 21,
+      ),
+    );
+    final label = Text(
+      text,
+      style: const TextStyle(color: AppTokens.text, fontSize: 13, height: 1.4),
+    );
+    return Container(
+      constraints: BoxConstraints(minHeight: desktop ? 170 : 66),
+      padding: EdgeInsets.symmetric(horizontal: desktop ? 14 : 0, vertical: 14),
+      decoration: BoxDecoration(
+        border: desktop
+            ? Border.all(color: const Color(0xFFD7E1DE))
+            : const Border(top: BorderSide(color: Color(0xFFD7E1DE))),
+        borderRadius: desktop
+            ? const BorderRadius.only(
+                topLeft: Radius.circular(18),
+                topRight: Radius.circular(18),
+                bottomRight: Radius.circular(18),
+                bottomLeft: Radius.circular(6),
+              )
+            : null,
+      ),
+      child: desktop
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [symbol, const SizedBox(height: 14), label],
+            )
+          : Row(
+              children: [
+                symbol,
+                const SizedBox(width: 12),
+                Expanded(child: label),
+              ],
+            ),
     );
   }
 }
@@ -604,22 +896,103 @@ class _PracticeAudioButtonState extends State<_PracticeAudioButton>
           _audio.state == AlphabetAudioState.loading ||
           _audio.state == AlphabetAudioState.playing;
       return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          OutlinedButton.icon(
-            onPressed: () async {
-              if (busy) {
-                await _audio.stop();
-              } else {
-                await _audio.play(widget.clip.$1, example: widget.clip.$2);
-              }
-            },
-            icon: Icon(busy ? Icons.stop_rounded : Icons.volume_up_rounded),
-            label: Text(busy ? 'Hentikan bunyi' : 'Putar bunyi'),
+          Material(
+            color: const Color(0xFF176F63),
+            clipBehavior: Clip.antiAlias,
+            borderRadius: const BorderRadius.only(
+              topLeft: Radius.circular(24),
+              topRight: Radius.circular(24),
+              bottomRight: Radius.circular(24),
+              bottomLeft: Radius.circular(8),
+            ),
+            child: InkWell(
+              onTap: () async {
+                if (busy) {
+                  await _audio.stop();
+                } else {
+                  await _audio.play(widget.clip.$1, example: widget.clip.$2);
+                }
+              },
+              child: Container(
+                constraints: const BoxConstraints(minHeight: 108),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 17,
+                  vertical: 15,
+                ),
+                decoration: const BoxDecoration(
+                  border: Border(
+                    bottom: BorderSide(color: Color(0xFF0D514B), width: 5),
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 54,
+                      height: 54,
+                      decoration: const BoxDecoration(
+                        color: Color(0xFFFFFEFA),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        busy ? Icons.stop_rounded : Icons.play_arrow_rounded,
+                        color: const Color(0xFF176F63),
+                        size: 30,
+                      ),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'DENGARKAN',
+                            style: TextStyle(
+                              color: Color(0xFFD5EEE6),
+                              fontSize: 10,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 1,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            busy ? 'Sedang diputar' : 'Dengarkan bunyinya',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 16,
+                            ),
+                          ),
+                          const SizedBox(height: 3),
+                          Text(
+                            _audio.state == AlphabetAudioState.error
+                                ? 'Bunyi gagal diputar. Coba lagi.'
+                                : 'Tekan untuk memutar ulang',
+                            style: const TextStyle(
+                              color: Color(0xFFD5EEE6),
+                              fontSize: 12,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    if (busy)
+                      const Icon(
+                        Icons.graphic_eq_rounded,
+                        color: Color(0xFFF1B83B),
+                        size: 27,
+                      ),
+                  ],
+                ),
+              ),
+            ),
           ),
           if (_audio.state == AlphabetAudioState.error)
             Semantics(
               liveRegion: true,
-              child: const Text('Bunyi gagal diputar. Coba lagi.'),
+              child: Text('Bunyi gagal diputar. Coba lagi.'),
             ),
         ],
       );
@@ -869,12 +1242,12 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
   Widget _exercise(BuildContext context) {
     final material = _material;
     if (material == null || material.status != 'aktif') {
-      return Center(
+      return const Center(
         child: StudentEmptyState(message: 'Materi ini belum tersedia.'),
       );
     }
     if (_questions.isEmpty) {
-      return Center(
+      return const Center(
         child: StudentEmptyState(
           message:
               'Latihan untuk materi ini belum tersedia. Coba materi lain ya!',
@@ -888,171 +1261,422 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
     return Column(
       children: [
         Expanded(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(
-              AppTokens.space16,
-              AppTokens.space12,
-              AppTokens.space16,
-              AppTokens.space16,
+          child: LayoutBuilder(
+            builder: (context, bounds) => SingleChildScrollView(
+              padding: EdgeInsets.fromLTRB(
+                bounds.maxWidth > 760 ? 36 : 18,
+                bounds.maxWidth > 760 ? 18 : 6,
+                bounds.maxWidth > 760 ? 36 : 18,
+                22,
+              ),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 1160),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              '${_questionIndex + 1} dari ${_questions.length}',
+                              style: const TextStyle(
+                                fontSize: 13,
+                                color: AppTokens.text,
+                              ),
+                            ),
+                          ),
+                          Text(
+                            '+${_correct * 10} bintang',
+                            style: const TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                              color: AppTokens.secondary,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 9),
+                      Row(
+                        children: [
+                          for (var i = 0; i < _questions.length; i++)
+                            Expanded(
+                              child: Text(
+                                '${i + 1}',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w700,
+                                  color: i == _questionIndex
+                                      ? const Color(0xFF173B40)
+                                      : AppTokens.mutedText,
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          for (var i = 0; i < _questions.length; i++)
+                            Expanded(
+                              child: Container(
+                                height: 7,
+                                margin: EdgeInsets.only(
+                                  right: i == _questions.length - 1 ? 0 : 7,
+                                ),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(8),
+                                  boxShadow: i == _questionIndex
+                                      ? const [
+                                          BoxShadow(
+                                            color: Color(0xFFFFF0B8),
+                                            spreadRadius: 3,
+                                          ),
+                                        ]
+                                      : null,
+                                  color: i < _questionIndex
+                                      ? const Color(0xFF176F63)
+                                      : i == _questionIndex
+                                      ? const Color(0xFFF1B83B)
+                                      : const Color(0xFFDCE8E3),
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      if (bounds.maxWidth >= 760)
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(flex: 9, child: _exercisePrompt(question)),
+                            const SizedBox(width: 38),
+                            Expanded(
+                              flex: 11,
+                              child: _exerciseAnswer(
+                                context,
+                                question,
+                                answered,
+                                bounds.maxWidth * .52,
+                              ),
+                            ),
+                          ],
+                        )
+                      else ...[
+                        _exercisePrompt(question),
+                        const SizedBox(height: 8),
+                        const Divider(height: 1, color: Color(0xFFD7E1DE)),
+                        const SizedBox(height: 18),
+                        _exerciseAnswer(
+                          context,
+                          question,
+                          answered,
+                          bounds.maxWidth - 36,
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+          ),
+        ),
+        Container(
+          width: double.infinity,
+          padding: EdgeInsets.fromLTRB(
+            18,
+            12,
+            18,
+            12 + MediaQuery.paddingOf(context).bottom,
+          ),
+          decoration: const BoxDecoration(
+            color: Color(0xFFFBF8F0),
+            border: Border(top: BorderSide(color: Color(0xFFD7E1DE))),
+          ),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 1160),
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final compact = constraints.maxWidth < 560;
+                  final button = FilledButton(
+                    key: const ValueKey('exercise-next'),
+                    onPressed: answered ? _submitCurrentAnswer : null,
+                    style: FilledButton.styleFrom(
+                      backgroundColor: AppTokens.primary,
+                      disabledBackgroundColor: const Color(0xFF9AC7BC),
+                      minimumSize: const Size.fromHeight(
+                        AppTokens.studentButtonHeight,
+                      ),
+                    ),
+                    child: Text(
+                      _questionIndex == _questions.length - 1
+                          ? 'Lihat hasil'
+                          : 'Soal berikutnya',
+                    ),
+                  );
+                  final status = Text(
+                    answered
+                        ? 'Jawaban siap diperiksa.'
+                        : 'Pilih satu jawaban untuk melanjutkan.',
+                    textAlign: compact ? TextAlign.center : TextAlign.start,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: AppTokens.mutedText,
+                    ),
+                  );
+                  return compact
+                      ? Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [status, const SizedBox(height: 6), button],
+                        )
+                      : Row(
+                          children: [
+                            Expanded(child: status),
+                            SizedBox(width: 230, child: button),
+                          ],
+                        );
+                },
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _exercisePrompt(DemoQuestion question) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      ReferenceEyebrow(
+        question.type == 'Baca lisan'
+            ? 'BACA DAN REKAM'
+            : _stimulusClips.containsKey(question.id)
+            ? 'DENGARKAN DAN PILIH'
+            : 'BACA DAN PILIH',
+      ),
+      const SizedBox(height: 7),
+      Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Text(
+              question.prompt,
+              textAlign: TextAlign.left,
+              style: const TextStyle(
+                fontSize: 31,
+                height: 1.14,
+                letterSpacing: -1.1,
+                fontWeight: FontWeight.w600,
+                color: AppTokens.text,
+              ),
+            ),
+          ),
+          if (_stimulusClips.containsKey(question.id) ||
+              question.picture.isNotEmpty) ...[
+            const SizedBox(width: 8),
+            LearningNarrationButton(
+              key: ValueKey('exercise-instruction-audio-$_questionIndex'),
+              path: _remoteId == null
+                  ? null
+                  : 'learning-audio/practice/${question.id}/instruction?attempt=$_remoteId',
+              label: 'Dengarkan instruksi',
+              compact: true,
+            ),
+          ],
+        ],
+      ),
+      if (!_stimulusClips.containsKey(question.id)) ...[
+        const SizedBox(height: 12),
+        LearningNarrationButton(
+          path: _remoteId == null
+              ? null
+              : 'learning-audio/practice/${question.id}/${question.picture.isNotEmpty ? 'question' : 'instruction'}?attempt=$_remoteId',
+          label: question.picture.isNotEmpty
+              ? 'Dengarkan bunyinya'
+              : 'Dengarkan instruksi',
+          prominent: true,
+          wide: true,
+        ),
+      ],
+      if (_stimulusClips[question.id] case final clip?) ...[
+        const SizedBox(height: 12),
+        _PracticeAudioButton(
+          key: ValueKey('exercise-audio-$_questionIndex'),
+          clip: clip,
+        ),
+      ],
+      if (LearningSession.enabled && question.type == 'Baca lisan') ...[
+        const SizedBox(height: 20),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(18),
+          decoration: const BoxDecoration(
+            color: Color(0xFFEDF6F0),
+            border: Border(
+              left: BorderSide(color: Color(0xFF176F63), width: 4),
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'BACAANMU',
+                style: TextStyle(
+                  color: Color(0xFF176F63),
+                  fontWeight: FontWeight.w800,
+                  fontSize: 11,
+                  letterSpacing: 1,
+                ),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                question.targetText ?? '',
+                style: const TextStyle(
+                  fontSize: 29,
+                  height: 1.25,
+                  fontWeight: FontWeight.w700,
+                  color: AppTokens.text,
+                ),
+              ),
+              const SizedBox(height: 12),
+              FilledButton.icon(
+                onPressed: _selected == null ? _recordOral : null,
+                icon: const Icon(Icons.mic_none_rounded),
+                label: Text(
+                  _selected != null ? 'Rekaman terkirim' : 'Rekam bacaan',
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    ],
+  );
+
+  Widget _exerciseAnswer(
+    BuildContext context,
+    DemoQuestion question,
+    bool answered,
+    double availableWidth,
+  ) {
+    final columns = question.choices.length == 3
+        ? 3
+        : question.choices.length < 2
+        ? 1
+        : 2;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (question.picture.isNotEmpty) ...[
+          Container(
+            width: double.infinity,
+            constraints: const BoxConstraints(minHeight: 96),
+            padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
+            decoration: const BoxDecoration(
+              color: Color(0xFFFFF0B8),
+              borderRadius: BorderRadius.all(Radius.circular(16)),
+              border: Border.fromBorderSide(
+                BorderSide(color: Color(0xFFEBD78D)),
+              ),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        '${_questionIndex + 1} dari ${_questions.length}',
-                        style: const TextStyle(
-                          fontSize: 12,
-                          color: AppTokens.text,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'PETUNJUK SOAL',
+                        style: TextStyle(
+                          color: Color(0xFF806116),
+                          fontSize: 10,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 1,
                         ),
                       ),
-                    ),
-                    Text(
-                      '+${_correct * 10} bintang',
-                      style: const TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                        color: AppTokens.secondary,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: AppTokens.space8),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(AppTokens.radiusRound),
-                  child: LinearProgressIndicator(
-                    value: (_questionIndex + 1) / _questions.length,
-                    minHeight: 4,
-                    color: AppTokens.coral,
-                    backgroundColor: const Color(0xFFE4EAEA),
+                      const SizedBox(height: 5),
+                      if (!RegExp(
+                        r'[\u{1F300}-\u{1FAFF}\u2600-\u27BF]',
+                        unicode: true,
+                      ).hasMatch(question.picture))
+                        Text(
+                          question.picture,
+                          style: const TextStyle(
+                            color: AppTokens.text,
+                            fontSize: 18,
+                            height: 1.2,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                    ],
                   ),
                 ),
-                const SizedBox(height: AppTokens.space24),
-                const ReferenceEyebrow('DENGARKAN DAN PILIH'),
-                const SizedBox(height: 8),
-                Text(
-                  'Mana ${aspectLabel(question.aspect).toLowerCase()} yang sesuai?',
-                  style: const TextStyle(
-                    fontSize: 27,
-                    height: 1.2,
-                    letterSpacing: -1,
-                  ),
-                ),
-                const SizedBox(height: 26),
-                if (_stimulusClips[question.id] case final clip?)
-                  _PracticeAudioButton(
-                    key: ValueKey('exercise-audio-$_questionIndex'),
-                    clip: clip,
-                  ),
-                LearningNarrationButton(
-                  key: ValueKey('exercise-instruction-audio-$_questionIndex'),
-                  path: _remoteId == null
-                      ? null
-                      : 'learning-audio/practice/${question.id}/instruction?attempt=$_remoteId',
-                  label: 'Dengarkan instruksi',
-                  prominent: !_stimulusClips.containsKey(question.id),
-                ),
-                if (question.picture.isNotEmpty &&
-                    !_stimulusClips.containsKey(question.id))
-                  LearningNarrationButton(
-                    key: ValueKey('exercise-question-audio-$_questionIndex'),
-                    path: _remoteId == null
-                        ? null
-                        : 'learning-audio/practice/${question.id}/question?attempt=$_remoteId',
-                    label: 'Dengarkan soal',
-                  ),
-                if (question.picture.isNotEmpty)
-                  ReferenceQuestionPicture(question.picture),
-                const SizedBox(height: AppTokens.space12),
-                if (question.prompt != 'Pilih kata yang cocok dengan gambar.')
-                  Text(
-                    question.prompt,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                      height: 1.4,
-                      color: AppTokens.text,
-                    ),
-                  ),
-                const SizedBox(height: AppTokens.space16),
-                if (LearningSession.enabled &&
-                    question.type == 'Baca lisan') ...[
-                  Text(
-                    question.targetText ?? '',
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 28),
-                  ),
-                  FilledButton.icon(
-                    onPressed: answered ? null : _recordOral,
-                    icon: const Icon(Icons.mic_none_rounded),
-                    label: Text(answered ? 'Rekaman terkirim' : 'Rekam bacaan'),
-                  ),
-                ],
-                GridView.count(
-                  crossAxisCount: 2,
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  mainAxisSpacing: 10,
-                  crossAxisSpacing: 10,
-                  childAspectRatio: 1.85,
-                  children: [
-                    for (var i = 0; i < question.choices.length; i++)
-                      StudentChoiceTile(
-                        key: ValueKey('exercise-answer-$i'),
-                        text: question.choices[i],
-                        selected: _selected == i,
-                        correct: question.correctAnswerIndex == i,
-                        enabled: !answered,
-                        onTap: () => _choose(i),
-                      ),
-                  ],
-                ),
-                if (answered &&
-                    !_resumedAnswer &&
-                    question.type != 'Baca lisan') ...[
-                  const SizedBox(height: AppTokens.space12),
-                  Text(
-                    _isRight
-                        ? question.correctFeedback
-                        : 'Tidak apa-apa. ${question.hint}',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 12.5,
-                      height: 1.45,
-                      color: _isRight ? AppTokens.primary : AppTokens.coralDark,
-                    ),
-                  ),
-                ],
-                const SizedBox(height: AppTokens.space20),
+                const SizedBox(width: 8),
+                ReferenceQuestionPicture(question.picture),
               ],
             ),
           ),
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppTokens.space16,
-            AppTokens.space8,
-            AppTokens.space16,
-            AppTokens.space16,
-          ),
-          child: FilledButton(
-            key: const ValueKey('exercise-next'),
-            onPressed: answered ? _submitCurrentAnswer : null,
-            style: FilledButton.styleFrom(
-              backgroundColor: AppTokens.primary,
-              disabledBackgroundColor: const Color(0xFF9AC7BC),
-              minimumSize: const Size.fromHeight(AppTokens.studentButtonHeight),
-            ),
-            child: Text(
-              _questionIndex == _questions.length - 1
-                  ? 'Lihat hasil'
-                  : 'Soal berikutnya',
-            ),
+        ],
+        const SizedBox(height: 4),
+        Text(
+          question.type == 'Baca lisan'
+              ? 'Siap mengirim bacaan?'
+              : 'Pilih jawaban yang paling sesuai.',
+          style: const TextStyle(
+            color: AppTokens.text,
+            fontSize: 16,
+            fontWeight: FontWeight.w700,
           ),
         ),
+        const SizedBox(height: 4),
+        if (question.choices.isNotEmpty)
+          GridView.count(
+            crossAxisCount: columns,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            mainAxisSpacing: 9,
+            crossAxisSpacing: 9,
+            childAspectRatio: columns == 3
+                ? availableWidth >= 500
+                      ? 1.15
+                      : 0.9
+                : 1.45,
+            children: [
+              for (var i = 0; i < question.choices.length; i++)
+                StudentChoiceTile(
+                  key: ValueKey('exercise-answer-$i'),
+                  text: question.choices[i],
+                  selected: _selected == i,
+                  correct: question.correctAnswerIndex == i,
+                  enabled: !answered,
+                  largeVisual: true,
+                  marker:
+                      RegExp(
+                        r'^[a-z]$',
+                        caseSensitive: false,
+                      ).hasMatch(question.choices[i])
+                      ? question.choices[i].toUpperCase()
+                      : String.fromCharCode(65 + i),
+                  onTap: () => _choose(i),
+                ),
+            ],
+          ),
+        if (answered && !_resumedAnswer && question.type != 'Baca lisan') ...[
+          const SizedBox(height: 12),
+          Text(
+            _isRight
+                ? question.correctFeedback
+                : 'Tidak apa-apa. ${question.hint}',
+            textAlign: TextAlign.left,
+            style: TextStyle(
+              fontSize: 13,
+              height: 1.45,
+              color: _isRight ? AppTokens.primary : AppTokens.coralDark,
+            ),
+          ),
+        ],
       ],
     );
   }
