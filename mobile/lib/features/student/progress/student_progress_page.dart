@@ -43,11 +43,63 @@ class _StudentProgressPageState extends State<StudentProgressPage> {
     final masteryHistory =
         store.masteryHistory.where((item) => item.aspect == _aspect).toList()
           ..sort((a, b) => a.recordedAt.compareTo(b.recordedAt));
+    final journalRecords =
+        <_JournalRecord>[
+          ...store.practiceHistory.map(
+            (item) => _JournalRecord(
+              key: 'latihan-${item.id}',
+              kind: 'Latihan',
+              title: item.title,
+              aspect: item.aspect,
+              status: item.status == 'selesai' ? 'Selesai' : item.status,
+              score: item.score,
+              date: item.finishedAt,
+              icon: Icons.menu_book_outlined,
+            ),
+          ),
+          ...store.diagnosticHistory.map(
+            (item) => _JournalRecord(
+              key: 'diagnostik-${item.id}',
+              kind: 'Tes Diagnostik',
+              title: item.title,
+              aspect: 'kalimat',
+              status: item.status == 'selesai' ? 'Selesai' : item.status,
+              score: item.score,
+              date: item.finishedAt,
+              icon: Icons.trending_up_rounded,
+            ),
+          ),
+          ...TeacherDemoStore.instance.recordings
+              .where((item) => item.studentId == store.currentStudentId)
+              .map(
+                (item) => _JournalRecord(
+                  key: 'baca-${item.id}',
+                  kind: 'Baca dengan Suara',
+                  title: item.targetText,
+                  aspect: item.aspect,
+                  status: item.status == 'dievaluasi'
+                      ? 'Sudah dinilai'
+                      : 'Menunggu penilaian',
+                  score: item.accuracyScore == null || item.fluencyScore == null
+                      ? null
+                      : ((item.accuracyScore! + item.fluencyScore!) / 2)
+                            .round(),
+                  date: null,
+                  icon: Icons.mic_none_rounded,
+                ),
+              ),
+        ]..sort((a, b) {
+          if (a.date == null) return b.date == null ? 0 : -1;
+          if (b.date == null) return 1;
+          return b.date!.compareTo(a.date!);
+        });
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(20, 26, 20, 32),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          _ActivityHistoryPanel(records: journalRecords),
+          const SizedBox(height: AppTokens.space24),
           _StreakBanner(
             streak: _streakDays(store.activities),
             total: store.activities.length,
@@ -118,65 +170,6 @@ class _StudentProgressPageState extends State<StudentProgressPage> {
           const SizedBox(height: AppTokens.space16),
           const SizedBox(height: AppTokens.space16),
           _HistoryPanel(records: masteryHistory.reversed.toList()),
-          const SizedBox(height: AppTokens.space16),
-          _ActivityHistoryPanel(
-            records:
-                [
-                  ...store.practiceHistory.map(
-                    (item) => _JournalRecord(
-                      key: 'latihan-${item.id}',
-                      kind: 'Latihan',
-                      title: item.title,
-                      aspect: item.aspect,
-                      status: item.status == 'selesai'
-                          ? 'Selesai'
-                          : item.status,
-                      score: item.score,
-                      date: item.finishedAt,
-                      icon: Icons.menu_book_outlined,
-                    ),
-                  ),
-                  ...store.diagnosticHistory.map(
-                    (item) => _JournalRecord(
-                      key: 'diagnostik-${item.id}',
-                      kind: 'Tes Diagnostik',
-                      title: item.title,
-                      aspect: 'kalimat',
-                      status: item.status == 'selesai'
-                          ? 'Selesai'
-                          : item.status,
-                      score: item.score,
-                      date: item.finishedAt,
-                      icon: Icons.trending_up_rounded,
-                    ),
-                  ),
-                  ...TeacherDemoStore.instance.recordings
-                      .where((item) => item.studentId == store.currentStudentId)
-                      .map(
-                        (item) => _JournalRecord(
-                          key: 'baca-${item.id}',
-                          kind: 'Baca dengan Suara',
-                          title: item.targetText,
-                          aspect: item.aspect,
-                          status: item.status == 'dievaluasi'
-                              ? 'Sudah dinilai'
-                              : 'Menunggu penilaian',
-                          score:
-                              item.accuracyScore == null ||
-                                  item.fluencyScore == null
-                              ? null
-                              : ((item.accuracyScore! + item.fluencyScore!) / 2)
-                                    .round(),
-                          date: null,
-                          icon: Icons.mic_none_rounded,
-                        ),
-                      ),
-                ]..sort((a, b) {
-                  if (a.date == null) return b.date == null ? 0 : -1;
-                  if (b.date == null) return 1;
-                  return b.date!.compareTo(a.date!);
-                }),
-          ),
         ],
       ),
     );
