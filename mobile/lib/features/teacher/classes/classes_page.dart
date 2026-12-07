@@ -216,63 +216,75 @@ class _ClassFormPageState extends State<ClassFormPage> {
   @override
   Widget build(BuildContext context) {
     final editing = widget.classId != null;
+    final year = TeacherDemoStore.instance.classById(widget.classId ?? -1)?.year ??
+        '${DateTime.now().year}/${DateTime.now().year + 1}';
     return ListView(
-      padding: const EdgeInsets.all(AppTokens.space16),
+      padding: ReferenceDesign.pagePadding,
       children: [
         TeacherPageHeading(
-          title: editing ? 'Ubah kelas' : 'Tambah kelas',
-          subtitle: 'Lengkapi informasi kelas.',
+          section: editing ? 'Pengaturan kelas' : 'Ruang belajar baru',
+          title: editing ? 'Ubah ${_name.text.isEmpty ? 'kelas' : _name.text}' : 'Buat kelas',
+          subtitle:
+              'Identitas kelas membantu mengelompokkan siswa dan laporan belajar.',
+          titleSize: 26,
+          onBack: () => Navigator.maybePop(context),
         ),
-        TeacherPanel(
-          title: 'Informasi kelas',
-          child: Form(
-            key: _formKey,
-            child: Column(
-              children: [
-                TextFormField(
-                  controller: _name,
-                  decoration: const InputDecoration(labelText: 'Nama kelas'),
-                  validator: (value) => value == null || value.trim().isEmpty
-                      ? 'Nama kelas wajib diisi.'
-                      : null,
-                ),
-                const SizedBox(height: AppTokens.space16),
-                DropdownButtonFormField<int>(
-                  isExpanded: true,
-                  initialValue: _grade,
-                  decoration: const InputDecoration(labelText: 'Tingkat'),
-                  items: [
-                    for (var grade = 1; grade <= 3; grade++)
-                      DropdownMenuItem(
-                        value: grade,
-                        child: Text('Kelas $grade'),
-                      ),
-                  ],
-                  onChanged: (value) =>
-                      setState(() => _grade = value ?? _grade),
-                ),
-                const SizedBox(height: AppTokens.space20),
-                Row(
-                  children: [
-                    Expanded(
-                      child: TextButton(
-                        onPressed: () => Navigator.maybePop(context),
-                        child: const Text('Batal'),
-                      ),
-                    ),
-                    Expanded(
-                      child: FilledButton(
-                        onPressed: _save,
-                        child: Text(
-                          editing ? 'Simpan perubahan' : 'Simpan kelas',
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
+        const TeacherInfoCard(
+          eyebrow: 'Yang perlu disiapkan',
+          title: 'Gunakan nama yang mudah dikenal.',
+          body:
+              'Tingkat kelas menentukan rekomendasi awal. Tahun ajaran memakai format YYYY/YYYY.',
+        ),
+        const SizedBox(height: 14),
+        TeacherFormSheet(
+          footer: TeacherFormFooter(
+            onCancel: () => Navigator.maybePop(context),
+            onSave: _save,
+            saveLabel: editing ? 'Simpan perubahan' : 'Buat kelas',
+            saveKey: const ValueKey('save-class'),
           ),
+          children: [
+            Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const ReferenceFieldLabel('Nama kelas', compact: true),
+                  TextFormField(
+                    controller: _name,
+                    decoration: const InputDecoration(hintText: 'Contoh: 1A'),
+                    onChanged: (_) => setState(() {}),
+                    validator: (value) =>
+                        value == null || value.trim().isEmpty
+                        ? 'Nama kelas wajib diisi.'
+                        : null,
+                  ),
+                  const SizedBox(height: 18),
+                  const ReferenceFieldLabel('Tingkat', compact: true),
+                  DropdownButtonFormField<int>(
+                    isExpanded: true,
+                    initialValue: _grade,
+                    items: [
+                      for (var grade = 1; grade <= 3; grade++)
+                        DropdownMenuItem(
+                          value: grade,
+                          child: Text('Kelas $grade'),
+                        ),
+                    ],
+                    onChanged: (value) =>
+                        setState(() => _grade = value ?? _grade),
+                  ),
+                  const SizedBox(height: 18),
+                  const ReferenceFieldLabel('Tahun ajaran', compact: true),
+                  TextFormField(
+                    initialValue: year,
+                    readOnly: true,
+                    decoration: const InputDecoration(),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ],
     );

@@ -9,6 +9,8 @@ class TeacherPageHeading extends StatelessWidget {
     required this.subtitle,
     this.section,
     this.action,
+    this.onBack,
+    this.titleSize = 30,
     super.key,
   });
 
@@ -16,11 +18,12 @@ class TeacherPageHeading extends StatelessWidget {
   final String subtitle;
   final String? section;
   final Widget? action;
+  final VoidCallback? onBack;
+  final double titleSize;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: AppTokens.space16),
-    child: Column(
+  Widget build(BuildContext context) {
+    final text = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (section != null) ...[
@@ -37,8 +40,8 @@ class TeacherPageHeading extends StatelessWidget {
         ],
         Text(
           title,
-          style: const TextStyle(
-            fontSize: 30,
+          style: TextStyle(
+            fontSize: titleSize,
             letterSpacing: -1.1,
             height: 1.2,
             color: AppTokens.text,
@@ -59,8 +62,35 @@ class TeacherPageHeading extends StatelessWidget {
           Align(alignment: Alignment.centerLeft, child: action!),
         ],
       ],
-    ),
-  );
+    );
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppTokens.space16),
+      child: onBack == null
+          ? text
+          : Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: 42,
+                  height: 42,
+                  margin: const EdgeInsets.only(top: 2, right: 12),
+                  decoration: BoxDecoration(
+                    color: AppTokens.surface,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: ReferenceDesign.teacherHairline),
+                  ),
+                  child: IconButton(
+                    padding: EdgeInsets.zero,
+                    onPressed: onBack,
+                    icon: const Icon(Icons.chevron_left_rounded, size: 22),
+                    tooltip: 'Kembali',
+                  ),
+                ),
+                Expanded(child: text),
+              ],
+            ),
+    );
+  }
 }
 
 class TeacherPanel extends StatelessWidget {
@@ -205,6 +235,167 @@ class TeacherFormPanel extends StatelessWidget {
         ),
       ],
     ),
+  );
+}
+
+/// Dark teal guidance card shown beside reference create/edit forms.
+class TeacherInfoCard extends StatelessWidget {
+  const TeacherInfoCard({
+    required this.eyebrow,
+    required this.title,
+    required this.body,
+    super.key,
+  });
+
+  final String eyebrow;
+  final String title;
+  final String body;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: double.infinity,
+    padding: const EdgeInsets.fromLTRB(20, 22, 22, 24),
+    decoration: const BoxDecoration(
+      color: ReferenceDesign.teacherDeep,
+      borderRadius: BorderRadius.only(
+        topLeft: Radius.circular(8),
+        topRight: Radius.circular(34),
+        bottomLeft: Radius.circular(8),
+        bottomRight: Radius.circular(8),
+      ),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          eyebrow.toUpperCase(),
+          style: const TextStyle(
+            fontSize: 10,
+            letterSpacing: 1,
+            fontWeight: FontWeight.w800,
+            color: ReferenceDesign.orange,
+          ),
+        ),
+        const SizedBox(height: 16),
+        Text(
+          title,
+          style: const TextStyle(
+            fontSize: 21,
+            height: 1.32,
+            letterSpacing: -0.4,
+            fontWeight: FontWeight.w500,
+            color: Colors.white,
+          ),
+        ),
+        const SizedBox(height: 14),
+        Text(
+          body,
+          style: const TextStyle(
+            fontSize: 13,
+            height: 1.55,
+            color: Color(0xFFD7ECE5),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+/// White panel wrapper for reference create/edit forms.
+class TeacherFormSheet extends StatelessWidget {
+  const TeacherFormSheet({required this.children, this.footer, super.key});
+
+  final List<Widget> children;
+  final Widget? footer;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: double.infinity,
+    padding: const EdgeInsets.fromLTRB(20, 22, 20, 18),
+    decoration: BoxDecoration(
+      color: AppTokens.surface,
+      borderRadius: ReferenceDesign.tileRadius,
+      border: Border.all(color: ReferenceDesign.teacherHairline),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var i = 0; i < children.length; i++) ...[
+          if (i > 0) const SizedBox(height: 18),
+          children[i],
+        ],
+        if (footer != null) ...[
+          const SizedBox(height: 18),
+          const Divider(height: 1, color: ReferenceDesign.teacherHairline),
+          const SizedBox(height: 16),
+          footer!,
+        ],
+      ],
+    ),
+  );
+}
+
+/// Right-aligned cancel + save row matching the reference footers.
+class TeacherFormFooter extends StatelessWidget {
+  const TeacherFormFooter({
+    required this.onCancel,
+    required this.onSave,
+    required this.saveLabel,
+    this.saveKey,
+    super.key,
+  });
+
+  final VoidCallback onCancel;
+  final VoidCallback onSave;
+  final String saveLabel;
+  final Key? saveKey;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisAlignment: MainAxisAlignment.end,
+    children: [
+      Flexible(
+        child: OutlinedButton(
+          onPressed: onCancel,
+          style: OutlinedButton.styleFrom(
+            foregroundColor: ReferenceDesign.teacherDeep,
+            side: const BorderSide(color: ReferenceDesign.teacherHairline),
+            minimumSize: const Size(0, 46),
+            padding: const EdgeInsets.symmetric(horizontal: 18),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+            ),
+          ),
+          child: const Text(
+            'Batal',
+            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+          ),
+        ),
+      ),
+      const SizedBox(width: 10),
+      Flexible(
+        flex: 2,
+        child: FilledButton.icon(
+          key: saveKey,
+          onPressed: onSave,
+          icon: const Icon(Icons.check_rounded, size: 18),
+          label: Text(
+            saveLabel,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+          ),
+          style: FilledButton.styleFrom(
+            backgroundColor: ReferenceDesign.teacher,
+            minimumSize: const Size(0, 46),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(10),
+            ),
+          ),
+        ),
+      ),
+    ],
   );
 }
 

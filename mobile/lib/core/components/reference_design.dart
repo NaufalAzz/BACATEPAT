@@ -140,16 +140,17 @@ class ReferencePanel extends StatelessWidget {
 }
 
 class ReferenceFieldLabel extends StatelessWidget {
-  const ReferenceFieldLabel(this.label, {super.key});
+  const ReferenceFieldLabel(this.label, {this.compact = false, super.key});
   final String label;
+  final bool compact;
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: 8),
     child: Text(
       label,
-      style: const TextStyle(
-        fontSize: 16,
-        fontWeight: FontWeight.w800,
+      style: TextStyle(
+        fontSize: compact ? 13.5 : 16,
+        fontWeight: compact ? FontWeight.w700 : FontWeight.w800,
         color: AppTokens.text,
       ),
     ),

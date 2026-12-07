@@ -623,6 +623,43 @@ String _statusLabel(String status) => switch (status) {
   _ => status,
 };
 
+class _MaterialSteps extends StatelessWidget {
+  const _MaterialSteps();
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          children: [
+            for (final (index, label) in const [
+              'Informasi dasar',
+              'Isi pembelajaran',
+              'Audio & pratinjau',
+            ].indexed) ...[
+              if (index > 0) const SizedBox(width: 14),
+              Text(
+                '${(index + 1).toString().padLeft(2, '0')} $label',
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: index == 0 ? FontWeight.w700 : FontWeight.w500,
+                  color: index == 0
+                      ? const Color(0xFF173F38)
+                      : ReferenceDesign.teacherBody,
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+      const SizedBox(height: 10),
+      Container(height: 1, color: ReferenceDesign.teacherHairline),
+    ],
+  );
+}
+
 class MaterialFormPage extends StatefulWidget {
   const MaterialFormPage({this.materialId, super.key});
 
@@ -662,104 +699,189 @@ class _MaterialFormPageState extends State<MaterialFormPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 760),
-        child: Form(
-          key: _formKey,
-          child: ListView(
-            padding: const EdgeInsets.all(AppTokens.space16),
+    body: Form(
+      key: _formKey,
+      child: ListView(
+        padding: ReferenceDesign.pagePadding,
+        children: [
+          TeacherPageHeading(
+            section: 'Ruang penyusunan materi',
+            title: _material == null ? 'Materi baru' : 'Ubah materi',
+            subtitle: 'Susun isi, dengarkan audio, lalu periksa tampilan siswa.',
+            titleSize: 26,
+            onBack: () => Navigator.maybePop(context),
+          ),
+          const _MaterialSteps(),
+          const SizedBox(height: 14),
+          TeacherFormSheet(
+            footer: Row(
+              children: [
+                Flexible(
+                  child: OutlinedButton(
+                    key: const ValueKey('save-material-draft'),
+                    onPressed: _save,
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size(0, 46),
+                      foregroundColor: ReferenceDesign.teacherDeep,
+                      side: const BorderSide(
+                        color: ReferenceDesign.teacherHairline,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      textStyle: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    child: const Text('Simpan draf'),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Flexible(
+                  flex: 2,
+                  child: FilledButton.icon(
+                    key: const ValueKey('save-material'),
+                    onPressed: _preview,
+                    icon: const Icon(Icons.check_rounded, size: 18),
+                    label: const Text(
+                      'Simpan & pratinjau',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+                    ),
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size(0, 46),
+                      backgroundColor: ReferenceDesign.teacher,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
             children: [
-              TeacherPageHeading(
-                section: 'Tambah Materi',
-                title: _material == null ? 'Detail materi' : 'Ubah materi',
-                subtitle: 'Gunakan bahasa singkat dan sesuai tingkat siswa.',
+              const ReferenceFieldLabel('Judul materi', compact: true),
+              TextFormField(
+                controller: _title,
+                decoration: const InputDecoration(
+                  hintText: 'Tulis judul yang jelas',
+                ),
+                validator: (value) => value == null || value.trim().length < 3
+                    ? 'Judul minimal 3 karakter.'
+                    : null,
               ),
-              TeacherFormPanel(
-                saveLabel: 'Simpan materi',
-                onCancel: () => Navigator.pop(context),
-                onSave: _save,
-                sections: [
-                  TeacherFormSection(
-                    title: 'Detail materi',
-                    description:
-                        'Gunakan bahasa singkat dan sesuai tingkat siswa.',
-                    children: [
-                      TextFormField(
-                        controller: _title,
-                        decoration: const InputDecoration(
-                          labelText: 'Judul materi',
-                          hintText: 'Contoh: Kata di sekitarku',
-                        ),
-                        validator: (value) =>
-                            value == null || value.trim().length < 3
-                            ? 'Judul minimal 3 karakter.'
-                            : null,
-                      ),
-                      DropdownButtonFormField<String>(
-                        isExpanded: true,
-                        initialValue: _aspect,
-                        decoration: const InputDecoration(
-                          labelText: 'Aspek membaca',
-                        ),
-                        items: const [
-                          DropdownMenuItem(
-                            value: 'huruf',
-                            child: Text('Huruf'),
-                          ),
-                          DropdownMenuItem(
-                            value: 'suku_kata',
-                            child: Text('Suku kata'),
-                          ),
-                          DropdownMenuItem(value: 'kata', child: Text('Kata')),
-                          DropdownMenuItem(
-                            value: 'kalimat',
-                            child: Text('Kalimat sederhana'),
-                          ),
-                        ],
-                        onChanged: (value) =>
-                            setState(() => _aspect = value ?? _aspect),
-                      ),
-                      DropdownButtonFormField<int>(
-                        isExpanded: true,
-                        initialValue: _level,
-                        decoration: const InputDecoration(
-                          labelText: 'Tingkat kesulitan',
-                        ),
-                        items: [
-                          for (var i = 1; i <= 3; i++)
-                            DropdownMenuItem(
-                              value: i,
-                              child: Text('Tingkat $i'),
-                            ),
-                        ],
-                        onChanged: (value) =>
-                            setState(() => _level = value ?? _level),
-                      ),
-                      TextFormField(
-                        controller: _content,
-                        minLines: 6,
-                        maxLines: 12,
-                        decoration: const InputDecoration(
-                          labelText: 'Konten materi',
-                          hintText: 'Tulis konten bacaan di sini...',
-                          alignLabelWithHint: true,
-                        ),
-                        validator: (value) =>
-                            value == null || value.trim().isEmpty
-                            ? 'Konten materi perlu diisi.'
-                            : null,
-                      ),
-                    ],
+              const ReferenceFieldLabel('Aspek', compact: true),
+              DropdownButtonFormField<String>(
+                isExpanded: true,
+                initialValue: _aspect,
+                items: const [
+                  DropdownMenuItem(value: 'huruf', child: Text('Huruf')),
+                  DropdownMenuItem(value: 'suku_kata', child: Text('Suku kata')),
+                  DropdownMenuItem(value: 'kata', child: Text('Kata')),
+                  DropdownMenuItem(
+                    value: 'kalimat',
+                    child: Text('Kalimat sederhana'),
                   ),
                 ],
+                onChanged: (value) =>
+                    setState(() => _aspect = value ?? _aspect),
+              ),
+              const ReferenceFieldLabel('Tingkat', compact: true),
+              DropdownButtonFormField<int>(
+                isExpanded: true,
+                initialValue: _level,
+                items: [
+                  for (var i = 1; i <= 3; i++)
+                    DropdownMenuItem(value: i, child: Text('Tingkat $i')),
+                ],
+                onChanged: (value) => setState(() => _level = value ?? _level),
+              ),
+              const ReferenceFieldLabel('Konten pembelajaran', compact: true),
+              TextFormField(
+                controller: _content,
+                minLines: 8,
+                maxLines: 16,
+                decoration: const InputDecoration(
+                  hintText: 'Tulis konten bacaan di sini…',
+                ),
+                validator: (value) => value == null || value.trim().isEmpty
+                    ? 'Konten materi perlu diisi.'
+                    : null,
+              ),
+              const Text(
+                'Gunakan bahasa sederhana dan contoh yang dekat dengan siswa.',
+                style: TextStyle(
+                  fontSize: 11.5,
+                  height: 1.45,
+                  color: ReferenceDesign.teacherBody,
+                ),
               ),
             ],
           ),
-        ),
+        ],
       ),
     ),
   );
+
+  Future<void> _preview() async {
+    if (!_formKey.currentState!.validate()) return;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Pratinjau materi'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              _title.text.trim(),
+              style: const TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              '${aspectLabel(_aspect)} · Tingkat $_level',
+              style: const TextStyle(
+                fontSize: 12.5,
+                color: ReferenceDesign.teacherBody,
+              ),
+            ),
+            const SizedBox(height: 14),
+            Container(
+              width: double.infinity,
+              constraints: const BoxConstraints(maxHeight: 220),
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: const Color(0xFFEAF1ED),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: SingleChildScrollView(
+                child: Text(
+                  _content.text.trim(),
+                  style: const TextStyle(fontSize: 13.5, height: 1.5),
+                ),
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Tutup'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Simpan materi'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true && mounted) await _save();
+  }
 
   Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;

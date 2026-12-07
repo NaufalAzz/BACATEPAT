@@ -259,6 +259,7 @@ class DiagnosticBuilderPage extends StatefulWidget {
 class _DiagnosticBuilderPageState extends State<DiagnosticBuilderPage> {
   final _formKey = GlobalKey<FormState>();
   final _title = TextEditingController();
+  final _search = TextEditingController();
   final Set<int> _selectedQuestions = {};
   late int? _classId;
 
@@ -272,6 +273,7 @@ class _DiagnosticBuilderPageState extends State<DiagnosticBuilderPage> {
   @override
   void dispose() {
     _title.dispose();
+    _search.dispose();
     super.dispose();
   }
 
@@ -279,37 +281,60 @@ class _DiagnosticBuilderPageState extends State<DiagnosticBuilderPage> {
   Widget build(BuildContext context) {
     final store = TeacherDemoStore.instance;
     final grade = _classId == null ? null : store.classById(_classId!)?.grade;
-    final questions = store.questions.where(
-      (item) =>
-          item.type == 'Pilihan ganda' &&
-          item.canBeUsedFor('diagnostik', materials: store.materials) &&
-          (grade == null || item.level <= grade),
-    );
-    return ListView(
-      padding: const EdgeInsets.all(AppTokens.space16),
-      children: [
-        const TeacherPageHeading(
-          title: 'Buat Tes Diagnostik',
-          subtitle: 'Pilih kelas dan soal untuk tes membaca.',
-        ),
-        TeacherPanel(
-          title: 'Informasi tes',
-          child: Form(
-            key: _formKey,
+    final query = _search.text.trim().toLowerCase();
+    final bank = store.questions
+        .where(
+          (item) =>
+              item.canBeUsedFor('diagnostik', materials: store.materials) &&
+              (grade == null || item.level <= grade),
+        )
+        .toList();
+    final questions = bank.where((item) {
+      if (query.isEmpty) return true;
+      return item.prompt.toLowerCase().contains(query) ||
+          aspectLabel(item.aspect).toLowerCase().contains(query);
+    }).toList();
+    final picked = store.questions
+        .where((item) => _selectedQuestions.contains(item.id))
+        .toList();
+    return Form(
+      key: _formKey,
+      child: ListView(
+        padding: ReferenceDesign.pagePadding,
+        children: [
+          TeacherPageHeading(
+            section: 'Penyusunan tes',
+            title: 'Tes diagnostik baru',
+            subtitle:
+                'Tes aktif harus memiliki soal disetujui untuk keempat aspek.',
+            titleSize: 26,
+            onBack: () => Navigator.maybePop(context),
+          ),
+          Container(
+            decoration: BoxDecoration(
+              color: AppTokens.surface,
+              borderRadius: ReferenceDesign.tileRadius,
+              border: Border.all(color: ReferenceDesign.teacherHairline),
+            ),
+            padding: const EdgeInsets.fromLTRB(18, 18, 18, 6),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                const ReferenceFieldLabel('Judul tes', compact: true),
                 TextFormField(
                   controller: _title,
-                  decoration: const InputDecoration(labelText: 'Nama tes'),
+                  decoration: const InputDecoration(
+                    hintText: 'Contoh: Diagnostik awal 1A',
+                  ),
                   validator: (value) => value == null || value.trim().isEmpty
                       ? 'Nama tes wajib diisi.'
                       : null,
                 ),
-                const SizedBox(height: AppTokens.space16),
+                const SizedBox(height: 14),
+                const ReferenceFieldLabel('Kelas', compact: true),
                 DropdownButtonFormField<int>(
                   isExpanded: true,
                   initialValue: _classId,
-                  decoration: const InputDecoration(labelText: 'Kelas'),
                   items: [
                     for (final item in store.accessibleClasses)
                       DropdownMenuItem(value: item.id, child: Text(item.name)),
@@ -319,36 +344,201 @@ class _DiagnosticBuilderPageState extends State<DiagnosticBuilderPage> {
                     _selectedQuestions.clear();
                   }),
                 ),
+                const SizedBox(height: 16),
+                Container(height: 1, color: ReferenceDesign.teacherHairline),
+                const SizedBox(height: 14),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    const SizedBox(
+                      width: 58,
+                      child: Text(
+                        'Bank\nsoal\ndisetujui',
+                        style: TextStyle(
+                          fontSize: 13,
+                          height: 1.35,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFF173F38),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: TextField(
+                        key: const ValueKey('diagnostic-question-search'),
+                        controller: _search,
+                        decoration: const InputDecoration(
+                          hintText: 'Cari soal',
+                          prefixIcon: Icon(Icons.search, size: 20),
+                          isDense: true,
+                        ),
+                        onChanged: (_) => setState(() {}),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                if (bank.isEmpty)
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 18),
+                    child: Text(
+                      'Setujui soal di bank soal terlebih dahulu.',
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        color: ReferenceDesign.teacherBody,
+                      ),
+                    ),
+                  ),
+                for (final question in questions)
+                  _BankRow(
+                    question: question,
+                    selected: _selectedQuestions.contains(question.id),
+                    onToggle: () => setState(() {
+                      if (!_selectedQuestions.remove(question.id)) {
+                        _selectedQuestions.add(question.id);
+                      }
+                    }),
+                  ),
               ],
             ),
           ),
-        ),
-        const SizedBox(height: AppTokens.space16),
-        TeacherPanel(
-          title: 'Pilih soal',
-          child: Column(
-            children: [
-              for (final question in questions)
-                CheckboxListTile(
-                  contentPadding: EdgeInsets.zero,
-                  value: _selectedQuestions.contains(question.id),
-                  title: Text(question.prompt),
-                  subtitle: Text(aspectLabel(question.aspect)),
-                  onChanged: (selected) => setState(() {
-                    if (selected == true) {
-                      _selectedQuestions.add(question.id);
-                    } else {
-                      _selectedQuestions.remove(question.id);
-                    }
-                  }),
+          const SizedBox(height: 16),
+          Container(
+            decoration: const BoxDecoration(
+              color: Color(0xFFEAF1ED),
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(8),
+                topRight: Radius.circular(30),
+                bottomLeft: Radius.circular(8),
+                bottomRight: Radius.circular(8),
+              ),
+            ),
+            padding: const EdgeInsets.fromLTRB(18, 20, 18, 18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'SUSUNAN TES',
+                  style: TextStyle(
+                    fontSize: 9.5,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1,
+                    color: ReferenceDesign.teacherBody,
+                  ),
                 ),
-            ],
+                const SizedBox(height: 6),
+                Text(
+                  '${picked.length} soal dipilih',
+                  style: const TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xFF173F38),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                if (picked.isEmpty)
+                  const Padding(
+                    padding: EdgeInsets.only(bottom: 6),
+                    child: Text(
+                      'Pilih soal dari bank untuk menyusun tes.',
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        color: ReferenceDesign.teacherBody,
+                      ),
+                    ),
+                  ),
+                for (final (index, entry) in _groupByAspect(picked).entries.indexed)
+                  Container(
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    decoration: const BoxDecoration(
+                      border: Border(
+                        bottom: BorderSide(
+                          color: Color(0xFFD3E2DA),
+                        ),
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 24,
+                          height: 24,
+                          alignment: Alignment.center,
+                          decoration: const BoxDecoration(
+                            color: ReferenceDesign.teacher,
+                            shape: BoxShape.circle,
+                          ),
+                          child: Text(
+                            '${index + 1}',
+                            style: const TextStyle(
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            '${aspectLabel(entry.key)} · ${entry.value} soal',
+                            style: const TextStyle(
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w600,
+                              color: Color(0xFF173F38),
+                            ),
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: 'Hapus aspek ini',
+                          visualDensity: VisualDensity.compact,
+                          onPressed: () => setState(() {
+                            _selectedQuestions.removeWhere(
+                              (id) => store.questions.any(
+                                (item) =>
+                                    item.id == id && item.aspect == entry.key,
+                              ),
+                            );
+                          }),
+                          icon: const Icon(Icons.more_horiz_rounded, size: 18),
+                        ),
+                      ],
+                    ),
+                  ),
+                const SizedBox(height: 16),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    key: const ValueKey('save-diagnostic'),
+                    onPressed: _save,
+                    icon: const Icon(Icons.check_rounded, size: 18),
+                    label: const Text(
+                      'Simpan tes',
+                      style: TextStyle(
+                        fontSize: 14.5,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size(0, 48),
+                      backgroundColor: ReferenceDesign.teacher,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
-        const SizedBox(height: AppTokens.space20),
-        FilledButton(onPressed: _save, child: const Text('Simpan draf')),
-      ],
+        ],
+      ),
     );
+  }
+
+  Map<String, int> _groupByAspect(List<DemoQuestion> picked) {
+    final result = <String, int>{};
+    for (final question in picked) {
+      result.update(question.aspect, (value) => value + 1, ifAbsent: () => 1);
+    }
+    return result;
   }
 
   Future<void> _save() async {
@@ -369,6 +559,91 @@ class _DiagnosticBuilderPageState extends State<DiagnosticBuilderPage> {
     );
     if (!saved || !mounted) return;
     Navigator.maybePop(context);
+  }
+}
+
+class _BankRow extends StatelessWidget {
+  const _BankRow({
+    required this.question,
+    required this.selected,
+    required this.onToggle,
+  });
+
+  final DemoQuestion question;
+  final bool selected;
+  final VoidCallback onToggle;
+
+  @override
+  Widget build(BuildContext context) {
+    final oral = question.type != 'Pilihan ganda';
+    return InkWell(
+      onTap: onToggle,
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 11),
+        decoration: const BoxDecoration(
+          border: Border(
+            bottom: BorderSide(color: ReferenceDesign.teacherHairline),
+          ),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: 34,
+              height: 34,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: oral ? const Color(0xFFF9E4DF) : const Color(0xFFDCEBE4),
+                borderRadius: BorderRadius.circular(6),
+              ),
+              child: Text(
+                oral ? 'BL' : 'PG',
+                style: TextStyle(
+                  fontSize: 10.5,
+                  fontWeight: FontWeight.w800,
+                  color: oral
+                      ? const Color(0xFFA86614)
+                      : ReferenceDesign.teacherDeep,
+                ),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    question.prompt,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      height: 1.35,
+                      fontWeight: FontWeight.w700,
+                      color: Color(0xFF173F38),
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    '${oral ? 'Baca lisan' : 'Pilihan ganda'} · ${aspectLabel(question.aspect)}',
+                    style: const TextStyle(
+                      fontSize: 11.5,
+                      color: ReferenceDesign.teacherBody,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Icon(
+              selected ? Icons.check_circle_rounded : Icons.add_rounded,
+              size: selected ? 22 : 20,
+              color: selected
+                  ? ReferenceDesign.teacher
+                  : ReferenceDesign.teacherBody,
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
 
