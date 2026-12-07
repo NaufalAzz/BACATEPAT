@@ -8,6 +8,7 @@ import 'dart:typed_data';
 import '../../../core/audio/recording_service.dart';
 import '../../../core/audio/recording_request.dart';
 import '../../../core/components/api_action.dart';
+import '../../../core/components/reference_design.dart';
 import '../../../app/learning_route_observer.dart';
 
 import 'dart:async';
@@ -196,7 +197,7 @@ class _StudentRecordingPageState extends State<StudentRecordingPage>
         (LearningSession.enabled
             ? 'Pilih soal baca lisan dari latihan atau tes diagnostik.'
             : 'Ibu baca buku.');
-    const blush = Color(0xFFFFF7F4);
+    const blush = Color(0xFFFBF8F0);
     return ColoredBox(
       color: blush,
       child: ListView(
@@ -268,7 +269,7 @@ class _StudentRecordingPageState extends State<StudentRecordingPage>
             child: Column(
               children: [
                 const Text(
-                  'Baca kalimat ini',
+                  'Baca teks ini',
                   style: TextStyle(fontSize: 13, color: AppTokens.mutedText),
                 ),
                 const SizedBox(height: 5),
@@ -346,37 +347,66 @@ class _StudentRecordingPageState extends State<StudentRecordingPage>
                   ),
                 ),
                 const SizedBox(height: 18),
-                Container(
-                  width: 88,
-                  height: 88,
-                  padding: const EdgeInsets.all(7),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: AppTokens.coral.withValues(alpha: .13),
-                  ),
-                  child: FilledButton(
-                    key: const ValueKey('record-start'),
-                    onPressed: _busy || !student.parentConsent
-                        ? null
-                        : _recording
-                        ? _stop
-                        : _readyToPlay
-                        ? _reset
-                        : _start,
-                    style: FilledButton.styleFrom(
-                      backgroundColor: AppTokens.coral,
-                      foregroundColor: Colors.white,
-                      shape: const CircleBorder(),
-                      padding: EdgeInsets.zero,
-                    ),
-                    child: Icon(
-                      _recording
-                          ? Icons.stop_rounded
-                          : _readyToPlay
-                          ? Icons.refresh_rounded
-                          : Icons.mic_none_rounded,
-                      size: 32,
-                    ),
+                SizedBox(
+                  width: 194,
+                  height: 194,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      Container(
+                        width: 194,
+                        height: 194,
+                        decoration: const BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: Color(0xFFDCEEE5),
+                        ),
+                      ),
+                      Container(
+                        width: 152,
+                        height: 152,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(color: const Color(0xFFAACFC1)),
+                        ),
+                      ),
+                      Container(
+                        width: 112,
+                        height: 112,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(color: const Color(0xFF82B8A8)),
+                        ),
+                      ),
+                      SizedBox(
+                        width: 88,
+                        height: 88,
+                        child: FilledButton(
+                          key: const ValueKey('record-start'),
+                          onPressed: _busy || !student.parentConsent
+                              ? null
+                              : _recording
+                              ? _stop
+                              : _readyToPlay
+                              ? _reset
+                              : _start,
+                          style: FilledButton.styleFrom(
+                            backgroundColor: const Color(0xFF176F63),
+                            foregroundColor: Colors.white,
+                            disabledBackgroundColor: const Color(0xFF93BDB5),
+                            shape: const CircleBorder(),
+                            padding: EdgeInsets.zero,
+                          ),
+                          child: Icon(
+                            _recording
+                                ? Icons.stop_rounded
+                                : _readyToPlay
+                                ? Icons.refresh_rounded
+                                : Icons.mic_none_rounded,
+                            size: 32,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
@@ -673,21 +703,31 @@ class _ConsentState extends StatelessWidget {
   );
 }
 
-class StudentEvaluationPage extends StatelessWidget {
+class StudentEvaluationPage extends StatefulWidget {
   const StudentEvaluationPage({super.key});
+
+  @override
+  State<StudentEvaluationPage> createState() => _StudentEvaluationPageState();
+}
+
+class _StudentEvaluationPageState extends State<StudentEvaluationPage> {
+  int? _selectedId;
 
   @override
   Widget build(BuildContext context) {
     final store = TeacherDemoStore.instance;
     final studentState = StudentDemoStore.instance;
     final student = studentState.student;
-    final pending =
-        LearningSession.enabled &&
-        store.recordings.any(
-          (r) =>
-              r.studentId == studentState.currentStudentId &&
-              r.status == 'terkirim',
-        );
+    final pendingCount = LearningSession.enabled
+        ? store.recordings
+              .where(
+                (r) =>
+                    r.studentId == studentState.currentStudentId &&
+                    r.status == 'terkirim',
+              )
+              .length
+        : 0;
+    final pending = pendingCount > 0;
     final evaluations = store.recordings
         .where(
           (item) =>
@@ -695,402 +735,741 @@ class StudentEvaluationPage extends StatelessWidget {
               item.status == 'dievaluasi',
         )
         .toList();
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(
-        AppTokens.space16,
-        AppTokens.space16,
-        AppTokens.space16,
-        AppTokens.space24,
-      ),
-      children: [
-        const StudentSectionLabel('Penilaian guru'),
-        const SizedBox(height: AppTokens.space4),
-        const Text(
-          'Lihat hasil bacaanmu',
-          style: TextStyle(
-            fontSize: 22,
-            height: 1.3,
-            fontWeight: FontWeight.w600,
-            color: AppTokens.text,
-          ),
-        ),
-        const SizedBox(height: AppTokens.space4),
-        const Text(
-          'Pesan dari guru untuk membantumu berkembang.',
-          style: TextStyle(fontSize: 12.5, color: AppTokens.mutedText),
-        ),
-        const SizedBox(height: AppTokens.space16),
-        if (evaluations.isEmpty &&
-            !pending &&
-            (LearningSession.enabled ||
-                !studentState.submittedPracticeRecording))
-          const StudentEmptyState(
-            message: 'Belum ada penilaian. Setelah Guru menilai bacaanmu, hasilnya akan muncul di sini.',
-          ),
-        for (final evaluation in evaluations)
+    final selected = evaluations.where((item) => item.id == _selectedId);
+    final selectedEvaluation = selected.isNotEmpty
+        ? selected.first
+        : (evaluations.isEmpty ? null : evaluations.first);
+    if (_selectedId == null && selectedEvaluation != null) {
+      _selectedId = selectedEvaluation.id;
+    }
+    final waiting =
+        pending ||
+        (!LearningSession.enabled && studentState.submittedPracticeRecording);
+    return LayoutBuilder(
+      builder: (context, constraints) => ListView(
+        padding: const EdgeInsets.fromLTRB(0, 0, 0, AppTokens.space24),
+        children: [
+          _EvaluationHero(),
           Padding(
-            padding: const EdgeInsets.only(bottom: AppTokens.space12),
-            child: _EvaluationCard(evaluation: evaluation, student: student),
-          ),
-        if (pending ||
-            (!LearningSession.enabled &&
-                studentState.submittedPracticeRecording))
-          Padding(
-            padding: const EdgeInsets.only(bottom: AppTokens.space12),
-            child: Container(
-              padding: const EdgeInsets.all(AppTokens.space12),
-              decoration: BoxDecoration(
-                color: AppTokens.sunshine,
-                borderRadius: BorderRadius.circular(AppTokens.radiusLarge),
-                border: Border.all(color: const Color(0xFFEBD78D)),
-              ),
-              child: Row(
-                children: [
-                  Icon(
-                    Icons.hourglass_top_rounded,
-                    size: 18,
-                    color: AppTokens.warning,
+            padding: const EdgeInsets.symmetric(horizontal: AppTokens.space20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const SizedBox(height: AppTokens.space20),
+                _EvaluationSummary(
+                  completed: evaluations.length,
+                  waiting: pendingCount,
+                ),
+                const SizedBox(height: AppTokens.space20),
+                if (evaluations.isEmpty && !waiting)
+                  const StudentEmptyState(
+                    message: 'Belum ada penilaian. Setelah Guru menilai bacaanmu, hasilnya akan muncul di sini.',
                   ),
-                  SizedBox(width: AppTokens.space10),
-                  Expanded(
-                    child: Text(
-                      pending ? 'Rekaman tersimpan. Menunggu penilaian Guru.' : 'Simulasi bacaan terkirim. Menunggu penilaian Guru. Tidak ada audio tersimpan.',
-                      style: TextStyle(
-                        fontSize: 12,
-                        height: 1.4,
-                        color: AppTokens.warning,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        if (studentState.lastPracticeScore case final score?)
-          Padding(
-            padding: const EdgeInsets.only(bottom: AppTokens.space12),
-            child: Container(
-              padding: const EdgeInsets.all(AppTokens.space14),
-              decoration: BoxDecoration(
-                color: AppTokens.surface,
-                borderRadius: BorderRadius.circular(AppTokens.radiusXLarge),
-                border: Border.all(color: AppTokens.outline),
-              ),
-              child: Row(
-                children: [
-                  Container(
-                    width: 36,
-                    height: 36,
-                    decoration: BoxDecoration(
-                      color: AppTokens.mint,
-                      borderRadius: BorderRadius.circular(
-                        AppTokens.radiusSmall,
-                      ),
-                    ),
-                    child: const Icon(
-                      Icons.auto_stories_outlined,
-                      size: 19,
-                      color: AppTokens.primary,
-                    ),
-                  ),
-                  const SizedBox(width: AppTokens.space12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
-                          'Latihan terakhirmu',
-                          style: TextStyle(
-                            fontSize: 13.5,
-                            fontWeight: FontWeight.w700,
-                            color: AppTokens.text,
-                          ),
+                if (evaluations.isNotEmpty)
+                  constraints.maxWidth >= 760
+                      ? Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            SizedBox(
+                              width: 290,
+                              child: _EvaluationList(
+                                evaluations: evaluations,
+                                selectedId: selectedEvaluation?.id,
+                                onSelected: (id) =>
+                                    setState(() => _selectedId = id),
+                              ),
+                            ),
+                            const SizedBox(width: AppTokens.space20),
+                            Expanded(
+                              child: _EvaluationDetailPanel(
+                                evaluation: selectedEvaluation!,
+                                student: student,
+                              ),
+                            ),
+                          ],
+                        )
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            _EvaluationList(
+                              evaluations: evaluations,
+                              selectedId: selectedEvaluation?.id,
+                              onSelected: (id) =>
+                                  setState(() => _selectedId = id),
+                            ),
+                            const SizedBox(height: AppTokens.space16),
+                            if (selectedEvaluation != null)
+                              _EvaluationDetailPanel(
+                                evaluation: selectedEvaluation,
+                                student: student,
+                              ),
+                          ],
                         ),
-                        Text(
-                          'Skor latihan ${aspectLabel(studentState.lastPracticeAspect ?? 'kata').toLowerCase()}',
-                          style: const TextStyle(
-                            fontSize: 11.5,
+                if (waiting)
+                  Padding(
+                    padding: const EdgeInsets.only(top: AppTokens.space12),
+                    child: Container(
+                      padding: const EdgeInsets.all(AppTokens.space14),
+                      decoration: BoxDecoration(
+                        color: AppTokens.sunshine,
+                        borderRadius: const BorderRadius.only(
+                          topRight: Radius.circular(22),
+                          bottomRight: Radius.circular(8),
+                        ),
+                        border: Border.all(color: const Color(0xFFEBD78D)),
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(
+                            Icons.hourglass_top_rounded,
+                            size: 19,
+                            color: AppTokens.warning,
+                          ),
+                          const SizedBox(width: AppTokens.space10),
+                          Expanded(
+                            child: Text(
+                              pending
+                                  ? 'Rekaman tersimpan. Menunggu penilaian Guru.'
+                                  : 'Simulasi bacaan terkirim. Menunggu penilaian Guru. Tidak ada audio tersimpan.',
+                              style: const TextStyle(
+                                fontSize: 12,
+                                height: 1.4,
+                                color: AppTokens.warning,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                if (studentState.lastPracticeScore case final score?)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: AppTokens.space12),
+                    child: Container(
+                      padding: const EdgeInsets.all(AppTokens.space14),
+                      decoration: BoxDecoration(
+                        color: AppTokens.surface,
+                        borderRadius: BorderRadius.circular(
+                          AppTokens.radiusXLarge,
+                        ),
+                        border: Border.all(color: AppTokens.outline),
+                      ),
+                      child: Row(
+                        children: [
+                          Container(
+                            width: 36,
+                            height: 36,
+                            decoration: BoxDecoration(
+                              color: AppTokens.mint,
+                              borderRadius: BorderRadius.circular(
+                                AppTokens.radiusSmall,
+                              ),
+                            ),
+                            child: const Icon(
+                              Icons.auto_stories_outlined,
+                              size: 19,
+                              color: AppTokens.primary,
+                            ),
+                          ),
+                          const SizedBox(width: AppTokens.space12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Text(
+                                  'Latihan terakhirmu',
+                                  style: TextStyle(
+                                    fontSize: 13.5,
+                                    fontWeight: FontWeight.w700,
+                                    color: AppTokens.text,
+                                  ),
+                                ),
+                                Text(
+                                  'Skor latihan ${aspectLabel(studentState.lastPracticeAspect ?? 'kata').toLowerCase()}',
+                                  style: const TextStyle(
+                                    fontSize: 11.5,
+                                    color: AppTokens.mutedText,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Text(
+                            '$score',
+                            style: const TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w700,
+                              color: AppTokens.text,
+                            ),
+                          ),
+                          const Icon(
+                            Icons.chevron_right_rounded,
+                            size: 20,
                             color: AppTokens.mutedText,
                           ),
+                        ],
+                      ),
+                    ),
+                  ),
+                Container(
+                  padding: const EdgeInsets.all(AppTokens.space12),
+                  decoration: BoxDecoration(
+                    color: AppTokens.sunshine,
+                    borderRadius: BorderRadius.circular(AppTokens.radiusLarge),
+                    border: Border.all(color: const Color(0xFFEBD78D)),
+                  ),
+                  child: const Row(
+                    children: [
+                      Icon(
+                        Icons.auto_awesome_outlined,
+                        size: 18,
+                        color: AppTokens.warning,
+                      ),
+                      SizedBox(width: AppTokens.space10),
+                      Expanded(
+                        child: Text(
+                          'Nilai ini berasal dari Guru dan latihan objektif, bukan keputusan AI.',
+                          style: TextStyle(
+                            fontSize: 12,
+                            height: 1.4,
+                            color: AppTokens.warning,
+                          ),
                         ),
-                      ],
-                    ),
-                  ),
-                  Text(
-                    '$score',
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700,
-                      color: AppTokens.text,
-                    ),
-                  ),
-                  const Icon(
-                    Icons.chevron_right_rounded,
-                    size: 20,
-                    color: AppTokens.mutedText,
-                  ),
-                ],
-              ),
-            ),
-          ),
-        Container(
-          padding: const EdgeInsets.all(AppTokens.space12),
-          decoration: BoxDecoration(
-            color: AppTokens.sunshine,
-            borderRadius: BorderRadius.circular(AppTokens.radiusLarge),
-            border: Border.all(color: const Color(0xFFEBD78D)),
-          ),
-          child: const Row(
-            children: [
-              Icon(
-                Icons.auto_awesome_outlined,
-                size: 18,
-                color: AppTokens.warning,
-              ),
-              SizedBox(width: AppTokens.space10),
-              Expanded(
-                child: Text(
-                  'Nilai ini berasal dari Guru dan latihan objektif, bukan keputusan AI.',
-                  style: TextStyle(
-                    fontSize: 12,
-                    height: 1.4,
-                    color: AppTokens.warning,
+                      ),
+                    ],
                   ),
                 ),
-              ),
-            ],
-          ),
-        ),
-        Center(
-          child: TextButton(
-            key: const ValueKey('evaluation-open-progress'),
-            onPressed: () =>
-                Navigator.pushReplacementNamed(context, '/siswa/perkembangan'),
-            child: const Text(
-              'Lihat kemajuanku',
-              style: TextStyle(
-                fontSize: 12,
-                color: AppTokens.secondary,
-                fontWeight: FontWeight.w700,
-                decoration: TextDecoration.underline,
-              ),
+                Center(
+                  child: TextButton(
+                    key: const ValueKey('evaluation-open-progress'),
+                    onPressed: () => Navigator.pushReplacementNamed(
+                      context,
+                      '/siswa/perkembangan',
+                    ),
+                    child: const Text(
+                      'Lihat kemajuanku',
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: AppTokens.secondary,
+                        fontWeight: FontWeight.w700,
+                        decoration: TextDecoration.underline,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
 
-class _EvaluationCard extends StatelessWidget {
-  const _EvaluationCard({required this.evaluation, required this.student});
-
-  final DemoRecording evaluation;
-  final DemoStudent student;
-
+class _EvaluationHero extends StatelessWidget {
   @override
-  Widget build(BuildContext context) {
-    final score =
-        ((evaluation.accuracyScore ?? 0) + (evaluation.fluencyScore ?? 0)) / 2;
-    final mastered = score >= 80;
-    final title =
-        'Hasil membaca ${aspectLabel(evaluation.aspect).toLowerCase()}';
-    return Material(
-      color: AppTokens.surface,
-      borderRadius: BorderRadius.circular(AppTokens.radiusXLarge),
-      child: InkWell(
-        onTap: () => _showDetail(context),
-        borderRadius: BorderRadius.circular(AppTokens.radiusXLarge),
-        child: Container(
-          padding: const EdgeInsets.all(AppTokens.space14),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppTokens.radiusXLarge),
-            border: Border.all(color: AppTokens.outline),
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 36,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: mastered ? AppTokens.mint : AppTokens.sunshine,
-                  borderRadius: BorderRadius.circular(AppTokens.radiusSmall),
-                ),
-                child: Icon(
-                  Icons.menu_book_outlined,
-                  size: 19,
-                  color: mastered ? AppTokens.primary : AppTokens.warning,
-                ),
-              ),
-              const SizedBox(width: AppTokens.space12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 13.5,
-                        fontWeight: FontWeight.w700,
-                        color: AppTokens.text,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      'Dinilai ${TeacherDemoStore.instance.teacherName}',
-                      style: const TextStyle(
-                        fontSize: 11.5,
-                        color: AppTokens.mutedText,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 3,
-                      ),
-                      decoration: BoxDecoration(
-                        color: mastered ? AppTokens.mint : AppTokens.sunshine,
-                        borderRadius: BorderRadius.circular(
-                          AppTokens.radiusRound,
-                        ),
-                      ),
-                      child: Text(
-                        mastered ? 'Dikuasai' : 'Terus berlatih',
-                        style: TextStyle(
-                          fontSize: 9.5,
-                          fontWeight: FontWeight.w800,
-                          color: mastered
-                              ? AppTokens.primary
-                              : AppTokens.warning,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Text(
-                '${score.round()}',
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w700,
-                  color: AppTokens.text,
-                ),
-              ),
-              const Icon(
-                Icons.chevron_right_rounded,
-                size: 20,
-                color: AppTokens.mutedText,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  void _showDetail(BuildContext context) {
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: AppTokens.surface,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(AppTokens.radiusXLarge),
-        ),
-      ),
-      builder: (sheetContext) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(AppTokens.space20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Hasil membaca ${aspectLabel(evaluation.aspect).toLowerCase()}',
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w700,
-                  color: AppTokens.text,
-                ),
-              ),
-              const SizedBox(height: AppTokens.space16),
-              _scoreLine(
-                sheetContext,
-                'Ketepatan',
-                evaluation.accuracyScore ?? 0,
-              ),
-              _scoreLine(
-                sheetContext,
-                'Kelancaran',
-                evaluation.fluencyScore ?? 0,
-              ),
-              const Divider(height: AppTokens.space24),
-              const StudentSectionLabel('Pesan guru'),
-              const SizedBox(height: 4),
-              Text(
-                evaluation.comment,
-                style: const TextStyle(
-                  fontSize: 13,
-                  height: 1.5,
-                  color: AppTokens.text,
-                ),
-              ),
-              const SizedBox(height: AppTokens.space12),
-              const StudentSectionLabel('Saran latihan'),
-              const SizedBox(height: 4),
-              Text(
-                evaluation.advice,
-                style: const TextStyle(
-                  fontSize: 13,
-                  height: 1.5,
-                  color: AppTokens.text,
-                ),
-              ),
-              if (!LearningSession.enabled &&
-                  evaluation.aiAllowed &&
-                  evaluation.aiConsent &&
-                  student.aiConsent &&
-                  student.parentConsent) ...[
-                const SizedBox(height: AppTokens.space12),
-                Text(
-                  'Indikasi otomatis (bukan nilai resmi): kemiripan simulasi ${evaluation.simulatedAiSimilarity}%. Nilai dan keputusan akhir tetap dari Guru.',
-                  style: const TextStyle(
-                    fontSize: 11.5,
-                    height: 1.4,
-                    color: AppTokens.mutedText,
-                  ),
-                ),
-              ],
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _scoreLine(BuildContext context, String label, int score) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: AppTokens.space4),
+  Widget build(BuildContext context) => Container(
+    constraints: const BoxConstraints(minHeight: 228),
+    padding: const EdgeInsets.fromLTRB(22, 28, 20, 28),
+    decoration: const BoxDecoration(
+      color: AppTokens.primary,
+      borderRadius: BorderRadius.only(bottomLeft: Radius.circular(36)),
+    ),
     child: Row(
       children: [
-        Expanded(
-          child: Text(
-            label,
-            style: const TextStyle(fontSize: 13, color: AppTokens.text),
+        const Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              ReferenceEyebrow(
+                'Jurnal umpan balik',
+                color: AppTokens.accent,
+                fontSize: 10,
+              ),
+              SizedBox(height: 7),
+              Text(
+                'Catatan dari Guruku',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 30,
+                  height: 1.1,
+                ),
+              ),
+              SizedBox(height: 8),
+              Text(
+                'Temukan apresiasi dan saran untuk membantu kamu membaca lebih baik.',
+                style: TextStyle(
+                  color: Color(0xFFE3F0EB),
+                  fontSize: 12.5,
+                  height: 1.45,
+                ),
+              ),
+            ],
           ),
         ),
-        Text(
-          '$score / 100',
-          style: const TextStyle(
-            fontSize: 13,
-            fontWeight: FontWeight.w700,
-            color: AppTokens.text,
+        const SizedBox(width: 12),
+        Container(
+          width: 92,
+          height: 114,
+          padding: const EdgeInsets.fromLTRB(12, 20, 10, 12),
+          decoration: BoxDecoration(
+            color: AppTokens.sunshine,
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: AppTokens.accent),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'Bagus!',
+                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800),
+              ),
+              const SizedBox(height: 12),
+              for (var i = 0; i < 3; i++) ...[
+                Container(height: 2, color: const Color(0xFFD8BD6A)),
+                const SizedBox(height: 7),
+              ],
+            ],
           ),
         ),
       ],
     ),
   );
+}
+
+class _EvaluationSummary extends StatelessWidget {
+  const _EvaluationSummary({required this.completed, required this.waiting});
+  final int completed;
+  final int waiting;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    decoration: const BoxDecoration(
+      border: Border.symmetric(
+        horizontal: BorderSide(color: AppTokens.outline),
+      ),
+    ),
+    child: Row(
+      children: [
+        _summaryCell(
+          completed,
+          'penilaian selesai',
+          'Siap kamu baca',
+          AppTokens.primary,
+        ),
+        Container(width: 1, height: 62, color: AppTokens.outline),
+        _summaryCell(
+          waiting,
+          'rekaman menunggu',
+          waiting > 0 ? 'Belum ada nilai' : 'Semua sudah ditinjau',
+          AppTokens.accent,
+        ),
+      ],
+    ),
+  );
+
+  Widget _summaryCell(
+    int count,
+    String label,
+    String caption,
+    Color color,
+  ) => Expanded(
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 8,
+                height: 8,
+                decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+              ),
+              const SizedBox(width: 7),
+              Expanded(
+                child: Text(
+                  '$count $label',
+                  style: const TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w800,
+                    color: AppTokens.text,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          Padding(
+            padding: const EdgeInsets.only(left: 15, top: 4),
+            child: Text(
+              caption,
+              style: const TextStyle(fontSize: 10, color: AppTokens.mutedText),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+class _EvaluationList extends StatelessWidget {
+  const _EvaluationList({
+    required this.evaluations,
+    required this.selectedId,
+    required this.onSelected,
+  });
+  final List<DemoRecording> evaluations;
+  final int? selectedId;
+  final ValueChanged<int> onSelected;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      const ReferenceEyebrow('Catatan terbaru', fontSize: 9),
+      const SizedBox(height: AppTokens.space8),
+      for (final evaluation in evaluations)
+        Material(
+          color: selectedId == evaluation.id
+              ? const Color(0xFFEDF7F1)
+              : Colors.transparent,
+          borderRadius: const BorderRadius.only(
+            topRight: Radius.circular(22),
+            bottomRight: Radius.circular(8),
+          ),
+          child: InkWell(
+            onTap: () => onSelected(evaluation.id),
+            borderRadius: const BorderRadius.only(
+              topRight: Radius.circular(22),
+              bottomRight: Radius.circular(8),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+              child: Row(
+                children: [
+                  Container(
+                    width: 42,
+                    height: 46,
+                    decoration: BoxDecoration(
+                      color: AppTokens.mint,
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: const Icon(
+                      Icons.person_outline,
+                      color: AppTokens.primary,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Dinilai ${TeacherDemoStore.instance.teacherName}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 10,
+                            color: AppTokens.mutedText,
+                          ),
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          evaluation.targetText,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                            color: AppTokens.text,
+                          ),
+                        ),
+                        Text(
+                          '${aspectLabel(evaluation.aspect)} · Baik',
+                          style: const TextStyle(
+                            fontSize: 10,
+                            color: AppTokens.primary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Icon(Icons.chevron_right, color: AppTokens.text),
+                ],
+              ),
+            ),
+          ),
+        ),
+    ],
+  );
+}
+
+class _EvaluationDetailPanel extends StatelessWidget {
+  const _EvaluationDetailPanel({
+    required this.evaluation,
+    required this.student,
+  });
+  final DemoRecording evaluation;
+  final DemoStudent student;
+
+  @override
+  Widget build(BuildContext context) {
+    final accuracy = evaluation.accuracyScore;
+    final fluency = evaluation.fluencyScore;
+    final score = accuracy == null || fluency == null
+        ? null
+        : ((accuracy + fluency) / 2).round();
+    return ReferencePanel(
+      padding: EdgeInsets.zero,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(AppTokens.space16),
+            decoration: const BoxDecoration(
+              color: AppTokens.mint,
+              borderRadius: BorderRadius.only(topRight: Radius.circular(27)),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 48,
+                  height: 52,
+                  decoration: BoxDecoration(
+                    color: AppTokens.primary,
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                  child: const Center(
+                    child: Text(
+                      'G',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 20,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 11),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const ReferenceEyebrow('Catatan dari', fontSize: 8),
+                      Text(
+                        TeacherDemoStore.instance.teacherName,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w800,
+                          color: AppTokens.text,
+                        ),
+                      ),
+                      const Text(
+                        'Penilaian selesai',
+                        style: TextStyle(
+                          fontSize: 10,
+                          color: AppTokens.mutedText,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Icon(
+                  Icons.check_circle_outline,
+                  color: AppTokens.primary,
+                  size: 19,
+                ),
+                const SizedBox(width: 4),
+                const Text(
+                  'Selesai',
+                  style: TextStyle(
+                    fontSize: 10,
+                    color: AppTokens.primary,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 22, 18, 18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const ReferenceEyebrow('Teks bacaan', fontSize: 8),
+                const SizedBox(height: 12),
+                Text(
+                  evaluation.targetText,
+                  style: const TextStyle(
+                    fontSize: 34,
+                    height: 1.17,
+                    fontWeight: FontWeight.w800,
+                    color: AppTokens.text,
+                  ),
+                ),
+                const SizedBox(height: 5),
+                Text(
+                  'Bacaan ${aspectLabel(evaluation.aspect).toLowerCase()}',
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: AppTokens.mutedText,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const Divider(height: 1, color: AppTokens.outline),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'Nilai resmi',
+                        style: TextStyle(
+                          fontSize: 10,
+                          color: AppTokens.mutedText,
+                        ),
+                      ),
+                      const SizedBox(height: 7),
+                      Text(
+                        score == null ? '—' : '$score',
+                        style: const TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.w800,
+                          color: AppTokens.primary,
+                        ),
+                      ),
+                      const Text(
+                        'dari 100',
+                        style: TextStyle(fontSize: 11, color: AppTokens.text),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Container(width: 1, color: AppTokens.outline),
+              Expanded(
+                flex: 2,
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'Ketepatan membaca',
+                        style: TextStyle(
+                          fontSize: 10,
+                          color: AppTokens.mutedText,
+                        ),
+                      ),
+                      Text(
+                        accuracy == null ? 'Belum dinilai' : '$accuracy / 100',
+                        style: const TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w800,
+                          color: AppTokens.text,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      const Text(
+                        'Kelancaran membaca',
+                        style: TextStyle(
+                          fontSize: 10,
+                          color: AppTokens.mutedText,
+                        ),
+                      ),
+                      Text(
+                        fluency == null ? 'Belum dinilai' : '$fluency / 100',
+                        style: const TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w800,
+                          color: AppTokens.text,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const Divider(height: 1, color: AppTokens.outline),
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(15),
+                  decoration: const BoxDecoration(
+                    color: AppTokens.sunshine,
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(18),
+                      topRight: Radius.circular(24),
+                      bottomRight: Radius.circular(8),
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        evaluation.comment,
+                        style: const TextStyle(
+                          fontSize: 13,
+                          height: 1.5,
+                          color: AppTokens.text,
+                        ),
+                      ),
+                      const SizedBox(height: 7),
+                      Text(
+                        '— ${TeacherDemoStore.instance.teacherName}',
+                        style: const TextStyle(
+                          fontSize: 10,
+                          color: AppTokens.mutedText,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 13),
+                const ReferenceEyebrow('Saran berikutnya', fontSize: 8),
+                const SizedBox(height: 4),
+                Text(
+                  evaluation.advice,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    height: 1.45,
+                    fontWeight: FontWeight.w700,
+                    color: AppTokens.text,
+                  ),
+                ),
+                if (!LearningSession.enabled &&
+                    evaluation.aiAllowed &&
+                    evaluation.aiConsent &&
+                    student.aiConsent &&
+                    student.parentConsent) ...[
+                  const SizedBox(height: 12),
+                  Text(
+                    'Indikasi otomatis (bukan nilai resmi): kemiripan simulasi ${evaluation.simulatedAiSimilarity}%. Nilai dan keputusan akhir tetap dari Guru.',
+                    style: const TextStyle(
+                      fontSize: 11,
+                      height: 1.4,
+                      color: AppTokens.mutedText,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class StudentProfilePage extends StatelessWidget {

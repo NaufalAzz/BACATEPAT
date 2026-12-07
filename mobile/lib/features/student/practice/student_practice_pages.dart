@@ -1,4 +1,5 @@
 import '../../../core/audio/recording_request.dart';
+import 'reading_practice_request.dart';
 
 import 'dart:math';
 
@@ -76,6 +77,70 @@ class _StudentPracticeListPageState extends State<StudentPracticeListPage> {
                   onTap: () => Navigator.pushNamed(
                     context,
                     '/siswa/latihan/kenali-huruf',
+                  ),
+                ),
+                const SizedBox(height: AppTokens.space16),
+              ],
+              if (_aspect == 'semua') ...[
+                Material(
+                  color: const Color(0xFF176F63),
+                  borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(16),
+                    topRight: Radius.circular(30),
+                    bottomLeft: Radius.circular(16),
+                    bottomRight: Radius.circular(16),
+                  ),
+                  child: InkWell(
+                    onTap: () =>
+                        Navigator.pushNamed(context, '/siswa/baca-suara'),
+                    borderRadius: const BorderRadius.only(
+                      topLeft: Radius.circular(16),
+                      topRight: Radius.circular(30),
+                      bottomLeft: Radius.circular(16),
+                      bottomRight: Radius.circular(16),
+                    ),
+                    child: const Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 15,
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.mic_none_rounded,
+                            color: Color(0xFFFFF0B8),
+                            size: 25,
+                          ),
+                          SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Baca dengan Suara',
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                SizedBox(height: 3),
+                                Text(
+                                  'Latih bacaan dari Guru menggunakan mikrofon.',
+                                  style: TextStyle(
+                                    color: Color(0xFFD5EEE6),
+                                    fontSize: 11.5,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Icon(
+                            Icons.arrow_forward_rounded,
+                            color: Color(0xFFFFF0B8),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
                 const SizedBox(height: AppTokens.space16),
@@ -380,9 +445,14 @@ Color _aspectBarColor(String aspect) => switch (aspect) {
 };
 
 class StudentMaterialDetailPage extends StatelessWidget {
-  const StudentMaterialDetailPage({super.key, this.materialId});
+  const StudentMaterialDetailPage({
+    super.key,
+    this.materialId,
+    this.oralReadingOnly = false,
+  });
 
   final int? materialId;
+  final bool oralReadingOnly;
 
   @override
   Widget build(BuildContext context) {
@@ -402,9 +472,10 @@ class StudentMaterialDetailPage extends StatelessWidget {
       (q) =>
           q.materialId == material.id &&
           q.status == 'disetujui' &&
-          q.usage != 'diagnostik',
+          q.usage != 'diagnostik' &&
+          (!oralReadingOnly || q.type == 'Baca lisan'),
     );
-    final hasPracticeQuestions = LearningSession.enabled
+    final hasPracticeQuestions = LearningSession.enabled || oralReadingOnly
         ? catalog.isNotEmpty
         : store.practiceQuestionsForMaterial(material.id).isNotEmpty;
     final contentLines = material.content.split('\n');
@@ -513,7 +584,10 @@ class StudentMaterialDetailPage extends StatelessWidget {
     Widget details() => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const StudentSectionLabel('Sebelum mulai', color: AppTokens.primary),
+        StudentSectionLabel(
+          oralReadingOnly ? 'Persiapan membaca' : 'Sebelum mulai',
+          color: AppTokens.primary,
+        ),
         const SizedBox(height: 8),
         Text(
           material.title,
@@ -543,8 +617,8 @@ class StudentMaterialDetailPage extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 22),
-        const Text(
-          'Siapkan dirimu',
+        Text(
+          oralReadingOnly ? 'Siapkan suaramu' : 'Siapkan dirimu',
           style: TextStyle(
             fontSize: 21,
             fontWeight: FontWeight.w700,
@@ -559,17 +633,23 @@ class StudentMaterialDetailPage extends StatelessWidget {
               _PrepInstruction(
                 card: cards,
                 number: '01',
-                text: 'Baca petunjuk pada setiap soal dengan teliti.',
+                text: oralReadingOnly
+                    ? 'Baca teks dengan tenang dan jelas.'
+                    : 'Baca petunjuk pada setiap soal dengan teliti.',
               ),
               _PrepInstruction(
                 card: cards,
                 number: '02',
-                text: 'Dengarkan materi jika ingin membacanya bersama.',
+                text: oralReadingOnly
+                    ? 'Rekam suara setelah siap; kamu dapat mendengarkannya sebelum mengirim.'
+                    : 'Dengarkan materi jika ingin membacanya bersama.',
               ),
               _PrepInstruction(
                 card: cards,
                 number: '03',
-                text: 'Pilih jawaban yang menurutmu paling sesuai.',
+                text: oralReadingOnly
+                    ? 'Guru akan menilai bacaan setelah rekaman dikirim.'
+                    : 'Pilih jawaban yang menurutmu paling sesuai.',
               ),
             ];
             return cards
@@ -592,7 +672,7 @@ class StudentMaterialDetailPage extends StatelessWidget {
             color: Color(0xFFFFF0B8),
             borderRadius: BorderRadius.all(Radius.circular(16)),
           ),
-          child: const Row(
+          child: Row(
             children: [
               Icon(
                 Icons.volume_up_outlined,
@@ -602,7 +682,9 @@ class StudentMaterialDetailPage extends StatelessWidget {
               SizedBox(width: 12),
               Expanded(
                 child: Text(
-                  'Audio materi dapat diputar jika sudah tersedia; teks tetap bisa dibaca.',
+                  oralReadingOnly
+                      ? 'Rekaman disimpan privat dan hanya tersedia untuk penilaian yang diizinkan.'
+                      : 'Audio materi dapat diputar jika sudah tersedia; teks tetap bisa dibaca.',
                   style: TextStyle(
                     color: Color(0xFF604D20),
                     fontSize: 13,
@@ -614,10 +696,11 @@ class StudentMaterialDetailPage extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
-        LearningNarrationButton(
-          path: 'learning-audio/material/${material.id}/content',
-          label: 'Dengarkan materi',
-        ),
+        if (!oralReadingOnly)
+          LearningNarrationButton(
+            path: 'learning-audio/material/${material.id}/content',
+            label: 'Dengarkan materi',
+          ),
         const SizedBox(height: 16),
         if (hasPracticeQuestions)
           Row(
@@ -644,13 +727,15 @@ class StudentMaterialDetailPage extends StatelessWidget {
               Expanded(
                 child: StudentAction(
                   key: const ValueKey('material-start-exercise'),
-                  label: 'Mulai latihan',
+                  label: oralReadingOnly ? 'Mulai membaca' : 'Mulai latihan',
                   icon: Icons.arrow_forward_rounded,
                   expanded: false,
                   onPressed: () => Navigator.pushNamed(
                     context,
                     '/siswa/latihan/kerjakan',
-                    arguments: material.id,
+                    arguments: oralReadingOnly
+                        ? ReadingPracticeRequest(material.id)
+                        : material.id,
                   ),
                 ),
               ),
@@ -841,8 +926,13 @@ class _PrepInstruction extends StatelessWidget {
 }
 
 class StudentExercisePage extends StatefulWidget {
-  const StudentExercisePage({super.key, this.materialId});
+  const StudentExercisePage({
+    super.key,
+    this.materialId,
+    this.oralReadingOnly = false,
+  });
   final int? materialId;
+  final bool oralReadingOnly;
 
   @override
   State<StudentExercisePage> createState() => _StudentExercisePageState();
@@ -1013,7 +1103,10 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
     final material = _material!;
     final result = await LearningSession.api.request(
       'siswa/latihan/mulai',
-      body: {'materi_id': material.id},
+      body: {
+        'materi_id': material.id,
+        if (widget.oralReadingOnly) 'jenis_soal': 'baca_lisan',
+      },
     );
     if (!mounted) return;
     final data = result['data'];
@@ -1118,7 +1211,10 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
         : store.materialById(widget.materialId!);
     final eligible = _material == null || _material.status != 'aktif'
         ? <DemoQuestion>[]
-        : store.practiceQuestionsForMaterial(_material.id).toList();
+        : store
+              .practiceQuestionsForMaterial(_material.id)
+              .where((q) => !widget.oralReadingOnly || q.type == 'Baca lisan')
+              .toList();
     eligible.shuffle(Random());
     _questions = eligible
         .map((item) => item.copyWithIdAndStatus(item.id, item.status))

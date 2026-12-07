@@ -6,6 +6,7 @@ import '../student_demo_store.dart';
 import '../student_widgets.dart';
 import '../../../core/components/reference_design.dart';
 import '../../../core/components/reference_learning.dart';
+import '../../../core/api/learning_session.dart';
 
 class StudentDashboardPage extends StatelessWidget {
   const StudentDashboardPage({super.key});
@@ -35,6 +36,10 @@ class StudentDashboardPage extends StatelessWidget {
               home: true,
               onTap: () =>
                   Navigator.pushNamed(context, '/siswa/latihan/kenali-huruf'),
+            ),
+            const SizedBox(height: 14),
+            _VoiceReadingEntry(
+              onTap: () => Navigator.pushNamed(context, '/siswa/baca-suara'),
             ),
             const SizedBox(height: 30),
             Row(
@@ -196,6 +201,91 @@ class StudentDashboardPage extends StatelessWidget {
           ],
         );
       },
+    );
+  }
+}
+
+class _VoiceReadingEntry extends StatelessWidget {
+  const _VoiceReadingEntry({required this.onTap});
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final available = LearningSession.enabled
+        ? TeacherDemoStore.instance.questions
+              .where(
+                (q) =>
+                    q.type == 'Baca lisan' &&
+                    q.status == 'disetujui' &&
+                    q.usage != 'diagnostik' &&
+                    q.materialId != null,
+              )
+              .map((q) => q.materialId)
+              .toSet()
+              .length
+        : null;
+    return Material(
+      color: const Color(0xFF176F63),
+      borderRadius: const BorderRadius.only(
+        topLeft: Radius.circular(18),
+        topRight: Radius.circular(34),
+        bottomLeft: Radius.circular(18),
+        bottomRight: Radius.circular(18),
+      ),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(18),
+          topRight: Radius.circular(34),
+          bottomLeft: Radius.circular(18),
+          bottomRight: Radius.circular(18),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+          child: Row(
+            children: [
+              const Icon(
+                Icons.mic_none_rounded,
+                color: Color(0xFFFFF0B8),
+                size: 26,
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Baca dengan Suara',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 16,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      available == null
+                          ? 'Hubungkan akun belajar untuk melihat bacaan dari Guru.'
+                          : available == 0
+                          ? 'Belum ada bacaan yang ditugaskan Guru.'
+                          : '$available materi dengan bacaan untukmu',
+                      style: const TextStyle(
+                        color: Color(0xFFD5EEE6),
+                        fontSize: 11.5,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(
+                Icons.arrow_forward_rounded,
+                color: Color(0xFFFFF0B8),
+                size: 21,
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

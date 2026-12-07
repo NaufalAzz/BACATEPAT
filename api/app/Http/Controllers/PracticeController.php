@@ -29,20 +29,53 @@ class PracticeController
 
     public function start(Request $request)
     {
-        $data = $request->validate(['materi_id' => 'required|integer']);
+        $data = $request->validate([
+            'materi_id' => 'required|integer',
+            'jenis_soal' => 'sometimes|in:baca_lisan',
+        ]);
+        $oralReadingOnly = ($data['jenis_soal'] ?? null) === 'baca_lisan';
 
-        return DB::transaction(function () use ($request, $data) {
+        return DB::transaction(function () use ($request, $data, $oralReadingOnly) {
             $student = $this->student($request);
             $teacher = DB::table('classes')->where('id', $student->current_class_id)->value('teacher_id');
             $material = DB::table('materials')->where('id', $data['materi_id'])->where('teacher_id', $teacher)->where('status', 'active')->firstOrFail();
             $attempts = DB::table('practice_attempts')->where('student_id', $student->id)->where('material_id', $material->id);
-            $running = (clone $attempts)->where('class_id', $student->current_class_id)->where('status', 'in_progress')->value('id');
+            $runningQuery = (clone $attempts)->where('class_id', $student->current_class_id)->where('status', 'in_progress');
+            if ($oralReadingOnly) {
+                $runningQuery
+                    ->whereExists(fn ($query) => $query->selectRaw('1')->from('practice_attempt_answers as oral_answers')
+                        ->whereColumn('oral_answers.practice_attempt_id', 'practice_attempts.id')
+                        ->where('oral_answers.question_type', 'oral_reading'))
+                    ->whereNotExists(fn ($query) => $query->selectRaw('1')->from('practice_attempt_answers as other_answers')
+                        ->whereColumn('other_answers.practice_attempt_id', 'practice_attempts.id')
+                        ->where('other_answers.question_type', '!=', 'oral_reading'));
+            } else {
+                $runningQuery->where(function ($query) use ($teacher) {
+                    $query->whereNotExists(fn ($answers) => $answers->selectRaw('1')->from('practice_attempt_answers as oral_answers')
+                        ->whereColumn('oral_answers.practice_attempt_id', 'practice_attempts.id')
+                        ->where('oral_answers.question_type', 'oral_reading'))
+                        ->orWhereExists(fn ($answers) => $answers->selectRaw('1')->from('practice_attempt_answers as other_answers')
+                            ->whereColumn('other_answers.practice_attempt_id', 'practice_attempts.id')
+                            ->where('other_answers.question_type', '!=', 'oral_reading'))
+                        ->orWhereNotExists(fn ($available) => $available->selectRaw('1')->from('questions as available_other_questions')
+                            ->whereColumn('available_other_questions.material_id', 'practice_attempts.material_id')
+                            ->whereColumn('available_other_questions.aspect_code', 'practice_attempts.aspect_code')
+                            ->whereColumn('available_other_questions.level', 'practice_attempts.level_snapshot')
+                            ->where('available_other_questions.teacher_id', $teacher)
+                            ->where('available_other_questions.review_status', 'approved')
+                            ->whereIn('available_other_questions.usage_scope', ['both', 'practice'])
+                            ->where('available_other_questions.question_type', '!=', 'oral_reading'));
+                });
+            }
+            $running = $runningQuery->value('id');
             if ($running) {
                 return ['data' => AttemptQuestions::Practice->present($running, (bool) $student->parent_consent)];
             }
             $questions = DB::table('questions')->where('teacher_id', $teacher)->where('material_id', $material->id)
                 ->where('aspect_code', $material->aspect_code)->where('level', $material->level)->where('review_status', 'approved')
-                ->whereIn('usage_scope', ['both', 'practice'])->orderBy('id')->get();
+                ->whereIn('usage_scope', ['both', 'practice'])
+                ->when($oralReadingOnly, fn ($query) => $query->where('question_type', 'oral_reading'))
+                ->orderBy('id')->get();
             abort_if($questions->isEmpty(), 422, 'Belum ada soal latihan yang disetujui.');
             $recommendation = DB::table('recommendations')->where('student_id', $student->id)->where('class_id', $student->current_class_id)
                 ->where('material_id', $material->id)->where('status', 'active')->value('id');

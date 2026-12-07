@@ -120,9 +120,62 @@ class _StudentProgressPageState extends State<StudentProgressPage> {
           _HistoryPanel(records: masteryHistory.reversed.toList()),
           const SizedBox(height: AppTokens.space16),
           _ActivityHistoryPanel(
-            history: store.activities
-                .where((item) => item.aspect == _aspect)
-                .toList(),
+            records:
+                [
+                  ...store.practiceHistory.map(
+                    (item) => _JournalRecord(
+                      key: 'latihan-${item.id}',
+                      kind: 'Latihan',
+                      title: item.title,
+                      aspect: item.aspect,
+                      status: item.status == 'selesai'
+                          ? 'Selesai'
+                          : item.status,
+                      score: item.score,
+                      date: item.finishedAt,
+                      icon: Icons.menu_book_outlined,
+                    ),
+                  ),
+                  ...store.diagnosticHistory.map(
+                    (item) => _JournalRecord(
+                      key: 'diagnostik-${item.id}',
+                      kind: 'Tes Diagnostik',
+                      title: item.title,
+                      aspect: 'kalimat',
+                      status: item.status == 'selesai'
+                          ? 'Selesai'
+                          : item.status,
+                      score: item.score,
+                      date: item.finishedAt,
+                      icon: Icons.trending_up_rounded,
+                    ),
+                  ),
+                  ...TeacherDemoStore.instance.recordings
+                      .where((item) => item.studentId == store.currentStudentId)
+                      .map(
+                        (item) => _JournalRecord(
+                          key: 'baca-${item.id}',
+                          kind: 'Baca dengan Suara',
+                          title: item.targetText,
+                          aspect: item.aspect,
+                          status: item.status == 'dievaluasi'
+                              ? 'Sudah dinilai'
+                              : 'Menunggu penilaian',
+                          score:
+                              item.accuracyScore == null ||
+                                  item.fluencyScore == null
+                              ? null
+                              : ((item.accuracyScore! + item.fluencyScore!) / 2)
+                                    .round(),
+                          date: null,
+                          icon: Icons.mic_none_rounded,
+                        ),
+                      ),
+                ]..sort((a, b) {
+                  if (a.date == null) return b.date == null ? 0 : -1;
+                  if (b.date == null) return 1;
+                  return b.date!.compareTo(a.date!);
+                }),
           ),
         ],
       ),
@@ -625,67 +678,317 @@ class _HistoryPanel extends StatelessWidget {
   );
 }
 
-class _ActivityHistoryPanel extends StatelessWidget {
-  const _ActivityHistoryPanel({required this.history});
+class _JournalRecord {
+  const _JournalRecord({
+    required this.key,
+    required this.kind,
+    required this.title,
+    required this.aspect,
+    required this.status,
+    required this.score,
+    required this.date,
+    required this.icon,
+  });
+  final String key;
+  final String kind;
+  final String title;
+  final String aspect;
+  final String status;
+  final int? score;
+  final DateTime? date;
+  final IconData icon;
+}
 
-  final List<StudentActivity> history;
+class _ActivityHistoryPanel extends StatefulWidget {
+  const _ActivityHistoryPanel({required this.records});
+  final List<_JournalRecord> records;
 
   @override
-  Widget build(BuildContext context) => StudentPanel(
-    child: Column(
+  State<_ActivityHistoryPanel> createState() => _ActivityHistoryPanelState();
+}
+
+class _ActivityHistoryPanelState extends State<_ActivityHistoryPanel> {
+  String _filter = 'Semua';
+  String? _selected;
+
+  @override
+  Widget build(BuildContext context) {
+    final visible = widget.records
+        .where((item) => _filter == 'Semua' || item.kind == _filter)
+        .toList(growable: false);
+    final matching = visible.where((item) => item.key == _selected);
+    final selected = matching.isNotEmpty
+        ? matching.first
+        : (visible.isEmpty ? null : visible.first);
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const StudentSectionLabel('Riwayat latihan'),
-        const SizedBox(height: AppTokens.space8),
-        if (history.isEmpty)
-          const Text(
-            'Mulai berlatih untuk melihat kemajuanmu.',
-            style: TextStyle(fontSize: 12.5, color: AppTokens.mutedText),
+        Container(
+          padding: const EdgeInsets.fromLTRB(22, 23, 22, 25),
+          decoration: const BoxDecoration(
+            color: AppTokens.primary,
+            borderRadius: BorderRadius.only(
+              bottomLeft: Radius.circular(36),
+              bottomRight: Radius.circular(8),
+            ),
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const ReferenceEyebrow(
+                      'Jurnal belajar',
+                      color: AppTokens.accent,
+                      fontSize: 10,
+                    ),
+                    const SizedBox(height: 5),
+                    const Text(
+                      'Perjalanan Belajarku',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 27,
+                        height: 1.12,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    const SizedBox(height: 7),
+                    Text(
+                      'Lihat kembali latihan dan perkembangan membacamu.',
+                      style: TextStyle(
+                        color: Colors.white.withValues(alpha: .88),
+                        fontSize: 12,
+                        height: 1.4,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 12),
+              Container(
+                width: 86,
+                height: 102,
+                decoration: BoxDecoration(
+                  color: AppTokens.surface,
+                  borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(38),
+                    topRight: Radius.circular(38),
+                    bottomRight: Radius.circular(8),
+                  ),
+                  border: Border.all(color: AppTokens.mint, width: 2),
+                ),
+                child: const Icon(
+                  Icons.menu_book_outlined,
+                  size: 34,
+                  color: AppTokens.primary,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: AppTokens.space16),
+        StudentPanel(
+          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
+          child: Wrap(
+            spacing: 4,
+            runSpacing: 4,
+            children: [
+              for (final filter in const [
+                'Semua',
+                'Latihan',
+                'Tes Diagnostik',
+                'Baca dengan Suara',
+              ])
+                ChoiceChip(
+                  label: Text(filter),
+                  selected: _filter == filter,
+                  showCheckmark: false,
+                  onSelected: (_) => setState(() {
+                    _filter = filter;
+                    _selected = null;
+                  }),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: AppTokens.space12),
+        if (visible.isEmpty)
+          const StudentEmptyState(
+            message: 'Mulai berlatih untuk melihat perjalanan belajarmu.',
           )
-        else
-          for (final activity in history.take(4))
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: AppTokens.space8),
-              child: Row(
+        else ...[
+          const ReferenceEyebrow('Aktivitas terbaru', fontSize: 9),
+          const SizedBox(height: AppTokens.space8),
+          for (final item in visible)
+            Material(
+              color: selected?.key == item.key
+                  ? const Color(0xFFEDF7F1)
+                  : Colors.transparent,
+              borderRadius: const BorderRadius.only(
+                topRight: Radius.circular(22),
+                bottomRight: Radius.circular(8),
+              ),
+              child: InkWell(
+                borderRadius: const BorderRadius.only(
+                  topRight: Radius.circular(22),
+                  bottomRight: Radius.circular(8),
+                ),
+                onTap: () => setState(() => _selected = item.key),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 13,
+                  ),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: item.kind == 'Baca dengan Suara'
+                              ? AppTokens.coral
+                              : item.kind == 'Tes Diagnostik'
+                              ? AppTokens.secondary
+                              : AppTokens.primary,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(item.icon, color: Colors.white, size: 19),
+                      ),
+                      const SizedBox(width: 11),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              '${item.kind} · ${item.date == null ? item.status : _shortDate(item.date!)}',
+                              style: const TextStyle(
+                                fontSize: 9,
+                                fontWeight: FontWeight.w800,
+                                color: AppTokens.primary,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              item.title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700,
+                                color: AppTokens.text,
+                              ),
+                            ),
+                            Text(
+                              item.score == null
+                                  ? item.status
+                                  : '${aspectLabel(item.aspect)} · Skor ${item.score}',
+                              style: const TextStyle(
+                                fontSize: 11,
+                                color: AppTokens.mutedText,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const Icon(
+                        Icons.chevron_right,
+                        color: AppTokens.mutedText,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          if (selected != null) ...[
+            const SizedBox(height: AppTokens.space12),
+            ReferencePanel(
+              padding: EdgeInsets.zero,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(AppTokens.space16),
+                    decoration: const BoxDecoration(
+                      color: AppTokens.mint,
+                      borderRadius: BorderRadius.only(
+                        topRight: Radius.circular(27),
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        const Icon(
+                          Icons.auto_stories_outlined,
+                          color: AppTokens.primary,
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const ReferenceEyebrow(
+                                'Aktivitas dipilih',
+                                fontSize: 8,
+                              ),
+                              Text(
+                                selected.kind,
+                                style: const TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w800,
+                                  color: AppTokens.text,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        if (selected.score != null)
+                          Text(
+                            '${selected.score}',
+                            style: const TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w800,
+                              color: AppTokens.primary,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(AppTokens.space16),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        const ReferenceEyebrow('Materi', fontSize: 8),
+                        const SizedBox(height: 5),
                         Text(
-                          activity.title,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                          selected.title,
                           style: const TextStyle(
-                            fontSize: 13,
+                            fontSize: 19,
+                            height: 1.25,
                             fontWeight: FontWeight.w700,
                             color: AppTokens.text,
                           ),
                         ),
+                        const SizedBox(height: 7),
                         Text(
-                          '${aspectLabel(activity.aspect)} · ${_shortDate(activity.finishedAt)}',
+                          '${selected.date == null ? selected.status : _shortDate(selected.date!)} · ${selected.score == null ? 'Nilai belum tersedia' : 'Skor ${selected.score}'}',
                           style: const TextStyle(
-                            fontSize: 11.5,
+                            fontSize: 12,
                             color: AppTokens.mutedText,
                           ),
                         ),
                       ],
                     ),
                   ),
-                  Text(
-                    '${activity.score}',
-                    style: const TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w800,
-                      color: AppTokens.primary,
-                    ),
-                  ),
                 ],
               ),
             ),
+          ],
+        ],
       ],
-    ),
-  );
+    );
+  }
 }
 
 String _statusLabel(String status) => switch (status) {

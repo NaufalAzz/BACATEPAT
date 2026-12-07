@@ -22,7 +22,7 @@ class StudentShell extends StatelessWidget {
           ? 3
           : ['S8', 'S9'].contains(id)
           ? 2
-          : ['S4', 'S5', 'S6', 'S7', 'S11'].contains(id)
+          : ['S4', 'S5', 'S6', 'S7', 'S11', 'S12'].contains(id)
           ? 1
           : 0;
       final original = MediaQuery.textScalerOf(context);
@@ -58,6 +58,7 @@ class StudentShell extends StatelessWidget {
                           'S5' => 'Materi',
                           'S6' => 'Latihan membaca',
                           'S7' => 'Baca dengan suara',
+                          'S12' => 'Baca dengan Suara',
                           _ => screen.title,
                         }, style: const TextStyle(fontSize: 13)),
                   centerTitle: !primary,

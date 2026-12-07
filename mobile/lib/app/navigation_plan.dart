@@ -258,6 +258,15 @@ abstract final class NavigationPlan {
       parentId: 'S6',
     ),
     PlannedScreen(
+      id: 'S12',
+      title: 'Baca dengan Suara',
+      path: '/siswa/baca-suara',
+      role: AppRole.student,
+      group: 'Belajar',
+      placement: NavigationPlacement.detail,
+      parentId: 'S4',
+    ),
+    PlannedScreen(
       id: 'S8',
       title: 'Hasil Evaluasi',
       path: '/siswa/evaluasi',

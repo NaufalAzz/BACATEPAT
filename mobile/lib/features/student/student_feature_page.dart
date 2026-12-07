@@ -10,10 +10,12 @@ import 'package:flutter/material.dart';
 import '../../app/navigation_plan.dart';
 import '../teacher/teacher_demo_store.dart';
 import 'audio/student_audio_page.dart';
+import 'audio/reading_list_page.dart';
 import 'alphabet/alphabet_page.dart';
 import 'dashboard/student_dashboard_page.dart';
 import 'diagnostic/student_diagnostic_page.dart';
 import 'practice/student_practice_pages.dart';
+import 'practice/reading_practice_request.dart';
 import 'progress/student_progress_page.dart';
 import 'student_demo_store.dart';
 
@@ -39,10 +41,20 @@ class StudentFeatureBody extends StatelessWidget {
           'S4' => StudentPracticeListPage(),
           'S11' => AlphabetPage(),
           'S5' => StudentMaterialDetailPage(
-            materialId: arguments is int ? arguments as int : null,
+            materialId: arguments is int
+                ? arguments as int
+                : arguments is ReadingPracticeRequest
+                ? (arguments as ReadingPracticeRequest).materialId
+                : null,
+            oralReadingOnly: arguments is ReadingPracticeRequest,
           ),
           'S6' => StudentExercisePage(
-            materialId: arguments is int ? arguments as int : null,
+            materialId: arguments is int
+                ? arguments as int
+                : arguments is ReadingPracticeRequest
+                ? (arguments as ReadingPracticeRequest).materialId
+                : null,
+            oralReadingOnly: arguments is ReadingPracticeRequest,
           ),
           'S7' => StudentRecordingPage(
             targetText: arguments is String ? arguments as String : null,
@@ -50,6 +62,7 @@ class StudentFeatureBody extends StatelessWidget {
                 ? arguments as RecordingRequest
                 : null,
           ),
+          'S12' => StudentVoiceReadingListPage(),
           'S8' => StudentEvaluationPage(),
           'S9' => StudentProgressPage(),
           'S10' => StudentProfilePage(),
