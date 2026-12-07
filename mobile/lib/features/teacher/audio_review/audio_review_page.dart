@@ -9,7 +9,6 @@ import '../../../app/learning_route_observer.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/components/reference_design.dart';
@@ -32,6 +31,9 @@ class _AudioReviewPageState extends State<AudioReviewPage>
   final _advice = TextEditingController();
   int? _selectedId;
   bool _playing = false;
+  bool _detail = false;
+  int _tab = 0;
+  final _search = TextEditingController();
   int _elapsed = 0;
   Timer? _timer;
   RecordingService? _audio;
@@ -39,7 +41,6 @@ class _AudioReviewPageState extends State<AudioReviewPage>
   StreamSubscription<void>? _ended;
   StreamSubscription<PlayerState>? _playerStates;
   final _analyses = <int, Future<Map<String, dynamic>>>{};
-  bool _editing = false;
   bool _playBusy = false;
   ModalRoute<void>? _route;
   @override
@@ -106,6 +107,7 @@ class _AudioReviewPageState extends State<AudioReviewPage>
     _fluency.dispose();
     _comment.dispose();
     _advice.dispose();
+    _search.dispose();
     super.dispose();
   }
 
@@ -121,133 +123,364 @@ class _AudioReviewPageState extends State<AudioReviewPage>
         .toList();
     final selectedItems = eligible.where((item) => item.id == _selectedId);
     final selected = selectedItems.isEmpty ? null : selectedItems.first;
+    if (_detail && selected != null) {
+      return ListView(
+        padding: ReferenceDesign.pagePadding,
+        children: [
+          _detailHead(context, selected, store),
+          const SizedBox(height: 18),
+          _recordingDetail(context, selected, store),
+        ],
+      );
+    }
+    final query = _search.text.trim().toLowerCase();
+    final waiting = eligible.where((item) => item.status == 'terkirim');
+    final done = eligible.where((item) => item.status != 'terkirim');
+    final rows = (_tab == 0 ? waiting : done)
+        .where((item) {
+          if (query.isEmpty) return true;
+          final name = store.studentById(item.studentId)?.name ?? '';
+          return name.toLowerCase().contains(query) ||
+              item.targetText.toLowerCase().contains(query);
+        })
+        .toList();
     return ListView(
       padding: ReferenceDesign.pagePadding,
       children: [
         const TeacherPageHeading(
-          section: 'Evaluasi Rekaman',
-          title: 'Dengarkan dengan saksama',
-          subtitle: '',
+          section: 'Evaluasi rekaman',
+          title: 'Antrean baca lisan',
+          subtitle: 'Nilai resmi selalu ditentukan oleh guru.',
         ),
+        _queueTabs(waiting.length, done.length),
+        const SizedBox(height: 16),
+        TextField(
+          key: const ValueKey('recording-search'),
+          controller: _search,
+          onChanged: (_) => setState(() {}),
+          decoration: const InputDecoration(
+            hintText: 'Cari siswa, kelas, atau target bacaan',
+            prefixIcon: Icon(Icons.search_rounded),
+          ),
+        ),
+        const SizedBox(height: 18),
+        Text(
+          'ANTREAN PENILAIAN',
+          style: TextStyle(
+            fontSize: 10,
+            letterSpacing: 1.2,
+            fontWeight: FontWeight.w800,
+            color: ReferenceDesign.teacherBody.withValues(alpha: .7),
+          ),
+        ),
+        const SizedBox(height: 10),
         if (eligible.isEmpty)
           const TeacherPanel(
             child: EmptyState(
-              message: 'Tidak ada rekaman yang dapat diakses. Rekaman tanpa persetujuan wali tidak tersedia di antrean.',
+              message:
+                  'Tidak ada rekaman yang dapat diakses. Rekaman tanpa persetujuan wali tidak tersedia di antrean.',
               icon: Icons.lock_outline_rounded,
             ),
           )
+        else if (rows.isEmpty)
+          const EmptyState(
+            message: 'Tidak ada rekaman pada filter ini.',
+            icon: Icons.mic_none_rounded,
+          )
         else
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final queue = _recordingQueue(context, eligible, store);
-              final detail = selected == null
-                  ? const TeacherPanel(
-                      child: EmptyState(message: 'Pilih rekaman dari antrean.'),
-                    )
-                  : _recordingDetail(context, selected, store);
-              if (constraints.maxWidth < 760) {
-                return Column(
-                  children: [
-                    queue,
-                    const SizedBox(height: AppTokens.space16),
-                    detail,
-                  ],
-                );
-              }
-              return Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(width: 320, child: queue),
-                  const SizedBox(width: AppTokens.space16),
-                  Expanded(child: detail),
-                ],
-              );
-            },
-          ),
+          for (final recording in rows) _queueRow(recording, store),
       ],
     );
   }
 
-  Widget _recordingQueue(
-    BuildContext context,
-    List<DemoRecording> recordings,
-    TeacherDemoStore store,
-  ) => SingleChildScrollView(
-    scrollDirection: Axis.horizontal,
-    child: Row(
-      children: [
-        for (final recording in recordings)
-          SizedBox(
-            width: recording.aspect == 'kata' ? 142 : 152,
-            child: Card(
-              margin: const EdgeInsets.only(right: 8),
-              shape: RoundedRectangleBorder(
+  Widget _queueTabs(int waiting, int done) => Container(
+    decoration: const BoxDecoration(
+      border: Border(
+        bottom: BorderSide(color: ReferenceDesign.teacherHairline),
+      ),
+    ),
+    child: SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          _tabButton('Menunggu', waiting, 0),
+          const SizedBox(width: 26),
+          _tabButton('Sudah dinilai', done, 1),
+        ],
+      ),
+    ),
+  );
+
+  Widget _tabButton(String label, int count, int index) => InkWell(
+    key: ValueKey('recording-tab-$index'),
+    onTap: () => setState(() {
+      _tab = index;
+      _selectedId = null;
+    }),
+    child: Container(
+      padding: const EdgeInsets.only(top: 4, bottom: 12),
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: BorderSide(
+            color: _tab == index
+                ? ReferenceDesign.teacher
+                : Colors.transparent,
+            width: 2.5,
+          ),
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 14.5,
+              fontWeight: FontWeight.w700,
+              color: _tab == index
+                  ? ReferenceDesign.teacher
+                  : ReferenceDesign.teacherBody,
+            ),
+          ),
+          if (count > 0) ...[
+            const SizedBox(width: 7),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+              decoration: BoxDecoration(
+                color: const Color(0xFFF4C89A),
                 borderRadius: BorderRadius.circular(8),
-                side: BorderSide(
-                  color: recording.id == _selectedId
-                      ? ReferenceDesign.teacher
-                      : AppTokens.outline,
-                  width: recording.id == _selectedId ? 2 : 1,
+              ),
+              child: Text(
+                '$count',
+                style: const TextStyle(
+                  fontSize: 10.5,
+                  fontWeight: FontWeight.w800,
+                  color: ReferenceDesign.teacherDeep,
                 ),
               ),
-              color: AppTokens.surface,
-              child: ListTile(
-                key: ValueKey('recording-${recording.id}'),
-                contentPadding: const EdgeInsets.symmetric(horizontal: 10),
-                horizontalTitleGap: 6,
-                minLeadingWidth: 0,
-                selected: recording.id == _selectedId,
-                leading: CircleAvatar(
-                  radius: 15,
-                  backgroundColor: const Color(0xFFDDEBF1),
-                  child: Text(
-                    (store.studentById(recording.studentId)?.name ?? 'Siswa')
-                        .split(' ')
-                        .take(2)
-                        .map((part) => part.characters.first)
-                        .join(),
-                    style: const TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w800,
+            ),
+          ],
+        ],
+      ),
+    ),
+  );
+
+  Widget _queueRow(DemoRecording recording, TeacherDemoStore store) {
+    final student = store.studentById(recording.studentId);
+    final name = student?.name ?? 'Siswa';
+    final pending = recording.status == 'terkirim';
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Material(
+        color: AppTokens.surface,
+        borderRadius: ReferenceDesign.tileRadius,
+        child: InkWell(
+          key: ValueKey('recording-${recording.id}'),
+          borderRadius: ReferenceDesign.tileRadius,
+          onTap: () {
+            _timer?.cancel();
+            setState(() {
+              _stopAudio();
+              _selectedId = recording.id;
+              _detail = true;
+              _playing = false;
+              _elapsed = 0;
+              _loadEvaluation(recording);
+            });
+          },
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        Container(
+                          width: 42,
+                          height: 42,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: ReferenceDesign.teacherTile,
+                            borderRadius: BorderRadius.circular(21),
+                          ),
+                          child: Text(
+                            _initials(name),
+                            style: const TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w800,
+                              color: ReferenceDesign.teacherDeep,
+                            ),
+                          ),
+                        ),
+                        if (pending)
+                          Positioned(
+                            right: 0,
+                            bottom: 2,
+                            child: Container(
+                              width: 8,
+                              height: 8,
+                              decoration: const BoxDecoration(
+                                color: ReferenceDesign.orange,
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                          ),
+                      ],
                     ),
-                  ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${store.className(student?.classId ?? 0)} · ${aspectLabel(recording.aspect).toUpperCase()}',
+                            style: const TextStyle(
+                              fontSize: 9.5,
+                              letterSpacing: 1,
+                              fontWeight: FontWeight.w800,
+                              color: ReferenceDesign.teacherBody,
+                            ),
+                          ),
+                          const SizedBox(height: 3),
+                          Text(
+                            name,
+                            style: const TextStyle(
+                              fontSize: 17,
+                              fontWeight: FontWeight.w700,
+                              color: AppTokens.text,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Icon(
+                      Icons.arrow_forward_rounded,
+                      size: 18,
+                      color: ReferenceDesign.teacherBody,
+                    ),
+                  ],
                 ),
-                title: Text(
-                  (store.studentById(recording.studentId)?.name ?? 'Siswa')
-                      .split(' ')
-                      .first,
+                const SizedBox(height: 10),
+                Text(
+                  'Target: “${recording.targetText}”',
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
+                    fontSize: 13,
+                    color: ReferenceDesign.teacherBody,
                   ),
                 ),
-                subtitle: Text(
-                  '${aspectLabel(recording.aspect)} • ${recording.durationSeconds} dtk',
-                  style: const TextStyle(fontSize: 11),
+                const SizedBox(height: 10),
+                Row(
+                  children: [
+                    const Icon(
+                      Icons.mic_none_rounded,
+                      size: 16,
+                      color: ReferenceDesign.teacherBody,
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      _mmss(recording.durationSeconds),
+                      style: const TextStyle(
+                        fontSize: 12.5,
+                        color: ReferenceDesign.teacherBody,
+                      ),
+                    ),
+                  ],
                 ),
-                trailing: Icon(
-                  recording.status == 'dievaluasi'
-                      ? Icons.check_circle_outline
-                      : Icons.pending_outlined,
-                  size: 12,
+                const SizedBox(height: 8),
+                Text(
+                  pending ? 'Menunggu' : 'Sudah dinilai',
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w700,
+                    color: pending
+                        ? ReferenceDesign.teacher
+                        : ReferenceDesign.teacherBody,
+                  ),
                 ),
-                onTap: () {
-                  _timer?.cancel();
-                  setState(() {
-                    _stopAudio();
-                    _editing = false;
-                    _selectedId = recording.id;
-                    _playing = false;
-                    _elapsed = 0;
-                    _loadEvaluation(recording);
-                  });
-                },
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _detailHead(
+    BuildContext context,
+    DemoRecording recording,
+    TeacherDemoStore store,
+  ) {
+    final student = store.studentById(recording.studentId);
+    final pending = recording.status == 'terkirim';
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Material(
+          color: AppTokens.surface,
+          shape: const CircleBorder(
+            side: BorderSide(color: ReferenceDesign.teacherHairline),
+          ),
+          child: InkWell(
+            customBorder: const CircleBorder(),
+            onTap: () {
+              _stopAudio();
+              setState(() => _detail = false);
+            },
+            child: const SizedBox(
+              width: 38,
+              height: 38,
+              child: Icon(
+                Icons.arrow_back_rounded,
+                size: 19,
+                color: ReferenceDesign.teacherDeep,
               ),
             ),
           ),
+        ),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '${pending ? 'Menunggu penilaian' : 'Evaluasi selesai'} · Kelas ${store.className(student?.classId ?? 0)}'.toUpperCase(),
+                style: const TextStyle(
+                  fontSize: 10.5,
+                  letterSpacing: 1.1,
+                  fontWeight: FontWeight.w800,
+                  color: ReferenceDesign.teacher,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                student?.name ?? 'Siswa',
+                style: const TextStyle(
+                  fontSize: 28,
+                  letterSpacing: -1,
+                  height: 1.15,
+                  color: AppTokens.text,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                'Latihan ${aspectLabel(recording.aspect).toLowerCase()} · ${_mmss(recording.durationSeconds)}',
+                style: const TextStyle(
+                  fontSize: 13,
+                  color: ReferenceDesign.teacherBody,
+                ),
+              ),
+            ],
+          ),
+        ),
       ],
-    ),
-  );
+    );
+  }
+
 
   Widget _recordingDetail(
     BuildContext context,
@@ -255,114 +488,143 @@ class _AudioReviewPageState extends State<AudioReviewPage>
     TeacherDemoStore store,
   ) {
     final student = store.studentById(recording.studentId)!;
-    final finalScore =
-        recording.accuracyScore == null || recording.fluencyScore == null
-        ? null
-        : ((recording.accuracyScore! + recording.fluencyScore!) / 2).round();
     return Column(
       children: [
-        TeacherPanel(
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.fromLTRB(22, 22, 22, 24),
+          decoration: const BoxDecoration(
+            color: ReferenceDesign.teacher,
+            borderRadius: ReferenceDesign.tileRadius,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                'Target bacaan',
-                style: Theme.of(context).textTheme.titleMedium,
+              const Text(
+                'TARGET BACAAN',
+                style: TextStyle(
+                  fontSize: 10.5,
+                  letterSpacing: 1.4,
+                  fontWeight: FontWeight.w800,
+                  color: Color(0xFFF4C89A),
+                ),
               ),
-              const SizedBox(height: AppTokens.space8),
+              const SizedBox(height: 22),
               Text(
                 recording.targetText,
                 style: const TextStyle(
-                  fontSize: 36,
-                  height: 1.25,
-                  color: AppTokens.text,
+                  fontSize: 42,
+                  height: 1.15,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.white,
                 ),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 22),
               Text(
-                '${student.name} · ${store.className(student.classId)}',
-                style: const TextStyle(
-                  fontSize: 11,
-                  color: AppTokens.mutedText,
-                ),
-              ),
-              const SizedBox(height: 28),
-              Center(
-                child: IconButton.filled(
-                  key: const ValueKey('toggle-audio-preview'),
-                  tooltip: _playing ? 'Hentikan rekaman' : 'Putar rekaman',
-                  onPressed: recording.parentConsent ? _togglePlayback : null,
-                  icon: Icon(
-                    _playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
-                  ),
-                  style: IconButton.styleFrom(
-                    backgroundColor: ReferenceDesign.teacher,
-                    fixedSize: const Size(54, 54),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 20),
-              Center(
-                child: SizedBox(
-                  width: 190,
-                  height: 48,
-                  child: !_playing
-                      ? Image.asset(
-                          'assets/images/reference/recording-wave.png',
-                          fit: BoxFit.contain,
-                          excludeFromSemantics: true,
-                        )
-                      : CustomPaint(
-                          painter: _RecordingWavePainter(
-                            _playing ? _elapsed : 0,
-                          ),
-                        ),
-                ),
-              ),
-              const SizedBox(height: 10),
-              Center(
-                child: Text(
-                  '${_elapsed ~/ 60}:${(_elapsed % 60).toString().padLeft(2, '0')} / ${recording.durationSeconds ~/ 60}:${(recording.durationSeconds % 60).toString().padLeft(2, '0')}',
-                ),
-              ),
-              const SizedBox(height: AppTokens.space8),
-              Text(
-                LearningSession.enabled
-                    ? 'Rekaman privat siswa. Putar untuk menilai.'
-                    : 'Rekaman demo. Berkas tidak tersedia.',
-                style: const TextStyle(
-                  fontSize: 10,
-                  color: AppTokens.mutedText,
+                aspectLabel(recording.aspect),
+                style: TextStyle(
+                  fontSize: 12.5,
+                  color: Colors.white.withValues(alpha: .78),
                 ),
               ),
             ],
           ),
         ),
-        const SizedBox(height: AppTokens.space16),
-        TeacherPanel(
-          title: recording.status == 'dievaluasi'
-              ? 'Evaluasi Guru tersimpan'
-              : null,
-          child: recording.status == 'dievaluasi' && !_editing
-              ? Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+        const SizedBox(height: 14),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+          decoration: BoxDecoration(
+            color: const Color(0xFFE3EEE9),
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: Row(
+            children: [
+              IconButton.filled(
+                key: const ValueKey('toggle-audio-preview'),
+                tooltip: _playing ? 'Hentikan rekaman' : 'Putar rekaman',
+                onPressed: recording.parentConsent ? _togglePlayback : null,
+                icon: Icon(
+                  _playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                ),
+                style: IconButton.styleFrom(
+                  backgroundColor: ReferenceDesign.teacher,
+                  fixedSize: const Size(42, 42),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
                   children: [
-                    Text(
-                      'Ketepatan ${recording.accuracyScore}% • Kelancaran ${recording.fluencyScore}% • Skor bacaan $finalScore%',
+                    SizedBox(
+                      height: 32,
+                      child: CustomPaint(
+                        painter: _RecordingWavePainter(_playing ? _elapsed : 0),
+                        size: Size.infinite,
+                      ),
                     ),
-                    const SizedBox(height: AppTokens.space8),
-                    Text(recording.comment),
-                    Text('Saran: ${recording.advice}'),
-                    const SizedBox(height: AppTokens.space12),
-                    OutlinedButton.icon(
-                      onPressed: () => setState(() => _editing = true),
-                      icon: const Icon(Icons.edit_outlined),
-                      label: const Text('Ubah evaluasi'),
+                    const SizedBox(height: 4),
+                    Row(
+                      children: [
+                        Text(
+                          _mmss(_elapsed),
+                          style: const TextStyle(
+                            fontSize: 10,
+                            color: ReferenceDesign.teacherBody,
+                          ),
+                        ),
+                        const Spacer(),
+                        Text(
+                          _mmss(recording.durationSeconds),
+                          style: const TextStyle(
+                            fontSize: 10,
+                            color: ReferenceDesign.teacherBody,
+                          ),
+                        ),
+                      ],
                     ),
                   ],
-                )
-              : _evaluationForm(context, recording),
+                ),
+              ),
+            ],
+          ),
         ),
+        const SizedBox(height: 16),
+        Container(
+          padding: const EdgeInsets.only(left: 14),
+          decoration: const BoxDecoration(
+            border: Border(
+              left: BorderSide(color: ReferenceDesign.orange, width: 3),
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'CATATAN PRIVASI',
+                style: TextStyle(
+                  fontSize: 10,
+                  letterSpacing: 1.2,
+                  fontWeight: FontWeight.w800,
+                  color: ReferenceDesign.teacherBody,
+                ),
+              ),
+              const SizedBox(height: 5),
+              Text(
+                LearningSession.enabled
+                    ? 'Rekaman privat siswa. Putar untuk menilai.'
+                    : 'Rekaman demo. Berkas tidak tersedia.',
+                style: const TextStyle(
+                  fontSize: 13.5,
+                  height: 1.5,
+                  color: ReferenceDesign.teacherBody,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 18),
+        _evaluationForm(context, recording),
+        const SizedBox(height: 8),
         ExpansionTile(
           title: const Text('Persetujuan dan analisis otomatis'),
           children: [
@@ -513,139 +775,219 @@ class _AudioReviewPageState extends State<AudioReviewPage>
     );
   }
 
-  Widget _evaluationForm(BuildContext context, DemoRecording recording) => Form(
-    key: _formKey,
-    child: Column(
-      children: [
-        const Align(
-          alignment: Alignment.centerLeft,
-          child: ReferenceEyebrow('Penilaian guru', teacher: true),
+  Widget _evaluationForm(BuildContext context, DemoRecording recording) {
+    final student = TeacherDemoStore.instance.studentById(recording.studentId);
+    final first = (student?.name ?? 'Siswa').split(' ').first;
+    final accuracy = int.tryParse(_accuracy.text);
+    final fluency = int.tryParse(_fluency.text);
+    final official = accuracy == null || fluency == null
+        ? null
+        : ((accuracy + fluency) / 2).round();
+    return Form(
+      key: _formKey,
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(18, 20, 18, 18),
+        decoration: const BoxDecoration(
+          color: AppTokens.surface,
+          borderRadius: ReferenceDesign.panelRadius,
         ),
-        const SizedBox(height: 8),
-        const Align(
-          alignment: Alignment.centerLeft,
-          child: Text(
-            'Kelancaran membaca',
-            style: TextStyle(fontSize: 22, letterSpacing: -.7),
-          ),
-        ),
-        const SizedBox(height: 16),
-        Row(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            for (var level = 1; level <= 4; level++) ...[
-              if (level > 1) const SizedBox(width: 5),
-              Expanded(
-                child: OutlinedButton(
-                  key: ValueKey('evaluation-fluency-level-$level'),
-                  onPressed: () =>
-                      setState(() => _fluency.text = '${level * 25}'),
-                  style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 10,
-                      horizontal: 2,
-                    ),
-                    backgroundColor: _fluency.text == '${level * 25}'
-                        ? ReferenceDesign.teacher
-                        : Colors.white,
-                    foregroundColor: _fluency.text == '${level * 25}'
-                        ? Colors.white
-                        : AppTokens.text,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(7),
+            const Text(
+              'PENILAIAN RESMI GURU',
+              style: TextStyle(
+                fontSize: 10.5,
+                letterSpacing: 1.2,
+                fontWeight: FontWeight.w800,
+                color: ReferenceDesign.teacher,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              recording.evaluationId == null
+                  ? 'Nilai bacaan $first'
+                  : 'Hasil evaluasi',
+              style: const TextStyle(
+                fontSize: 24,
+                letterSpacing: -.8,
+                color: AppTokens.text,
+              ),
+            ),
+            const SizedBox(height: 16),
+            _scoreSlider(_accuracy, 'Ketepatan'),
+            const SizedBox(height: 12),
+            _scoreSlider(_fluency, 'Kelancaran'),
+            const SizedBox(height: 14),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+              decoration: BoxDecoration(
+                color: const Color(0xFFE7F1EC),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Row(
+                children: [
+                  const Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Nilai resmi',
+                          style: TextStyle(
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        SizedBox(height: 2),
+                        Text(
+                          'Rata-rata ketepatan dan kelancaran',
+                          style: TextStyle(
+                            fontSize: 11.5,
+                            color: ReferenceDesign.teacherBody,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  child: Column(
-                    children: [
-                      Text(
-                        '$level',
-                        style: const TextStyle(
-                          fontSize: 21,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        [
-                          'Perlu bantuan',
-                          'Berkembang',
-                          'Baik',
-                          'Lancar',
-                        ][level - 1],
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(fontSize: 7),
-                      ),
-                    ],
+                  Text(
+                    official?.toString() ?? '–',
+                    style: const TextStyle(
+                      fontSize: 30,
+                      fontWeight: FontWeight.w800,
+                      color: ReferenceDesign.teacher,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 18),
+            const Text(
+              'Catatan untuk siswa',
+              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: 8),
+            TextFormField(
+              key: const ValueKey('evaluation-comment'),
+              controller: _comment,
+              minLines: 3,
+              maxLines: 5,
+              decoration: const InputDecoration(
+                hintText: 'Tulis apresiasi yang spesifik…',
+              ),
+              validator: (value) => value == null || value.trim().isEmpty
+                  ? 'Komentar perlu diisi.'
+                  : null,
+            ),
+            const SizedBox(height: 16),
+            const Text(
+              'Saran pembelajaran',
+              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: 8),
+            TextFormField(
+              key: const ValueKey('evaluation-advice'),
+              controller: _advice,
+              minLines: 3,
+              maxLines: 5,
+              decoration: const InputDecoration(
+                hintText: 'Berikan satu langkah berikutnya…',
+              ),
+              validator: (value) => value == null || value.trim().isEmpty
+                  ? 'Saran latihan perlu diisi.'
+                  : null,
+            ),
+            const SizedBox(height: 18),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                key: const ValueKey('save-evaluation'),
+                onPressed: recording.parentConsent
+                    ? () => _saveEvaluation(recording)
+                    : null,
+                icon: const Icon(Icons.check_rounded),
+                label: Text(
+                  recording.evaluationId == null
+                      ? 'Simpan penilaian'
+                      : 'Simpan revisi',
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _scoreSlider(TextEditingController controller, String label) {
+    final score = (int.tryParse(controller.text) ?? 0).clamp(0, 100);
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 8),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: ReferenceDesign.teacherHairline),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  label,
+                  style: const TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
               ),
+              Text(
+                controller.text.isEmpty ? '–' : '$score',
+                style: const TextStyle(
+                  fontSize: 26,
+                  fontWeight: FontWeight.w800,
+                  color: ReferenceDesign.teacherDeep,
+                ),
+              ),
             ],
-          ],
-        ),
-        const SizedBox(height: 16),
-        Row(
-          children: [
-            Expanded(child: _scoreField(_accuracy, 'Nilai ketepatan')),
-            const SizedBox(width: AppTokens.space12),
-            Expanded(child: _scoreField(_fluency, 'Nilai kelancaran')),
-          ],
-        ),
-        const SizedBox(height: AppTokens.space16),
-        TextFormField(
-          key: const ValueKey('evaluation-comment'),
-          controller: _comment,
-          minLines: 2,
-          maxLines: 4,
-          decoration: const InputDecoration(labelText: 'Komentar untuk siswa'),
-          validator: (value) => value == null || value.trim().isEmpty
-              ? 'Komentar perlu diisi.'
-              : null,
-        ),
-        const SizedBox(height: AppTokens.space16),
-        TextFormField(
-          key: const ValueKey('evaluation-advice'),
-          controller: _advice,
-          minLines: 2,
-          maxLines: 4,
-          decoration: const InputDecoration(labelText: 'Saran latihan'),
-          validator: (value) => value == null || value.trim().isEmpty
-              ? 'Saran latihan perlu diisi.'
-              : null,
-        ),
-        const SizedBox(height: AppTokens.space16),
-        SizedBox(
-          width: double.infinity,
-          child: FilledButton.icon(
-            key: const ValueKey('save-evaluation'),
-            onPressed: recording.parentConsent
-                ? () => _saveEvaluation(recording)
-                : null,
-            icon: const Icon(Icons.fact_check_outlined),
-            label: const Text('Simpan penilaian Guru'),
           ),
-        ),
-      ],
-    ),
-  );
-
-  Widget _scoreField(
-    TextEditingController controller,
-    String label,
-  ) => TextFormField(
-    key: ValueKey(
-      controller == _accuracy ? 'evaluation-accuracy' : 'evaluation-fluency',
-    ),
-    controller: controller,
-    keyboardType: TextInputType.number,
-    inputFormatters: [
-      FilteringTextInputFormatter.digitsOnly,
-      LengthLimitingTextInputFormatter(3),
-    ],
-    decoration: InputDecoration(labelText: label, suffixText: '/ 100'),
-    validator: (value) {
-      final score = int.tryParse(value ?? '');
-      return score == null || score < 0 || score > 100 ? 'Isi 0–100.' : null;
-    },
-  );
+          Slider(
+            key: ValueKey(
+              controller == _accuracy
+                  ? 'evaluation-accuracy'
+                  : 'evaluation-fluency',
+            ),
+            value: score.toDouble(),
+            min: 0,
+            max: 100,
+            divisions: 100,
+            activeColor: ReferenceDesign.teacher,
+            onChanged: (value) =>
+                setState(() => controller.text = '${value.round()}'),
+          ),
+          Row(
+            children: [
+              Text(
+                '0 — perlu bantuan',
+                style: TextStyle(
+                  fontSize: 9.5,
+                  color: ReferenceDesign.teacherBody.withValues(alpha: .75),
+                ),
+              ),
+              const Spacer(),
+              Text(
+                '100 — lancar',
+                style: TextStyle(
+                  fontSize: 9.5,
+                  color: ReferenceDesign.teacherBody.withValues(alpha: .75),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
 
   void _loadEvaluation(DemoRecording recording) {
     _accuracy.text = recording.accuracyScore?.toString() ?? '';
@@ -656,6 +998,13 @@ class _AudioReviewPageState extends State<AudioReviewPage>
 
   Future<void> _saveEvaluation(DemoRecording recording) async {
     if (!_formKey.currentState!.validate()) return;
+    if (int.tryParse(_accuracy.text) == null ||
+        int.tryParse(_fluency.text) == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Isi nilai ketepatan dan kelancaran.')),
+      );
+      return;
+    }
     if (LearningSession.enabled) {
       final saved = await apiAction(
         context,
@@ -673,7 +1022,7 @@ class _AudioReviewPageState extends State<AudioReviewPage>
           method: recording.evaluationId == null ? 'POST' : 'PUT',
         ),
       );
-      if (saved && mounted) setState(() => _editing = false);
+      if (saved && mounted) setState(() {});
       return;
     }
     TeacherDemoStore.instance.saveEvaluation(
@@ -755,14 +1104,24 @@ class _AudioReviewPageState extends State<AudioReviewPage>
   }
 }
 
+String _mmss(int seconds) =>
+    '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, '0')}';
+
+String _initials(String name) => name
+    .trim()
+    .split(RegExp(r'\s+'))
+    .take(2)
+    .map((part) => part.isEmpty ? '' : part.characters.first)
+    .join();
+
 class _RecordingWavePainter extends CustomPainter {
   const _RecordingWavePainter(this.position);
   final int position;
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = const Color(0xFF789AB8)
-      ..strokeWidth = 4
+      ..color = ReferenceDesign.teacher.withValues(alpha: .8)
+      ..strokeWidth = 3.5
       ..strokeCap = StrokeCap.round;
     for (var i = 0; i < 32; i++) {
       final height = 9.0 + ((i * 17 + position * 3) % 35);

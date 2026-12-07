@@ -31,6 +31,23 @@ class _StudentsPageState extends State<StudentsPage> {
     super.dispose();
   }
 
+
+  int? _scoreFor(int studentId) {
+    final latest = <String, MasteryRecord>{};
+    for (final record in StudentDemoStore.instance
+        .masteryHistoryForTeacher(AppSession.teacherId ?? -1)
+        .where((item) => item.studentId == studentId)) {
+      final current = latest[record.aspect];
+      if (current == null || current.recordedAt.isBefore(record.recordedAt)) {
+        latest[record.aspect] = record;
+      }
+    }
+    if (latest.isEmpty) return null;
+    return (latest.values.map((item) => item.score).reduce((a, b) => a + b) /
+            latest.length)
+        .round();
+  }
+
   @override
   Widget build(BuildContext context) {
     final store = TeacherDemoStore.instance;
@@ -43,120 +60,131 @@ class _StudentsPageState extends State<StudentsPage> {
           (_classFilter == null || student.classId == _classFilter) &&
           (_showInactive || student.active);
     }).toList();
+    final scores = {
+      for (final student in store.accessibleStudents)
+        student.id: _scoreFor(student.id),
+    };
+    final activeCount = store.accessibleStudents.where((s) => s.active).length;
     return ListView(
       padding: ReferenceDesign.pagePadding,
       children: [
-        TeacherPageHeading(
-          section: 'Data Kelas',
-          title: 'Semua siswa',
-          subtitle: '',
+        const ReferenceEyebrow('Data kelas', teacher: true),
+        const SizedBox(height: 7),
+        const Text(
+          'Semua siswa',
+          style: TextStyle(fontSize: 30, height: 1.2, letterSpacing: -1.1),
         ),
-        Row(
-          children: [
-            Expanded(
-              child: TextField(
-                key: const ValueKey('reference-student-search'),
-                controller: _searchController,
-                decoration: const InputDecoration(
-                  hintText: 'Cari nama siswa',
-                  prefixIcon: Icon(Icons.search, size: 20),
-                ),
-                onChanged: (_) => setState(() {}),
-              ),
-            ),
-            const SizedBox(width: 9),
-            FilledButton.icon(
-              key: const ValueKey('add-student'),
-              onPressed: () => Navigator.pushNamed(context, '/guru/siswa/form'),
-              icon: const Icon(Icons.add_rounded, size: 18),
-              label: const Text('Tambah'),
-              style: FilledButton.styleFrom(
-                minimumSize: const Size(0, 56),
-                padding: const EdgeInsets.symmetric(horizontal: 14),
-                textStyle: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-          ],
+        const SizedBox(height: 7),
+        Text(
+          '$activeCount siswa aktif di ${store.accessibleClasses.length} kelas',
+          style: const TextStyle(
+            fontSize: 13,
+            color: ReferenceDesign.teacherBody,
+          ),
         ),
         const SizedBox(height: 18),
-        LayoutBuilder(
-          builder: (context, constraints) => SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: [
-                for (final item in [null, ...store.accessibleClasses])
-                  SizedBox(
-                    width:
-                        (constraints.maxWidth /
-                                (store.accessibleClasses.length + 1))
-                            .clamp(88, double.infinity)
-                            .toDouble(),
-                    child: TextButton(
-                      onPressed: () => setState(() => _classFilter = item?.id),
-                      style: TextButton.styleFrom(
-                        foregroundColor: ReferenceDesign.teacher,
-                        shape: const RoundedRectangleBorder(),
-                        backgroundColor: Colors.transparent,
-                        padding: EdgeInsets.zero,
-                      ),
-                      child: Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.symmetric(vertical: 10),
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          border: Border(
-                            bottom: BorderSide(
-                              color: _classFilter == item?.id
-                                  ? ReferenceDesign.teacher
-                                  : const Color(0xFFD8E1EB),
-                              width: _classFilter == item?.id ? 3 : 1,
-                            ),
-                          ),
-                        ),
-                        child: Text(
-                          item?.name ?? 'Semua',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: _classFilter == item?.id
-                                ? FontWeight.w700
-                                : FontWeight.w400,
-                          ),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: FilledButton.icon(
+            key: const ValueKey('add-student'),
+            onPressed: () => Navigator.pushNamed(context, '/guru/siswa/form'),
+            icon: const Icon(Icons.add_rounded, size: 18),
+            label: const Text('Tambah siswa'),
+            style: FilledButton.styleFrom(
+              minimumSize: const Size(0, 50),
+              padding: const EdgeInsets.symmetric(horizontal: 18),
+              backgroundColor: ReferenceDesign.teacher,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              textStyle: const TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 18),
+        TextField(
+          key: const ValueKey('reference-student-search'),
+          controller: _searchController,
+          decoration: const InputDecoration(
+            hintText: 'Cari nama atau NIS siswa',
+            prefixIcon: Icon(Icons.search, size: 20),
+          ),
+          onChanged: (_) => setState(() {}),
+        ),
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            for (final item in [null, ...store.accessibleClasses])
+              Expanded(
+                child: InkWell(
+                  onTap: () => setState(() => _classFilter = item?.id),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(vertical: 11),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      border: Border(
+                        bottom: BorderSide(
+                          color: _classFilter == item?.id
+                              ? ReferenceDesign.teacher
+                              : ReferenceDesign.teacherHairline,
+                          width: _classFilter == item?.id ? 2.5 : 1,
                         ),
                       ),
                     ),
+                    child: Text(
+                      item?.name ?? 'Semua kelas',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 13.5,
+                        color: _classFilter == item?.id
+                            ? ReferenceDesign.teacher
+                            : ReferenceDesign.teacherBody,
+                        fontWeight: _classFilter == item?.id
+                            ? FontWeight.w700
+                            : FontWeight.w400,
+                      ),
+                    ),
                   ),
-              ],
-            ),
-          ),
+                ),
+              ),
+          ],
         ),
-        const SizedBox(height: 8),
-        for (final item in filtered)
-          ReferencePersonRow(
-            key: ValueKey('reference-student-${item.id}'),
-            name: item.name,
-            subtitle: 'Kelas ${store.className(item.classId)}',
-            active: item.active,
-            support: StudentDemoStore.instance.needsSupportForStudent(item.id),
-            onTap: () => Navigator.pushNamed(
-              context,
-              '/guru/siswa/detail',
-              arguments: item.id,
+        const SizedBox(height: 14),
+        if (filtered.isEmpty)
+          const EmptyState(
+            message: 'Belum ada siswa yang cocok dengan pencarian ini.',
+            icon: Icons.search_off_rounded,
+          )
+        else
+          for (final item in filtered)
+            ReferencePersonRow(
+              key: ValueKey('reference-student-${item.id}'),
+              name: item.name,
+              subtitle: 'Kelas · ${store.className(item.classId)}',
+              score: scores[item.id],
+              active: item.active,
+              support: StudentDemoStore.instance.needsSupportForStudent(
+                item.id,
+              ),
+              onTap: () => Navigator.pushNamed(
+                context,
+                '/guru/siswa/detail',
+                arguments: item.id,
+              ),
+              onEdit: () => Navigator.pushNamed(
+                context,
+                '/guru/siswa/form',
+                arguments: item.id,
+              ),
+              onStatus: () {
+                apiAction(context, () => AdminApi.toggleStudent(item.id));
+                setState(() {});
+              },
             ),
-            onEdit: () => Navigator.pushNamed(
-              context,
-              '/guru/siswa/form',
-              arguments: item.id,
-            ),
-            onStatus: () {
-              apiAction(context, () => AdminApi.toggleStudent(item.id));
-              setState(() {});
-            },
-          ),
         const SizedBox(height: 18),
         ExpansionTile(
           title: const Text(

@@ -8,95 +8,122 @@ import '../teacher_demo_store.dart';
 import '../teacher_widgets.dart';
 import '../../../core/components/reference_design.dart';
 import '../../../core/components/reference_teacher_rows.dart';
-import '../../../app/app_session.dart';
-import '../../student/student_demo_store.dart';
 
-class ClassesPage extends StatelessWidget {
+class ClassesPage extends StatefulWidget {
   const ClassesPage({super.key});
+
+  @override
+  State<ClassesPage> createState() => _ClassesPageState();
+}
+
+class _ClassesPageState extends State<ClassesPage> {
+  final _searchController = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final store = TeacherDemoStore.instance;
-    int scoreForClass(int id) {
-      final records = StudentDemoStore.instance
-          .masteryHistoryForTeacher(AppSession.teacherId ?? -1)
-          .where((record) => record.classId == id)
-          .toList();
-      final latest = <String, MasteryRecord>{};
-      for (final record in records) {
-        final key = '${record.studentId}-${record.aspect}';
-        if (latest[key] == null ||
-            latest[key]!.recordedAt.isBefore(record.recordedAt)) {
-          latest[key] = record;
-        }
-      }
-      return latest.isEmpty
-          ? 0
-          : (latest.values
-                        .map((record) => record.score)
-                        .reduce((a, b) => a + b) /
-                    latest.length)
-                .round();
-    }
-
+    final query = _searchController.text.trim().toLowerCase();
+    final classes = store.accessibleClasses
+        .where((item) => item.name.toLowerCase().contains(query))
+        .toList();
+    final years = store.accessibleClasses
+        .map((item) => item.year)
+        .where((year) => year.isNotEmpty)
+        .toSet()
+        .toList();
     return ListView(
       padding: ReferenceDesign.pagePadding,
       children: [
-        TeacherPageHeading(
-          section: 'Ruang belajar',
-          title: '${store.accessibleClasses.length} kelas aktif',
-          subtitle: '',
+        const ReferenceEyebrow('Ruang belajar', teacher: true),
+        const SizedBox(height: 7),
+        const Text(
+          'Kelas yang Anda dampingi',
+          style: TextStyle(fontSize: 30, height: 1.2, letterSpacing: -1.1),
         ),
-        FilledButton.icon(
-          key: const ValueKey('add-class'),
-          onPressed: () => Navigator.pushNamed(context, '/guru/kelas/form'),
-          icon: const Icon(Icons.add_rounded, size: 18),
-          label: const Text('Tambah kelas'),
-          style: FilledButton.styleFrom(
-            minimumSize: const Size(0, 50),
-            padding: const EdgeInsets.symmetric(horizontal: 14),
-            textStyle: const TextStyle(
-              fontSize: 12.5,
-              fontWeight: FontWeight.w700,
+        const SizedBox(height: 7),
+        Text(
+          '${years.isEmpty ? 'Tahun ajaran berjalan' : 'Tahun ajaran ${years.join(', ')}'}'
+          ' · ${store.accessibleClasses.length} kelas aktif',
+          style: const TextStyle(
+            fontSize: 13,
+            color: ReferenceDesign.teacherBody,
+          ),
+        ),
+        const SizedBox(height: 18),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: FilledButton.icon(
+            key: const ValueKey('add-class'),
+            onPressed: () => Navigator.pushNamed(context, '/guru/kelas/form'),
+            icon: const Icon(Icons.add_rounded, size: 18),
+            label: const Text('Buat kelas'),
+            style: FilledButton.styleFrom(
+              minimumSize: const Size(0, 50),
+              padding: const EdgeInsets.symmetric(horizontal: 18),
+              backgroundColor: ReferenceDesign.teacher,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              textStyle: const TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
         ),
-        const SizedBox(height: 22),
-        for (final item in store.accessibleClasses)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 14),
-            child: ReferenceClassRow(
-              name: item.name,
-              count: store.accessibleStudents
-                  .where((s) => s.classId == item.id && s.active)
-                  .length,
-              score: scoreForClass(item.id),
-              onTap: () => Navigator.pushNamed(context, '/guru/siswa'),
-              onEdit: () => Navigator.pushNamed(
-                context,
-                '/guru/kelas/form',
-                arguments: item.id,
-              ),
-              onDelete: () {
-                if (store.accessibleStudents.any((s) => s.classId == item.id)) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text(
-                        'Kelas berisi siswa dan belum dapat dihapus.',
-                      ),
-                    ),
-                  );
-                } else {
-                  apiAction(context, () => AdminApi.deleteClass(item.id));
-                }
-              },
+        const SizedBox(height: 18),
+        TextField(
+          key: const ValueKey('reference-class-search'),
+          controller: _searchController,
+          decoration: const InputDecoration(
+            hintText: 'Cari nama kelas',
+            prefixIcon: Icon(Icons.search, size: 20),
+          ),
+          onChanged: (_) => setState(() {}),
+        ),
+        const SizedBox(height: 14),
+        if (classes.isEmpty)
+          const EmptyState(
+            message: 'Belum ada kelas yang cocok.',
+            icon: Icons.bookmark_border,
+          ),
+        for (final item in classes)
+          ReferenceClassRow(
+            name: item.name,
+            year: item.year,
+            count: store.accessibleStudents
+                .where((s) => s.classId == item.id && s.active)
+                .length,
+            onTap: () => Navigator.pushNamed(context, '/guru/siswa'),
+            onEdit: () => Navigator.pushNamed(
+              context,
+              '/guru/kelas/form',
+              arguments: item.id,
             ),
+            onDelete: () {
+              if (store.accessibleStudents.any((s) => s.classId == item.id)) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('Kelas berisi siswa dan belum dapat dihapus.'),
+                  ),
+                );
+              } else {
+                apiAction(context, () => AdminApi.deleteClass(item.id));
+              }
+            },
           ),
         const SizedBox(height: 20),
         ExpansionTile(
+          tilePadding: EdgeInsets.zero,
           title: const Text(
             'Tahun ajaran dan pengelolaan kelas',
-            style: TextStyle(fontSize: 12),
+            style: TextStyle(fontSize: 14),
           ),
           children: [
             for (final item in store.accessibleClasses)

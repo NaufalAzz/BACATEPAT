@@ -1,3 +1,5 @@
 {
-    "java.compile.nullAnalysis.mode": "disabled"
+    "java.compile.nullAnalysis.mode": "disabled",
+    "cmake.sourceDirectory": "C:/laragon/www/BACATEPAT/mobile/windows",
+    "python.terminal.useEnvFile": true
 }

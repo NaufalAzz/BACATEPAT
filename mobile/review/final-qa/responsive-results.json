@@ -270,6 +270,16 @@
     "details": []
   },
   {
+    "route": "/siswa/baca-suara",
+    "id": "S12",
+    "width": 320.0,
+    "height": 844.0,
+    "textScale": 1.0,
+    "pass": true,
+    "error": null,
+    "details": []
+  },
+  {
     "route": "/siswa/evaluasi",
     "id": "S8",
     "width": 320.0,
@@ -578,6 +588,16 @@
     "details": []
   },
   {
+    "route": "/siswa/baca-suara",
+    "id": "S12",
+    "width": 360.0,
+    "height": 844.0,
+    "textScale": 1.0,
+    "pass": true,
+    "error": null,
+    "details": []
+  },
+  {
     "route": "/siswa/evaluasi",
     "id": "S8",
     "width": 360.0,
@@ -886,6 +906,16 @@
     "details": []
   },
   {
+    "route": "/siswa/baca-suara",
+    "id": "S12",
+    "width": 390.0,
+    "height": 844.0,
+    "textScale": 1.0,
+    "pass": true,
+    "error": null,
+    "details": []
+  },
+  {
     "route": "/siswa/evaluasi",
     "id": "S8",
     "width": 390.0,
@@ -1194,6 +1224,16 @@
     "details": []
   },
   {
+    "route": "/siswa/baca-suara",
+    "id": "S12",
+    "width": 414.0,
+    "height": 844.0,
+    "textScale": 1.0,
+    "pass": true,
+    "error": null,
+    "details": []
+  },
+  {
     "route": "/siswa/evaluasi",
     "id": "S8",
     "width": 414.0,
@@ -1502,6 +1542,16 @@
     "details": []
   },
   {
+    "route": "/siswa/baca-suara",
+    "id": "S12",
+    "width": 430.0,
+    "height": 844.0,
+    "textScale": 1.0,
+    "pass": true,
+    "error": null,
+    "details": []
+  },
+  {
     "route": "/siswa/evaluasi",
     "id": "S8",
     "width": 430.0,
@@ -1810,6 +1860,16 @@
     "details": []
   },
   {
+    "route": "/siswa/baca-suara",
+    "id": "S12",
+    "width": 768.0,
+    "height": 1024.0,
+    "textScale": 1.0,
+    "pass": true,
+    "error": null,
+    "details": []
+  },
+  {
     "route": "/siswa/evaluasi",
     "id": "S8",
     "width": 768.0,
@@ -2118,6 +2178,16 @@
     "details": []
   },
   {
+    "route": "/siswa/baca-suara",
+    "id": "S12",
+    "width": 844.0,
+    "height": 390.0,
+    "textScale": 1.0,
+    "pass": true,
+    "error": null,
+    "details": []
+  },
+  {
     "route": "/siswa/evaluasi",
     "id": "S8",
     "width": 844.0,
@@ -2401,9 +2471,11 @@
     "width": 390.0,
     "height": 844.0,
     "textScale": 2.0,
-    "pass": true,
-    "error": null,
-    "details": []
+    "pass": false,
+    "error": "A RenderFlex overflowed by 151 pixels on the bottom.",
+    "details": [
+      "══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞══════════════════════\nThe following assertion was thrown during layout:\nA RenderFlex overflowed by 151 pixels on the bottom.\n\nThe relevant error-causing widget was:\n  Column\n  Column:file:///C:/laragon/www/BACATEPAT/mobile/lib/features/student/practice/student_practice_pages.dart:544:20\n\nThe overflowing RenderFlex has an orientation of Axis.vertical.\nThe edge of the RenderFlex that is overflowing has been marked in\nthe rendering with a yellow and black striped pattern. This is\nusually caused by the contents being too big for the RenderFlex.\nConsider applying a flex factor (e.g. using an Expanded widget)\nto force the children of the RenderFlex to fit within the\navailable space instead of being sized to their natural size.\nThis is considered an error condition because it indicates that\nthere is content that cannot be seen. If the content is\nlegitimately bigger than the available space, consider clipping\nit with a ClipRect widget before putting it in the flex, or using\na scrollable container rather than a Flex, like a ListView.\nThe specific RenderFlex in question is: RenderFlex#02c7f relayoutBoundary=up4 OVERFLOWING:\n  parentData: offset=Offset(20.0, 28.0) (can use size)\n  constraints: BoxConstraints(w=110.0, 94.0<=h<=207.0)\n  size: Size(110.0, 207.0)\n  direction: vertical\n  mainAxisAlignment: start\n  mainAxisSize: min\n  crossAxisAlignment: center\n  verticalDirection: down\n  spacing: 0.0\n◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤\n═════════════════════════════════════════════════════════════════\n"
+    ]
   },
   {
     "route": "/siswa/latihan/kerjakan",
@@ -2426,14 +2498,26 @@
     "details": []
   },
   {
-    "route": "/siswa/evaluasi",
-    "id": "S8",
+    "route": "/siswa/baca-suara",
+    "id": "S12",
     "width": 390.0,
     "height": 844.0,
     "textScale": 2.0,
     "pass": true,
     "error": null,
     "details": []
+  },
+  {
+    "route": "/siswa/evaluasi",
+    "id": "S8",
+    "width": 390.0,
+    "height": 844.0,
+    "textScale": 2.0,
+    "pass": false,
+    "error": "A RenderFlex overflowed by 76 pixels on the bottom.",
+    "details": [
+      "══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞══════════════════════\nThe following assertion was thrown during layout:\nA RenderFlex overflowed by 76 pixels on the bottom.\n\nThe relevant error-causing widget was:\n  Column\n  Column:file:///C:/laragon/www/BACATEPAT/mobile/lib/features/student/audio/student_audio_page.dart:1021:18\n\nThe overflowing RenderFlex has an orientation of Axis.vertical.\nThe edge of the RenderFlex that is overflowing has been marked in\nthe rendering with a yellow and black striped pattern. This is\nusually caused by the contents being too big for the RenderFlex.\nConsider applying a flex factor (e.g. using an Expanded widget)\nto force the children of the RenderFlex to fit within the\navailable space instead of being sized to their natural size.\nThis is considered an error condition because it indicates that\nthere is content that cannot be seen. If the content is\nlegitimately bigger than the available space, consider clipping\nit with a ClipRect widget before putting it in the flex, or using\na scrollable container rather than a Flex, like a ListView.\nThe specific RenderFlex in question is: RenderFlex#f9d0f OVERFLOWING:\n  parentData: offset=Offset(13.0, 21.0) (can use size)\n  constraints: BoxConstraints(w=68.0, h=80.0)\n  size: Size(68.0, 80.0)\n  direction: vertical\n  mainAxisAlignment: start\n  mainAxisSize: max\n  crossAxisAlignment: start\n  textDirection: ltr\n  verticalDirection: down\n  spacing: 0.0\n◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤\n═════════════════════════════════════════════════════════════════\n"
+    ]
   },
   {
     "route": "/siswa/perkembangan",

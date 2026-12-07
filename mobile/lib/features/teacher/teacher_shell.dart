@@ -43,7 +43,7 @@ class TeacherShell extends StatelessWidget {
   PreferredSizeWidget _header(BuildContext context, [String? section]) =>
       AppBar(
         toolbarHeight: 88,
-        backgroundColor: ReferenceDesign.teacherCanvas,
+        backgroundColor: ReferenceDesign.teacherBar,
         surfaceTintColor: Colors.transparent,
         scrolledUnderElevation: 0,
         automaticallyImplyLeading: false,
@@ -69,12 +69,12 @@ class TeacherShell extends StatelessWidget {
                 customBorder: const CircleBorder(),
                 child: CircleAvatar(
                   radius: 25,
-                  backgroundColor: const Color(0xFFE4EFF3),
+                  backgroundColor: const Color(0xFFF8DFC5),
                   child: Text(
                     TeacherDemoStore.instance.teacherName.characters.first,
                     style: const TextStyle(
                       fontWeight: FontWeight.w800,
-                      color: AppTokens.text,
+                      color: ReferenceDesign.teacherDeep,
                     ),
                   ),
                 ),
@@ -150,7 +150,7 @@ class TeacherShell extends StatelessWidget {
               ? AppBar(
                   toolbarHeight: 88,
                   leadingWidth: 68,
-                  backgroundColor: ReferenceDesign.teacherCanvas,
+                  backgroundColor: ReferenceDesign.teacherBar,
                   scrolledUnderElevation: 0,
                   leading: Padding(
                     padding: const EdgeInsets.only(left: 20),
@@ -247,12 +247,12 @@ class TeacherShell extends StatelessWidget {
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
-    backgroundColor: ReferenceDesign.teacherCanvas,
+    backgroundColor: ReferenceDesign.teacherBar,
     shape: const RoundedRectangleBorder(),
     builder: (sheet) => SizedBox(
       height: MediaQuery.sizeOf(context).height,
       child: Scaffold(
-        backgroundColor: ReferenceDesign.teacherCanvas,
+        backgroundColor: ReferenceDesign.teacherBar,
         appBar: _header(sheet, 'Lainnya'),
         bottomNavigationBar: _navigation(sheet, 4, sheet: true),
         body: ListView(
@@ -299,7 +299,7 @@ class TeacherShell extends StatelessWidget {
             ])
               ListTile(
                 shape: const Border(
-                  bottom: BorderSide(color: Color(0xFFD8E1EB)),
+                  bottom: BorderSide(color: ReferenceDesign.teacherHairline),
                 ),
                 minTileHeight: 78,
                 contentPadding: EdgeInsets.zero,

@@ -3,14 +3,27 @@ import 'package:flutter/material.dart';
 import '../theme/app_tokens.dart';
 
 abstract final class ReferenceDesign {
-  static const teacher = Color(0xFF315F8F);
-  static const teacherCanvas = Color(0xFFF5F8FC);
+  // Teacher surfaces follow the cream/teal reference set, same family as the
+  // student app so the two roles read as one product.
+  static const teacher = Color(0xFF1C6C62);
+  static const teacherDeep = Color(0xFF14544C);
+  static const teacherCanvas = Color(0xFFF5F2E9);
+  static const teacherBar = Color(0xFFF9F7EF);
+  static const teacherTile = Color(0xFFD9E7E0);
+  static const teacherHairline = Color(0xFFE2DCCC);
+  static const teacherBody = Color(0xFF3E5A55);
   static const orange = Color(0xFFF49A43);
   static const panelRadius = BorderRadius.only(
     topLeft: Radius.circular(8),
     topRight: Radius.circular(28),
     bottomLeft: Radius.circular(8),
     bottomRight: Radius.circular(8),
+  );
+  static const tileRadius = BorderRadius.only(
+    topLeft: Radius.circular(10),
+    topRight: Radius.circular(30),
+    bottomLeft: Radius.circular(10),
+    bottomRight: Radius.circular(10),
   );
   static const pagePadding = EdgeInsets.fromLTRB(20, 18, 20, 32);
 }
@@ -171,7 +184,7 @@ class ReferenceAction extends StatelessWidget {
             : [
                 BoxShadow(
                   color: teacher
-                      ? const Color(0xFF22476E)
+                      ? ReferenceDesign.teacherDeep
                       : AppTokens.primaryDark,
                   offset: const Offset(0, 4),
                 ),

@@ -6,6 +6,7 @@ import '../../../core/files/export_file.dart';
 import 'package:flutter/material.dart';
 
 import '../../../app/app_session.dart';
+import '../../../core/components/reference_design.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../student/student_demo_store.dart';
 import '../teacher_demo_store.dart';
@@ -57,44 +58,47 @@ class _ReportsPageState extends State<ReportsPage> {
               .where((item) => item.classId == _classId && item.active)
               .toList();
     return ListView(
-      padding: const EdgeInsets.all(AppTokens.space16),
+      padding: ReferenceDesign.pagePadding,
       children: [
-        const TeacherPageHeading(
-          section: 'Laporan',
-          title: 'Ringkasan belajar',
-          subtitle: 'Tinjau ringkasan belajar dalam periode yang dipilih.',
+        TeacherPageHeading(
+          section: 'Laporan pembelajaran',
+          title: _type == 'Siswa' ? 'Laporan siswa' : 'Laporan kelas',
+          subtitle: 'Susun PDF dari data aktual pada periode yang dipilih.',
         ),
-        TeacherPanel(
-          title: 'Pengaturan laporan',
+        Container(
+          padding: const EdgeInsets.fromLTRB(18, 20, 18, 20),
+          decoration: const BoxDecoration(
+            color: AppTokens.surface,
+            borderRadius: ReferenceDesign.panelRadius,
+          ),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              _fieldLabel('Jenis laporan'),
               DropdownButtonFormField<String>(
                 isExpanded: true,
                 initialValue: _type,
-                decoration: const InputDecoration(labelText: 'Jenis laporan'),
+                decoration: const InputDecoration(isDense: true),
                 items: const [
-                  DropdownMenuItem(
-                    value: 'Siswa',
-                    child: Text('Laporan siswa'),
-                  ),
-                  DropdownMenuItem(
-                    value: 'Kelas',
-                    child: Text('Laporan kelas'),
-                  ),
+                  DropdownMenuItem(value: 'Siswa', child: Text('Laporan siswa')),
+                  DropdownMenuItem(value: 'Kelas', child: Text('Laporan kelas')),
                 ],
                 onChanged: (value) => setState(() => _type = value ?? _type),
               ),
-              const SizedBox(height: AppTokens.space16),
+              const SizedBox(height: 18),
+              _fieldLabel(_type == 'Siswa' ? 'Siswa' : 'Kelas'),
               if (_type == 'Siswa')
                 DropdownButtonFormField<int>(
                   isExpanded: true,
                   initialValue: _studentId,
-                  decoration: const InputDecoration(labelText: 'Siswa'),
+                  decoration: const InputDecoration(isDense: true),
                   items: [
                     for (final student in store.activeStudents)
                       DropdownMenuItem(
                         value: student.id,
-                        child: Text(student.name),
+                        child: Text(
+                          '${student.name} · ${store.className(student.classId)}',
+                        ),
                       ),
                   ],
                   onChanged: (value) => setState(() => _studentId = value),
@@ -103,23 +107,86 @@ class _ReportsPageState extends State<ReportsPage> {
                 DropdownButtonFormField<int>(
                   isExpanded: true,
                   initialValue: _classId,
-                  decoration: const InputDecoration(labelText: 'Kelas'),
+                  decoration: const InputDecoration(isDense: true),
                   items: [
                     for (final item in store.accessibleClasses)
                       DropdownMenuItem(value: item.id, child: Text(item.name)),
                   ],
                   onChanged: (value) => setState(() => _classId = value),
                 ),
-              const SizedBox(height: AppTokens.space16),
-              OutlinedButton.icon(
+              const SizedBox(height: 18),
+              _fieldLabel('Periode laporan'),
+              InkWell(
                 key: const ValueKey('report-period'),
-                onPressed: _choosePeriod,
-                icon: const Icon(Icons.date_range_outlined),
-                label: Text(
-                  '${_formatDate(_period.start)} – ${_formatDate(_period.end)}',
+                borderRadius: BorderRadius.circular(10),
+                onTap: _choosePeriod,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 15,
+                  ),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: ReferenceDesign.teacherHairline),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          '${_formatDate(_period.start)} – ${_formatDate(_period.end)}',
+                          style: const TextStyle(fontSize: 14),
+                        ),
+                      ),
+                      const Icon(
+                        Icons.calendar_today_outlined,
+                        size: 18,
+                        color: ReferenceDesign.teacherBody,
+                      ),
+                    ],
+                  ),
                 ),
               ),
-              const SizedBox(height: AppTokens.space16),
+              const SizedBox(height: 20),
+              const Divider(height: 1, color: ReferenceDesign.teacherHairline),
+              const SizedBox(height: 16),
+              Text(
+                'LAPORAN MENCAKUP',
+                style: TextStyle(
+                  fontSize: 9.5,
+                  letterSpacing: 1.2,
+                  fontWeight: FontWeight.w800,
+                  color: ReferenceDesign.teacherBody.withValues(alpha: .75),
+                ),
+              ),
+              const SizedBox(height: 10),
+              for (final item in const [
+                'Hasil diagnostik',
+                'Riwayat latihan',
+                'Perkembangan per aspek',
+                'Evaluasi baca lisan',
+              ])
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Row(
+                    children: [
+                      const Icon(
+                        Icons.check_rounded,
+                        size: 17,
+                        color: ReferenceDesign.teacher,
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          item,
+                          style: const TextStyle(fontSize: 13.5),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              const SizedBox(height: 10),
+              const Divider(height: 1, color: ReferenceDesign.teacherHairline),
+              const SizedBox(height: 18),
               SizedBox(
                 width: double.infinity,
                 child: FilledButton.icon(
@@ -132,51 +199,20 @@ class _ReportsPageState extends State<ReportsPage> {
                           studentRows,
                           store,
                         ),
-                  icon: const Icon(Icons.preview_outlined),
-                  label: const Text('Pratinjau laporan'),
+                  icon: const Icon(Icons.picture_as_pdf_outlined),
+                  label: const Text('Buat laporan PDF'),
                 ),
               ),
             ],
           ),
         ),
-        const SizedBox(height: AppTokens.space16),
-        TeacherPanel(
-          title: 'Isi laporan',
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _ReportLine(
-                icon: Icons.person_outline_rounded,
-                label: _type == 'Siswa' ? 'Identitas siswa' : 'Kelas',
-                value: selectedLabel,
-              ),
-              _ReportLine(
-                icon: Icons.date_range_outlined,
-                label: 'Periode',
-                value:
-                    '${_formatDate(_period.start)} – ${_formatDate(_period.end)}',
-              ),
-              _ReportLine(
-                icon: Icons.fact_check_outlined,
-                label: 'Diagnostik',
-                value: 'Skor dan status empat aspek',
-              ),
-              _ReportLine(
-                icon: Icons.menu_book_outlined,
-                label: 'Latihan',
-                value: 'Riwayat dan rekomendasi aktif',
-              ),
-              _ReportLine(
-                icon: Icons.show_chart_rounded,
-                label: 'Perkembangan',
-                value: 'Ringkasan skor membaca',
-              ),
-              const SizedBox(height: AppTokens.space8),
-              Text(
-                'Ekspor PDF memuat data pembelajaran yang tersimpan di server sesuai periode terpilih.',
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-            ],
+        const SizedBox(height: 14),
+        const Text(
+          'Ekspor PDF memuat data pembelajaran yang tersimpan di server sesuai periode terpilih.',
+          style: TextStyle(
+            fontSize: 12,
+            height: 1.5,
+            color: ReferenceDesign.teacherBody,
           ),
         ),
       ],
@@ -364,6 +400,18 @@ String _reportStatus(String status) => switch (status) {
   'sedang_berlatih' => 'Sedang berlatih',
   _ => 'Belum dikuasai',
 };
+
+Widget _fieldLabel(String text) => Padding(
+  padding: const EdgeInsets.only(bottom: 7),
+  child: Text(
+    text,
+    style: const TextStyle(
+      fontSize: 12.5,
+      fontWeight: FontWeight.w700,
+      color: ReferenceDesign.teacherDeep,
+    ),
+  ),
+);
 
 class _ReportLine extends StatelessWidget {
   const _ReportLine({

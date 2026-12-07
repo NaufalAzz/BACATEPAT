@@ -24,6 +24,13 @@ class _MaterialsPageState extends State<MaterialsPage> {
   int? _level;
   String _status = 'Semua status';
   String _query = '';
+  final _searchController = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
 
   Future<void> _showMaterial(DemoMaterial item) => showDialog<void>(
     context: context,
@@ -111,50 +118,73 @@ class _MaterialsPageState extends State<MaterialsPage> {
     return ListView(
       padding: ReferenceDesign.pagePadding,
       children: [
-        TeacherPageHeading(
-          section: 'Bank Materi',
-          title: 'Materi pembelajaran',
-          subtitle: '',
+        const ReferenceEyebrow('Bank materi', teacher: true),
+        const SizedBox(height: 7),
+        const Text(
+          'Perpustakaan pembelajaran',
+          style: TextStyle(fontSize: 30, height: 1.2, letterSpacing: -1.1),
         ),
-        Align(
-          alignment: Alignment.centerRight,
-          child: Wrap(
-            alignment: WrapAlignment.end,
-            runSpacing: 8,
-            children: [
-              OutlinedButton.icon(
+        const SizedBox(height: 7),
+        const Text(
+          'Materi terarah untuk empat aspek membaca',
+          style: TextStyle(fontSize: 13, color: ReferenceDesign.teacherBody),
+        ),
+        const SizedBox(height: 16),
+        Row(
+          children: [
+            Expanded(
+              child: OutlinedButton.icon(
                 onPressed: () =>
                     Navigator.pushNamed(context, '/guru/materi/generator'),
-                icon: const Icon(Icons.auto_awesome_outlined, size: 16),
+                icon: const Icon(Icons.auto_awesome_outlined, size: 17),
                 label: const Text('Buat dengan AI'),
                 style: OutlinedButton.styleFrom(
-                  minimumSize: const Size(0, 36),
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  minimumSize: const Size(0, 48),
+                  foregroundColor: ReferenceDesign.teacher,
+                  side: const BorderSide(color: ReferenceDesign.teacher),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                   textStyle: const TextStyle(
-                    fontSize: 12,
+                    fontSize: 13,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
               ),
-              const SizedBox(width: 8),
-              FilledButton.icon(
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: FilledButton.icon(
                 onPressed: () =>
                     Navigator.pushNamed(context, '/guru/materi/tambah'),
                 icon: const Icon(Icons.add_rounded, size: 18),
-                label: const Text('Materi'),
+                label: const Text('Materi baru'),
                 style: FilledButton.styleFrom(
-                  minimumSize: const Size(0, 40),
-                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  minimumSize: const Size(0, 48),
+                  backgroundColor: ReferenceDesign.teacher,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                   textStyle: const TextStyle(
-                    fontSize: 12.5,
+                    fontSize: 13,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 16),
+        TextField(
+          controller: _searchController,
+          decoration: const InputDecoration(
+            hintText: 'Cari judul atau isi materi',
+            prefixIcon: Icon(Icons.search, size: 20),
+          ),
+          onChanged: (value) =>
+              setState(() => _query = value.trim().toLowerCase()),
+        ),
+        const SizedBox(height: 8),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(
@@ -167,66 +197,111 @@ class _MaterialsPageState extends State<MaterialsPage> {
                 ('Kalimat sederhana', 'Kalimat'),
               ])
                 Padding(
-                  padding: const EdgeInsets.only(right: 7),
-                  child: ReferenceFilter(
-                    label: option.$2,
-                    selected: _aspect == option.$1,
+                  padding: const EdgeInsets.only(right: 22),
+                  child: InkWell(
                     onTap: () => setState(() => _aspect = option.$1),
-                    teacher: true,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(vertical: 11),
+                      decoration: BoxDecoration(
+                        border: Border(
+                          bottom: BorderSide(
+                            color: _aspect == option.$1
+                                ? ReferenceDesign.teacher
+                                : Colors.transparent,
+                            width: 2.5,
+                          ),
+                        ),
+                      ),
+                      child: Text(
+                        option.$2,
+                        style: TextStyle(
+                          fontSize: 13.5,
+                          color: _aspect == option.$1
+                              ? ReferenceDesign.teacher
+                              : ReferenceDesign.teacherBody,
+                          fontWeight: _aspect == option.$1
+                              ? FontWeight.w700
+                              : FontWeight.w400,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
             ],
           ),
         ),
-        const SizedBox(height: 18),
-        for (final item in materials)
-          Padding(
-            padding: EdgeInsets.zero,
-            child: ReferenceLearningTile(
-              teacher: true,
-              title: item.title,
-              subtitle: '${aspectLabel(item.aspect)} · Tingkat ${item.level}',
-              glyph: item.aspect == 'huruf' || item.aspect == 'kalimat'
-                  ? 'Aa'
-                  : item.aspect == 'kata'
-                  ? 'tas'
-                  : item.id == 2
-                  ? 'ka'
-                  : 'ba',
-              tint: item.aspect == 'huruf'
-                  ? AppTokens.sunshine
-                  : const Color(0xFFE1EFF5),
-              onTap: () => _showMaterial(item),
-              trailing: PopupMenuButton<String>(
-                tooltip: 'Aksi materi',
-                icon: const Icon(Icons.arrow_forward, size: 19),
-                onSelected: (value) {
-                  if (value == 'edit') {
-                    Navigator.pushNamed(
-                      context,
-                      '/guru/materi/tambah',
-                      arguments: item.id,
-                    );
-                  } else {
-                    apiAction(
-                      context,
-                      () => AdminApi.materialStatus(
-                        item.id,
-                        item.status == 'aktif' ? 'arsip' : 'aktif',
+        const SizedBox(height: 12),
+        if (materials.isEmpty)
+          const EmptyState(
+            message: 'Belum ada materi untuk filter ini.',
+            icon: Icons.menu_book_outlined,
+          )
+        else
+          Container(
+            decoration: BoxDecoration(
+              color: AppTokens.surface,
+              border: Border.all(color: ReferenceDesign.teacherHairline),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: Column(
+              children: [
+                for (final item in materials)
+                  ReferenceLearningTile(
+                    teacher: true,
+                    title: item.title,
+                    eyebrow:
+                        '${aspectLabel(item.aspect)} · Tingkat ${item.level}',
+                    subtitle:
+                        '${store.questions.where((q) => q.materialId == item.id && q.usage != 'diagnostik').length} '
+                        'soal terkait',
+                    glyph: item.aspect == 'huruf' || item.aspect == 'kalimat'
+                        ? 'Aa'
+                        : item.aspect == 'kata'
+                        ? 'tas'
+                        : item.id == 2
+                        ? 'ka'
+                        : 'ba',
+                    tint: item.aspect == 'huruf'
+                        ? AppTokens.sunshine
+                        : const Color(0xFFD9E7E0),
+                    onTap: () => _showMaterial(item),
+                    trailing: PopupMenuButton<String>(
+                      tooltip: 'Aksi materi',
+                      icon: const Icon(
+                        Icons.arrow_forward,
+                        size: 19,
+                        color: ReferenceDesign.teacher,
                       ),
-                    );
-                  }
-                },
-                itemBuilder: (_) => [
-                  const PopupMenuItem(value: 'edit', child: Text('Ubah')),
-                  PopupMenuItem(
-                    value: 'status',
-                    child: Text(
-                      item.status == 'aktif' ? 'Arsipkan' : 'Aktifkan',
+                      onSelected: (value) {
+                        if (value == 'edit') {
+                          Navigator.pushNamed(
+                            context,
+                            '/guru/materi/tambah',
+                            arguments: item.id,
+                          );
+                        } else {
+                          apiAction(
+                            context,
+                            () => AdminApi.materialStatus(
+                              item.id,
+                              item.status == 'aktif' ? 'arsip' : 'aktif',
+                            ),
+                          );
+                        }
+                      },
+                      itemBuilder: (_) => [
+                        const PopupMenuItem(value: 'edit', child: Text('Ubah')),
+                        PopupMenuItem(
+                          value: 'status',
+                          child: Text(
+                            item.status == 'aktif' ? 'Arsipkan' : 'Aktifkan',
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                ],
-              ),
+              ],
             ),
           ),
         ExpansionTile(

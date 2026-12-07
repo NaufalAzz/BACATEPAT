@@ -4,6 +4,7 @@ import '../../../core/components/api_action.dart';
 
 import 'package:flutter/material.dart';
 
+import '../../../core/components/reference_design.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../teacher_demo_store.dart';
 import '../teacher_widgets.dart';
@@ -35,54 +36,73 @@ class _QuestionsPageState extends State<QuestionsPage> {
         )
         .toList();
     return ListView(
-      padding: const EdgeInsets.all(AppTokens.space16),
+      padding: ReferenceDesign.pagePadding,
       children: [
-        TeacherPageHeading(
-          section: 'Bank Soal',
-          title: 'Semua soal',
-          subtitle:
-              '${store.questions.length} soal · Pilihan ganda dan baca lisan',
-          action: Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              OutlinedButton.icon(
+        const ReferenceEyebrow('Bank soal', teacher: true),
+        const SizedBox(height: 7),
+        const Text(
+          'Soal pembelajaran',
+          style: TextStyle(fontSize: 30, height: 1.2, letterSpacing: -1.1),
+        ),
+        const SizedBox(height: 7),
+        Text(
+          '${store.questions.length} soal · pilihan ganda dan baca lisan',
+          style: const TextStyle(
+            fontSize: 13,
+            color: ReferenceDesign.teacherBody,
+          ),
+        ),
+        const SizedBox(height: 16),
+        Row(
+          children: [
+            Expanded(
+              child: OutlinedButton.icon(
                 key: const ValueKey('open-question-generator'),
                 onPressed: () =>
                     Navigator.pushNamed(context, '/guru/soal/generator'),
-                icon: const Icon(Icons.auto_awesome_outlined, size: 16),
+                icon: const Icon(Icons.auto_awesome_outlined, size: 17),
                 label: const Text('Buat dengan AI'),
                 style: OutlinedButton.styleFrom(
-                  minimumSize: const Size(0, 36),
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  minimumSize: const Size(0, 48),
+                  foregroundColor: ReferenceDesign.teacher,
+                  side: const BorderSide(color: ReferenceDesign.teacher),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                   textStyle: const TextStyle(
-                    fontSize: 12,
+                    fontSize: 13,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
               ),
-              const SizedBox(height: 6),
-              FilledButton.icon(
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: FilledButton.icon(
                 key: const ValueKey('add-question'),
                 onPressed: () => _addQuestion(context),
                 icon: const Icon(Icons.add_rounded, size: 18),
-                label: const Text('Buat soal'),
+                label: const Text('Soal baru'),
                 style: FilledButton.styleFrom(
-                  minimumSize: const Size(0, 40),
-                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  minimumSize: const Size(0, 48),
+                  backgroundColor: ReferenceDesign.teacher,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                   textStyle: const TextStyle(
-                    fontSize: 12.5,
+                    fontSize: 13,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
-        const SizedBox(height: AppTokens.space8),
+        const SizedBox(height: 16),
         TextField(
           decoration: const InputDecoration(
-            hintText: 'Cari soal...',
-            prefixIcon: Icon(Icons.search_rounded),
+            hintText: 'Cari pertanyaan, stimulus, atau materi',
+            prefixIcon: Icon(Icons.search, size: 20),
           ),
           onChanged: (value) => setState(() => _query = value.toLowerCase()),
         ),
@@ -114,32 +134,28 @@ class _QuestionsPageState extends State<QuestionsPage> {
         ),
         const SizedBox(height: AppTokens.space12),
         if (questions.isEmpty)
-          const TeacherPanel(
-            child: EmptyState(
-              message: 'Belum ada soal yang cocok dengan filter ini.',
-            ),
+          const EmptyState(
+            message: 'Belum ada soal yang cocok dengan filter ini.',
+            icon: Icons.quiz_outlined,
           )
         else
           Container(
             decoration: BoxDecoration(
               color: AppTokens.surface,
-              border: Border.all(color: AppTokens.outline),
-              borderRadius: BorderRadius.circular(AppTokens.radiusXLarge),
+              border: Border.all(color: ReferenceDesign.teacherHairline),
+              borderRadius: BorderRadius.circular(12),
             ),
             clipBehavior: Clip.antiAlias,
             child: Column(
               children: [
-                const _QuestionTableHeader(),
-                for (final item in questions) ...[
+                for (final (index, item) in questions.indexed)
                   _QuestionRow(
+                    index: index,
                     item: item,
                     onEdit: () => _editQuestion(context, item),
                     onAction: (action) =>
                         _handleQuestionAction(context, store, item, action),
                   ),
-                  if (item.id != questions.last.id)
-                    const Divider(height: 1, color: AppTokens.outline),
-                ],
               ],
             ),
           ),
@@ -503,116 +519,134 @@ class _QuestionEditorDialogState extends State<_QuestionEditorDialog> {
   }
 }
 
-class _QuestionTableHeader extends StatelessWidget {
-  const _QuestionTableHeader();
-
-  @override
-  Widget build(BuildContext context) => Container(
-    color: const Color(0xFFF2F6F5),
-    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-    child: const Row(
-      children: [
-        Expanded(flex: 5, child: Text('SOAL', style: _questionHeaderStyle)),
-        Expanded(flex: 2, child: Text('ASPEK', style: _questionHeaderStyle)),
-        Expanded(flex: 2, child: Text('TINGKAT', style: _questionHeaderStyle)),
-        SizedBox(width: 48),
-      ],
-    ),
-  );
-}
-
 class _QuestionRow extends StatelessWidget {
   const _QuestionRow({
     required this.item,
     required this.onEdit,
     required this.onAction,
+    this.index = 0,
   });
 
   final DemoQuestion item;
   final VoidCallback onEdit;
   final ValueChanged<String> onAction;
+  final int index;
 
   @override
-  Widget build(BuildContext context) => InkWell(
-    onTap: onEdit,
-    child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-      child: Row(
-        children: [
-          Expanded(
-            flex: 5,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  item.prompt,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: AppTokens.text,
-                    fontWeight: FontWeight.w700,
+  Widget build(BuildContext context) {
+    final tone = switch (item.status) {
+      'disetujui' => ReferenceDesign.teacher,
+      'ditolak' => AppTokens.error,
+      _ => AppTokens.warning,
+    };
+    return InkWell(
+      onTap: onEdit,
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(16, 16, 6, 16),
+        decoration: const BoxDecoration(
+          border: Border(
+            bottom: BorderSide(color: ReferenceDesign.teacherHairline),
+          ),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              width: 26,
+              child: Text(
+                '${index + 1}'.padLeft(2, '0'),
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: ReferenceDesign.teacherBody,
+                ),
+              ),
+            ),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    item.prompt,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 15.5,
+                      height: 1.35,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
+                  const SizedBox(height: 8),
+                  Text(
+                    '${aspectLabel(item.aspect)} · Tingkat ${item.level}',
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: ReferenceDesign.teacherBody,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    item.type,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: ReferenceDesign.teacherBody,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    item.status == 'disetujui'
+                        ? 'Disetujui'
+                        : item.status == 'ditolak'
+                        ? 'Ditolak'
+                        : 'Draf',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: tone,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            PopupMenuButton<String>(
+              tooltip: 'Aksi soal',
+              padding: EdgeInsets.zero,
+              icon: const Icon(
+                Icons.arrow_forward,
+                size: 19,
+                color: ReferenceDesign.teacher,
+              ),
+              onSelected: onAction,
+              itemBuilder: (_) => [
+                const PopupMenuItem(value: 'edit', child: Text('Edit soal')),
+                if (item.status != 'disetujui')
+                  const PopupMenuItem(
+                    value: 'disetujui',
+                    child: Text('Setujui draf'),
+                  ),
+                if (item.status == 'disetujui')
+                  const PopupMenuItem(
+                    value: 'nonaktif',
+                    child: Text('Nonaktifkan'),
+                  ),
+                if (item.status == 'nonaktif')
+                  const PopupMenuItem(
+                    value: 'draf',
+                    child: Text('Kembalikan ke draf'),
+                  ),
+                const PopupMenuItem(
+                  value: 'ditolak',
+                  child: Text('Tolak soal'),
                 ),
-                Text(
-                  '${item.type} · ${item.status}',
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
+                const PopupMenuItem(value: 'delete', child: Text('Hapus soal')),
               ],
             ),
-          ),
-          Expanded(
-            flex: 2,
-            child: Text(
-              aspectLabel(item.aspect),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-          ),
-          Expanded(
-            flex: 2,
-            child: Text(
-              'Tingkat ${item.level}',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-          ),
-          PopupMenuButton<String>(
-            tooltip: 'Aksi soal',
-            onSelected: onAction,
-            itemBuilder: (_) => [
-              const PopupMenuItem(value: 'edit', child: Text('Edit soal')),
-              if (item.status != 'disetujui')
-                const PopupMenuItem(
-                  value: 'disetujui',
-                  child: Text('Setujui draf'),
-                ),
-              if (item.status == 'disetujui')
-                const PopupMenuItem(
-                  value: 'nonaktif',
-                  child: Text('Nonaktifkan'),
-                ),
-              if (item.status == 'nonaktif')
-                const PopupMenuItem(
-                  value: 'draf',
-                  child: Text('Kembalikan ke draf'),
-                ),
-              const PopupMenuItem(value: 'ditolak', child: Text('Tolak soal')),
-              const PopupMenuItem(value: 'delete', child: Text('Hapus soal')),
-            ],
-          ),
-        ],
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
-
-const _questionHeaderStyle = TextStyle(
-  color: AppTokens.mutedText,
-  fontSize: 9,
-  fontWeight: FontWeight.w800,
-);
 
 class QuestionGeneratorPage extends StatefulWidget {
   const QuestionGeneratorPage({super.key});

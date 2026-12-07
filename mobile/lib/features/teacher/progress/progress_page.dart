@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../app/app_session.dart';
+import '../../../core/components/reference_design.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../student/mastery_history_chart.dart';
 import '../../student/student_demo_store.dart';
@@ -23,9 +24,9 @@ class _ProgressPageState extends State<ProgressPage> {
     final store = TeacherDemoStore.instance;
     final studentStore = StudentDemoStore.instance;
     final teacherId = AppSession.teacherId ?? -1;
+    final allRecords = studentStore.masteryHistoryForTeacher(teacherId);
     final records =
-        studentStore
-            .masteryHistoryForTeacher(teacherId)
+        allRecords
             .where(
               (record) =>
                   (_studentId == null || record.studentId == _studentId) &&
@@ -38,143 +39,333 @@ class _ProgressPageState extends State<ProgressPage> {
     for (final record in records.reversed) {
       latestByStudent[record.studentId] = record;
     }
+    final aspectScores = _aspectScores(allRecords, _studentId);
     final title = _studentId == null
         ? 'Rata-rata kelas'
         : store.studentById(_studentId!)?.name ?? 'Siswa';
+    final subtitle = _studentId == null
+        ? 'Ringkasan ${store.activeStudents.length} siswa · seluruh catatan'
+        : 'Ringkasan perjalanan membaca · ${aspectLabel(_aspect)}';
+    final hero = aspectScores[_aspect];
 
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(AppTokens.space16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          const TeacherPageHeading(
-            section: 'Grafik Perkembangan',
-            title: 'Perkembangan siswa',
-            subtitle:
-                'Pantau perubahan penguasaan dari diagnostik dan latihan.',
-          ),
-          Wrap(
-            spacing: AppTokens.space12,
-            runSpacing: AppTokens.space12,
-            children: [
-              SizedBox(
-                width: 250,
-                child: DropdownButtonFormField<int?>(
-                  isExpanded: true,
-                  initialValue: _studentId,
-                  decoration: const InputDecoration(
-                    labelText: 'Siswa atau kelas',
+    return ListView(
+      padding: ReferenceDesign.pagePadding,
+      children: [
+        TeacherPageHeading(
+          section: 'Perkembangan belajar',
+          title: title,
+          subtitle: subtitle,
+        ),
+        Row(
+          children: [
+            Expanded(
+              flex: 3,
+              child: DropdownButtonFormField<int?>(
+                isExpanded: true,
+                initialValue: _studentId,
+                decoration: const InputDecoration(
+                  isDense: true,
+                  labelText: 'Siswa',
+                ),
+                items: [
+                  const DropdownMenuItem<int?>(
+                    value: null,
+                    child: Text('Rata-rata kelas'),
                   ),
-                  items: [
-                    const DropdownMenuItem<int?>(
-                      value: null,
-                      child: Text('Rata-rata kelas'),
+                  for (final student in store.activeStudents)
+                    DropdownMenuItem<int?>(
+                      value: student.id,
+                      child: Text(student.name),
                     ),
-                    for (final student in store.activeStudents)
-                      DropdownMenuItem<int?>(
-                        value: student.id,
-                        child: Text(student.name),
-                      ),
-                  ],
-                  onChanged: (value) => setState(() => _studentId = value),
-                ),
+                ],
+                onChanged: (value) => setState(() => _studentId = value),
               ),
-              SizedBox(
-                width: 190,
-                child: DropdownButtonFormField<String>(
-                  isExpanded: true,
-                  initialValue: _aspect,
-                  decoration: const InputDecoration(labelText: 'Aspek'),
-                  items: const [
-                    DropdownMenuItem(value: 'huruf', child: Text('Huruf')),
-                    DropdownMenuItem(
-                      value: 'suku_kata',
-                      child: Text('Suku kata'),
-                    ),
-                    DropdownMenuItem(value: 'kata', child: Text('Kata')),
-                    DropdownMenuItem(
-                      value: 'kalimat',
-                      child: Text('Kalimat sederhana'),
-                    ),
-                  ],
-                  onChanged: (value) =>
-                      setState(() => _aspect = value ?? _aspect),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              flex: 2,
+              child: DropdownButtonFormField<String>(
+                isExpanded: true,
+                initialValue: _aspect,
+                decoration: const InputDecoration(
+                  isDense: true,
+                  labelText: 'Aspek',
                 ),
+                items: const [
+                  DropdownMenuItem(value: 'huruf', child: Text('Huruf')),
+                  DropdownMenuItem(
+                    value: 'suku_kata',
+                    child: Text('Suku kata'),
+                  ),
+                  DropdownMenuItem(value: 'kata', child: Text('Kata')),
+                  DropdownMenuItem(
+                    value: 'kalimat',
+                    child: Text('Kalimat'),
+                  ),
+                ],
+                onChanged: (value) =>
+                    setState(() => _aspect = value ?? _aspect),
               ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 18),
+        Container(
+          padding: const EdgeInsets.fromLTRB(18, 18, 18, 14),
+          decoration: const BoxDecoration(
+            color: AppTokens.surface,
+            borderRadius: ReferenceDesign.panelRadius,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          (_studentId == null
+                                  ? 'Rata-rata kelas'
+                                  : 'Riwayat siswa')
+                              .toUpperCase(),
+                          style: const TextStyle(
+                            fontSize: 9.5,
+                            letterSpacing: 1.2,
+                            fontWeight: FontWeight.w800,
+                            color: ReferenceDesign.teacher,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        const Text(
+                          'Penguasaan membaca',
+                          style: TextStyle(
+                            fontSize: 22,
+                            letterSpacing: -.7,
+                            color: AppTokens.text,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Text(
+                    hero == null ? '–' : '$hero%',
+                    style: const TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.w700,
+                      color: ReferenceDesign.teacherDeep,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              const Divider(height: 1, color: ReferenceDesign.teacherHairline),
+              const SizedBox(height: 10),
+              if (chartPoints.isEmpty)
+                const EmptyState(
+                  message: 'Belum ada riwayat untuk ditampilkan pada grafik.',
+                )
+              else
+                MasteryHistoryChart(
+                  chartKey: const ValueKey('teacher-mastery-history-chart'),
+                  points: chartPoints,
+                ),
             ],
           ),
-          const SizedBox(height: AppTokens.space16),
-          TeacherPanel(
-            title: 'Tren ${aspectLabel(_aspect)}',
-            child: chartPoints.isEmpty
-                ? const EmptyState(
-                    message: 'Belum ada riwayat untuk ditampilkan pada grafik.',
-                  )
-                : MasteryHistoryChart(
-                    chartKey: const ValueKey('teacher-mastery-history-chart'),
-                    points: chartPoints,
-                  ),
+        ),
+        const SizedBox(height: 16),
+        Container(height: 2, color: ReferenceDesign.orange),
+        const SizedBox(height: 14),
+        Text(
+          'Aspek terbaru',
+          style: TextStyle(
+            fontSize: 9.5,
+            letterSpacing: 1.2,
+            fontWeight: FontWeight.w800,
+            color: ReferenceDesign.teacherBody.withValues(alpha: .75),
           ),
-          const SizedBox(height: AppTokens.space16),
-          TeacherPanel(
-            title: '$title · ${aspectLabel(_aspect)}',
-            child: latestByStudent.isEmpty
-                ? const EmptyState(
-                    message: 'Belum ada catatan penguasaan untuk pilihan ini.',
-                  )
-                : Column(
-                    children: [
-                      for (final record in latestByStudent.values)
-                        ListTile(
-                          contentPadding: EdgeInsets.zero,
-                          title: Text(
-                            _studentId == null
-                                ? store.studentById(record.studentId)?.name ??
-                                      'Siswa'
-                                : _masteryStatus(record.status),
-                          ),
-                          subtitle: LinearProgressIndicator(
-                            value: record.score / 100,
-                            minHeight: 7,
-                          ),
-                          trailing: Text('${record.score}%'),
+        ),
+        const SizedBox(height: 8),
+        for (final aspect in const ['huruf', 'suku_kata', 'kata', 'kalimat'])
+          _aspectBar(
+            aspectLabel(aspect),
+            aspectScores[aspect],
+            active: aspect == _aspect,
+            onTap: () => setState(() => _aspect = aspect),
+          ),
+        const SizedBox(height: 20),
+        Text(
+          'Riwayat penguasaan',
+          style: TextStyle(
+            fontSize: 9.5,
+            letterSpacing: 1.2,
+            fontWeight: FontWeight.w800,
+            color: ReferenceDesign.teacherBody.withValues(alpha: .75),
+          ),
+        ),
+        const SizedBox(height: 10),
+        if (records.isEmpty)
+          const EmptyState(
+            message: 'Belum ada riwayat penguasaan untuk pilihan ini.',
+          )
+        else
+          Container(
+            decoration: const BoxDecoration(
+              color: AppTokens.surface,
+              borderRadius: ReferenceDesign.panelRadius,
+            ),
+            child: Column(
+              children: [
+                for (final record in records)
+                  Container(
+                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+                    decoration: const BoxDecoration(
+                      border: Border(
+                        bottom: BorderSide(
+                          color: ReferenceDesign.teacherHairline,
                         ),
-                    ],
-                  ),
-          ),
-          const SizedBox(height: AppTokens.space16),
-          TeacherPanel(
-            title: 'Riwayat penguasaan',
-            child: records.isEmpty
-                ? const EmptyState(
-                    message: 'Belum ada riwayat penguasaan untuk pilihan ini.',
-                  )
-                : Column(
-                    children: [
-                      for (final record in records)
-                        ListTile(
-                          contentPadding: EdgeInsets.zero,
-                          title: Text(
-                            '${store.studentById(record.studentId)?.name ?? 'Siswa'} · ${_masteryStatus(record.status)}',
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                '${store.studentById(record.studentId)?.name ?? 'Siswa'} · ${_masteryStatus(record.status)}',
+                                style: const TextStyle(
+                                  fontSize: 14.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppTokens.text,
+                                ),
+                              ),
+                              const SizedBox(height: 3),
+                              Text(
+                                '${record.source == 'diagnostik' ? 'Diagnostik' : 'Latihan'} · Tingkat ${record.level} · ${_formatDate(record.recordedAt)}',
+                                style: const TextStyle(
+                                  fontSize: 11.5,
+                                  color: ReferenceDesign.teacherBody,
+                                ),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                record.reason,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  color: ReferenceDesign.teacherBody
+                                      .withValues(alpha: .8),
+                                ),
+                              ),
+                            ],
                           ),
-                          subtitle: Text(
-                            '${record.source == 'diagnostik' ? 'Diagnostik' : 'Latihan'} · Tingkat ${record.level} · ${_formatDate(record.recordedAt)}\n${record.reason}',
-                          ),
-                          trailing: Text('${record.score}%'),
                         ),
-                    ],
+                        const SizedBox(width: 12),
+                        Text(
+                          '${record.score}%',
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w800,
+                            color: ReferenceDesign.teacherDeep,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
+              ],
+            ),
           ),
-          const SizedBox(height: AppTokens.space16),
-          const TeacherPanel(
+        const SizedBox(height: 18),
+        const Text(
+          'Grafik dan riwayat memakai catatan penguasaan aktual. Catatan lama tetap tersimpan saat hasil baru masuk.',
+          style: TextStyle(
+            fontSize: 12,
+            height: 1.5,
+            color: ReferenceDesign.teacherBody,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _aspectBar(
+    String label,
+    int? score, {
+    required bool active,
+    required VoidCallback onTap,
+  }) => InkWell(
+    onTap: onTap,
+    child: Padding(
+      padding: const EdgeInsets.symmetric(vertical: 9),
+      child: Row(
+        children: [
+          SizedBox(
+            width: 76,
             child: Text(
-              'Grafik dan riwayat memakai catatan penguasaan aktual. Catatan lama tetap tersimpan saat hasil baru masuk.',
+              label,
+              style: TextStyle(
+                fontSize: 13.5,
+                fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+                color: AppTokens.text,
+              ),
+            ),
+          ),
+          Expanded(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(3),
+              child: LinearProgressIndicator(
+                value: (score ?? 0) / 100,
+                minHeight: 5,
+                backgroundColor: const Color(0xFFDDE7E2),
+                valueColor: AlwaysStoppedAnimation<Color>(
+                  active
+                      ? ReferenceDesign.teacher
+                      : ReferenceDesign.teacher.withValues(alpha: .55),
+                ),
+              ),
+            ),
+          ),
+          SizedBox(
+            width: 48,
+            child: Text(
+              score == null ? '–' : '$score%',
+              textAlign: TextAlign.right,
+              style: const TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+                color: ReferenceDesign.teacherDeep,
+              ),
             ),
           ),
         ],
       ),
-    );
+    ),
+  );
+}
+
+Map<String, int> _aspectScores(List<MasteryRecord> all, int? studentId) {
+  final latest = <String, Map<int, MasteryRecord>>{};
+  for (final record in all) {
+    if (studentId != null && record.studentId != studentId) continue;
+    final byStudent = latest.putIfAbsent(record.aspect, () => {});
+    final existing = byStudent[record.studentId];
+    if (existing == null || record.recordedAt.isAfter(existing.recordedAt)) {
+      byStudent[record.studentId] = record;
+    }
   }
+  return {
+    for (final entry in latest.entries)
+      entry.key:
+          (entry.value.values.map((record) => record.score).reduce(
+                    (a, b) => a + b,
+                  ) /
+                  entry.value.length)
+              .round(),
+  };
 }
 
 List<MasteryPoint> _chartPoints(

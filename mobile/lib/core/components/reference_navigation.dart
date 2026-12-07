@@ -42,16 +42,14 @@ class ReferenceNavigation extends StatelessWidget {
                     child: Stack(
                       alignment: Alignment.center,
                       children: [
-                        if (selected == i)
+                        if (selected == i && !teacher)
                           Positioned(
                             top: 0,
                             child: Container(
                               width: 32,
                               height: 3,
                               decoration: BoxDecoration(
-                                color: teacher
-                                    ? ReferenceDesign.orange
-                                    : AppTokens.accent,
+                                color: AppTokens.accent,
                                 borderRadius: const BorderRadius.vertical(
                                   bottom: Radius.circular(3),
                                 ),

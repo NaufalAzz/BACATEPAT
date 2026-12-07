@@ -3,96 +3,250 @@ import '../../../core/components/api_action.dart';
 
 import 'package:flutter/material.dart';
 
+import '../../../core/components/reference_design.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../student/student_demo_store.dart';
 import '../../../app/app_session.dart';
 import '../teacher_demo_store.dart';
 import '../teacher_widgets.dart';
 
-class DiagnosticsPage extends StatelessWidget {
+class DiagnosticsPage extends StatefulWidget {
   const DiagnosticsPage({super.key});
+
+  @override
+  State<DiagnosticsPage> createState() => _DiagnosticsPageState();
+}
+
+class _DiagnosticsPageState extends State<DiagnosticsPage> {
+  final _searchController = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final store = TeacherDemoStore.instance;
+    final teacherId = AppSession.teacherId;
+    final query = _searchController.text.trim().toLowerCase();
+    final tests = store.accessibleDiagnostics
+        .where((test) => test.title.toLowerCase().contains(query))
+        .toList();
+    final attempts = teacherId == null
+        ? const <DiagnosticAttempt>[]
+        : StudentDemoStore.instance.diagnosticHistoryForTeacher(teacherId);
     return ListView(
-      padding: const EdgeInsets.all(AppTokens.space16),
+      padding: ReferenceDesign.pagePadding,
       children: [
-        TeacherPageHeading(
-          section: 'Tes Diagnostik',
-          title: 'Daftar tes',
-          subtitle: 'Susun tes dari soal yang telah ditinjau, lalu aktifkan untuk kelas.',
+        const ReferenceEyebrow('Pemetaan awal', teacher: true),
+        const SizedBox(height: 7),
+        const Text(
+          'Tes diagnostik',
+          style: TextStyle(fontSize: 30, height: 1.2, letterSpacing: -1.1),
         ),
-        FilledButton.icon(
-          key: const ValueKey('create-diagnostic'),
-          onPressed: () =>
-              Navigator.pushNamed(context, '/guru/diagnostik/tambah'),
-          icon: const Icon(Icons.add_rounded),
-          label: const Text('Buat tes diagnostik'),
+        const SizedBox(height: 7),
+        const Text(
+          'Susun, aktifkan, dan pantau tes per kelas',
+          style: TextStyle(fontSize: 13, color: ReferenceDesign.teacherBody),
         ),
-        const SizedBox(height: AppTokens.space16),
-        if (store.accessibleDiagnostics.isEmpty)
-          const TeacherPanel(
-            child: EmptyState(message: 'Belum ada tes diagnostik.'),
-          ),
-        for (final test in store.accessibleDiagnostics)
-          TeacherPanel(
-            key: ValueKey('diagnostic-${test.id}'),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        test.title,
-                        style: Theme.of(context).textTheme.titleLarge,
-                      ),
-                    ),
-                    StatusBadge(
-                      label: _statusLabel(test.status),
-                      variant: test.status == 'aktif'
-                          ? StatusVariant.active
-                          : StatusVariant.pending,
-                    ),
-                  ],
-                ),
-                const SizedBox(height: AppTokens.space8),
-                Text(
-                  '${store.className(test.classId)} • ${test.questionIds.length} soal',
-                ),
-                const SizedBox(height: AppTokens.space12),
-                Wrap(
-                  spacing: AppTokens.space8,
-                  children: [
-                    if (test.status == 'draf')
-                      FilledButton.icon(
-                        key: ValueKey('activate-test-${test.id}'),
-                        onPressed: () => apiAction(
-                          context,
-                          () => AdminApi.activateDiagnostic(test.id),
-                        ),
-                        icon: const Icon(Icons.play_arrow_rounded),
-                        label: const Text('Aktifkan'),
-                      ),
-                    TextButton.icon(
-                      key: ValueKey('view-results-${test.id}'),
-                      onPressed: () => Navigator.pushNamed(
-                        context,
-                        '/guru/diagnostik/hasil',
-                        arguments: test.id,
-                      ),
-                      icon: const Icon(Icons.assessment_outlined),
-                      label: const Text('Lihat hasil'),
-                    ),
-                  ],
-                ),
-              ],
+        const SizedBox(height: 18),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: FilledButton.icon(
+            key: const ValueKey('create-diagnostic'),
+            onPressed: () =>
+                Navigator.pushNamed(context, '/guru/diagnostik/tambah'),
+            icon: const Icon(Icons.add_rounded, size: 18),
+            label: const Text('Buat tes'),
+            style: FilledButton.styleFrom(
+              minimumSize: const Size(0, 50),
+              padding: const EdgeInsets.symmetric(horizontal: 18),
+              backgroundColor: ReferenceDesign.teacher,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              textStyle: const TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
+              ),
             ),
+          ),
+        ),
+        const SizedBox(height: 18),
+        TextField(
+          controller: _searchController,
+          decoration: const InputDecoration(
+            hintText: 'Cari judul tes',
+            prefixIcon: Icon(Icons.search, size: 20),
+          ),
+          onChanged: (_) => setState(() {}),
+        ),
+        const SizedBox(height: 14),
+        if (tests.isEmpty)
+          const EmptyState(
+            message: 'Belum ada tes diagnostik.',
+            icon: Icons.fact_check_outlined,
+          ),
+        for (final test in tests)
+          _DiagnosticRow(
+            key: ValueKey('diagnostic-${test.id}'),
+            mark: _classMark(store.className(test.classId)),
+            title: test.title,
+            status: test.status,
+            detail: () {
+              final done = attempts
+                  .where((item) => item.diagnosticId == test.id)
+                  .map((item) => item.studentId)
+                  .toSet()
+                  .length;
+              final total = store.accessibleStudents
+                  .where(
+                    (student) =>
+                        student.classId == test.classId && student.active,
+                  )
+                  .length;
+              return test.status == 'draf'
+                  ? 'Belum dibagikan'
+                  : '$done dari $total selesai';
+            }(),
+            onTap: () => Navigator.pushNamed(
+              context,
+              '/guru/diagnostik/hasil',
+              arguments: test.id,
+            ),
+            onActivate: test.status == 'draf'
+                ? () => apiAction(
+                    context,
+                    () => AdminApi.activateDiagnostic(test.id),
+                  )
+                : null,
           ),
       ],
     );
   }
+}
+
+String _classMark(String name) {
+  final label = name
+      .replaceFirst(RegExp(r'^kelas\s+', caseSensitive: false), '')
+      .trim();
+  if (label.length <= 4) return label.toUpperCase();
+  final words = label.split(RegExp(r'\s+'));
+  if (words.first.length <= 4) return words.first.toUpperCase();
+  return words.take(3).map((word) => word[0]).join().toUpperCase();
+}
+
+class _DiagnosticRow extends StatelessWidget {
+  const _DiagnosticRow({
+    required this.mark,
+    required this.title,
+    required this.status,
+    required this.detail,
+    required this.onTap,
+    this.onActivate,
+    super.key,
+  });
+
+  final String mark, title, status, detail;
+  final VoidCallback onTap;
+  final VoidCallback? onActivate;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: Colors.transparent,
+    child: InkWell(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 14),
+        decoration: const BoxDecoration(
+          border: Border(
+            bottom: BorderSide(color: ReferenceDesign.teacherHairline),
+          ),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 58,
+              height: 62,
+              alignment: Alignment.center,
+              decoration: const BoxDecoration(
+                color: ReferenceDesign.teacherTile,
+                borderRadius: ReferenceDesign.tileRadius,
+              ),
+              child: Text(
+                mark,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 19,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    status == 'aktif'
+                        ? 'AKTIF'
+                        : status == 'selesai'
+                        ? 'SELESAI'
+                        : 'DRAF',
+                    style: TextStyle(
+                      fontSize: 9.5,
+                      letterSpacing: 0.9,
+                      fontWeight: FontWeight.w800,
+                      color: status == 'aktif'
+                          ? ReferenceDesign.teacher
+                          : ReferenceDesign.teacherBody,
+                    ),
+                  ),
+                  const SizedBox(height: 5),
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      fontSize: 16,
+                      height: 1.35,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    detail,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: ReferenceDesign.teacherBody,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            if (onActivate != null)
+              TextButton(
+                onPressed: onActivate,
+                style: TextButton.styleFrom(
+                  foregroundColor: ReferenceDesign.teacher,
+                  minimumSize: const Size(0, 44),
+                ),
+                child: const Text(
+                  'Aktifkan',
+                  style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700),
+                ),
+              ),
+            Icon(
+              onActivate != null ? Icons.chevron_right : Icons.arrow_forward,
+              size: 19,
+              color: ReferenceDesign.teacher,
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
 }
 
 class DiagnosticBuilderPage extends StatefulWidget {
@@ -515,13 +669,6 @@ class _DiagnosticStudentResult {
   final DemoStudent student;
   final DiagnosticAttempt attempt;
 }
-
-String _statusLabel(String status) => switch (status) {
-  'aktif' => 'Aktif',
-  'draf' => 'Draf',
-  'arsip' => 'Arsip',
-  _ => status,
-};
 
 String _diagnosticStatus(int score) => score < 60
     ? 'Belum dikuasai'

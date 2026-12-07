@@ -9,6 +9,7 @@ class ReferenceLearningTile extends StatelessWidget {
     required this.subtitle,
     required this.glyph,
     required this.onTap,
+    this.eyebrow,
     this.tint = AppTokens.mint,
     this.progress,
     this.trailing,
@@ -16,6 +17,7 @@ class ReferenceLearningTile extends StatelessWidget {
     super.key,
   });
   final String title, subtitle, glyph;
+  final String? eyebrow;
   final VoidCallback onTap;
   final Color tint;
   final double? progress;
@@ -23,11 +25,15 @@ class ReferenceLearningTile extends StatelessWidget {
   final bool teacher;
   @override
   Widget build(BuildContext context) => Material(
-    color: AppTokens.surface,
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(teacher ? 0 : 14),
-      side: const BorderSide(color: AppTokens.outline),
-    ),
+    color: teacher ? Colors.transparent : AppTokens.surface,
+    shape: teacher
+        ? const Border(
+            bottom: BorderSide(color: ReferenceDesign.teacherHairline),
+          )
+        : RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+            side: const BorderSide(color: AppTokens.outline),
+          ),
     child: InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(14),
@@ -61,6 +67,20 @@ class ReferenceLearningTile extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  if (eyebrow != null) ...[
+                    Text(
+                      eyebrow!.toUpperCase(),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 9.5,
+                        letterSpacing: 0.9,
+                        fontWeight: FontWeight.w700,
+                        color: ReferenceDesign.teacherBody,
+                      ),
+                    ),
+                    const SizedBox(height: 5),
+                  ],
                   Text(
                     title,
                     style: const TextStyle(
@@ -72,8 +92,8 @@ class ReferenceLearningTile extends StatelessWidget {
                   Text(
                     subtitle,
                     style: const TextStyle(
-                      fontSize: 14,
-                      color: AppTokens.mutedText,
+                      fontSize: 13,
+                      color: ReferenceDesign.teacherBody,
                     ),
                   ),
                   if (progress != null) ...[

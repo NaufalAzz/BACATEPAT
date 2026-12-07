@@ -31,54 +31,90 @@ class ReferenceProfile extends StatelessWidget {
     builder: (context, _) => ListView(
       padding: const EdgeInsets.fromLTRB(20, 30, 20, 32),
       children: [
-        Row(
-          children: [
-            Container(
-              width: 82,
-              height: 92,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: teacher
-                    ? const Color(0xFFFDE8D3)
-                    : const Color(0xFFFFF0B9),
-                borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(38),
-                  topRight: Radius.circular(38),
-                  bottomLeft: Radius.circular(16),
-                  bottomRight: Radius.circular(16),
-                ),
-              ),
-              child: Text(
-                name.characters.first.toUpperCase(),
-                style: const TextStyle(
-                  fontSize: 32,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
+        if (teacher) ...[
+          const Text(
+            'PROFIL & PENGATURAN',
+            style: TextStyle(
+              fontSize: 10.5,
+              letterSpacing: 1.1,
+              fontWeight: FontWeight.w800,
+              color: ReferenceDesign.teacher,
             ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  ReferenceEyebrow(caption, teacher: teacher),
-                  const SizedBox(height: 6),
-                  Text(
-                    name,
-                    style: const TextStyle(fontSize: 26, letterSpacing: -1.2),
+          ),
+          const SizedBox(height: 6),
+          const Text(
+            'Akun guru',
+            style: TextStyle(fontSize: 30, letterSpacing: -1.1, height: 1.2),
+          ),
+          const SizedBox(height: 22),
+        ],
+        Container(
+          padding: teacher
+              ? const EdgeInsets.fromLTRB(18, 20, 18, 20)
+              : EdgeInsets.zero,
+          decoration: teacher
+              ? BoxDecoration(
+                  color: const Color(0xFFEAF1ED),
+                  borderRadius: ReferenceDesign.tileRadius,
+                )
+              : null,
+          child: Row(
+            children: [
+              Container(
+                width: 82,
+                height: 92,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: teacher
+                      ? const Color(0xFFFDE8D3)
+                      : const Color(0xFFFFF0B9),
+                  borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(38),
+                    topRight: Radius.circular(38),
+                    bottomLeft: Radius.circular(16),
+                    bottomRight: Radius.circular(16),
                   ),
-                  const SizedBox(height: 5),
-                  Text(
-                    username,
-                    style: const TextStyle(
-                      fontSize: 12,
-                      color: AppTokens.mutedText,
+                ),
+                child: Text(
+                  name
+                      .split(RegExp(r'\s+'))
+                      .where((part) => part.isNotEmpty)
+                      .take(teacher ? 2 : 1)
+                      .map((part) => part.characters.first.toUpperCase())
+                      .join(),
+                  style: const TextStyle(
+                    fontSize: 32,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    ReferenceEyebrow(caption, teacher: teacher),
+                    const SizedBox(height: 6),
+                    Text(
+                      name,
+                      style: const TextStyle(
+                        fontSize: 26,
+                        letterSpacing: -1.2,
+                      ),
                     ),
-                  ),
-                ],
+                    const SizedBox(height: 5),
+                    Text(
+                      username,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: AppTokens.mutedText,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
         const SizedBox(height: 30),
         ReferencePanel(
@@ -95,6 +131,11 @@ class ReferenceProfile extends StatelessWidget {
                 contentPadding: EdgeInsets.zero,
                 value: largerText,
                 onChanged: onLargerText,
+                secondary: const Icon(
+                  Icons.menu_book_outlined,
+                  size: 22,
+                  color: AppTokens.text,
+                ),
                 title: const Text(
                   'Teks lebih besar',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
@@ -114,6 +155,11 @@ class ReferenceProfile extends StatelessWidget {
                 contentPadding: EdgeInsets.zero,
                 value: ReadingPreferences.instance.reducedMotion,
                 onChanged: ReadingPreferences.instance.setReducedMotion,
+                secondary: const Icon(
+                  Icons.motion_photos_off_outlined,
+                  size: 22,
+                  color: AppTokens.text,
+                ),
                 title: const Text(
                   'Kurangi gerakan',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
@@ -128,6 +174,11 @@ class ReferenceProfile extends StatelessWidget {
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   onTap: onRetention,
+                  leading: const Icon(
+                    Icons.schedule_rounded,
+                    size: 22,
+                    color: AppTokens.text,
+                  ),
                   title: const Text(
                     'Retensi rekaman',
                     style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
@@ -218,7 +269,7 @@ class ReferenceProfile extends StatelessWidget {
         ),
         const SizedBox(height: 20),
         const Text(
-          'BACATEPAT · Versi prototipe 2.0',
+          'BACATEPAT · Versi prototipe 3.0',
           textAlign: TextAlign.center,
           style: TextStyle(fontSize: 10, color: AppTokens.mutedText),
         ),

@@ -27,52 +27,37 @@ class TeacherPageHeading extends StatelessWidget {
           Text(
             section!.toUpperCase(),
             style: const TextStyle(
-              fontSize: 12,
-              letterSpacing: 1.2,
+              fontSize: 11,
+              letterSpacing: 1.1,
               fontWeight: FontWeight.w800,
               color: ReferenceDesign.teacher,
             ),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 7),
         ],
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title,
-                    style: const TextStyle(
-                      fontSize: 32,
-                      letterSpacing: -1.1,
-                      height: 1.2,
-                      fontWeight: FontWeight.w400,
-                      color: AppTokens.text,
-                    ),
-                  ),
-                  if (subtitle.isNotEmpty) const SizedBox(height: 5),
-                  if (subtitle.isNotEmpty)
-                    Text(
-                      subtitle,
-                      style: const TextStyle(
-                        fontSize: 11.5,
-                        color: AppTokens.mutedText,
-                      ),
-                    ),
-                ],
-              ),
-            ),
-            if (action != null) ...[
-              const SizedBox(width: 12),
-              if (MediaQuery.textScalerOf(context).scale(16) > 24)
-                Flexible(child: action!)
-              else
-                action!,
-            ],
-          ],
+        Text(
+          title,
+          style: const TextStyle(
+            fontSize: 30,
+            letterSpacing: -1.1,
+            height: 1.2,
+            color: AppTokens.text,
+          ),
         ),
+        if (subtitle.isNotEmpty) const SizedBox(height: 7),
+        if (subtitle.isNotEmpty)
+          Text(
+            subtitle,
+            style: const TextStyle(
+              fontSize: 13,
+              height: 1.45,
+              color: ReferenceDesign.teacherBody,
+            ),
+          ),
+        if (action != null) ...[
+          const SizedBox(height: 16),
+          Align(alignment: Alignment.centerLeft, child: action!),
+        ],
       ],
     ),
   );
@@ -101,8 +86,7 @@ class TeacherPanel extends StatelessWidget {
     decoration: BoxDecoration(
       color: color ?? AppTokens.surface,
       borderRadius: ReferenceDesign.panelRadius,
-      border: Border.all(color: AppTokens.outline),
-      boxShadow: AppTokens.cardShadow,
+      border: Border.all(color: ReferenceDesign.teacherHairline),
     ),
     // ListTile needs a Material ancestor to paint ink and its own background.
     child: Material(
@@ -169,9 +153,8 @@ class TeacherFormPanel extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     decoration: BoxDecoration(
       color: AppTokens.surface,
-      borderRadius: BorderRadius.circular(AppTokens.radiusXLarge),
-      border: Border.all(color: AppTokens.outline),
-      boxShadow: AppTokens.cardShadow,
+      borderRadius: ReferenceDesign.tileRadius,
+      border: Border.all(color: ReferenceDesign.teacherHairline),
     ),
     clipBehavior: Clip.antiAlias,
     child: Column(
