@@ -26,7 +26,39 @@ class _AccountRefreshState extends State<AccountRefresh> {
       future: _loading,
       builder: (context, snapshot) {
         if (snapshot.connectionState != ConnectionState.done) {
-          return const Center(child: CircularProgressIndicator());
+          return Semantics(
+            label: 'Konten halaman sedang dimuat',
+            liveRegion: true,
+            child: Padding(
+              padding: const EdgeInsets.all(22),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const LinearProgressIndicator(minHeight: 3),
+                  const SizedBox(height: 20),
+                  Text(
+                    'Memuat halaman…',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 14),
+                  for (final width in [.7, 1.0, .85])
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: FractionallySizedBox(
+                        alignment: Alignment.centerLeft,
+                        widthFactor: width,
+                        child: Container(
+                          height: 16,
+                          color: Theme.of(context)
+                              .colorScheme
+                              .surfaceContainerHighest,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          );
         }
         if (snapshot.hasError) {
           return Center(

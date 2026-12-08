@@ -2,7 +2,12 @@ import '../../../core/api/learning_session.dart';
 import '../../../core/api/admin_api.dart';
 import '../../../core/components/api_action.dart';
 
+import 'dart:async';
+
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+
+import '../../../core/audio/recording_service.dart' show RecordingService;
 
 import '../../../core/theme/app_tokens.dart';
 import '../../../app/app_session.dart';
@@ -30,12 +35,12 @@ class _StudentsPageState extends State<StudentsPage> {
     super.dispose();
   }
 
-
   int? _scoreFor(int studentId) {
     final latest = <String, MasteryRecord>{};
-    for (final record in StudentDemoStore.instance
-        .masteryHistoryForTeacher(AppSession.teacherId ?? -1)
-        .where((item) => item.studentId == studentId)) {
+    for (final record
+        in StudentDemoStore.instance
+            .masteryHistoryForTeacher(AppSession.teacherId ?? -1)
+            .where((item) => item.studentId == studentId)) {
       final current = latest[record.aspect];
       if (current == null || current.recordedAt.isBefore(record.recordedAt)) {
         latest[record.aspect] = record;
@@ -262,7 +267,10 @@ class _StudentsPageState extends State<StudentsPage> {
                     const _TableHeader(),
                     for (var i = 0; i < filtered.length; i++) ...[
                       if (i > 0)
-                        const Divider(height: 1, color: AppTokens.outline),
+                        const Divider(
+                          height: 1,
+                          color: ReferenceDesign.teacherHairline,
+                        ),
                       _StudentRow(
                         key: ValueKey('student-row-${filtered[i].id}'),
                         student: filtered[i],
@@ -318,7 +326,7 @@ class _StatusChip extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppTokens.surface,
         borderRadius: BorderRadius.circular(AppTokens.radiusSmall),
-        border: Border.all(color: AppTokens.outline),
+        border: Border.all(color: ReferenceDesign.teacherHairline),
       ),
       child: Text(
         label,
@@ -339,7 +347,7 @@ class _TableHeader extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.fromLTRB(16, 10, 12, 10),
     decoration: const BoxDecoration(
-      color: Color(0xFFF7F9F8),
+      color: ReferenceDesign.teacherCanvas,
       borderRadius: BorderRadius.vertical(
         top: Radius.circular(AppTokens.radiusXLarge),
       ),
@@ -372,7 +380,7 @@ class _HeaderLabel extends StatelessWidget {
       fontSize: 9.5,
       letterSpacing: 0.7,
       fontWeight: FontWeight.w800,
-      color: AppTokens.mutedText,
+      color: ReferenceDesign.teacherBody,
     ),
   );
 }
@@ -411,7 +419,7 @@ class _StudentRow extends StatelessWidget {
                   TeacherAvatar(
                     name: student.name,
                     radius: 16,
-                    backgroundColor: const Color(0xFFDCEBE4),
+                    backgroundColor: ReferenceDesign.teacherTile,
                   ),
                   const SizedBox(width: AppTokens.space10),
                   Expanded(
@@ -434,7 +442,7 @@ class _StudentRow extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
                             fontSize: 10.5,
-                            color: AppTokens.mutedText,
+                            color: ReferenceDesign.teacherBody,
                           ),
                         ),
                       ],
@@ -524,7 +532,7 @@ class _StatusPill extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
     decoration: BoxDecoration(
-      color: muted ? const Color(0xFFF0F2F1) : AppTokens.mint,
+      color: muted ? const Color(0xFFF0F2F1) : ReferenceDesign.teacherTint,
       borderRadius: BorderRadius.circular(AppTokens.radiusRound),
     ),
     child: Text(
@@ -532,7 +540,7 @@ class _StatusPill extends StatelessWidget {
       style: TextStyle(
         fontSize: 9.5,
         fontWeight: FontWeight.w800,
-        color: muted ? AppTokens.mutedText : AppTokens.primary,
+        color: muted ? ReferenceDesign.teacherBody : ReferenceDesign.teacher,
       ),
     ),
   );
@@ -603,16 +611,14 @@ class _StudentFormPageState extends State<StudentFormPage> {
           TeacherPageHeading(
             section: 'Data siswa',
             title: isEditing ? 'Ubah profil siswa' : 'Tambahkan siswa',
-            subtitle:
-                'Buat identitas belajar yang aman dan mudah dikenal.',
+            subtitle: 'Buat identitas belajar yang aman dan mudah dikenal.',
             titleSize: 26,
             onBack: () => Navigator.maybePop(context),
           ),
           const TeacherInfoCard(
             eyebrow: 'Akun siswa',
             title: 'Guru membuat dan mengelola akun.',
-            body:
-                'Siswa tidak mendaftar sendiri. Persetujuan wali dapat dicatat setelah akun dibuat.',
+            body: 'Siswa tidak mendaftar sendiri. Persetujuan wali dapat dicatat setelah akun dibuat.',
           ),
           const SizedBox(height: 14),
           TeacherFormSheet(
@@ -627,9 +633,7 @@ class _StudentFormPageState extends State<StudentFormPage> {
               TextFormField(
                 key: const ValueKey('form-student-name'),
                 controller: _name,
-                decoration: const InputDecoration(
-                  hintText: 'Masukkan nama',
-                ),
+                decoration: const InputDecoration(hintText: 'Masukkan nama'),
                 validator: (value) => value == null || value.trim().length < 2
                     ? 'Nama minimal 2 karakter.'
                     : null,
@@ -945,38 +949,21 @@ class StudentDetailPage extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 16),
-            _StudentBanner(
-              student: student,
-              latestMastery: latestMastery,
-            ),
+            _StudentBanner(student: student, latestMastery: latestMastery),
+            const SizedBox(height: 16),
+            _StudentActionSection(student: student),
             const SizedBox(height: 18),
-            _MasteryCard(
-              latestMastery: latestMastery,
-              store: store,
-              studentName: student.name,
-            ),
-            const SizedBox(height: 18),
-            _RecommendationCard(
+            _StudentDetailTabs(
               student: student,
-              recommendation: recommendation,
-              materialGaps: materialGaps,
-              latestMastery: latestMastery,
+              teacherId: teacherId,
               store: store,
               learningStore: learningStore,
+              latestMastery: latestMastery,
+              recommendation: recommendation,
+              materialGaps: materialGaps,
               onChangeRecommendation: () =>
                   _chooseRecommendation(context, student.id),
             ),
-            const SizedBox(height: 18),
-            _DiagnosticResultsCard(
-              teacherId: teacherId,
-              student: student,
-              store: store,
-              learningStore: learningStore,
-            ),
-            const SizedBox(height: 18),
-            _RecordingsCard(student: student, store: store),
-            const SizedBox(height: 18),
-            _StudentInfoCard(student: student),
           ],
         );
       },
@@ -1147,7 +1134,7 @@ class _RecommendationMaterialTile extends StatelessWidget {
       subtitle: Text(
         '${aspectLabel(item.aspect)} • tingkat ${item.level}',
         style: Theme.of(context).textTheme.bodySmall
-            ?.copyWith(color: AppTokens.mutedText),
+            ?.copyWith(color: ReferenceDesign.teacherBody),
       ),
       trailing: const Icon(Icons.chevron_right_rounded),
     ),
@@ -1159,7 +1146,7 @@ Color _aspectColor(String aspect) => switch (aspect) {
   'suku_kata' => const Color(0xFF81C784),
   'kata' => const Color(0xFF64B5F6),
   'kalimat' => const Color(0xFFE57373),
-  _ => AppTokens.primary,
+  _ => ReferenceDesign.teacher,
 };
 
 IconData _aspectIcon(String aspect) => switch (aspect) {
@@ -1189,9 +1176,9 @@ class _StudentBanner extends StatelessWidget {
               .round();
     final lastSeen = records.isEmpty
         ? null
-        : (records.map((item) => item.recordedAt).reduce(
-            (a, b) => a.isAfter(b) ? a : b,
-          ));
+        : (records
+              .map((item) => item.recordedAt)
+              .reduce((a, b) => a.isAfter(b) ? a : b));
     final initials = student.name
         .trim()
         .split(RegExp(r'\s+'))
@@ -1200,7 +1187,7 @@ class _StudentBanner extends StatelessWidget {
         .join();
     return Container(
       decoration: const BoxDecoration(
-        color: Color(0xFFEAF1ED),
+        color: ReferenceDesign.teacherTint,
         border: Border(
           left: BorderSide(color: ReferenceDesign.teacher, width: 4),
         ),
@@ -1273,7 +1260,7 @@ class _StudentBanner extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF173F38),
+                        color: ReferenceDesign.teacherDeep,
                       ),
                     ),
                     const SizedBox(height: 6),
@@ -1292,7 +1279,7 @@ class _StudentBanner extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 14),
-          Container(height: 1, color: const Color(0xFFCDDCD4)),
+          Container(height: 1, color: ReferenceDesign.teacherHairline),
           const SizedBox(height: 12),
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
@@ -1311,7 +1298,7 @@ class _StudentBanner extends StatelessWidget {
                   fontSize: 26,
                   fontWeight: FontWeight.w600,
                   height: 1,
-                  color: Color(0xFF173F38),
+                  color: ReferenceDesign.teacherDeep,
                 ),
               ),
             ],
@@ -1334,6 +1321,350 @@ String _shortDate(DateTime value) {
   return '${value.day.toString().padLeft(2, '0')}/${value.month.toString().padLeft(2, '0')}/${value.year}';
 }
 
+class _StudentActionSection extends StatelessWidget {
+  const _StudentActionSection({required this.student});
+
+  final DemoStudent student;
+
+  Widget _action({
+    required BuildContext context,
+    required String label,
+    required IconData icon,
+    required VoidCallback onTap,
+    bool highlighted = false,
+    bool destructive = false,
+  }) => Semantics(
+    button: true,
+    label: label,
+    child: Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(8),
+          topRight: Radius.circular(16),
+          bottomLeft: Radius.circular(8),
+          bottomRight: Radius.circular(8),
+        ),
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 48),
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+          decoration: BoxDecoration(
+            color: highlighted ? const Color(0xFFE7EEF5) : Colors.transparent,
+            borderRadius: const BorderRadius.only(
+              topLeft: Radius.circular(8),
+              topRight: Radius.circular(16),
+              bottomLeft: Radius.circular(8),
+              bottomRight: Radius.circular(8),
+            ),
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 34,
+                height: 34,
+                decoration: BoxDecoration(
+                  color: destructive
+                      ? const Color(0xFFF7E4E0)
+                      : ReferenceDesign.teacherTile,
+                  borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(9),
+                    topRight: Radius.circular(13),
+                    bottomLeft: Radius.circular(9),
+                    bottomRight: Radius.circular(9),
+                  ),
+                ),
+                child: Icon(
+                  icon,
+                  size: 16,
+                  color: destructive
+                      ? const Color(0xFFB74439)
+                      : ReferenceDesign.teacher,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 12,
+                    height: 1.2,
+                    fontWeight: FontWeight.w700,
+                    color: destructive
+                        ? const Color(0xFFB74439)
+                        : ReferenceDesign.teacherDeep,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+
+  Future<void> _toggleStatus(BuildContext context) async {
+    final deactivate = student.active;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(deactivate ? 'Nonaktifkan akun?' : 'Aktifkan akun?'),
+        content: Text(
+          deactivate
+              ? 'Siswa tidak dapat masuk selama akunnya nonaktif.'
+              : 'Siswa dapat masuk kembali setelah akun diaktifkan.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Batal'),
+          ),
+          FilledButton(
+            style: deactivate
+                ? FilledButton.styleFrom(
+                    backgroundColor: const Color(0xFFB74439),
+                  )
+                : null,
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(deactivate ? 'Nonaktifkan' : 'Aktifkan'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+    final saved = await apiAction(
+      context,
+      () => AdminApi.toggleStudent(student.id),
+    );
+    if (saved && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            deactivate ? 'Akun siswa dinonaktifkan.' : 'Akun siswa diaktifkan.',
+          ),
+        ),
+      );
+    }
+  }
+
+  Future<void> _toggleSupport(BuildContext context) async {
+    final needsSupport = student.needsSupport;
+    final saved = await apiAction(
+      context,
+      () => AdminApi.support(student.id, !needsSupport),
+    );
+    if (saved && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            needsSupport
+                ? 'Pendampingan siswa diselesaikan.'
+                : 'Siswa ditandai perlu pendampingan.',
+          ),
+        ),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final wide = constraints.maxWidth >= 900;
+      final learning = [
+        _action(
+          context: context,
+          label: 'Riwayat belajar',
+          icon: Icons.north_east_rounded,
+          highlighted: !wide,
+          onTap: () => Navigator.pushNamed(context, '/guru/perkembangan'),
+        ),
+        _action(
+          context: context,
+          label: 'Penilaian guru',
+          icon: Icons.check_circle_outline_rounded,
+          onTap: () => Navigator.pushNamed(context, '/guru/rekaman'),
+        ),
+        _action(
+          context: context,
+          label: student.needsSupport
+              ? 'Selesaikan pendampingan'
+              : 'Tandai perlu pendampingan',
+          icon: Icons.diamond_outlined,
+          onTap: () => _toggleSupport(context),
+        ),
+      ];
+      final account = [
+        _action(
+          context: context,
+          label: 'Reset kata sandi',
+          icon: Icons.lock_reset_outlined,
+          onTap: () => Navigator.pushNamed(
+            context,
+            '/guru/siswa/form',
+            arguments: student.id,
+          ),
+        ),
+        _action(
+          context: context,
+          label: 'Persetujuan wali',
+          icon: Icons.verified_user_outlined,
+          onTap: () => Navigator.pushNamed(
+            context,
+            '/guru/siswa/form',
+            arguments: student.id,
+          ),
+        ),
+      ];
+      final documents = [
+        _action(
+          context: context,
+          label: 'Unduh laporan PDF',
+          icon: Icons.file_download_outlined,
+          highlighted: true,
+          onTap: () => Navigator.pushNamed(context, '/guru/laporan'),
+        ),
+      ];
+      final sensitive = [
+        _action(
+          context: context,
+          label: student.active ? 'Nonaktifkan akun' : 'Aktifkan akun',
+          icon: Icons.priority_high_rounded,
+          destructive: student.active,
+          onTap: () => _toggleStatus(context),
+        ),
+      ];
+
+      Widget group(
+        String title,
+        List<Widget> actions, {
+        bool learningGroup = false,
+      }) => Padding(
+        padding: EdgeInsets.fromLTRB(wide ? 11 : 12, 10, wide ? 9 : 12, 10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              title,
+              style: const TextStyle(
+                fontSize: 10,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 1.2,
+                color: ReferenceDesign.teacherBody,
+              ),
+            ),
+            const SizedBox(height: 5),
+            if (!wide && learningGroup) ...[
+              actions.first,
+              const SizedBox(height: 2),
+              Row(
+                children: [
+                  Expanded(child: actions[1]),
+                  const SizedBox(width: 3),
+                  Expanded(child: actions[2]),
+                ],
+              ),
+            ] else if (wide)
+              Row(
+                children: [
+                  for (var i = 0; i < actions.length; i++) ...[
+                    if (i > 0) const SizedBox(width: 2),
+                    Expanded(child: actions[i]),
+                  ],
+                ],
+              )
+            else
+              Column(
+                children: [
+                  for (var i = 0; i < actions.length; i++) ...[
+                    if (i > 0) const SizedBox(height: 2),
+                    actions[i],
+                  ],
+                ],
+              ),
+          ],
+        ),
+      );
+
+      final groupDivider = Container(
+        width: 1,
+        color: ReferenceDesign.teacherHairline,
+      );
+      final groups = [
+        group('PEMBELAJARAN', learning, learningGroup: true),
+        group('AKUN', account),
+        group('DOKUMEN', documents),
+        group('SENSITIF', sensitive),
+      ];
+
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            'KONTEKS SISWA',
+            style: TextStyle(
+              fontSize: 9,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 1.4,
+              color: ReferenceDesign.teacher,
+            ),
+          ),
+          const SizedBox(height: 2),
+          const Text(
+            'Tindakan',
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.w500,
+              color: ReferenceDesign.teacherDeep,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Container(
+            decoration: BoxDecoration(
+              color: AppTokens.surface,
+              border: Border.all(color: ReferenceDesign.teacherHairline),
+            ),
+            child: wide
+                ? IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(flex: 22, child: groups[0]),
+                        groupDivider,
+                        Expanded(flex: 14, child: groups[1]),
+                        groupDivider,
+                        Expanded(flex: 12, child: groups[2]),
+                        groupDivider,
+                        Expanded(flex: 10, child: groups[3]),
+                      ],
+                    ),
+                  )
+                : Column(
+                    children: [
+                      groups[0],
+                      const Divider(
+                        height: 1,
+                        color: ReferenceDesign.teacherHairline,
+                      ),
+                      groups[1],
+                      const Divider(
+                        height: 1,
+                        color: ReferenceDesign.teacherHairline,
+                      ),
+                      groups[2],
+                      const Divider(
+                        height: 1,
+                        color: ReferenceDesign.teacherHairline,
+                      ),
+                      groups[3],
+                    ],
+                  ),
+          ),
+        ],
+      );
+    },
+  );
+}
+
 class _StudentInfoCard extends StatelessWidget {
   const _StudentInfoCard({required this.student});
 
@@ -1353,10 +1684,11 @@ class _StudentInfoCard extends StatelessWidget {
           style: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.w600,
-            color: Color(0xFF173F38),
+            color: ReferenceDesign.teacherDeep,
           ),
         ),
         const SizedBox(height: 4),
+        _InfoRow(label: 'Nama pengguna', value: '@${student.username}'),
         _InfoRow(
           label: 'Nama wali',
           value: student.guardianName.isEmpty ? '—' : student.guardianName,
@@ -1409,11 +1741,1341 @@ class _InfoRow extends StatelessWidget {
           style: const TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w600,
-            color: Color(0xFF173F38),
+            color: ReferenceDesign.teacherDeep,
           ),
         ),
       ],
     ),
+  );
+}
+
+class _StudentDetailTabs extends StatefulWidget {
+  const _StudentDetailTabs({
+    required this.student,
+    required this.teacherId,
+    required this.store,
+    required this.learningStore,
+    required this.latestMastery,
+    required this.recommendation,
+    required this.materialGaps,
+    required this.onChangeRecommendation,
+  });
+
+  final DemoStudent student;
+  final int teacherId;
+  final TeacherDemoStore store;
+  final StudentDemoStore learningStore;
+  final Map<String, MasteryRecord> latestMastery;
+  final LearningRecommendation? recommendation;
+  final List<MaterialGapRecord> materialGaps;
+  final VoidCallback onChangeRecommendation;
+
+  @override
+  State<_StudentDetailTabs> createState() => _StudentDetailTabsState();
+}
+
+class _StudentDetailTabsState extends State<_StudentDetailTabs> {
+  static const _tabNames = [
+    'Ringkasan',
+    'Perkembangan',
+    'Riwayat Belajar',
+    'Penilaian Guru',
+  ];
+  int _tab = 0;
+  int _periodDays = 30;
+  String _aspect = 'semua';
+  String _activity = 'semua';
+
+  List<PracticeAttempt> get _practice => widget.learningStore.allPracticeHistory
+      .where(
+        (item) =>
+            item.studentId == widget.student.id &&
+            widget.store.canTeacherAccessClass(widget.teacherId, item.classId),
+      )
+      .toList();
+  List<DiagnosticAttempt> get _diagnostics => widget.learningStore
+      .diagnosticHistoryForTeacher(widget.teacherId)
+      .where((item) => item.studentId == widget.student.id)
+      .toList();
+  List<DemoRecording> get _recordings => widget.store.accessibleRecordings
+      .where(
+        (item) =>
+            item.studentId == widget.student.id &&
+            item.parentConsent &&
+            widget.student.parentConsent,
+      )
+      .toList();
+
+  List<_DetailActivity> get _activities {
+    final items = <_DetailActivity>[
+      for (final attempt in _practice)
+        _DetailActivity(
+          type: 'Latihan',
+          title: attempt.title,
+          score: attempt.score,
+          date: attempt.finishedAt,
+          status: attempt.status,
+        ),
+      for (final attempt in _diagnostics)
+        _DetailActivity(
+          type: 'Diagnostik',
+          title: attempt.title,
+          score: attempt.score,
+          date: attempt.finishedAt,
+          status: attempt.status,
+        ),
+      for (final recording in _recordings)
+        if (recording.status == 'dievaluasi')
+          _DetailActivity(
+            type: 'Baca lisan',
+            title: recording.targetText,
+            score: recording.accuracyScore,
+            status: recording.status,
+          ),
+    ]..sort((a, b) => (b.date ?? DateTime(0)).compareTo(a.date ?? DateTime(0)));
+    return items;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final tiles = List.generate(_tabNames.length, (index) {
+      final selected = index == _tab;
+      return Semantics(
+        button: true,
+        selected: selected,
+        child: InkWell(
+          key: ValueKey('student-detail-tab-$index'),
+          onTap: () => setState(() => _tab = index),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 50),
+            decoration: BoxDecoration(
+              border: Border(
+                bottom: BorderSide(
+                  color: selected
+                      ? ReferenceDesign.teacher
+                      : ReferenceDesign.teacherHairline,
+                  width: selected ? 3 : 1,
+                ),
+              ),
+            ),
+            alignment: Alignment.centerLeft,
+            padding: const EdgeInsets.symmetric(horizontal: 9),
+            child: Text(
+              _tabNames[index],
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                color: selected
+                    ? ReferenceDesign.teacher
+                    : ReferenceDesign.teacherBody,
+              ),
+            ),
+          ),
+        ),
+      );
+    });
+    return AnimatedBuilder(
+      animation: widget.learningStore,
+      builder: (context, _) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          GridView.count(
+            crossAxisCount: 2,
+            childAspectRatio: 3.15,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            padding: EdgeInsets.zero,
+            children: tiles,
+          ),
+          const SizedBox(height: 18),
+          AnimatedSwitcher(
+            duration: Duration.zero,
+            child: KeyedSubtree(
+              key: ValueKey(_tab),
+              child: switch (_tab) {
+                0 => _overview(),
+                1 => _progress(),
+                2 => _history(),
+                _ => _evaluations(),
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _overview() {
+    final now = DateTime.now();
+    final monthly = _activities
+        .where(
+          (item) =>
+              item.date?.year == now.year && item.date?.month == now.month,
+        )
+        .length;
+    final durations = [
+      for (final item in _practice)
+        item.finishedAt.difference(item.startedAt).inSeconds,
+      for (final item in _diagnostics)
+        item.finishedAt.difference(item.startedAt).inSeconds,
+    ].where((value) => value >= 0).toList();
+    final duration = durations.isEmpty
+        ? null
+        : durations.fold<int>(0, (sum, value) => sum + value);
+    final scored = _activities.where((item) => item.score != null).toList()
+      ..sort(
+        (a, b) => (b.date ?? DateTime(0)).compareTo(a.date ?? DateTime(0)),
+      );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _detailMetricGrid([
+          (
+            'Aktivitas bulan ini',
+            '$monthly',
+            'latihan, tes, dan evaluasi bertanggal',
+          ),
+          (
+            'Durasi belajar',
+            duration == null ? '—' : _durationLabel(duration),
+            duration == null
+                ? 'Durasi belum tercatat'
+                : 'berdasarkan waktu mulai dan selesai',
+          ),
+          (
+            'Akurasi terbaru',
+            scored.isEmpty ? '—' : '${scored.first.score}%',
+            scored.isEmpty ? 'Belum ada hasil berskor' : scored.first.title,
+          ),
+          (
+            'Perhatian',
+            widget.student.needsSupport ? 'Perlu' : '—',
+            widget.student.needsSupport
+                ? 'Pendampingan ditandai guru'
+                : widget.materialGaps.isEmpty
+                ? 'Tidak ada indikator aktif'
+                : '${widget.materialGaps.length} kebutuhan materi terbuka',
+          ),
+        ]),
+        const SizedBox(height: 16),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final mastery = Container(
+              padding: const EdgeInsets.all(18),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                border: Border.all(color: ReferenceDesign.teacherHairline),
+                borderRadius: ReferenceDesign.panelRadius,
+              ),
+              child: _MasteryCard(
+                latestMastery: widget.latestMastery.map(
+                  (key, value) => MapEntry(key, value as MasteryRecord?),
+                ),
+                store: widget.store,
+                studentName: widget.student.name,
+              ),
+            );
+            final side = Column(
+              children: [
+                _RecommendationCard(
+                  student: widget.student,
+                  recommendation: widget.recommendation,
+                  materialGaps: widget.materialGaps,
+                  latestMastery: widget.latestMastery,
+                  store: widget.store,
+                  learningStore: widget.learningStore,
+                  onChangeRecommendation: widget.onChangeRecommendation,
+                ),
+                const SizedBox(height: 14),
+                _StudentInfoCard(student: widget.student),
+              ],
+            );
+            if (constraints.maxWidth < 680) {
+              return Column(
+                children: [mastery, const SizedBox(height: 14), side],
+              );
+            }
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(flex: 6, child: mastery),
+                const SizedBox(width: 16),
+                Expanded(flex: 4, child: side),
+              ],
+            );
+          },
+        ),
+      ],
+    );
+  }
+
+  Widget _progress() {
+    final all =
+        widget.learningStore
+            .masteryHistoryForTeacher(widget.teacherId)
+            .where((item) => item.studentId == widget.student.id)
+            .where((item) => _aspect == 'semua' || item.aspect == _aspect)
+            .where(
+              (item) =>
+                  _periodDays == 0 ||
+                  item.recordedAt.isAfter(
+                    DateTime.now().subtract(Duration(days: _periodDays)),
+                  ),
+            )
+            .toList()
+          ..sort((a, b) => a.recordedAt.compareTo(b.recordedAt));
+    final history =
+        widget.learningStore
+            .masteryHistoryForTeacher(widget.teacherId)
+            .where((item) => item.studentId == widget.student.id)
+            .toList()
+          ..sort((a, b) => a.recordedAt.compareTo(b.recordedAt));
+    final current = widget.latestMastery.values.toList();
+    current.sort((a, b) => a.score.compareTo(b.score));
+    final target = current.isEmpty ? null : current.first;
+    final nextAspect =
+        target?.recommendedAspect ??
+        (widget.materialGaps.isEmpty ? null : widget.materialGaps.first.aspect);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Wrap(
+          spacing: 8,
+          runSpacing: 6,
+          children: [
+            _filterChip(
+              '7 Hari',
+              _periodDays == 7,
+              () => setState(() => _periodDays = 7),
+            ),
+            _filterChip(
+              '30 Hari',
+              _periodDays == 30,
+              () => setState(() => _periodDays = 30),
+            ),
+            _filterChip(
+              'Semua periode',
+              _periodDays == 0,
+              () => setState(() => _periodDays = 0),
+            ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        Wrap(
+          spacing: 7,
+          runSpacing: 6,
+          children: [
+            _filterChip(
+              'Semua aspek',
+              _aspect == 'semua',
+              () => setState(() => _aspect = 'semua'),
+            ),
+            for (final aspect in const [
+              'huruf',
+              'suku_kata',
+              'kata',
+              'kalimat',
+            ])
+              _filterChip(
+                aspectLabel(aspect),
+                _aspect == aspect,
+                () => setState(() => _aspect = aspect),
+              ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        TeacherPanel(
+          eyebrow: 'PERUBAHAN PENGUASAAN',
+          title: 'Riwayat skor per aspek',
+          trailing: all.length > 1
+              ? Text(
+                  '${all.last.score - all.first.score > 0 ? '+' : ''}${all.last.score - all.first.score} poin',
+                  style: const TextStyle(
+                    color: ReferenceDesign.teacher,
+                    fontWeight: FontWeight.w800,
+                  ),
+                )
+              : null,
+          child: all.isEmpty
+              ? const EmptyState(
+                  message: 'Belum ada penguasaan tercatat pada periode ini.',
+                  icon: Icons.show_chart_rounded,
+                )
+              : SizedBox(
+                  height: 190,
+                  child: CustomPaint(
+                    painter: _MasteryProgressPainter(all),
+                    child: const SizedBox.expand(),
+                  ),
+                ),
+        ),
+        const SizedBox(height: 14),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final aspects = TeacherPanel(
+              eyebrow: 'PER ASPEK',
+              title: 'Perubahan skor',
+              child: Column(
+                children: [
+                  for (final aspect in const [
+                    'huruf',
+                    'suku_kata',
+                    'kata',
+                    'kalimat',
+                  ])
+                    _aspectProgress(aspect, history),
+                ],
+              ),
+            );
+            final next = TeacherPanel(
+              title: 'Target belajar berikutnya',
+              color: ReferenceDesign.teacherDeep,
+              child: nextAspect == null
+                  ? const Text(
+                      'Target berikutnya belum tersedia.',
+                      style: TextStyle(color: Colors.white),
+                    )
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          aspectLabel(nextAspect),
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 19,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          target?.reason.isNotEmpty == true
+                              ? target!.reason
+                              : widget.materialGaps.isNotEmpty
+                              ? widget.materialGaps.first.reason
+                              : 'Target ini tercatat dari hasil belajar terakhir.',
+                          style: const TextStyle(
+                            color: ReferenceDesign.teacherTint,
+                            height: 1.45,
+                          ),
+                        ),
+                        if (target?.recommendedLevel != null) ...[
+                          const SizedBox(height: 8),
+                          Text(
+                            'Tingkat ${target!.recommendedLevel}',
+                            style: const TextStyle(color: Colors.white70),
+                          ),
+                        ],
+                      ],
+                    ),
+            );
+            if (constraints.maxWidth < 680) {
+              return Column(
+                children: [aspects, const SizedBox(height: 14), next],
+              );
+            }
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(flex: 6, child: aspects),
+                const SizedBox(width: 14),
+                Expanded(flex: 4, child: next),
+              ],
+            );
+          },
+        ),
+      ],
+    );
+  }
+
+  Widget _history() {
+    final items = _activities.where((item) {
+      final typeOk = _activity == 'semua' || item.type == _activity;
+      final periodOk =
+          _periodDays == 0 ||
+          (item.date != null &&
+              item.date!.isAfter(
+                DateTime.now().subtract(Duration(days: _periodDays)),
+              ));
+      return typeOk && periodOk;
+    }).toList();
+    final days = items
+        .where((item) => item.date != null)
+        .map((item) => DateUtils.dateOnly(item.date!))
+        .toSet()
+        .length;
+    final durations = [
+      for (final item in _practice)
+        item.finishedAt.difference(item.startedAt).inSeconds,
+      for (final item in _diagnostics)
+        item.finishedAt.difference(item.startedAt).inSeconds,
+    ].where((value) => value >= 0).toList();
+    final averageDuration = durations.isEmpty
+        ? null
+        : durations.reduce((a, b) => a + b) ~/ durations.length;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Wrap(
+          spacing: 7,
+          runSpacing: 7,
+          children: [
+            for (final type in const [
+              'semua',
+              'Latihan',
+              'Diagnostik',
+              'Baca lisan',
+            ])
+              _filterChip(
+                type == 'semua' ? 'Semua aktivitas' : type,
+                _activity == type,
+                () => setState(() => _activity = type),
+              ),
+          ],
+        ),
+        const SizedBox(height: 7),
+        Wrap(
+          spacing: 7,
+          children: [
+            _filterChip(
+              '7 Hari',
+              _periodDays == 7,
+              () => setState(() => _periodDays = 7),
+            ),
+            _filterChip(
+              '30 Hari',
+              _periodDays == 30,
+              () => setState(() => _periodDays = 30),
+            ),
+            _filterChip(
+              'Semua periode',
+              _periodDays == 0,
+              () => setState(() => _periodDays = 0),
+            ),
+          ],
+        ),
+        const SizedBox(height: 14),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final timeline = Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const _DetailEyebrow('LINIMASA BELAJAR'),
+                if (items.isEmpty)
+                  const EmptyState(
+                    message: 'Belum ada aktivitas pada filter ini.',
+                    icon: Icons.history_rounded,
+                  )
+                else
+                  for (final item in items) _historyRow(item),
+              ],
+            );
+            final habits = TeacherPanel(
+              eyebrow: 'KEBIASAAN BELAJAR',
+              title: 'Ringkasan kebiasaan',
+              child: Column(
+                children: [
+                  _DetailStat(
+                    value: '${items.length}',
+                    label: 'aktivitas pada filter ini',
+                  ),
+                  _DetailStat(
+                    value: days == 0 ? '—' : '$days',
+                    label: days == 0
+                        ? 'hari aktif belum tersedia'
+                        : 'hari aktif bertanggal',
+                  ),
+                  _DetailStat(
+                    value: averageDuration == null
+                        ? '—'
+                        : _durationLabel(averageDuration),
+                    label: averageDuration == null
+                        ? 'rata-rata durasi belum tersedia'
+                        : 'rata-rata durasi latihan dan tes',
+                  ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Ringkasan hanya memakai aktivitas yang tercatat.',
+                    style: TextStyle(
+                      color: ReferenceDesign.teacherBody,
+                      fontSize: 12,
+                    ),
+                  ),
+                ],
+              ),
+            );
+            if (constraints.maxWidth < 680) {
+              return Column(
+                children: [timeline, const SizedBox(height: 14), habits],
+              );
+            }
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(flex: 6, child: timeline),
+                const SizedBox(width: 14),
+                Expanded(flex: 4, child: habits),
+              ],
+            );
+          },
+        ),
+      ],
+    );
+  }
+
+  Widget _evaluations() {
+    final recordings = _recordings
+        .where((item) => item.status == 'dievaluasi')
+        .toList();
+    final pendingCount = _recordings
+        .where((item) => item.status == 'terkirim')
+        .length;
+    final scores = [
+      for (final item in recordings)
+        if (item.accuracyScore != null) item.accuracyScore!,
+      for (final item in recordings)
+        if (item.fluencyScore != null) item.fluencyScore!,
+    ];
+    final average = scores.isEmpty
+        ? null
+        : (scores.reduce((a, b) => a + b) / scores.length).round();
+    final latest = widget.latestMastery.values.toList()
+      ..sort((a, b) => a.score.compareTo(b.score));
+    final priority = latest.isEmpty
+        ? widget.student.needsSupport
+              ? 'Pendampingan'
+              : 'Belum tersedia'
+        : aspectLabel(latest.first.aspect);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _detailMetricGrid([
+          ('Rekaman dinilai', '${recordings.length}', 'evaluasi guru tersedia'),
+          (
+            'Rata-rata skor',
+            average == null ? '—' : '$average%',
+            average == null
+                ? 'Nilai belum tersedia'
+                : 'dari skor ketepatan dan kelancaran',
+          ),
+          (
+            'Prioritas dukungan',
+            priority,
+            latest.isEmpty
+                ? 'belum ada prioritas belajar tercatat'
+                : 'aspek dengan penguasaan terbaru terendah',
+          ),
+        ]),
+        const SizedBox(height: 14),
+        if (pendingCount > 0)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Text(
+              '$pendingCount rekaman masih menunggu penilaian guru.',
+              style: const TextStyle(
+                fontSize: 12,
+                color: ReferenceDesign.teacherBody,
+              ),
+            ),
+          ),
+        if (recordings.isEmpty)
+          EmptyState(
+            message: widget.student.parentConsent
+                ? 'Belum ada penilaian guru untuk siswa ini.'
+                : 'Persetujuan wali belum tersedia; rekaman tidak dapat ditampilkan.',
+            icon: Icons.rate_review_outlined,
+          )
+        else
+          for (final recording in recordings) ...[
+            TeacherPanel(
+              eyebrow: 'PENILAIAN GURU',
+              title: recording.targetText,
+              trailing: const StatusBadge(
+                label: 'Selesai',
+                variant: StatusVariant.success,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Text(
+                    'Tanggal evaluasi tidak tersedia pada data halaman ini.',
+                    style: TextStyle(
+                      fontSize: 10.5,
+                      color: ReferenceDesign.teacherBody,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _DetailScore(
+                          label: 'Ketepatan',
+                          score: recording.accuracyScore,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: _DetailScore(
+                          label: 'Kelancaran',
+                          score: recording.fluencyScore,
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (recording.comment.isNotEmpty) ...[
+                    const SizedBox(height: 13),
+                    _teacherFeedback('Catatan guru', recording.comment),
+                  ],
+                  if (recording.advice.isNotEmpty) ...[
+                    const SizedBox(height: 9),
+                    _teacherFeedback('Saran belajar', recording.advice),
+                  ],
+                  const SizedBox(height: 12),
+                  _StudentRecordingPlayback(recordingId: recording.id),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton.icon(
+                      key: ValueKey('student-evaluation-${recording.id}'),
+                      onPressed: () => Navigator.pushNamed(
+                        context,
+                        '/guru/rekaman',
+                        arguments: recording.id,
+                      ),
+                      icon: const Icon(Icons.rate_review_outlined, size: 18),
+                      label: const Text('Ubah Penilaian'),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+          ],
+      ],
+    );
+  }
+
+  Widget _filterChip(
+    String label,
+    bool selected,
+    VoidCallback onTap,
+  ) => Semantics(
+    button: true,
+    selected: selected,
+    child: InkWell(
+      onTap: onTap,
+      borderRadius: const BorderRadius.only(topRight: Radius.circular(12)),
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 38),
+        alignment: Alignment.center,
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+        decoration: BoxDecoration(
+          color: selected ? ReferenceDesign.teacherTint : Colors.transparent,
+          border: Border.all(
+            color: selected
+                ? ReferenceDesign.teacher
+                : ReferenceDesign.teacherHairline,
+          ),
+          borderRadius: const BorderRadius.only(topRight: Radius.circular(12)),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            color: selected
+                ? ReferenceDesign.teacherDeep
+                : ReferenceDesign.teacherBody,
+            fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+            fontSize: 11,
+          ),
+        ),
+      ),
+    ),
+  );
+
+  Widget _detailMetricGrid(List<(String, String, String)> metrics) =>
+      LayoutBuilder(
+        builder: (context, constraints) {
+          final itemWidth = (constraints.maxWidth - 12) / 2;
+          return Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            children: [
+              for (final item in metrics)
+                SizedBox(
+                  width: itemWidth,
+                  child: Container(
+                    constraints: const BoxConstraints(minHeight: 100),
+                    padding: const EdgeInsets.fromLTRB(14, 13, 12, 12),
+                    decoration: const BoxDecoration(
+                      color: Colors.white,
+                      border: Border(
+                        top: BorderSide(color: ReferenceDesign.teacherHairline),
+                        bottom: BorderSide(
+                          color: ReferenceDesign.teacherHairline,
+                        ),
+                      ),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          item.$1.toUpperCase(),
+                          style: const TextStyle(
+                            fontSize: 9,
+                            letterSpacing: .6,
+                            fontWeight: FontWeight.w800,
+                            color: ReferenceDesign.teacherBody,
+                          ),
+                        ),
+                        const SizedBox(height: 7),
+                        Text(
+                          item.$2,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 21,
+                            height: 1.1,
+                            fontWeight: FontWeight.w700,
+                            color: ReferenceDesign.teacherDeep,
+                          ),
+                        ),
+                        const SizedBox(height: 5),
+                        Text(
+                          item.$3,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 10.5,
+                            height: 1.35,
+                            color: ReferenceDesign.teacherBody,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          );
+        },
+      );
+
+  Widget _aspectProgress(String aspect, List<MasteryRecord> history) {
+    final values = history.where((item) => item.aspect == aspect).toList()
+      ..sort((a, b) => a.recordedAt.compareTo(b.recordedAt));
+    final score = widget.latestMastery[aspect]?.score;
+    final change = values.length < 2
+        ? null
+        : values.last.score - values[values.length - 2].score;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 9),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  aspectLabel(aspect),
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: ReferenceDesign.teacherDeep,
+                  ),
+                ),
+              ),
+              Text(
+                score == null ? '—' : '$score%',
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w800,
+                  color: ReferenceDesign.teacherDeep,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(5),
+            child: LinearProgressIndicator(
+              value: score == null ? 0 : score / 100,
+              minHeight: 6,
+              backgroundColor: ReferenceDesign.teacherTile,
+              color: ReferenceDesign.teacher,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Align(
+            alignment: Alignment.centerRight,
+            child: Text(
+              change == null
+                  ? 'Perubahan belum tersedia'
+                  : '${change > 0 ? '+' : ''}$change poin',
+              style: const TextStyle(
+                fontSize: 10,
+                color: ReferenceDesign.teacherBody,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _historyRow(_DetailActivity item) => Container(
+    padding: const EdgeInsets.symmetric(vertical: 13),
+    decoration: const BoxDecoration(
+      border: Border(
+        bottom: BorderSide(color: ReferenceDesign.teacherHairline),
+      ),
+    ),
+    child: Row(
+      children: [
+        CircleAvatar(
+          radius: 18,
+          backgroundColor: item.type == 'Baca lisan'
+              ? const Color(0xFFF5E8D6)
+              : ReferenceDesign.teacherTint,
+          child: Text(
+            item.type.substring(0, 1),
+            style: const TextStyle(
+              color: ReferenceDesign.teacher,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '${item.type} · ${item.date == null ? 'Tanggal tidak tersedia' : _studentDate(item.date!)}',
+                style: const TextStyle(
+                  fontSize: 10,
+                  color: ReferenceDesign.teacherBody,
+                ),
+              ),
+              const SizedBox(height: 3),
+              Text(
+                item.title,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w700,
+                  color: ReferenceDesign.teacherDeep,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(width: 7),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Text(
+              item.score == null ? '—' : '${item.score}%',
+              style: const TextStyle(
+                fontWeight: FontWeight.w800,
+                color: ReferenceDesign.teacherDeep,
+              ),
+            ),
+            Text(
+              item.status,
+              style: const TextStyle(
+                fontSize: 9.5,
+                color: ReferenceDesign.teacherBody,
+              ),
+            ),
+          ],
+        ),
+      ],
+    ),
+  );
+
+  Widget _teacherFeedback(String label, String value) => Container(
+    width: double.infinity,
+    padding: const EdgeInsets.all(12),
+    decoration: const BoxDecoration(
+      color: ReferenceDesign.teacherTint,
+      borderRadius: BorderRadius.only(topRight: Radius.circular(14)),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label.toUpperCase(),
+          style: const TextStyle(
+            fontSize: 9,
+            letterSpacing: .7,
+            fontWeight: FontWeight.w800,
+            color: ReferenceDesign.teacherBody,
+          ),
+        ),
+        const SizedBox(height: 5),
+        Text(
+          value,
+          style: const TextStyle(
+            fontSize: 12.5,
+            height: 1.45,
+            color: ReferenceDesign.teacherDeep,
+          ),
+        ),
+      ],
+    ),
+  );
+
+  String _durationLabel(int seconds) {
+    final hours = seconds ~/ 3600;
+    final minutes = seconds % 3600 ~/ 60;
+    return hours > 0 ? '${hours}j ${minutes}m' : '${minutes}m';
+  }
+
+  String _studentDate(DateTime value) =>
+      '${value.day} ${const ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'][value.month - 1]} ${value.year}';
+}
+
+class _DetailActivity {
+  const _DetailActivity({
+    required this.type,
+    required this.title,
+    required this.status,
+    this.score,
+    this.date,
+  });
+  final String type;
+  final String title;
+  final String status;
+  final int? score;
+  final DateTime? date;
+}
+
+class _DetailEyebrow extends StatelessWidget {
+  const _DetailEyebrow(this.text);
+  final String text;
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 8),
+    child: Text(
+      text,
+      style: const TextStyle(
+        fontSize: 9.5,
+        letterSpacing: 1,
+        fontWeight: FontWeight.w800,
+        color: ReferenceDesign.teacherBody,
+      ),
+    ),
+  );
+}
+
+class _DetailStat extends StatelessWidget {
+  const _DetailStat({required this.value, required this.label});
+  final String value;
+  final String label;
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 9),
+    child: Row(
+      children: [
+        SizedBox(
+          width: 52,
+          child: Text(
+            value,
+            style: const TextStyle(
+              fontSize: 23,
+              fontWeight: FontWeight.w800,
+              color: ReferenceDesign.teacher,
+            ),
+          ),
+        ),
+        Expanded(
+          child: Text(
+            label,
+            style: const TextStyle(
+              fontSize: 11.5,
+              color: ReferenceDesign.teacherDeep,
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+class _DetailScore extends StatelessWidget {
+  const _DetailScore({required this.label, required this.score});
+  final String label;
+  final int? score;
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(vertical: 10),
+    decoration: const BoxDecoration(
+      border: Border(
+        bottom: BorderSide(color: ReferenceDesign.teacherHairline),
+      ),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: const TextStyle(
+            fontSize: 11,
+            color: ReferenceDesign.teacherBody,
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          score == null ? '—' : '$score%',
+          style: const TextStyle(
+            fontSize: 22,
+            fontWeight: FontWeight.w800,
+            color: ReferenceDesign.teacherDeep,
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+class _MasteryProgressPainter extends CustomPainter {
+  const _MasteryProgressPainter(this.records);
+  final List<MasteryRecord> records;
+  static const _aspects = ['huruf', 'suku_kata', 'kata', 'kalimat'];
+  static const _colors = [
+    ReferenceDesign.teacher,
+    Color(0xFF6F94B7),
+    Color(0xFFC38A42),
+    Color(0xFF738D78),
+  ];
+  @override
+  void paint(Canvas canvas, Size size) {
+    const left = 35.0, right = 10.0, top = 12.0, bottom = 38.0;
+    final chart = Rect.fromLTRB(
+      left,
+      top,
+      size.width - right,
+      size.height - bottom,
+    );
+    final gridPaint = Paint()
+      ..color = ReferenceDesign.teacherHairline
+      ..strokeWidth = 1;
+    final label = TextPainter(textDirection: TextDirection.ltr);
+    for (final value in [0, 25, 50, 75, 100]) {
+      final y = chart.bottom - value / 100 * chart.height;
+      canvas.drawLine(Offset(chart.left, y), Offset(chart.right, y), gridPaint);
+      label.text = TextSpan(
+        text: '$value%',
+        style: const TextStyle(fontSize: 9, color: ReferenceDesign.teacherBody),
+      );
+      label.layout();
+      label.paint(canvas, Offset(0, y - label.height / 2));
+    }
+    if (records.isEmpty) return;
+    final earliest = records.first.recordedAt;
+    final latest = records.last.recordedAt;
+    final span = latest.difference(earliest).inMilliseconds;
+    final series = _aspects
+        .map(
+          (aspect) => records.where((item) => item.aspect == aspect).toList(),
+        )
+        .where((items) => items.isNotEmpty)
+        .toList();
+    for (var seriesIndex = 0; seriesIndex < series.length; seriesIndex++) {
+      final items = series[seriesIndex];
+      final color = _colors[_aspects.indexOf(items.first.aspect)];
+      final points = items.map((item) {
+        final x = span == 0
+            ? chart.center.dx
+            : chart.left +
+                  item.recordedAt.difference(earliest).inMilliseconds /
+                      span *
+                      chart.width;
+        final y = chart.bottom - item.score.clamp(0, 100) / 100 * chart.height;
+        return Offset(x, y);
+      }).toList();
+      final path = Path();
+      for (var index = 0; index < points.length; index++) {
+        final point = points[index];
+        if (index == 0) {
+          path.moveTo(point.dx, point.dy);
+        } else {
+          final previous = points[index - 1];
+          final midpoint = (previous.dx + point.dx) / 2;
+          path.cubicTo(
+            midpoint,
+            previous.dy,
+            midpoint,
+            point.dy,
+            point.dx,
+            point.dy,
+          );
+        }
+      }
+      if (points.length > 1) {
+        final area = Path.from(path)
+          ..lineTo(points.last.dx, chart.bottom)
+          ..lineTo(points.first.dx, chart.bottom)
+          ..close();
+        canvas.drawPath(area, Paint()..color = color.withValues(alpha: .08));
+      }
+      canvas.drawPath(
+        path,
+        Paint()
+          ..color = color
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.5
+          ..strokeCap = StrokeCap.round
+          ..strokeJoin = StrokeJoin.round,
+      );
+      for (final point in points) {
+        canvas.drawCircle(point, 4.8, Paint()..color = Colors.white);
+        canvas.drawCircle(point, 3.8, Paint()..color = color);
+      }
+      final legendText = TextPainter(
+        text: TextSpan(
+          text: aspectLabel(items.first.aspect),
+          style: const TextStyle(
+            fontSize: 9,
+            color: ReferenceDesign.teacherBody,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      final legendX = chart.left + seriesIndex * (chart.width / series.length);
+      canvas.drawCircle(
+        Offset(legendX + 4, size.height - 8),
+        3,
+        Paint()..color = color,
+      );
+      legendText.paint(
+        canvas,
+        Offset(legendX + 10, size.height - legendText.height - 3),
+      );
+    }
+    final dateTextStyle = const TextStyle(
+      fontSize: 8,
+      color: ReferenceDesign.teacherBody,
+    );
+    final firstDate = TextPainter(
+      text: TextSpan(text: _shortDate(earliest), style: dateTextStyle),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    final lastDate = TextPainter(
+      text: TextSpan(text: _shortDate(latest), style: dateTextStyle),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    firstDate.paint(canvas, Offset(chart.left, chart.bottom + 3));
+    lastDate.paint(
+      canvas,
+      Offset(chart.right - lastDate.width, chart.bottom + 3),
+    );
+  }
+
+  String _shortDate(DateTime date) => '${date.day}/${date.month}';
+
+  @override
+  bool shouldRepaint(covariant _MasteryProgressPainter oldDelegate) =>
+      oldDelegate.records != records;
+}
+
+class _StudentRecordingPlayback extends StatefulWidget {
+  const _StudentRecordingPlayback({required this.recordingId});
+  final int recordingId;
+  @override
+  State<_StudentRecordingPlayback> createState() =>
+      _StudentRecordingPlaybackState();
+}
+
+class _StudentRecordingPlaybackState extends State<_StudentRecordingPlayback> {
+  RecordingService? _audio;
+  StreamSubscription<PlayerState>? _states;
+  bool _loading = false;
+  bool _playing = false;
+  String? _error;
+
+  @override
+  void dispose() {
+    _states?.cancel();
+    unawaited(_audio?.dispose() ?? Future<void>.value());
+    super.dispose();
+  }
+
+  Future<void> _toggle() async {
+    if (!LearningSession.enabled) {
+      setState(
+        () => _error = 'Audio hanya tersedia saat terhubung ke backend.',
+      );
+      return;
+    }
+    if (_loading) return;
+    if (_playing) {
+      await _audio?.stopPlayback();
+      if (mounted) setState(() => _playing = false);
+      return;
+    }
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      final bytes = await LearningSession.api.download(
+        'guru/rekaman/${widget.recordingId}/audio',
+      );
+      if (!mounted) return;
+      _audio ??= RecordingService();
+      _states ??= _audio!.playback.onPlayerStateChanged.listen((state) {
+        if (mounted) setState(() => _playing = state == PlayerState.playing);
+      });
+      await _audio!.play(
+        bytes,
+        mimeType: bytes.length > 12 && bytes[0] == 82 && bytes[1] == 73
+            ? 'audio/wav'
+            : 'audio/mp4',
+      );
+    } catch (error) {
+      if (mounted) {
+        setState(() => _error = 'Rekaman tidak dapat diputar. $error');
+      }
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      OutlinedButton.icon(
+        onPressed: _loading ? null : _toggle,
+        icon: _loading
+            ? const SizedBox(
+                width: 16,
+                height: 16,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              )
+            : Icon(_playing ? Icons.stop_rounded : Icons.play_arrow_rounded),
+        label: Text(
+          _loading
+              ? 'Memuat rekamanâ€¦'
+              : _playing
+              ? 'Hentikan rekaman'
+              : 'Dengarkan rekaman',
+        ),
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size(0, 44),
+          foregroundColor: ReferenceDesign.teacher,
+          side: const BorderSide(color: ReferenceDesign.teacherHairline),
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.only(topRight: Radius.circular(14)),
+          ),
+        ),
+      ),
+      if (_error != null) ...[
+        const SizedBox(height: 7),
+        Text(
+          _error!,
+          style: const TextStyle(fontSize: 11, color: AppTokens.error),
+        ),
+      ],
+    ],
   );
 }
 
@@ -1439,7 +3101,7 @@ class _MasteryCard extends StatelessWidget {
         style: const TextStyle(
           fontSize: 20,
           fontWeight: FontWeight.w600,
-          color: Color(0xFF173F38),
+          color: ReferenceDesign.teacherDeep,
         ),
       ),
       const SizedBox(height: 10),
@@ -1476,7 +3138,7 @@ class _MasteryRow extends StatelessWidget {
                 fontSize: 15,
                 fontWeight: isMastered ? FontWeight.w600 : FontWeight.w400,
                 color: isMastered
-                    ? const Color(0xFF173F38)
+                    ? ReferenceDesign.teacherDeep
                     : ReferenceDesign.teacherBody,
               ),
             ),
@@ -1488,7 +3150,7 @@ class _MasteryRow extends StatelessWidget {
               child: LinearProgressIndicator(
                 value: record.score / 100,
                 minHeight: 6,
-                backgroundColor: const Color(0xFFDFE8E3),
+                backgroundColor: ReferenceDesign.teacherTile,
                 color: ReferenceDesign.teacher,
               ),
             ),
@@ -1502,7 +3164,7 @@ class _MasteryRow extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 13.5,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFF173F38),
+                color: ReferenceDesign.teacherDeep,
               ),
             ),
           ),
@@ -1510,127 +3172,6 @@ class _MasteryRow extends StatelessWidget {
       ),
     );
   }
-}
-
-class _DiagnosticResultsCard extends StatelessWidget {
-  const _DiagnosticResultsCard({
-    required this.teacherId,
-    required this.student,
-    required this.store,
-    required this.learningStore,
-  });
-
-  final int teacherId;
-  final DemoStudent student;
-  final TeacherDemoStore store;
-  final StudentDemoStore learningStore;
-
-  @override
-  Widget build(BuildContext context) {
-    final diagnostic = learningStore.latestDiagnosticForTeacher(
-      teacherId,
-      student.id,
-    );
-    return TeacherPanel(
-      title: 'Hasil diagnostik',
-      padding: const EdgeInsets.all(AppTokens.space20),
-      child: diagnostic == null
-          ? EmptyState(
-              message: 'Belum ada hasil diagnostik untuk siswa ini.',
-              icon: Icons.assignment_outlined,
-            )
-          : Column(
-              children: [
-                for (final entry in diagnostic.aspectScores.entries)
-                  _DiagnosticScoreRow(aspect: entry.key, score: entry.value),
-              ],
-            ),
-    );
-  }
-}
-
-class _DiagnosticScoreRow extends StatelessWidget {
-  const _DiagnosticScoreRow({required this.aspect, required this.score});
-
-  final String aspect;
-  final int score;
-
-  Color get _progressColor {
-    if (score < 60) return AppTokens.warning;
-    if (score < 80) return AppTokens.accent;
-    return AppTokens.success;
-  }
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: AppTokens.space8),
-    child: Row(
-      children: [
-        Container(
-          width: 44,
-          height: 44,
-          decoration: BoxDecoration(
-            color: _aspectColor(aspect).withValues(alpha: 0.15),
-            borderRadius: BorderRadius.circular(AppTokens.radiusMedium),
-          ),
-          child: Icon(
-            _aspectIcon(aspect),
-            color: _aspectColor(aspect),
-            size: 22,
-          ),
-        ),
-        const SizedBox(width: AppTokens.space12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                aspectLabel(aspect),
-                style: Theme.of(context).textTheme.titleSmall
-                    ?.copyWith(fontWeight: FontWeight.w700),
-              ),
-              const SizedBox(height: AppTokens.space4),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(AppTokens.radiusRound),
-                child: LinearProgressIndicator(
-                  value: score / 100,
-                  minHeight: 8,
-                  backgroundColor: AppTokens.outline,
-                  color: _progressColor,
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(width: AppTokens.space12),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            Text(
-              '$score%',
-              style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                fontWeight: FontWeight.w800,
-                color: _progressColor,
-              ),
-            ),
-            Text(
-              _masteryLabel(score),
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: _progressColor,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ],
-        ),
-      ],
-    ),
-  );
-
-  String _masteryLabel(int score) => score < 60
-      ? 'Belum dikuasai'
-      : score < 80
-      ? 'Sedang berlatih'
-      : 'Dikuasai';
 }
 
 class _RecommendationCard extends StatelessWidget {
@@ -1700,7 +3241,7 @@ class _RecommendationCard extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 12.5,
                 height: 1.5,
-                color: Color(0xFFD7ECE5),
+                color: ReferenceDesign.teacherTint,
               ),
             ),
             const SizedBox(height: 14),
@@ -1778,80 +3319,5 @@ class _RecommendationCard extends StatelessWidget {
             apiAction(context, () => AdminApi.support(student.id, value)),
       ),
     ],
-  );
-}
-
-class _RecordingsCard extends StatelessWidget {
-  const _RecordingsCard({required this.student, required this.store});
-
-  final DemoStudent student;
-  final TeacherDemoStore store;
-
-  @override
-  Widget build(BuildContext context) => TeacherPanel(
-    title: 'Rekaman dan evaluasi',
-    padding: const EdgeInsets.all(AppTokens.space20),
-    child: Column(
-      children: [
-        for (final recording in store.recordings.where(
-          (item) => item.studentId == student.id,
-        ))
-          _RecordingTile(recording: recording),
-        if (!store.recordings.any((item) => item.studentId == student.id))
-          EmptyState(
-            message: 'Belum ada aktivitas rekaman.',
-            icon: Icons.mic_none_rounded,
-          ),
-      ],
-    ),
-  );
-}
-
-class _RecordingTile extends StatelessWidget {
-  const _RecordingTile({required this.recording});
-
-  final DemoRecording recording;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: AppTokens.space8),
-    child: Row(
-      children: [
-        CircleAvatar(
-          backgroundColor: AppTokens.secondary.withValues(alpha: 0.12),
-          child: Icon(
-            Icons.graphic_eq_rounded,
-            color: AppTokens.secondary,
-            size: 20,
-          ),
-        ),
-        const SizedBox(width: AppTokens.space12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                '${aspectLabel(recording.aspect)} • ${recording.targetText}',
-                style: Theme.of(context).textTheme.titleSmall
-                    ?.copyWith(fontWeight: FontWeight.w700),
-              ),
-              Text(
-                recording.status == 'dievaluasi'
-                    ? 'Ketepatan ${recording.accuracyScore}% • Kelancaran ${recording.fluencyScore}%'
-                    : 'Menunggu evaluasi',
-                style: Theme.of(context).textTheme.bodySmall
-                    ?.copyWith(color: AppTokens.mutedText),
-              ),
-            ],
-          ),
-        ),
-        StatusBadge(
-          label: recording.status == 'dievaluasi' ? 'Selesai' : 'Menunggu',
-          variant: recording.status == 'dievaluasi'
-              ? StatusVariant.success
-              : StatusVariant.pending,
-        ),
-      ],
-    ),
   );
 }

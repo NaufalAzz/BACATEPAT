@@ -156,7 +156,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   ),
                   const Text(
                     'Guru Kelas · SD Pelita Bangsa',
-                    style: TextStyle(fontSize: 12, color: AppTokens.mutedText),
+                    style: TextStyle(fontSize: 12, color: ReferenceDesign.teacherBody),
                   ),
                 ],
               ),
@@ -223,7 +223,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   ),
                 ),
               ),
-              const Divider(height: 1, color: AppTokens.outline),
+              const Divider(height: 1, color: ReferenceDesign.teacherHairline),
               Padding(
                 padding: const EdgeInsets.all(AppTokens.space16),
                 child: Column(
@@ -242,7 +242,7 @@ class _ProfilePageState extends State<ProfilePage> {
                       'Perbarui kata sandi secara berkala.',
                       style: TextStyle(
                         fontSize: 11.5,
-                        color: AppTokens.mutedText,
+                        color: ReferenceDesign.teacherBody,
                       ),
                     ),
                     const SizedBox(height: AppTokens.space12),
@@ -259,7 +259,7 @@ class _ProfilePageState extends State<ProfilePage> {
                       'Hapus rekaman yang sudah dievaluasi setelah ${_retention.round()} hari.',
                       style: const TextStyle(
                         fontSize: 11.5,
-                        color: AppTokens.mutedText,
+                        color: ReferenceDesign.teacherBody,
                       ),
                     ),
                     Slider(
@@ -275,7 +275,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   ],
                 ),
               ),
-              const Divider(height: 1, color: AppTokens.outline),
+              const Divider(height: 1, color: ReferenceDesign.teacherHairline),
               Material(
                 color: Colors.transparent,
                 child: ListTile(
@@ -284,7 +284,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   leading: const Icon(
                     Icons.logout_rounded,
                     size: 20,
-                    color: AppTokens.primary,
+                    color: ReferenceDesign.teacher,
                   ),
                   title: const Text(
                     'Keluar dari akun',

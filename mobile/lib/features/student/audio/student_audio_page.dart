@@ -162,7 +162,13 @@ class _StudentRecordingPageState extends State<StudentRecordingPage>
   void didPushNext() => _cancel();
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state != AppLifecycleState.resumed) _cancel();
+    // Android briefly reports `inactive` while showing the microphone
+    // permission prompt. Cancelling there races the pending recorder start.
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.detached) {
+      _cancel();
+    }
   }
 
   @override
@@ -629,13 +635,28 @@ class _StudentRecordingPageState extends State<StudentRecordingPage>
     }
   }
 
-  void _reset() {
-    _cancel();
-    if (mounted) {
+  Future<void> _reset() async {
+    if (_busy || _sent) return;
+    _timer?.cancel();
+    setState(() => _busy = true);
+    try {
+      // Finish cancelling the previous capture before opening the microphone again.
+      await _audio.cancel();
+      if (!mounted) return;
       setState(() {
-        _sent = false;
+        _clip = null;
+        _seconds = 0;
+        _readyToPlay = false;
+        _recording = false;
+        _playing = false;
+        _busy = false;
         _error = null;
       });
+      await _start();
+    } catch (error) {
+      if (mounted) setState(() => _error = recordingErrorMessage(error));
+    } finally {
+      if (mounted) setState(() => _busy = false);
     }
   }
 

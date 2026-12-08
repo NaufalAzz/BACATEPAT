@@ -183,7 +183,7 @@ class DashboardPage extends StatelessWidget {
                           style: const TextStyle(
                             fontSize: 13,
                             height: 1.5,
-                            color: Color(0xFFD3E6E0),
+                            color: ReferenceDesign.teacherTile,
                           ),
                         ),
                         const SizedBox(height: 18),
@@ -482,7 +482,7 @@ class _MetricsGrid extends StatelessWidget {
               label: 'Siswa aktif',
               value: '$activeCount',
               icon: Icons.people_alt_outlined,
-              tint: AppTokens.primary,
+              tint: ReferenceDesign.teacher,
               subtitle: 'di $classCount kelas',
             ),
           ),
@@ -615,7 +615,7 @@ class _SkillsAndSupportSection extends StatelessWidget {
             style: TextStyle(
               fontSize: 11.5,
               fontWeight: FontWeight.w700,
-              color: AppTokens.primary,
+              color: ReferenceDesign.teacher,
             ),
           ),
         ),
@@ -647,7 +647,7 @@ class _SkillsAndSupportSection extends StatelessWidget {
           child: Text(
             'Semua siswa',
             style: Theme.of(context).textTheme.labelMedium?.copyWith(
-              color: AppTokens.primary,
+              color: ReferenceDesign.teacher,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -672,11 +672,11 @@ class _SkillsAndSupportSection extends StatelessWidget {
                       subtitle: Text(
                         '${store.className(student.classId)} • ${masterySummaryFor({for (final entry in (latestByStudent[student.id] ?? const <String, MasteryRecord>{}).entries) entry.key: entry.value.score})}',
                         style: Theme.of(context).textTheme.bodySmall
-                            ?.copyWith(color: AppTokens.mutedText),
+                            ?.copyWith(color: ReferenceDesign.teacherBody),
                       ),
                       trailing: Icon(
                         Icons.chevron_right_rounded,
-                        color: AppTokens.mutedText,
+                        color: ReferenceDesign.teacherBody,
                       ),
                       onTap: () => Navigator.pushNamed(
                         context,
@@ -731,7 +731,7 @@ class _ActiveRecommendationsSection extends StatelessWidget {
           ? Text(
               '${recommendations.length} aktif',
               style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                color: AppTokens.primary,
+                color: ReferenceDesign.teacher,
                 fontWeight: FontWeight.w700,
               ),
             )
@@ -754,14 +754,14 @@ class _ActiveRecommendationsSection extends StatelessWidget {
                           width: 44,
                           height: 44,
                           decoration: BoxDecoration(
-                            color: AppTokens.primary.withValues(alpha: 0.1),
+                            color: ReferenceDesign.teacher.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(
                               AppTokens.radiusMedium,
                             ),
                           ),
                           child: Icon(
                             Icons.auto_stories_rounded,
-                            color: AppTokens.primary,
+                            color: ReferenceDesign.teacher,
                             size: 22,
                           ),
                         ),
@@ -784,7 +784,7 @@ class _ActiveRecommendationsSection extends StatelessWidget {
                                         ?.title ??
                                     'Materi tidak tersedia',
                                 style: Theme.of(context).textTheme.bodySmall
-                                    ?.copyWith(color: AppTokens.mutedText),
+                                    ?.copyWith(color: ReferenceDesign.teacherBody),
                               ),
                             ],
                           ),
@@ -793,7 +793,7 @@ class _ActiveRecommendationsSection extends StatelessWidget {
                           'Tingkat ${recommendation.level}',
                           style: Theme.of(context).textTheme.labelMedium
                               ?.copyWith(
-                                color: AppTokens.primary,
+                                color: ReferenceDesign.teacher,
                                 fontWeight: FontWeight.w700,
                               ),
                         ),
@@ -884,7 +884,7 @@ class _MaterialGapsSection extends StatelessWidget {
                               Text(
                                 '${aspectLabel(gap.aspect)} tingkat ${gap.level}',
                                 style: Theme.of(context).textTheme.bodySmall
-                                    ?.copyWith(color: AppTokens.mutedText),
+                                    ?.copyWith(color: ReferenceDesign.teacherBody),
                               ),
                             ],
                           ),
@@ -925,7 +925,7 @@ class _RecordingQueueSection extends StatelessWidget {
         child: Text(
           'Buka antrean',
           style: Theme.of(context).textTheme.labelMedium
-              ?.copyWith(color: AppTokens.primary, fontWeight: FontWeight.w700),
+              ?.copyWith(color: ReferenceDesign.teacher, fontWeight: FontWeight.w700),
         ),
       ),
       child: pending.isEmpty
@@ -959,7 +959,7 @@ class _RecordingQueueSection extends StatelessWidget {
                         subtitle: Text(
                           '${aspectLabel(recording.aspect)} • ${recording.durationSeconds} detik',
                           style: Theme.of(context).textTheme.bodySmall
-                              ?.copyWith(color: AppTokens.mutedText),
+                              ?.copyWith(color: ReferenceDesign.teacherBody),
                         ),
                         trailing: StatusBadge(
                           label: 'Menunggu',
@@ -1019,7 +1019,7 @@ class _AspectAverageCard extends StatelessWidget {
               : value! < 80
               ? AppTokens.accent
               : AppTokens.success)
-        : AppTokens.outline;
+        : ReferenceDesign.teacherHairline;
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AppTokens.space8),
@@ -1040,7 +1040,7 @@ class _AspectAverageCard extends StatelessWidget {
               child: LinearProgressIndicator(
                 value: hasValue ? value! / 100 : 0,
                 minHeight: 10,
-                backgroundColor: AppTokens.outline,
+                backgroundColor: ReferenceDesign.teacherHairline,
                 color: progressColor,
               ),
             ),
@@ -1053,7 +1053,7 @@ class _AspectAverageCard extends StatelessWidget {
               textAlign: TextAlign.end,
               style: Theme.of(context).textTheme.labelLarge?.copyWith(
                 fontWeight: FontWeight.w800,
-                color: hasValue ? progressColor : AppTokens.mutedText,
+                color: hasValue ? progressColor : ReferenceDesign.teacherBody,
               ),
             ),
           ),

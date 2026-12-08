@@ -1,11 +1,32 @@
 import 'package:flutter/services.dart';
 
 import '../../audio/playback_failure.dart';
+import '../../../../core/audio/audio_preferences.dart';
 import 'local_alphabet_player.dart';
 
 LocalAlphabetPlayer createLocalAlphabetPlayer() => _NativePlayer();
 
 class _NativePlayer implements LocalAlphabetPlayer, PlaybackDiagnostics {
+  _NativePlayer() {
+    AudioPreferences.instance.addListener(_applyPreferences);
+  }
+  Map<String, double> get _settings => {
+    'volume': AudioPreferences.instance.effectiveVolume,
+    'speed': AudioPreferences.instance.speed,
+  };
+  Future<void> _applyPreferences() async {
+    if (identical(_owner, this)) {
+      try {
+        await _channel.invokeMethod<void>('settings', _settings);
+      } on PlatformException catch (error) {
+        lastFailure = PlaybackFailure('media', error.code);
+        onError?.call();
+      } on MissingPluginException {
+        /* No native player on unsupported targets. */
+      }
+    }
+  }
+
   @override
   PlaybackFailure? lastFailure;
   static const _channel = MethodChannel('bacatepat/alphabet_audio');
@@ -20,6 +41,9 @@ class _NativePlayer implements LocalAlphabetPlayer, PlaybackDiagnostics {
 
   @override
   Future<void> play(String assetPath) async {
+    final loadingRequest = ++_request;
+    await AudioPreferences.instance.load();
+    if (loadingRequest != _request) return;
     await _owner?.stop();
     _owner = this;
     lastFailure = null;
@@ -42,6 +66,7 @@ class _NativePlayer implements LocalAlphabetPlayer, PlaybackDiagnostics {
       }
     });
     await _channel.invokeMethod<void>('play', {
+      ..._settings,
       'asset': assetPath,
       'request': request,
     });
@@ -60,6 +85,8 @@ class _NativePlayer implements LocalAlphabetPlayer, PlaybackDiagnostics {
 
   @override
   void dispose() {
+    ++_request;
+    AudioPreferences.instance.removeListener(_applyPreferences);
     if (identical(_owner, this)) {
       _channel.setMethodCallHandler(null);
       _owner = null;

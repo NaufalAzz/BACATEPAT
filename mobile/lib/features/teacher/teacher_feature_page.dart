@@ -60,7 +60,9 @@ class TeacherPageBody extends StatelessWidget {
         'G12' => DiagnosticResultsPage(
           diagnosticId: arguments is int ? arguments as int : null,
         ),
-        'G13' => AudioReviewPage(),
+        'G13' => AudioReviewPage(
+          recordingId: arguments is int ? arguments as int : null,
+        ),
         'G14' => StudentDetailPage(
           studentId: arguments is int ? arguments as int : null,
         ),

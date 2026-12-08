@@ -334,12 +334,12 @@ class _ClassCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final store = TeacherDemoStore.instance;
-    final tileColor = id.isEven ? AppTokens.sky : AppTokens.mint;
+    final tileColor = id.isEven ? AppTokens.sky : ReferenceDesign.teacherTint;
     return Container(
       decoration: BoxDecoration(
         color: AppTokens.surface,
         borderRadius: BorderRadius.circular(AppTokens.radiusLarge),
-        border: Border.all(color: AppTokens.outline),
+        border: Border.all(color: ReferenceDesign.teacherHairline),
         boxShadow: AppTokens.cardShadow,
       ),
       child: Column(
@@ -410,7 +410,7 @@ class _ClassCard extends StatelessWidget {
                         '$year · ${store.teacherName}',
                         style: const TextStyle(
                           fontSize: 11.5,
-                          color: AppTokens.mutedText,
+                          color: ReferenceDesign.teacherBody,
                         ),
                       ),
                     ],
@@ -447,7 +447,7 @@ class _ClassCard extends StatelessWidget {
               ],
             ),
           ),
-          const Divider(height: 1, color: AppTokens.outline),
+          const Divider(height: 1, color: ReferenceDesign.teacherHairline),
           InkWell(
             onTap: onEdit,
             borderRadius: const BorderRadius.vertical(

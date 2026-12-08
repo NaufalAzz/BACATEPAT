@@ -8,6 +8,7 @@ import '../../app/learning_route_observer.dart';
 import '../../core/api/learning_session.dart';
 import '../../core/api/bacatepat_api.dart';
 import '../../core/audio/audio_focus.dart';
+import '../../core/audio/audio_preferences.dart';
 import '../../core/theme/app_tokens.dart';
 
 abstract interface class NarrationPlayback {
@@ -20,12 +21,39 @@ abstract interface class NarrationPlayback {
 }
 
 class StoredNarrationPlayback implements NarrationPlayback {
+  StoredNarrationPlayback() {
+    AudioPreferences.instance.addListener(_preferencesChanged);
+  }
   final _player = AudioPlayer();
+  bool _disposed = false;
+  void _preferencesChanged() {
+    unawaited(
+      _applyPreferences().catchError((Object error) {
+        if (!_disposed) {
+          debugPrint('Audio settings could not be applied: $error');
+        }
+      }),
+    );
+  }
+
+  Future<void> _applyPreferences() async {
+    if (_disposed) return;
+    await _player.setVolume(AudioPreferences.instance.effectiveVolume);
+    if (!_disposed) {
+      await _player.setPlaybackRate(AudioPreferences.instance.speed);
+    }
+  }
+
   @override
   Stream<void> get completed => _player.onPlayerComplete;
   @override
-  Future<void> play(Uint8List bytes) =>
-      _player.play(BytesSource(bytes, mimeType: 'audio/mpeg'));
+  Future<void> play(Uint8List bytes) async {
+    await AudioPreferences.instance.load();
+    await _player.setSource(BytesSource(bytes, mimeType: 'audio/mpeg'));
+    await _applyPreferences();
+    await _player.resume();
+  }
+
   @override
   Future<void> pause() => _player.pause();
   @override
@@ -33,7 +61,11 @@ class StoredNarrationPlayback implements NarrationPlayback {
   @override
   Future<void> stop() => _player.stop();
   @override
-  Future<void> dispose() => _player.dispose();
+  Future<void> dispose() {
+    _disposed = true;
+    AudioPreferences.instance.removeListener(_preferencesChanged);
+    return _player.dispose();
+  }
 }
 
 class LearningNarrationButton extends StatefulWidget {
@@ -137,7 +169,7 @@ class _LearningNarrationButtonState extends State<LearningNarrationButton>
     final wasPlaying = _state == 'playing', wasPaused = _state == 'paused';
     setState(() {
       _state = 'loading';
-      _message = 'Memuat audio…';
+      _message = 'Memuat audioÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦';
     });
     try {
       await LearningAudioFocus.claim(this);

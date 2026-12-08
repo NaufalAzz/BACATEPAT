@@ -283,186 +283,235 @@ class _QuestionEditorDialogState extends State<_QuestionEditorDialog> {
   Widget build(BuildContext context) {
     final store = TeacherDemoStore.instance;
     return AlertDialog(
-      title: Text(widget.question == null ? 'Tambah soal' : 'Edit soal'),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              controller: _prompt,
-              minLines: 1,
-              maxLines: 3,
-              decoration: const InputDecoration(
-                labelText: 'Pertanyaan/instruksi',
-              ),
+      insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+      titlePadding: const EdgeInsets.fromLTRB(24, 24, 24, 12),
+      contentPadding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+      actionsPadding: const EdgeInsets.fromLTRB(20, 8, 20, 18),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(12),
+          topRight: Radius.circular(32),
+          bottomLeft: Radius.circular(12),
+          bottomRight: Radius.circular(12),
+        ),
+        side: BorderSide(color: ReferenceDesign.teacherHairline),
+      ),
+      title: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            widget.question == null ? 'Penyusunan soal' : 'Perbarui soal',
+            style: const TextStyle(
+              color: ReferenceDesign.teacher,
+              fontSize: 11,
+              letterSpacing: .8,
+              fontWeight: FontWeight.w800,
             ),
-            const SizedBox(height: AppTokens.space12),
-            TextField(
-              controller: _picture,
-              decoration: const InputDecoration(
-                labelText: 'Ilustrasi (emoji opsional)',
-              ),
+          ),
+          const SizedBox(height: 5),
+          Text(widget.question == null ? 'Tambah soal' : 'Edit soal'),
+          const SizedBox(height: 4),
+          const Text(
+            'Susun pertanyaan dan bagian yang sesuai dengan jenis soal.',
+            style: TextStyle(
+              fontSize: 12,
+              height: 1.4,
+              color: AppTokens.mutedText,
             ),
-            const SizedBox(height: AppTokens.space12),
-            DropdownButtonFormField<int?>(
-              isExpanded: true,
-              initialValue: _materialId,
-              decoration: const InputDecoration(labelText: 'Materi terkait'),
-              items: [
-                const DropdownMenuItem<int?>(
-                  value: null,
-                  child: Text('Tanpa materi terkait'),
-                ),
-                for (final material in store.materials)
-                  DropdownMenuItem<int?>(
-                    value: material.id,
-                    child: Text(
-                      material.title,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-              ],
-              onChanged: (value) => setState(() => _materialId = value),
-            ),
-            const SizedBox(height: AppTokens.space12),
-            DropdownButtonFormField<String>(
-              isExpanded: true,
-              initialValue: _aspect,
-              decoration: const InputDecoration(labelText: 'Aspek'),
-              items: const [
-                DropdownMenuItem(value: 'huruf', child: Text('Huruf')),
-                DropdownMenuItem(value: 'suku_kata', child: Text('Suku kata')),
-                DropdownMenuItem(value: 'kata', child: Text('Kata')),
-                DropdownMenuItem(
-                  value: 'kalimat',
-                  child: Text('Kalimat sederhana'),
-                ),
-              ],
-              onChanged: (value) => setState(() => _aspect = value ?? _aspect),
-            ),
-            const SizedBox(height: AppTokens.space12),
-            DropdownButtonFormField<int>(
-              isExpanded: true,
-              initialValue: _level,
-              decoration: const InputDecoration(labelText: 'Tingkat kesulitan'),
-              items: [
-                for (var i = 1; i <= 3; i++)
-                  DropdownMenuItem(value: i, child: Text('Tingkat $i')),
-              ],
-              onChanged: (value) => setState(() => _level = value ?? _level),
-            ),
-            const SizedBox(height: AppTokens.space12),
-            DropdownButtonFormField<String>(
-              isExpanded: true,
-              initialValue: _type,
-              decoration: const InputDecoration(labelText: 'Jenis soal'),
-              items: const [
-                DropdownMenuItem(
-                  value: 'Pilihan ganda',
-                  child: Text('Pilihan ganda'),
-                ),
-                DropdownMenuItem(
-                  value: 'Baca lisan',
-                  child: Text('Baca lisan'),
-                ),
-              ],
-              onChanged: (value) => setState(() => _type = value ?? _type),
-            ),
-            const SizedBox(height: AppTokens.space12),
-            DropdownButtonFormField<String>(
-              isExpanded: true,
-              initialValue: _usage,
-              decoration: const InputDecoration(labelText: 'Digunakan untuk'),
-              items: const [
-                DropdownMenuItem(
-                  value: 'keduanya',
-                  child: Text('Latihan dan diagnostik'),
-                ),
-                DropdownMenuItem(value: 'latihan', child: Text('Latihan')),
-                DropdownMenuItem(
-                  value: 'diagnostik',
-                  child: Text('Diagnostik'),
-                ),
-              ],
-              onChanged: (value) => setState(() => _usage = value ?? _usage),
-            ),
-            if (_type == 'Pilihan ganda') ...[
-              const SizedBox(height: AppTokens.space16),
-              RadioGroup<int>(
-                groupValue: _answer,
-                onChanged: (value) => setState(() => _answer = value),
-                child: Column(
-                  children: [
-                    for (var i = 0; i < _choices.length; i++)
-                      Row(
-                        children: [
-                          Radio<int>(value: i),
-                          Expanded(
-                            child: TextField(
-                              controller: _choices[i],
-                              decoration: InputDecoration(
-                                labelText: 'Pilihan ${i + 1}',
-                              ),
-                            ),
-                          ),
-                          if (_choices.length > 2)
-                            IconButton(
-                              tooltip: 'Hapus pilihan',
-                              onPressed: () => setState(() {
-                                _choices.removeAt(i).dispose();
-                                if (_answer == i) _answer = null;
-                                if (_answer != null && _answer! > i) {
-                                  _answer = _answer! - 1;
-                                }
-                              }),
-                              icon: const Icon(Icons.remove_circle_outline),
-                            ),
-                        ],
-                      ),
-                  ],
-                ),
-              ),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: TextButton.icon(
-                  onPressed: _choices.length >= 5
-                      ? null
-                      : () => setState(
-                          () => _choices.add(TextEditingController()),
-                        ),
-                  icon: const Icon(Icons.add),
-                  label: const Text('Tambah pilihan'),
-                ),
-              ),
-              const Align(
-                alignment: Alignment.centerLeft,
-                child: Text('Pilih lingkaran untuk menetapkan kunci jawaban.'),
-              ),
-            ],
-            if (_type == 'Baca lisan') ...[
-              const SizedBox(height: AppTokens.space12),
+          ),
+        ],
+      ),
+      content: SizedBox(
+        width: 560,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
               TextField(
-                controller: _target,
+                controller: _prompt,
                 minLines: 1,
                 maxLines: 3,
-                decoration: const InputDecoration(labelText: 'Teks target'),
+                decoration: const InputDecoration(
+                  labelText: 'Pertanyaan/instruksi',
+                ),
+              ),
+              const SizedBox(height: AppTokens.space12),
+              TextField(
+                controller: _picture,
+                decoration: const InputDecoration(
+                  labelText: 'Ilustrasi (emoji opsional)',
+                ),
+              ),
+              const SizedBox(height: AppTokens.space12),
+              DropdownButtonFormField<int?>(
+                isExpanded: true,
+                initialValue: _materialId,
+                decoration: const InputDecoration(labelText: 'Materi terkait'),
+                items: [
+                  const DropdownMenuItem<int?>(
+                    value: null,
+                    child: Text('Tanpa materi terkait'),
+                  ),
+                  for (final material in store.materials)
+                    DropdownMenuItem<int?>(
+                      value: material.id,
+                      child: Text(
+                        material.title,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                ],
+                onChanged: (value) => setState(() => _materialId = value),
+              ),
+              const SizedBox(height: AppTokens.space12),
+              DropdownButtonFormField<String>(
+                isExpanded: true,
+                initialValue: _aspect,
+                decoration: const InputDecoration(labelText: 'Aspek'),
+                items: const [
+                  DropdownMenuItem(value: 'huruf', child: Text('Huruf')),
+                  DropdownMenuItem(
+                    value: 'suku_kata',
+                    child: Text('Suku kata'),
+                  ),
+                  DropdownMenuItem(value: 'kata', child: Text('Kata')),
+                  DropdownMenuItem(
+                    value: 'kalimat',
+                    child: Text('Kalimat sederhana'),
+                  ),
+                ],
+                onChanged: (value) =>
+                    setState(() => _aspect = value ?? _aspect),
+              ),
+              const SizedBox(height: AppTokens.space12),
+              DropdownButtonFormField<int>(
+                isExpanded: true,
+                initialValue: _level,
+                decoration: const InputDecoration(
+                  labelText: 'Tingkat kesulitan',
+                ),
+                items: [
+                  for (var i = 1; i <= 3; i++)
+                    DropdownMenuItem(value: i, child: Text('Tingkat $i')),
+                ],
+                onChanged: (value) => setState(() => _level = value ?? _level),
+              ),
+              const SizedBox(height: AppTokens.space12),
+              DropdownButtonFormField<String>(
+                isExpanded: true,
+                initialValue: _type,
+                decoration: const InputDecoration(labelText: 'Jenis soal'),
+                items: const [
+                  DropdownMenuItem(
+                    value: 'Pilihan ganda',
+                    child: Text('Pilihan ganda'),
+                  ),
+                  DropdownMenuItem(
+                    value: 'Baca lisan',
+                    child: Text('Baca lisan'),
+                  ),
+                ],
+                onChanged: (value) => setState(() => _type = value ?? _type),
+              ),
+              const SizedBox(height: AppTokens.space12),
+              DropdownButtonFormField<String>(
+                isExpanded: true,
+                initialValue: _usage,
+                decoration: const InputDecoration(labelText: 'Digunakan untuk'),
+                items: const [
+                  DropdownMenuItem(
+                    value: 'keduanya',
+                    child: Text('Latihan dan diagnostik'),
+                  ),
+                  DropdownMenuItem(value: 'latihan', child: Text('Latihan')),
+                  DropdownMenuItem(
+                    value: 'diagnostik',
+                    child: Text('Diagnostik'),
+                  ),
+                ],
+                onChanged: (value) => setState(() => _usage = value ?? _usage),
+              ),
+              if (_type == 'Pilihan ganda') ...[
+                const SizedBox(height: AppTokens.space16),
+                RadioGroup<int>(
+                  groupValue: _answer,
+                  onChanged: (value) => setState(() => _answer = value),
+                  child: Column(
+                    children: [
+                      for (var i = 0; i < _choices.length; i++)
+                        Row(
+                          children: [
+                            Radio<int>(value: i),
+                            Expanded(
+                              child: TextField(
+                                controller: _choices[i],
+                                decoration: InputDecoration(
+                                  labelText: 'Pilihan ${i + 1}',
+                                ),
+                              ),
+                            ),
+                            if (_choices.length > 2)
+                              IconButton(
+                                tooltip: 'Hapus pilihan',
+                                onPressed: () => setState(() {
+                                  _choices.removeAt(i).dispose();
+                                  if (_answer == i) _answer = null;
+                                  if (_answer != null && _answer! > i) {
+                                    _answer = _answer! - 1;
+                                  }
+                                }),
+                                icon: const Icon(Icons.remove_circle_outline),
+                              ),
+                          ],
+                        ),
+                    ],
+                  ),
+                ),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton.icon(
+                    onPressed: _choices.length >= 5
+                        ? null
+                        : () => setState(
+                            () => _choices.add(TextEditingController()),
+                          ),
+                    icon: const Icon(Icons.add),
+                    label: const Text('Tambah pilihan'),
+                  ),
+                ),
+                const Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    'Pilih lingkaran untuk menetapkan kunci jawaban.',
+                  ),
+                ),
+              ],
+              if (_type == 'Baca lisan') ...[
+                const SizedBox(height: AppTokens.space12),
+                TextField(
+                  controller: _target,
+                  minLines: 1,
+                  maxLines: 3,
+                  decoration: const InputDecoration(labelText: 'Teks target'),
+                ),
+              ],
+              const SizedBox(height: AppTokens.space12),
+              TextField(
+                controller: _hint,
+                decoration: const InputDecoration(
+                  labelText: 'Petunjuk (opsional)',
+                ),
+              ),
+              const SizedBox(height: AppTokens.space12),
+              TextField(
+                controller: _feedback,
+                decoration: const InputDecoration(
+                  labelText: 'Umpan balik benar (opsional)',
+                ),
               ),
             ],
-            const SizedBox(height: AppTokens.space12),
-            TextField(
-              controller: _hint,
-              decoration: const InputDecoration(
-                labelText: 'Petunjuk (opsional)',
-              ),
-            ),
-            const SizedBox(height: AppTokens.space12),
-            TextField(
-              controller: _feedback,
-              decoration: const InputDecoration(
-                labelText: 'Umpan balik benar (opsional)',
-              ),
-            ),
-          ],
+          ),
         ),
       ),
       actions: [

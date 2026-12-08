@@ -264,7 +264,7 @@ class _MaterialsPageState extends State<MaterialsPage> {
                         : 'ba',
                     tint: item.aspect == 'huruf'
                         ? AppTokens.sunshine
-                        : const Color(0xFFD9E7E0),
+                        : ReferenceDesign.teacherTile,
                     onTap: () => _showMaterial(item),
                     trailing: PopupMenuButton<String>(
                       tooltip: 'Aksi materi',
@@ -334,7 +334,7 @@ class _MaterialsPageState extends State<MaterialsPage> {
               Container(
                 decoration: BoxDecoration(
                   color: AppTokens.surface,
-                  border: Border.all(color: AppTokens.outline),
+                  border: Border.all(color: ReferenceDesign.teacherHairline),
                   borderRadius: BorderRadius.circular(AppTokens.radiusXLarge),
                 ),
                 clipBehavior: Clip.antiAlias,
@@ -492,7 +492,7 @@ class _MaterialTableHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    color: const Color(0xFFF2F6F5),
+    color: ReferenceDesign.teacherTint,
     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
     child: Row(
       children: [
@@ -512,7 +512,7 @@ class _MaterialTableHeader extends StatelessWidget {
 }
 
 const _tableHeaderStyle = TextStyle(
-  color: AppTokens.mutedText,
+  color: ReferenceDesign.teacherBody,
   fontSize: 9,
   fontWeight: FontWeight.w800,
 );
@@ -611,7 +611,7 @@ class _MaterialCard extends StatelessWidget {
           ),
         ),
       ),
-      if (showDivider) const Divider(height: 1, color: AppTokens.outline),
+      if (showDivider) const Divider(height: 1, color: ReferenceDesign.teacherHairline),
     ],
   );
 }
@@ -646,7 +646,7 @@ class _MaterialSteps extends StatelessWidget {
                   fontSize: 14,
                   fontWeight: index == 0 ? FontWeight.w700 : FontWeight.w500,
                   color: index == 0
-                      ? const Color(0xFF173F38)
+                      ? ReferenceDesign.teacherDeep
                       : ReferenceDesign.teacherBody,
                 ),
               ),
@@ -856,7 +856,7 @@ class _MaterialFormPageState extends State<MaterialFormPage> {
               constraints: const BoxConstraints(maxHeight: 220),
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: const Color(0xFFEAF1ED),
+                color: ReferenceDesign.teacherTint,
                 borderRadius: BorderRadius.circular(10),
               ),
               child: SingleChildScrollView(

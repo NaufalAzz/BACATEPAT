@@ -163,7 +163,7 @@ class TeacherShell extends StatelessWidget {
                           icon: const Icon(Icons.chevron_left),
                           style: IconButton.styleFrom(
                             backgroundColor: Colors.white,
-                            side: const BorderSide(color: AppTokens.outline),
+                            side: const BorderSide(color: ReferenceDesign.teacherHairline),
                           ),
                         ),
                       ),
@@ -323,7 +323,7 @@ class TeacherShell extends StatelessWidget {
                       : item.$3,
                   style: const TextStyle(
                     fontSize: 12,
-                    color: AppTokens.mutedText,
+                    color: ReferenceDesign.teacherBody,
                   ),
                 ),
                 trailing: Row(

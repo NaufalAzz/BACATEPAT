@@ -1,3 +1,4 @@
+import '../../../core/components/audio_settings_button.dart';
 import '../../../core/audio/recording_request.dart';
 import 'reading_practice_request.dart';
 
@@ -1268,6 +1269,7 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
                     ),
                   ),
                 ),
+                const AudioSettingsButton(),
                 TextButton(onPressed: leave, child: const Text('Keluar')),
               ],
             ),
@@ -1847,12 +1849,41 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
   Widget _result(BuildContext context) {
     if (_waitingTeacher) {
       return ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(24),
         children: [
+          const SizedBox(height: 24),
+          const Icon(
+            Icons.mark_email_read_outlined,
+            size: 72,
+            color: AppTokens.primary,
+          ),
+          const SizedBox(height: 24),
           const StudentPageHeading(
             title: 'Rekaman terkirim',
-            subtitle: 'Menunggu penilaian Guru. Nilai belum tersedia.',
+            subtitle: 'Terima kasih sudah membaca dengan suaramu sendiri.',
           ),
+          const SizedBox(height: 20),
+          Container(
+            padding: const EdgeInsets.all(22),
+            decoration: BoxDecoration(
+              color: AppTokens.mint,
+              borderRadius: BorderRadius.circular(24),
+            ),
+            child: const Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Menunggu penilaian guru',
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+                ),
+                SizedBox(height: 10),
+                Text(
+                  'Bacaanmu sudah tersimpan. Nilai dan catatan akan tersedia setelah guru meninjau rekaman.',
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 24),
           StudentAction(
             label: 'Kembali ke latihan',
             icon: Icons.arrow_back,
@@ -1878,16 +1909,38 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
         AppTokens.space24,
       ),
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            for (var i = 0; i < 3; i++)
-              Icon(
-                Icons.star_rounded,
-                size: 30,
-                color: i < stars ? AppTokens.accent : AppTokens.outline,
+        TweenAnimationBuilder<double>(
+          tween: Tween<double>(begin: .92, end: 1),
+          duration: MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 320),
+          builder: (context, scale, child) =>
+              Transform.scale(scale: scale, child: child),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                width: 38,
+                height: 38,
+                margin: const EdgeInsets.only(right: AppTokens.space10),
+                decoration: const BoxDecoration(
+                  color: AppTokens.mint,
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.check_rounded,
+                  color: AppTokens.primary,
+                  size: 23,
+                ),
               ),
-          ],
+              for (var i = 0; i < 3; i++)
+                Icon(
+                  Icons.star_rounded,
+                  size: 30,
+                  color: i < stars ? AppTokens.accent : AppTokens.outline,
+                ),
+            ],
+          ),
         ),
         const SizedBox(height: AppTokens.space16),
         Text(
@@ -1987,7 +2040,7 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
                     ),
                     const SizedBox(height: 2),
                     const Text(
-                      'Dua latihan bagus lagi dapat membawamu naik tingkat.',
+                      'Nilai ini berasal dari jawaban yang diperiksa pada latihan ini.',
                       style: TextStyle(
                         fontSize: 11.5,
                         height: 1.4,

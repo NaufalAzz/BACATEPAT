@@ -31,7 +31,18 @@ try {
     Save-State
     $api="http://127.0.0.1:$($settings.apiPort)"
     $env:APP_DEBUG='false'
-    $env:PATH="$($settings.probeDirectory);$env:PATH"
+    foreach ($kind in @('ffmpeg','ffprobe')) {
+        $binary = if ($kind -eq 'ffmpeg') { [string]$settings.ffmpegPath } else { [string]$settings.ffprobePath }
+        if ([string]::IsNullOrWhiteSpace($binary) -or !(Test-Path -LiteralPath $binary -PathType Leaf)) {
+            throw "$($kind.ToUpperInvariant()) tidak tersedia untuk layanan backend: $binary"
+        }
+        & $binary -version 2>$null | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw "$($kind.ToUpperInvariant()) tidak dapat dijalankan oleh layanan backend: $binary" }
+    }
+    $audioToolsDirectories = @($settings.audioToolsDirectories | Where-Object { $_ -and (Test-Path -LiteralPath $_ -PathType Container) })
+    if (!$audioToolsDirectories.Count) { throw 'Folder FFmpeg/FFprobe tidak tersedia untuk layanan backend.' }
+    $inheritedPath = if ($env:PATH) { $env:PATH } else { '' }
+    $env:PATH = (@($audioToolsDirectories) + @($inheritedPath -split ';' | Where-Object { $_ })) -join ';'
     if ($settings.mobile -in @('chrome','edge')) { $env:WEB_ORIGINS=(@($settings.origins)+"http://127.0.0.1:$($settings.mobilePort)" | Select-Object -Unique) -join ',' }
     $env:API_UPSTREAM=$api; $env:PUBLIC_API_BASE='/api/v1'; $env:PORT="$($settings.webPort)"; $env:HOST='127.0.0.1'
     Start-ServiceProcess 'api' $settings.php @('artisan','serve',"--host=$($settings.apiBind)","--port=$($settings.apiPort)",'--tries=1','--no-reload') (Join-Path $root 'api') $api

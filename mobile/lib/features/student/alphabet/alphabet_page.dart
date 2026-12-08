@@ -1,3 +1,5 @@
+import '../../../core/components/audio_settings_button.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -113,7 +115,9 @@ class _AlphabetPageState extends State<AlphabetPage>
                   ),
                   icon: const Icon(Icons.chevron_left),
                 ),
-                const BacaTepatMark(size: 36),
+                const Expanded(child: Center(child: BacaTepatMark(size: 36))),
+                const AudioSettingsButton(),
+                const SizedBox(width: 12),
                 Semantics(
                   liveRegion: true,
                   label: 'Huruf ${index + 1} dari ${letters.length}',
@@ -363,7 +367,7 @@ class _AlphabetPageState extends State<AlphabetPage>
                               child: Text(
                                 switch (_audio.state) {
                                   AlphabetAudioState.loading =>
-                                    'Menyiapkan suara…',
+                                    'Menyiapkan suaraâ€¦',
                                   AlphabetAudioState.playing =>
                                     'Sedang diputar',
                                   AlphabetAudioState.error =>

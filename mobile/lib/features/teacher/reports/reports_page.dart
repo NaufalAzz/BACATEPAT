@@ -435,7 +435,7 @@ class _ReportLine extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Icon(icon, size: 20, color: AppTokens.primary),
+                  Icon(icon, size: 20, color: ReferenceDesign.teacher),
                   const SizedBox(width: AppTokens.space8),
                   Expanded(child: Text(label)),
                 ],
@@ -449,7 +449,7 @@ class _ReportLine extends StatelessWidget {
         }
         return Row(
           children: [
-            Icon(icon, size: 20, color: AppTokens.primary),
+            Icon(icon, size: 20, color: ReferenceDesign.teacher),
             const SizedBox(width: AppTokens.space8),
             SizedBox(width: 120, child: Text(label)),
             Expanded(child: Text(value)),

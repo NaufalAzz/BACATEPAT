@@ -13,6 +13,7 @@ class BacaTepatMark extends StatelessWidget {
       'assets/images/reference/mark-${isTeacher ? 'teacher' : 'student'}.png',
       width: size,
       height: size * 49 / 44,
+      scale: 2,
       filterQuality: FilterQuality.high,
       semanticLabel: 'Logo BACATEPAT',
     );

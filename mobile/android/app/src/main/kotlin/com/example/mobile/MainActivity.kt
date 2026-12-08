@@ -9,6 +9,18 @@ import android.media.AudioAttributes
 class MainActivity : FlutterActivity() {
     private var reportExport: ReportExport? = null
     private var alphabetPlayer: MediaPlayer? = null
+    private var alphabetPrepared = false
+    private var alphabetVolume = 1f
+    private var alphabetSpeed = 1f
+    private fun applyAlphabetSettings() {
+        if (!alphabetPrepared) return
+        alphabetPlayer?.let { player ->
+            player.setVolume(alphabetVolume, alphabetVolume)
+            if (android.os.Build.VERSION.SDK_INT >= 23) {
+                player.playbackParams = android.media.PlaybackParams().setPitch(1f).setSpeed(alphabetSpeed)
+            }
+        }
+    }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -17,8 +29,16 @@ class MainActivity : FlutterActivity() {
         channel.setMethodCallHandler { call, result ->
             when (call.method) {
                 "stop" -> { stopAlphabet(); result.success(null) }
+                "settings" -> {
+                    alphabetVolume = (call.argument<Number>("volume")?.toFloat() ?: 1f).coerceIn(0f, 1f)
+                    alphabetSpeed = (call.argument<Number>("speed")?.toFloat() ?: 1f).coerceIn(.5f, 1.5f)
+                    try { applyAlphabetSettings(); result.success(null) }
+                    catch (error: Exception) { result.error("settings_failed", error.message, null) }
+                }
                 "play" -> {
                     stopAlphabet()
+                    alphabetVolume = (call.argument<Number>("volume")?.toFloat() ?: 1f).coerceIn(0f, 1f)
+                    alphabetSpeed = (call.argument<Number>("speed")?.toFloat() ?: 1f).coerceIn(.5f, 1.5f)
                     val asset = call.argument<String>("asset")
                     val request = call.argument<Int>("request")
                     if (asset == null || request == null || !asset.matches(Regex("assets/audio/alphabet/((letters|words)/[a-z]|(teacher/)?[a-z](-word)?)\\.mp3"))) {
@@ -37,6 +57,8 @@ class MainActivity : FlutterActivity() {
                         }
                         player.setOnPreparedListener {
                             if (alphabetPlayer === player) {
+                                alphabetPrepared = true
+                                applyAlphabetSettings()
                                 player.start()
                                 channel.invokeMethod("started", request)
                             }
@@ -67,6 +89,7 @@ class MainActivity : FlutterActivity() {
     }
 
     private fun stopAlphabet() {
+        alphabetPrepared = false
         alphabetPlayer?.release()
         alphabetPlayer = null
     }

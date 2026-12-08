@@ -161,7 +161,11 @@ void main() {
 
   test('navigation inventory and main theme contrast are preserved', () {
     expect(NavigationPlan.teacher, hasLength(19));
-    expect(NavigationPlan.student, hasLength(11));
+    expect(NavigationPlan.student, hasLength(12));
+    expect(
+      NavigationPlan.student.any((screen) => screen.path == '/siswa/baca-suara'),
+      isTrue,
+    );
     expect(
       _contrastRatio(AppTokens.text, AppTokens.background),
       greaterThan(7),
@@ -199,9 +203,10 @@ void main() {
     expect(find.text('1 dari 1'), findsOneWidget);
     expect(find.text(question.prompt), findsOneWidget);
     expect(find.byType(ReferenceQuestionPicture), findsOneWidget);
-    await tester.tap(
-      find.byKey(ValueKey('exercise-answer-${question.correctAnswerIndex}')),
-    );
+    final correctAnswer =
+        find.byKey(ValueKey('exercise-answer-${question.correctAnswerIndex}'));
+    await tester.ensureVisible(correctAnswer);
+    await tester.tap(correctAnswer);
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('exercise-next')));
     await tester.pumpAndSettle();
@@ -237,13 +242,13 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('material-start-exercise')));
     await tester.pumpAndSettle();
 
-    await tester.tap(
-      find.byKey(
-        ValueKey(
-          'exercise-answer-${(question.correctAnswerIndex! + 1) % question.choices.length}',
-        ),
+    final wrongAnswer = find.byKey(
+      ValueKey(
+        'exercise-answer-${(question.correctAnswerIndex! + 1) % question.choices.length}',
       ),
     );
+    await tester.ensureVisible(wrongAnswer);
+    await tester.tap(wrongAnswer);
     await tester.pumpAndSettle();
 
     expect(find.text('Tidak apa-apa. ${question.hint}'), findsOneWidget);

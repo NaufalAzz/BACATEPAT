@@ -4,6 +4,7 @@ import 'package:mobile/app/app_session.dart';
 import 'package:mobile/features/student/dashboard/student_dashboard_page.dart';
 import 'package:mobile/features/student/mastery_history_chart.dart';
 import 'package:mobile/features/student/progress/student_progress_page.dart';
+import 'package:mobile/features/student/progress/student_progress_chart.dart';
 import 'package:mobile/features/student/student_demo_store.dart';
 import 'package:mobile/features/teacher/dashboard/dashboard_page.dart';
 import 'package:mobile/features/teacher/progress/progress_page.dart';
@@ -50,7 +51,11 @@ void main() {
     await tester.pumpWidget(
       const MaterialApp(home: Scaffold(body: StudentProgressPage())),
     );
-    expect(find.byKey(const ValueKey('student-progress-chart')), findsNothing);
+    expect(
+      find.byKey(const ValueKey('student-mastery-history-chart')),
+      findsNothing,
+    );
+    expect(find.text('Belum ada hasil Huruf'), findsOneWidget);
 
     _submitDiagnostic(teacher, student, correct: true);
     final material = teacher.materialById(5)!;
@@ -78,30 +83,28 @@ void main() {
     );
     await tester.pump();
     expect(
-      find.byKey(const ValueKey('student-progress-chart')),
+      find.byKey(const ValueKey('student-mastery-history-chart')),
       findsOneWidget,
     );
     expect(find.text('HASIL TES DIAGNOSTIK'), findsOneWidget);
-    expect(find.textContaining('Suku kata: 100%'), findsOneWidget);
-    await tester.ensureVisible(find.text('Pilih aspek'));
-    await tester.tap(find.text('Pilih aspek'));
-    await tester.pumpAndSettle();
     await tester.ensureVisible(
       find.byKey(const ValueKey('progress-aspect-huruf')),
     );
     await tester.tap(find.byKey(const ValueKey('progress-aspect-huruf')));
     await tester.pump();
     expect(find.textContaining('Huruf: 100%'), findsOneWidget);
-    expect(find.text('PERKEMBANGAN HURUF'), findsOneWidget);
+    expect(find.text('HASIL HURUF'), findsOneWidget);
     expect(
       find.byKey(const ValueKey('student-mastery-history-chart')),
       findsOneWidget,
     );
     final studentChartFinder = find.ancestor(
       of: find.byKey(const ValueKey('student-mastery-history-chart')),
-      matching: find.byType(MasteryHistoryChart),
+      matching: find.byType(StudentProgressChart),
     );
-    final studentChart = tester.widget<MasteryHistoryChart>(studentChartFinder);
+    final studentChart = tester.widget<StudentProgressChart>(
+      studentChartFinder,
+    );
     expect(studentChart.points.map((point) => point.score), [100, 0]);
     final historyHeading = find.text('RIWAYAT PENGUASAAN');
     expect(historyHeading, findsOneWidget);

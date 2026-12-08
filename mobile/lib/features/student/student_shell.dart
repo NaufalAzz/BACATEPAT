@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../app/navigation_plan.dart';
 import '../../core/components/reference_design.dart';
+import '../../core/components/audio_settings_button.dart';
 import '../../core/components/reference_navigation.dart';
 import '../../core/theme/app_tokens.dart';
 import 'student_demo_store.dart';
@@ -63,6 +64,8 @@ class StudentShell extends StatelessWidget {
                         }, style: const TextStyle(fontSize: 13)),
                   centerTitle: !primary,
                   actions: [
+                    if (['S3', 'S4', 'S5', 'S7', 'S12'].contains(id))
+                      const AudioSettingsButton(),
                     Padding(
                       padding: const EdgeInsets.only(right: 22),
                       child: CircleAvatar(

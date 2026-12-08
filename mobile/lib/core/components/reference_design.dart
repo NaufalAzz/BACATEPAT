@@ -3,15 +3,14 @@ import 'package:flutter/material.dart';
 import '../theme/app_tokens.dart';
 
 abstract final class ReferenceDesign {
-  // Teacher surfaces follow the cream/teal reference set, same family as the
-  // student app so the two roles read as one product.
-  static const teacher = Color(0xFF1C6C62);
-  static const teacherDeep = Color(0xFF14544C);
-  static const teacherCanvas = Color(0xFFF5F2E9);
-  static const teacherBar = Color(0xFFF9F7EF);
-  static const teacherTile = Color(0xFFD9E7E0);
-  static const teacherHairline = Color(0xFFE2DCCC);
-  static const teacherBody = Color(0xFF3E5A55);
+  static const teacher = Color(0xFF315F8F);
+  static const teacherDeep = Color(0xFF193B57);
+  static const teacherCanvas = Color(0xFFF5F8FC);
+  static const teacherBar = Color(0xFFF8FAFF);
+  static const teacherTint = Color(0xFFEEF4FA);
+  static const teacherTile = Color(0xFFDCE9F4);
+  static const teacherHairline = Color(0xFFD8E1EB);
+  static const teacherBody = Color(0xFF58718D);
   static const orange = Color(0xFFF49A43);
   static const panelRadius = BorderRadius.only(
     topLeft: Radius.circular(8),
@@ -65,6 +64,7 @@ class ReferenceBrand extends StatelessWidget {
           height: size * 49 / 44,
           fit: BoxFit.contain,
           alignment: Alignment.centerLeft,
+          scale: 2,
           filterQuality: FilterQuality.high,
           semanticLabel: 'BACATEPAT',
         ),

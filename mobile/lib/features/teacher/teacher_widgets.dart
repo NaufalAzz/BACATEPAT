@@ -134,7 +134,7 @@ class TeacherPanel extends StatelessWidget {
                     fontSize: 10,
                     letterSpacing: 1.1,
                     fontWeight: FontWeight.w900,
-                    color: AppTokens.mutedText,
+                    color: ReferenceDesign.teacherBody,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -195,11 +195,11 @@ class TeacherFormPanel extends StatelessWidget {
             child: sections[i],
           ),
           if (i < sections.length - 1)
-            const Divider(height: 1, color: AppTokens.outline),
+            const Divider(height: 1, color: ReferenceDesign.teacherHairline),
         ],
         Container(
           width: double.infinity,
-          color: const Color(0xFFF7F9F8),
+          color: ReferenceDesign.teacherCanvas,
           padding: const EdgeInsets.fromLTRB(16, 10, 12, 10),
           child: Wrap(
             alignment: WrapAlignment.end,
@@ -293,7 +293,7 @@ class TeacherInfoCard extends StatelessWidget {
           style: const TextStyle(
             fontSize: 13,
             height: 1.55,
-            color: Color(0xFFD7ECE5),
+            color: ReferenceDesign.teacherTint,
           ),
         ),
       ],
@@ -427,7 +427,7 @@ class TeacherFormSection extends StatelessWidget {
         const SizedBox(height: 2),
         Text(
           description!,
-          style: const TextStyle(fontSize: 11.5, color: AppTokens.mutedText),
+          style: const TextStyle(fontSize: 11.5, color: ReferenceDesign.teacherBody),
         ),
       ],
       const SizedBox(height: AppTokens.space16),
@@ -444,7 +444,7 @@ class MetricTile extends StatelessWidget {
     required this.label,
     required this.value,
     required this.icon,
-    this.tint = AppTokens.primary,
+    this.tint = ReferenceDesign.teacher,
     this.subtitle,
     super.key,
   });
@@ -476,7 +476,7 @@ class MetricTile extends StatelessWidget {
             style: const TextStyle(
               fontSize: 9.5,
               letterSpacing: 0.8,
-              color: AppTokens.mutedText,
+              color: ReferenceDesign.teacherBody,
               fontWeight: FontWeight.w800,
             ),
           ),
@@ -496,7 +496,7 @@ class MetricTile extends StatelessWidget {
               subtitle!,
               style: const TextStyle(
                 fontSize: 11.5,
-                color: AppTokens.mutedText,
+                color: ReferenceDesign.teacherBody,
               ),
             ),
           ],
@@ -506,7 +506,7 @@ class MetricTile extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppTokens.surface,
           borderRadius: BorderRadius.circular(AppTokens.radiusXLarge),
-          border: Border.all(color: AppTokens.outline, width: 1),
+          border: Border.all(color: ReferenceDesign.teacherHairline, width: 1),
           boxShadow: [
             BoxShadow(
               color: AppTokens.text.withValues(alpha: 0.04),
@@ -572,16 +572,16 @@ class StatusBadge extends StatelessWidget {
         fgColor = AppTokens.secondary;
         break;
       case StatusVariant.active:
-        bgColor = AppTokens.primary.withValues(alpha: 0.12);
-        fgColor = AppTokens.primary;
+        bgColor = ReferenceDesign.teacher.withValues(alpha: 0.12);
+        fgColor = ReferenceDesign.teacher;
         break;
       case StatusVariant.pending:
         bgColor = AppTokens.accent.withValues(alpha: 0.12);
         fgColor = AppTokens.accent;
         break;
       default:
-        bgColor = AppTokens.outline.withValues(alpha: 0.2);
-        fgColor = AppTokens.mutedText;
+        bgColor = ReferenceDesign.teacherHairline.withValues(alpha: 0.2);
+        fgColor = ReferenceDesign.teacherBody;
     }
 
     return Container(
@@ -609,7 +609,7 @@ class EmptyState extends StatelessWidget {
   const EmptyState({
     required this.message,
     this.icon = Icons.inbox_outlined,
-    this.iconColor = AppTokens.mutedText,
+    this.iconColor = ReferenceDesign.teacherBody,
     this.action,
     super.key,
   });
@@ -649,7 +649,7 @@ class TeacherChip extends StatelessWidget {
   const TeacherChip({
     required this.label,
     this.icon,
-    this.color = AppTokens.primary,
+    this.color = ReferenceDesign.teacher,
     this.backgroundColor,
     this.selected = false,
     this.onTap,

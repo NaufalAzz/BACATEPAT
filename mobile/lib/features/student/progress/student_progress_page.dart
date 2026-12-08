@@ -6,6 +6,16 @@ import '../../teacher/teacher_demo_store.dart';
 import '../mastery_history_chart.dart';
 import '../student_demo_store.dart';
 import '../student_widgets.dart';
+import 'student_progress_chart.dart';
+
+String _progressAspectLabel(String code) =>
+    const {
+      'huruf': 'Huruf',
+      'suku_kata': 'Suku kata',
+      'kata': 'Kata',
+      'kalimat': 'Kalimat',
+    }[code] ??
+    code;
 
 class StudentProgressPage extends StatefulWidget {
   const StudentProgressPage({super.key});
@@ -15,13 +25,18 @@ class StudentProgressPage extends StatefulWidget {
 }
 
 class _StudentProgressPageState extends State<StudentProgressPage> {
-  String _aspect = 'suku_kata';
+  String _aspect = 'huruf';
 
   static const _aspects = ['huruf', 'suku_kata', 'kata', 'kalimat'];
 
   @override
   void initState() {
     super.initState();
+    final history = StudentDemoStore.instance.masteryHistory.toList()
+      ..sort((a, b) => a.recordedAt.compareTo(b.recordedAt));
+    if (history.isNotEmpty && _aspects.contains(history.last.aspect)) {
+      _aspect = history.last.aspect;
+    }
     StudentDemoStore.instance.addListener(_onStoreChanged);
   }
 
@@ -42,7 +57,10 @@ class _StudentProgressPageState extends State<StudentProgressPage> {
     final diagnosticScores = store.diagnosticScores;
     final masteryHistory =
         store.masteryHistory.where((item) => item.aspect == _aspect).toList()
-          ..sort((a, b) => a.recordedAt.compareTo(b.recordedAt));
+          ..sort((a, b) {
+            final time = a.recordedAt.compareTo(b.recordedAt);
+            return time == 0 ? a.id.compareTo(b.id) : time;
+          });
     final journalRecords =
         <_JournalRecord>[
           ...store.practiceHistory.map(
@@ -95,82 +113,73 @@ class _StudentProgressPageState extends State<StudentProgressPage> {
         });
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(20, 26, 20, 32),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _ActivityHistoryPanel(records: journalRecords),
-          const SizedBox(height: AppTokens.space24),
-          _StreakBanner(
-            streak: _streakDays(store.activities),
-            total: store.activities.length,
-          ),
-          const SizedBox(height: AppTokens.space16),
-          const SizedBox(height: 24),
-          const ReferenceEyebrow('JEJAK KEMAJUAN'),
-          const SizedBox(height: 8),
-          _LevelCard(mastery: latestMastery[_aspect], aspect: _aspect),
-          const SizedBox(height: AppTokens.space16),
-          _DiagnosticScoresPanel(
-            scores: diagnosticScores,
-            aspects: _aspects,
-            selectedAspect: _aspect,
-          ),
-          _WeeklyChartCard(records: masteryHistory, aspect: _aspect),
-          ExpansionTile(
-            title: const Text('Pilih aspek', style: TextStyle(fontSize: 12)),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1080),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: [
-                    for (final aspect in _aspects)
-                      Padding(
-                        padding: const EdgeInsets.only(right: AppTokens.space8),
-                        child: StudentChip(
-                          key: ValueKey('progress-aspect-$aspect'),
-                          label: aspectLabel(aspect),
-                          selected: _aspect == aspect,
-                          onTap: () => setState(() => _aspect = aspect),
-                        ),
-                      ),
-                  ],
+              const ReferenceEyebrow('JEJAK BELAJARMU'),
+              const SizedBox(height: 8),
+              const Text(
+                'Kemajuan membacaku',
+                style: TextStyle(
+                  fontSize: 28,
+                  height: 1.2,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
+              const SizedBox(height: 10),
+              const Text(
+                'Lihat hasil belajarmu, satu langkah setiap hari.',
+                style: TextStyle(color: AppTokens.mutedText, height: 1.5),
+              ),
+              const SizedBox(height: 24),
+              LayoutBuilder(
+                builder: (context, bounds) {
+                  final history = _ProgressHistoryPanel(
+                    records: masteryHistory,
+                    aspect: _aspect,
+                    onAspectChanged: (value) => setState(() => _aspect = value),
+                  );
+                  final overview = _LatestScoresPanel(mastery: latestMastery);
+                  return bounds.maxWidth >= 760
+                      ? Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(flex: 3, child: history),
+                            const SizedBox(width: 24),
+                            Expanded(flex: 2, child: overview),
+                          ],
+                        )
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            history,
+                            const SizedBox(height: 18),
+                            overview,
+                          ],
+                        );
+                },
+              ),
+              const SizedBox(height: 24),
+              _StreakBanner(
+                streak: _streakDays(store.activities),
+                total: store.activities.length,
+              ),
+              const SizedBox(height: 24),
+              _DiagnosticScoresPanel(
+                scores: diagnosticScores,
+                aspects: _aspects,
+                selectedAspect: _aspect,
+              ),
+              const SizedBox(height: 16),
+              _HistoryPanel(records: masteryHistory.reversed.toList()),
+              const SizedBox(height: 24),
+              _ActivityHistoryPanel(records: journalRecords),
             ],
           ),
-          const SizedBox(height: AppTokens.space16),
-          StudentPanel(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                StudentSectionLabel('Perkembangan ${aspectLabel(_aspect)}'),
-                const SizedBox(height: AppTokens.space8),
-                if (masteryHistory.isEmpty)
-                  const Text(
-                    'Belum ada riwayat untuk aspek ini.',
-                    style: TextStyle(
-                      fontSize: 12.5,
-                      color: AppTokens.mutedText,
-                    ),
-                  )
-                else
-                  MasteryHistoryChart(
-                    chartKey: const ValueKey('student-mastery-history-chart'),
-                    points: [
-                      for (final record in masteryHistory)
-                        MasteryPoint(
-                          recordedAt: record.recordedAt,
-                          score: record.score,
-                        ),
-                    ],
-                  ),
-              ],
-            ),
-          ),
-          const SizedBox(height: AppTokens.space16),
-          const SizedBox(height: AppTokens.space16),
-          _HistoryPanel(records: masteryHistory.reversed.toList()),
-        ],
+        ),
       ),
     );
   }
@@ -278,282 +287,6 @@ class _StreakBanner extends StatelessWidget {
   );
 }
 
-class _LevelCard extends StatelessWidget {
-  const _LevelCard({required this.mastery, required this.aspect});
-
-  final MasteryRecord? mastery;
-  final String aspect;
-
-  String get _status => switch (mastery?.status) {
-    'dikuasai' => 'Dikuasai',
-    'sedang_berlatih' => 'Sedang berlatih',
-    _ => 'Belum dikuasai',
-  };
-
-  @override
-  Widget build(BuildContext context) {
-    final level = (mastery?.level ?? 1).clamp(1, 4);
-    final score = mastery?.score ?? 0;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  aspectLabel(aspect),
-                  style: const TextStyle(
-                    fontSize: 27,
-                    fontWeight: FontWeight.w600,
-                    color: AppTokens.text,
-                  ),
-                ),
-              ),
-              Text(
-                '$score%',
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w700,
-                  color: AppTokens.text,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppTokens.space20),
-          Row(
-            children: [
-              for (var step = 1; step <= 4; step++) ...[
-                if (step > 1)
-                  Expanded(
-                    child: Container(
-                      height: 2,
-                      color: step <= level
-                          ? AppTokens.primary.withValues(alpha: .35)
-                          : AppTokens.outline,
-                    ),
-                  ),
-                _StepDot(step: step, level: level),
-              ],
-            ],
-          ),
-          const SizedBox(height: 8),
-          const Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            runSpacing: 8,
-            children: [
-              Text(
-                'Dasar',
-                style: TextStyle(fontSize: 12, color: AppTokens.mutedText),
-              ),
-              Text(
-                'Lancar',
-                style: TextStyle(fontSize: 12, color: AppTokens.mutedText),
-              ),
-              Text(
-                'Mantap',
-                style: TextStyle(fontSize: 12, color: AppTokens.mutedText),
-              ),
-              Text(
-                'Mahir',
-                style: TextStyle(fontSize: 12, color: AppTokens.mutedText),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppTokens.space16),
-          Text(
-            _status,
-            style: const TextStyle(fontSize: 12, color: AppTokens.mutedText),
-          ),
-          Center(
-            child: Text(
-              level >= 4
-                  ? 'Kamu sudah di tingkat tertinggi!'
-                  : 'Tinggal sedikit lagi untuk naik tingkat!',
-              style: const TextStyle(fontSize: 12, color: AppTokens.mutedText),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _StepDot extends StatelessWidget {
-  const _StepDot({required this.step, required this.level});
-
-  final int step;
-  final int level;
-
-  @override
-  Widget build(BuildContext context) {
-    final done = step < level;
-    final current = step == level;
-    return Container(
-      width: 40,
-      height: 40,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: done
-            ? AppTokens.primary
-            : current
-            ? AppTokens.accent
-            : AppTokens.surface,
-        border: Border.all(
-          color: done
-              ? AppTokens.primary
-              : current
-              ? AppTokens.accent
-              : AppTokens.outline,
-        ),
-      ),
-      child: done
-          ? const Icon(Icons.check_rounded, size: 15, color: Colors.white)
-          : Text(
-              '$step',
-              style: TextStyle(
-                fontSize: 11.5,
-                fontWeight: FontWeight.w800,
-                color: current ? AppTokens.text : AppTokens.mutedText,
-              ),
-            ),
-    );
-  }
-}
-
-class _WeeklyChartCard extends StatelessWidget {
-  const _WeeklyChartCard({required this.records, required this.aspect});
-
-  final List<MasteryRecord> records;
-  final String aspect;
-
-  @override
-  Widget build(BuildContext context) {
-    final weekly = _weeklyScores(records);
-    if (weekly.isEmpty) {
-      return StudentPanel(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              '4 minggu terakhir',
-              style: TextStyle(
-                fontSize: 13.5,
-                fontWeight: FontWeight.w600,
-                color: AppTokens.text,
-              ),
-            ),
-            const SizedBox(height: AppTokens.space12),
-            const StudentEmptyState(
-              message: 'Belum ada data kemajuan untuk aspek ini.',
-              icon: Icons.show_chart_outlined,
-            ),
-          ],
-        ),
-      );
-    }
-    return StudentPanel(
-      padding: const EdgeInsets.all(AppTokens.space16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            '4 minggu terakhir',
-            style: TextStyle(
-              fontSize: 13.5,
-              fontWeight: FontWeight.w600,
-              color: AppTokens.text,
-            ),
-          ),
-          const SizedBox(height: AppTokens.space16),
-          SizedBox(
-            key: const ValueKey('student-progress-chart'),
-            height: 120,
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                for (var i = 0; i < weekly.length; i++)
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 3),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          if (i == weekly.length - 1)
-                            Text(
-                              '${weekly[i].score}',
-                              style: const TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w800,
-                                color: AppTokens.text,
-                              ),
-                            ),
-                          const SizedBox(height: 2),
-                          Container(
-                            height: 90 * weekly[i].score / 100,
-                            decoration: BoxDecoration(
-                              color: i == weekly.length - 1
-                                  ? AppTokens.primary
-                                  : const Color(0xFFDCE8EC),
-                              borderRadius: const BorderRadius.vertical(
-                                top: Radius.circular(4),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          const SizedBox(height: AppTokens.space8),
-          Row(
-            children: [
-              Text(
-                _shortDate(weekly.first.date),
-                style: const TextStyle(
-                  fontSize: 10.5,
-                  color: AppTokens.mutedText,
-                ),
-              ),
-              const Spacer(),
-              Text(
-                _shortDate(weekly.last.date),
-                style: const TextStyle(
-                  fontSize: 10.5,
-                  color: AppTokens.mutedText,
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-List<({DateTime date, int score})> _weeklyScores(List<MasteryRecord> records) {
-  if (records.isEmpty) return const [];
-  final latest = records.last.recordedAt;
-  final buckets = <int, List<int>>{};
-  for (final record in records) {
-    final weeksAgo = latest.difference(record.recordedAt).inDays ~/ 7;
-    if (weeksAgo > 4) continue;
-    buckets.putIfAbsent(4 - weeksAgo, () => []).add(record.score);
-  }
-  return [
-    for (final entry in buckets.entries)
-      (
-        date: latest.subtract(Duration(days: (4 - entry.key) * 7)),
-        score: (entry.value.reduce((a, b) => a + b) / entry.value.length)
-            .round(),
-      ),
-  ];
-}
-
 const _months = [
   'Jan',
   'Feb',
@@ -598,12 +331,12 @@ class _DiagnosticScoresPanel extends StatelessWidget {
           for (final aspect in aspects)
             if (scores.containsKey(aspect))
               StudentProgressBar(
-                label: aspectLabel(aspect),
+                label: _progressAspectLabel(aspect),
                 value: scores[aspect]!,
               ),
         const SizedBox(height: AppTokens.space8),
         Text(
-          '${aspectLabel(selectedAspect)}: ${scores[selectedAspect] ?? 0}%',
+          '${_progressAspectLabel(selectedAspect)}: ${scores.containsKey(selectedAspect) ? '${scores[selectedAspect]}%' : 'Belum ada hasil'}',
           style: const TextStyle(fontSize: 11.5, color: AppTokens.mutedText),
         ),
       ],
@@ -666,6 +399,280 @@ class _HistoryPanel extends StatelessWidget {
                 ],
               ),
             ),
+      ],
+    ),
+  );
+}
+
+class _ProgressHistoryPanel extends StatelessWidget {
+  const _ProgressHistoryPanel({
+    required this.records,
+    required this.aspect,
+    required this.onAspectChanged,
+  });
+  final List<MasteryRecord> records;
+  final String aspect;
+  final ValueChanged<String> onAspectChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final valid = records
+        .where((row) => row.score >= 0 && row.score <= 100)
+        .toList();
+    final latest = valid.lastOrNull;
+    final color = studentAspectColors[aspect]!;
+    return StudentPanel(
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Semantics(
+            label: 'Pilih aspek membaca',
+            child: LayoutBuilder(
+              builder: (context, bounds) => Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  for (final code in _StudentProgressPageState._aspects)
+                    SizedBox(
+                      width:
+                          (bounds.maxWidth -
+                              (bounds.maxWidth >= 460 ? 18 : 6)) /
+                          (bounds.maxWidth >= 460 ? 4 : 2),
+                      child: Semantics(
+                        selected: aspect == code,
+                        child: TextButton(
+                          key: ValueKey('progress-aspect-$code'),
+                          onPressed: () => onAspectChanged(code),
+                          style: TextButton.styleFrom(
+                            minimumSize: const Size(0, 44),
+                            foregroundColor: aspect == code
+                                ? color
+                                : AppTokens.mutedText,
+                            backgroundColor: aspect == code
+                                ? color.withValues(alpha: .09)
+                                : Colors.transparent,
+                            side: BorderSide(
+                              color: aspect == code
+                                  ? color
+                                  : Colors.transparent,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                          ),
+                          child: Text(
+                            _progressAspectLabel(code),
+                            style: TextStyle(
+                              fontSize: 13,
+                              decoration: aspect == code
+                                  ? TextDecoration.underline
+                                  : TextDecoration.none,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 18),
+          const Divider(height: 1, color: AppTokens.outline),
+          const SizedBox(height: 20),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    ReferenceEyebrow(
+                      'HASIL ${_progressAspectLabel(aspect).toUpperCase()}',
+                    ),
+                    const SizedBox(height: 6),
+                    const Text(
+                      'Jejak belajarku',
+                      style: TextStyle(
+                        fontSize: 21,
+                        fontWeight: FontWeight.w600,
+                        height: 1.3,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 12),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    latest == null ? '—' : '${latest.score}%',
+                    style: TextStyle(
+                      fontSize: 30,
+                      height: 1.2,
+                      fontWeight: FontWeight.w600,
+                      color: color,
+                    ),
+                  ),
+                  Text(
+                    latest == null ? 'belum ada nilai' : 'hasil terakhir',
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: AppTokens.mutedText,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          Row(
+            children: [
+              Container(
+                width: 9,
+                height: 9,
+                decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Nilai ${_progressAspectLabel(aspect)} · skala 0–100%',
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: AppTokens.mutedText,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 18),
+          StudentProgressChart(
+            points: [
+              for (final row in valid)
+                MasteryPoint(recordedAt: row.recordedAt, score: row.score),
+            ],
+            aspectLabel: _progressAspectLabel(aspect),
+            color: color,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _LatestScoresPanel extends StatelessWidget {
+  const _LatestScoresPanel({required this.mastery});
+  final Map<String, MasteryRecord> mastery;
+
+  @override
+  Widget build(BuildContext context) => StudentPanel(
+    padding: const EdgeInsets.all(22),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const ReferenceEyebrow('HASIL TERAKHIR'),
+        const SizedBox(height: 8),
+        const Text(
+          'Empat langkah membaca',
+          style: TextStyle(
+            fontSize: 20,
+            height: 1.3,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        for (final entry in _StudentProgressPageState._aspects.indexed) ...[
+          const SizedBox(height: 22),
+          Builder(
+            builder: (context) {
+              final row = mastery[entry.$2];
+              final valid = row != null && row.score >= 0 && row.score <= 100;
+              final color = studentAspectColors[entry.$2]!;
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: 30,
+                    height: 30,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: color.withValues(alpha: .1),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Text(
+                      '${entry.$1 + 1}',
+                      style: TextStyle(
+                        color: color,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                _progressAspectLabel(entry.$2),
+                                style: const TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Text(
+                              valid ? '${row.score}%' : '—',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 9),
+                        ExcludeSemantics(
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(4),
+                            child: LinearProgressIndicator(
+                              value: valid ? row.score / 100 : 0,
+                              color: color,
+                              backgroundColor: AppTokens.outline.withValues(
+                                alpha: .5,
+                              ),
+                              minHeight: 6,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          valid
+                              ? studentChartDate(row.recordedAt)
+                              : 'Belum ada hasil',
+                          style: const TextStyle(
+                            fontSize: 11,
+                            color: AppTokens.mutedText,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
+        ],
+        const SizedBox(height: 20),
+        const Text(
+          'Nilai 0% tetap hasil belajar. Tanda — berarti nilai belum tersedia.',
+          style: TextStyle(
+            fontSize: 12,
+            height: 1.6,
+            color: AppTokens.mutedText,
+          ),
+        ),
       ],
     ),
   );
@@ -875,7 +882,7 @@ class _ActivityHistoryPanelState extends State<_ActivityHistoryPanel> {
                             Text(
                               item.score == null
                                   ? item.status
-                                  : '${aspectLabel(item.aspect)} · Skor ${item.score}',
+                                  : '${_progressAspectLabel(item.aspect)} · Skor ${item.score}',
                               style: const TextStyle(
                                 fontSize: 11,
                                 color: AppTokens.mutedText,

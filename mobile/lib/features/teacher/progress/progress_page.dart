@@ -320,7 +320,7 @@ class _ProgressPageState extends State<ProgressPage> {
               child: LinearProgressIndicator(
                 value: (score ?? 0) / 100,
                 minHeight: 5,
-                backgroundColor: const Color(0xFFDDE7E2),
+                backgroundColor: ReferenceDesign.teacherTile,
                 valueColor: AlwaysStoppedAnimation<Color>(
                   active
                       ? ReferenceDesign.teacher

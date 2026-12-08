@@ -16,7 +16,9 @@ import '../teacher_demo_store.dart';
 import '../teacher_widgets.dart';
 
 class AudioReviewPage extends StatefulWidget {
-  const AudioReviewPage({super.key});
+  const AudioReviewPage({this.recordingId, super.key});
+
+  final int? recordingId;
 
   @override
   State<AudioReviewPage> createState() => _AudioReviewPageState();
@@ -81,10 +83,16 @@ class _AudioReviewPageState extends State<AudioReviewPage>
       return item.parentConsent &&
           store.studentById(item.studentId)?.parentConsent == true;
     });
-    final first = pending.isEmpty
-        ? (eligible.isEmpty ? null : eligible.first)
-        : pending.first;
+    final requested = widget.recordingId == null
+        ? null
+        : eligible.where((item) => item.id == widget.recordingId).firstOrNull;
+    final first =
+        requested ??
+        (pending.isEmpty
+            ? (eligible.isEmpty ? null : eligible.first)
+            : pending.first);
     _selectedId = first?.id;
+    _detail = requested != null;
     if (first != null) _loadEvaluation(first);
   }
 
@@ -136,14 +144,12 @@ class _AudioReviewPageState extends State<AudioReviewPage>
     final query = _search.text.trim().toLowerCase();
     final waiting = eligible.where((item) => item.status == 'terkirim');
     final done = eligible.where((item) => item.status != 'terkirim');
-    final rows = (_tab == 0 ? waiting : done)
-        .where((item) {
-          if (query.isEmpty) return true;
-          final name = store.studentById(item.studentId)?.name ?? '';
-          return name.toLowerCase().contains(query) ||
-              item.targetText.toLowerCase().contains(query);
-        })
-        .toList();
+    final rows = (_tab == 0 ? waiting : done).where((item) {
+      if (query.isEmpty) return true;
+      final name = store.studentById(item.studentId)?.name ?? '';
+      return name.toLowerCase().contains(query) ||
+          item.targetText.toLowerCase().contains(query);
+    }).toList();
     return ListView(
       padding: ReferenceDesign.pagePadding,
       children: [
@@ -177,8 +183,7 @@ class _AudioReviewPageState extends State<AudioReviewPage>
         if (eligible.isEmpty)
           const TeacherPanel(
             child: EmptyState(
-              message:
-                  'Tidak ada rekaman yang dapat diakses. Rekaman tanpa persetujuan wali tidak tersedia di antrean.',
+              message: 'Tidak ada rekaman yang dapat diakses. Rekaman tanpa persetujuan wali tidak tersedia di antrean.',
               icon: Icons.lock_outline_rounded,
             ),
           )
@@ -222,9 +227,7 @@ class _AudioReviewPageState extends State<AudioReviewPage>
       decoration: BoxDecoration(
         border: Border(
           bottom: BorderSide(
-            color: _tab == index
-                ? ReferenceDesign.teacher
-                : Colors.transparent,
+            color: _tab == index ? ReferenceDesign.teacher : Colors.transparent,
             width: 2.5,
           ),
         ),
@@ -448,7 +451,8 @@ class _AudioReviewPageState extends State<AudioReviewPage>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '${pending ? 'Menunggu penilaian' : 'Evaluasi selesai'} · Kelas ${store.className(student?.classId ?? 0)}'.toUpperCase(),
+                '${pending ? 'Menunggu penilaian' : 'Evaluasi selesai'} · Kelas ${store.className(student?.classId ?? 0)}'
+                    .toUpperCase(),
                 style: const TextStyle(
                   fontSize: 10.5,
                   letterSpacing: 1.1,
@@ -480,7 +484,6 @@ class _AudioReviewPageState extends State<AudioReviewPage>
       ],
     );
   }
-
 
   Widget _recordingDetail(
     BuildContext context,
@@ -534,7 +537,7 @@ class _AudioReviewPageState extends State<AudioReviewPage>
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
           decoration: BoxDecoration(
-            color: const Color(0xFFE3EEE9),
+            color: ReferenceDesign.teacherTint,
             borderRadius: BorderRadius.circular(14),
           ),
           child: Row(
@@ -823,7 +826,7 @@ class _AudioReviewPageState extends State<AudioReviewPage>
               width: double.infinity,
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
               decoration: BoxDecoration(
-                color: const Color(0xFFE7F1EC),
+                color: ReferenceDesign.teacherTint,
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Row(

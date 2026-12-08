@@ -40,6 +40,13 @@ final class AlphabetAudioPlugin: NSObject, FlutterPlugin, AVAudioPlayerDelegate 
 
   func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
     if call.method == "stop" { stop(); result(nil); return }
+    if call.method == "settings" {
+      if let args = call.arguments as? [String: Any] {
+        player?.volume = Float(max(0, min(1, (args["volume"] as? Double) ?? 1)))
+        player?.rate = Float(max(0.5, min(1.5, (args["speed"] as? Double) ?? 1)))
+      }
+      result(nil); return
+    }
     guard call.method == "play" else { result(FlutterMethodNotImplemented); return }
     stop()
     guard let args = call.arguments as? [String: Any], let asset = args["asset"] as? String,
@@ -54,6 +61,9 @@ final class AlphabetAudioPlugin: NSObject, FlutterPlugin, AVAudioPlayerDelegate 
       player = audio
       request = id
       audio.delegate = self
+      audio.enableRate = true
+      audio.volume = Float(max(0, min(1, (args["volume"] as? Double) ?? 1)))
+      audio.rate = Float(max(0.5, min(1.5, (args["speed"] as? Double) ?? 1)))
       guard audio.play() else { throw NSError(domain: "AlphabetAudio", code: 1) }
       channel.invokeMethod("started", arguments: id)
       result(nil)

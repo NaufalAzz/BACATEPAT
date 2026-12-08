@@ -4,6 +4,7 @@ import 'dart:js_interop_unsafe';
 import 'package:flutter/foundation.dart';
 
 import '../../audio/playback_failure.dart';
+import '../../../../core/audio/audio_preferences.dart';
 import 'local_alphabet_player.dart';
 
 @JS('Audio')
@@ -17,6 +18,7 @@ extension type _Audio._(JSObject _) implements JSObject {
   external set onerror(JSFunction? callback);
   external set preload(String value);
   external set playbackRate(double value);
+  external set defaultPlaybackRate(double value);
   external set volume(double value);
   external void removeAttribute(String name);
   external _MediaError? get error;
@@ -36,7 +38,15 @@ class WebAlphabetPlayer
         PlaybackDiagnostics,
         VersionedAlphabetPlayer,
         PreloadingAlphabetPlayer {
-  WebAlphabetPlayer({Uri? baseUri}) : _baseUri = baseUri ?? Uri.base;
+  WebAlphabetPlayer({Uri? baseUri}) : _baseUri = baseUri ?? Uri.base {
+    AudioPreferences.instance.addListener(_applyPreferences);
+  }
+  void _applyPreferences() {
+    _audio?.volume = AudioPreferences.instance.effectiveVolume;
+    _audio?.defaultPlaybackRate = AudioPreferences.instance.speed;
+    _audio?.playbackRate = AudioPreferences.instance.speed;
+  }
+
   final Uri _baseUri;
   _Audio? _audio;
   String? _activePath;
@@ -111,14 +121,16 @@ class WebAlphabetPlayer
     _stopCurrent();
     final owner = _owner;
     if (owner != null && !identical(owner, this)) await owner.stop();
+    await AudioPreferences.instance.load();
     if (_disposed || request != _request || serial != _playSerial) return;
     _owner = this;
     lastFailure = null;
     lastPlayedUri = _uri(assetPath);
     final audio =
         _preloaded.remove(assetPath) ?? _Audio(lastPlayedUri.toString());
-    audio.playbackRate = 1;
-    audio.volume = 1;
+    audio.defaultPlaybackRate = AudioPreferences.instance.speed;
+    audio.playbackRate = AudioPreferences.instance.speed;
+    audio.volume = AudioPreferences.instance.effectiveVolume;
     _activePath = assetPath;
     _audio = audio;
     audio.onplaying = (() {
@@ -171,6 +183,7 @@ class WebAlphabetPlayer
 
   @override
   void dispose() {
+    AudioPreferences.instance.removeListener(_applyPreferences);
     _disposed = true;
     stop();
     for (final audio in _preloaded.values) {

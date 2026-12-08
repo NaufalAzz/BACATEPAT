@@ -358,7 +358,7 @@ class _DiagnosticBuilderPageState extends State<DiagnosticBuilderPage> {
                           fontSize: 13,
                           height: 1.35,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF173F38),
+                          color: ReferenceDesign.teacherDeep,
                         ),
                       ),
                     ),
@@ -404,7 +404,7 @@ class _DiagnosticBuilderPageState extends State<DiagnosticBuilderPage> {
           const SizedBox(height: 16),
           Container(
             decoration: const BoxDecoration(
-              color: Color(0xFFEAF1ED),
+              color: ReferenceDesign.teacherTint,
               borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(8),
                 topRight: Radius.circular(30),
@@ -431,7 +431,7 @@ class _DiagnosticBuilderPageState extends State<DiagnosticBuilderPage> {
                   style: const TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF173F38),
+                    color: ReferenceDesign.teacherDeep,
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -452,7 +452,7 @@ class _DiagnosticBuilderPageState extends State<DiagnosticBuilderPage> {
                     decoration: const BoxDecoration(
                       border: Border(
                         bottom: BorderSide(
-                          color: Color(0xFFD3E2DA),
+                          color: ReferenceDesign.teacherHairline,
                         ),
                       ),
                     ),
@@ -482,7 +482,7 @@ class _DiagnosticBuilderPageState extends State<DiagnosticBuilderPage> {
                             style: const TextStyle(
                               fontSize: 13.5,
                               fontWeight: FontWeight.w600,
-                              color: Color(0xFF173F38),
+                              color: ReferenceDesign.teacherDeep,
                             ),
                           ),
                         ),
@@ -593,7 +593,7 @@ class _BankRow extends StatelessWidget {
               height: 34,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: oral ? const Color(0xFFF9E4DF) : const Color(0xFFDCEBE4),
+                color: oral ? const Color(0xFFF9E4DF) : ReferenceDesign.teacherTile,
                 borderRadius: BorderRadius.circular(6),
               ),
               child: Text(
@@ -618,7 +618,7 @@ class _BankRow extends StatelessWidget {
                       fontSize: 14,
                       height: 1.35,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF173F38),
+                      color: ReferenceDesign.teacherDeep,
                     ),
                   ),
                   const SizedBox(height: 3),
@@ -790,14 +790,14 @@ class _DiagnosticResultsPageState extends State<DiagnosticResultsPage> {
           Container(
             decoration: BoxDecoration(
               color: Colors.white,
-              border: Border.all(color: AppTokens.outline),
+              border: Border.all(color: ReferenceDesign.teacherHairline),
               borderRadius: BorderRadius.circular(12),
             ),
             clipBehavior: Clip.antiAlias,
             child: Column(
               children: [
                 Container(
-                  color: const Color(0xFFF2F6F5),
+                  color: ReferenceDesign.teacherTint,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 10,
                     vertical: 12,
@@ -887,7 +887,7 @@ class _DiagnosticResultsPageState extends State<DiagnosticResultsPage> {
                                   store.className(rows[index].student.classId),
                                   style: const TextStyle(
                                     fontSize: 9,
-                                    color: AppTokens.mutedText,
+                                    color: ReferenceDesign.teacherBody,
                                   ),
                                 ),
                               ],
@@ -925,7 +925,7 @@ class _DiagnosticResultsPageState extends State<DiagnosticResultsPage> {
                     ),
                   ),
                   if (index < rows.length - 1)
-                    const Divider(height: 1, color: AppTokens.outline),
+                    const Divider(height: 1, color: ReferenceDesign.teacherHairline),
                 ],
               ],
             ),
@@ -954,5 +954,5 @@ String _diagnosticStatus(int score) => score < 60
 const _resultHeaderStyle = TextStyle(
   fontSize: 8,
   fontWeight: FontWeight.w800,
-  color: AppTokens.mutedText,
+  color: ReferenceDesign.teacherBody,
 );
