@@ -1,3 +1,4 @@
+import '../../core/theme/theme_palette.dart';
 import '../../core/audio/audio_focus.dart';
 
 import 'dart:async';
@@ -251,7 +252,8 @@ class _QuestionAudioButtonState extends State<QuestionAudioButton>
               button: true,
               label: active ? 'Hentikan audio soal' : 'Putar bunyi soal',
               child: Material(
-                color: AppTokens.primary,
+                color: ThemePalette.of(context)
+                    .fill(ThemePalette.of(context).primary),
                 borderRadius: const BorderRadius.only(
                   topLeft: Radius.circular(54),
                   topRight: Radius.circular(54),
@@ -271,12 +273,12 @@ class _QuestionAudioButtonState extends State<QuestionAudioButton>
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         if (_isStarting)
-                          const SizedBox(
+                          SizedBox(
                             width: 26,
                             height: 26,
                             child: CircularProgressIndicator(
                               strokeWidth: 2,
-                              color: Colors.white,
+                              color: ThemePalette.of(context).tone(0xFFFFFFFF),
                             ),
                           )
                         else
@@ -284,7 +286,7 @@ class _QuestionAudioButtonState extends State<QuestionAudioButton>
                             active
                                 ? Icons.stop_rounded
                                 : Icons.volume_up_outlined,
-                            color: Colors.white,
+                            color: ThemePalette.of(context).tone(0xFFFFFFFF),
                             size: 30,
                           ),
                         const SizedBox(height: 10),
@@ -294,8 +296,8 @@ class _QuestionAudioButtonState extends State<QuestionAudioButton>
                               : _hasPlayed
                               ? 'Putar lagi'
                               : 'Putar bunyi',
-                          style: const TextStyle(
-                            color: Colors.white,
+                          style: TextStyle(
+                            color: ThemePalette.of(context).tone(0xFFFFFFFF),
                             fontWeight: FontWeight.w800,
                           ),
                         ),
@@ -308,7 +310,7 @@ class _QuestionAudioButtonState extends State<QuestionAudioButton>
           )
         else
           Material(
-            color: AppTokens.sky,
+            color: ThemePalette.of(context).fill(ThemePalette.of(context).sky),
             borderRadius: BorderRadius.circular(AppTokens.radiusLarge),
             child: InkWell(
               key: const ValueKey('question-audio-button'),
@@ -325,16 +327,16 @@ class _QuestionAudioButtonState extends State<QuestionAudioButton>
                       width: 24,
                       height: 24,
                       child: _isStarting
-                          ? const CircularProgressIndicator(
+                          ? CircularProgressIndicator(
                               strokeWidth: 2,
-                              color: AppTokens.secondary,
+                              color: ThemePalette.of(context).secondary,
                             )
                           : Icon(
                               _isPlaying
                                   ? Icons.stop_rounded
                                   : Icons.play_arrow_rounded,
                               size: 24,
-                              color: AppTokens.secondary,
+                              color: ThemePalette.of(context).secondary,
                             ),
                     ),
                     const SizedBox(width: AppTokens.space12),
@@ -350,10 +352,10 @@ class _QuestionAudioButtonState extends State<QuestionAudioButton>
                                 : _hasPlayed
                                 ? 'Ulangi audio'
                                 : 'Dengarkan dulu',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 13.5,
                               fontWeight: FontWeight.w700,
-                              color: AppTokens.text,
+                              color: ThemePalette.of(context).text,
                             ),
                           ),
                           const SizedBox(height: 2),
@@ -361,9 +363,9 @@ class _QuestionAudioButtonState extends State<QuestionAudioButton>
                             active
                                 ? 'Ketuk untuk berhenti'
                                 : 'Ketuk untuk mendengar soal',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 11.5,
-                              color: AppTokens.mutedText,
+                              color: ThemePalette.of(context).mutedText,
                             ),
                           ),
                         ],
@@ -382,7 +384,10 @@ class _QuestionAudioButtonState extends State<QuestionAudioButton>
                   ? 'Suara bahasa Indonesia tidak tersedia.'
                   : 'Audio gagal diputar (${_error ?? 'unknown'}). Ketuk untuk mencoba lagi.',
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 12, color: AppTokens.mutedText),
+              style: TextStyle(
+                fontSize: 12,
+                color: ThemePalette.of(context).mutedText,
+              ),
             ),
           ),
       ],

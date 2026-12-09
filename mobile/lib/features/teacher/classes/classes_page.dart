@@ -1,3 +1,4 @@
+import '../../../core/theme/theme_palette.dart';
 import '../../../core/api/admin_api.dart';
 import '../../../core/components/api_action.dart';
 
@@ -50,9 +51,10 @@ class _ClassesPageState extends State<ClassesPage> {
         Text(
           '${years.isEmpty ? 'Tahun ajaran berjalan' : 'Tahun ajaran ${years.join(', ')}'}'
           ' · ${store.accessibleClasses.length} kelas aktif',
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 13,
-            color: ReferenceDesign.teacherBody,
+            color: ThemePalette.of(context)
+                .resolve(ReferenceDesign.teacherBody),
           ),
         ),
         const SizedBox(height: 18),
@@ -64,9 +66,13 @@ class _ClassesPageState extends State<ClassesPage> {
             icon: const Icon(Icons.add_rounded, size: 18),
             label: const Text('Buat kelas'),
             style: FilledButton.styleFrom(
+              foregroundColor: ThemePalette.of(context).dark
+                  ? ThemePalette.of(context).background
+                  : null,
               minimumSize: const Size(0, 50),
               padding: const EdgeInsets.symmetric(horizontal: 18),
-              backgroundColor: ReferenceDesign.teacher,
+              backgroundColor: ThemePalette.of(context)
+                  .actionFill(ReferenceDesign.teacher),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -110,7 +116,9 @@ class _ClassesPageState extends State<ClassesPage> {
               if (store.accessibleStudents.any((s) => s.classId == item.id)) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
-                    content: Text('Kelas berisi siswa dan belum dapat dihapus.'),
+                    content: Text(
+                      'Kelas berisi siswa dan belum dapat dihapus.',
+                    ),
                   ),
                 );
               } else {
@@ -151,16 +159,19 @@ class _ClassesPageState extends State<ClassesPage> {
               margin: const EdgeInsets.only(top: AppTokens.space4),
               padding: const EdgeInsets.all(AppTokens.space12),
               decoration: BoxDecoration(
-                color: AppTokens.sunshine,
+                color: ThemePalette.of(context)
+                    .fill(ThemePalette.of(context).sunshine),
                 borderRadius: BorderRadius.circular(AppTokens.radiusLarge),
-                border: Border.all(color: const Color(0xFFEBD78D)),
+                border: Border.all(
+                  color: ThemePalette.of(context).strokeTone(0xFFEBD78D),
+                ),
               ),
-              child: const Row(
+              child: Row(
                 children: [
                   Icon(
                     Icons.warning_amber_rounded,
                     size: 18,
-                    color: AppTokens.warning,
+                    color: ThemePalette.of(context).warning,
                   ),
                   SizedBox(width: AppTokens.space10),
                   Expanded(
@@ -169,7 +180,7 @@ class _ClassesPageState extends State<ClassesPage> {
                       style: TextStyle(
                         fontSize: 12,
                         height: 1.4,
-                        color: AppTokens.warning,
+                        color: ThemePalette.of(context).warning,
                       ),
                     ),
                   ),
@@ -216,24 +227,25 @@ class _ClassFormPageState extends State<ClassFormPage> {
   @override
   Widget build(BuildContext context) {
     final editing = widget.classId != null;
-    final year = TeacherDemoStore.instance.classById(widget.classId ?? -1)?.year ??
+    final year =
+        TeacherDemoStore.instance.classById(widget.classId ?? -1)?.year ??
         '${DateTime.now().year}/${DateTime.now().year + 1}';
     return ListView(
       padding: ReferenceDesign.pagePadding,
       children: [
         TeacherPageHeading(
           section: editing ? 'Pengaturan kelas' : 'Ruang belajar baru',
-          title: editing ? 'Ubah ${_name.text.isEmpty ? 'kelas' : _name.text}' : 'Buat kelas',
-          subtitle:
-              'Identitas kelas membantu mengelompokkan siswa dan laporan belajar.',
+          title: editing
+              ? 'Ubah ${_name.text.isEmpty ? 'kelas' : _name.text}'
+              : 'Buat kelas',
+          subtitle: 'Identitas kelas membantu mengelompokkan siswa dan laporan belajar.',
           titleSize: 26,
           onBack: () => Navigator.maybePop(context),
         ),
         const TeacherInfoCard(
           eyebrow: 'Yang perlu disiapkan',
           title: 'Gunakan nama yang mudah dikenal.',
-          body:
-              'Tingkat kelas menentukan rekomendasi awal. Tahun ajaran memakai format YYYY/YYYY.',
+          body: 'Tingkat kelas menentukan rekomendasi awal. Tahun ajaran memakai format YYYY/YYYY.',
         ),
         const SizedBox(height: 14),
         TeacherFormSheet(
@@ -254,8 +266,7 @@ class _ClassFormPageState extends State<ClassFormPage> {
                     controller: _name,
                     decoration: const InputDecoration(hintText: 'Contoh: 1A'),
                     onChanged: (_) => setState(() {}),
-                    validator: (value) =>
-                        value == null || value.trim().isEmpty
+                    validator: (value) => value == null || value.trim().isEmpty
                         ? 'Nama kelas wajib diisi.'
                         : null,
                   ),
@@ -334,12 +345,17 @@ class _ClassCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final store = TeacherDemoStore.instance;
-    final tileColor = id.isEven ? AppTokens.sky : ReferenceDesign.teacherTint;
+    final tileColor = id.isEven
+        ? ThemePalette.of(context).sky
+        : ThemePalette.of(context).resolve(ReferenceDesign.teacherTint);
     return Container(
       decoration: BoxDecoration(
-        color: AppTokens.surface,
+        color: ThemePalette.of(context).fill(ThemePalette.of(context).surface),
         borderRadius: BorderRadius.circular(AppTokens.radiusLarge),
-        border: Border.all(color: ReferenceDesign.teacherHairline),
+        border: Border.all(
+          color: ThemePalette.of(context)
+              .stroke(ReferenceDesign.teacherHairline),
+        ),
         boxShadow: AppTokens.cardShadow,
       ),
       child: Column(
@@ -364,10 +380,10 @@ class _ClassCard extends StatelessWidget {
                         .map((w) => w[0])
                         .take(2)
                         .join(),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w800,
-                      color: AppTokens.text,
+                      color: ThemePalette.of(context).text,
                     ),
                   ),
                 ),
@@ -382,35 +398,37 @@ class _ClassCard extends StatelessWidget {
                           vertical: 2,
                         ),
                         decoration: BoxDecoration(
-                          color: AppTokens.sky,
+                          color: ThemePalette.of(context)
+                              .fill(ThemePalette.of(context).sky),
                           borderRadius: BorderRadius.circular(
                             AppTokens.radiusRound,
                           ),
                         ),
                         child: Text(
                           'TINGKAT $grade',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 9,
                             letterSpacing: 0.6,
                             fontWeight: FontWeight.w800,
-                            color: AppTokens.secondary,
+                            color: ThemePalette.of(context).secondary,
                           ),
                         ),
                       ),
                       const SizedBox(height: 4),
                       Text(
                         name,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w500,
-                          color: AppTokens.text,
+                          color: ThemePalette.of(context).text,
                         ),
                       ),
                       Text(
                         '$year · ${store.teacherName}',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 11.5,
-                          color: ReferenceDesign.teacherBody,
+                          color: ThemePalette.of(context)
+                              .resolve(ReferenceDesign.teacherBody),
                         ),
                       ),
                     ],
@@ -447,7 +465,11 @@ class _ClassCard extends StatelessWidget {
               ],
             ),
           ),
-          const Divider(height: 1, color: ReferenceDesign.teacherHairline),
+          Divider(
+            height: 1,
+            color: ThemePalette.of(context)
+                .resolve(ReferenceDesign.teacherHairline),
+          ),
           InkWell(
             onTap: onEdit,
             borderRadius: const BorderRadius.vertical(
@@ -460,10 +482,10 @@ class _ClassCard extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.people_outline_rounded,
                     size: 17,
-                    color: AppTokens.text,
+                    color: ThemePalette.of(context).text,
                   ),
                   const SizedBox(width: AppTokens.space8),
                   Expanded(
@@ -471,24 +493,24 @@ class _ClassCard extends StatelessWidget {
                       '$count siswa',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12.5,
-                        color: AppTokens.text,
+                        color: ThemePalette.of(context).text,
                       ),
                     ),
                   ),
-                  const Text(
+                  Text(
                     'Kelola kelas',
                     style: TextStyle(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w700,
-                      color: AppTokens.text,
+                      color: ThemePalette.of(context).text,
                     ),
                   ),
-                  const Icon(
+                  Icon(
                     Icons.chevron_right_rounded,
                     size: 18,
-                    color: AppTokens.text,
+                    color: ThemePalette.of(context).text,
                   ),
                 ],
               ),

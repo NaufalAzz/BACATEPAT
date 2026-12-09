@@ -1,3 +1,5 @@
+import '../../../core/components/theme_toggle.dart';
+import '../../../core/theme/theme_palette.dart';
 import '../../../core/components/audio_settings_button.dart';
 import '../../../core/audio/recording_request.dart';
 import 'reading_practice_request.dart';
@@ -52,24 +54,27 @@ class _StudentPracticeListPageState extends State<StudentPracticeListPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const StudentSectionLabel(
+              StudentSectionLabel(
                 'Ayo membaca',
-                color: AppTokens.primary,
+                color: ThemePalette.of(context).primary,
               ),
               const SizedBox(height: AppTokens.space4),
-              const Text(
+              Text(
                 'Pilih latihannya',
                 style: TextStyle(
                   fontSize: 32,
                   height: 1.2,
                   fontWeight: FontWeight.w400,
-                  color: AppTokens.text,
+                  color: ThemePalette.of(context).text,
                 ),
               ),
               const SizedBox(height: AppTokens.space4),
-              const Text(
+              Text(
                 'Mulai dari yang bertanda pilihan Guru.',
-                style: TextStyle(fontSize: 12.5, color: AppTokens.mutedText),
+                style: TextStyle(
+                  fontSize: 12.5,
+                  color: ThemePalette.of(context).mutedText,
+                ),
               ),
               const SizedBox(height: AppTokens.space16),
               if (_aspect == 'semua' || _aspect == 'huruf') ...[
@@ -84,7 +89,7 @@ class _StudentPracticeListPageState extends State<StudentPracticeListPage> {
               ],
               if (_aspect == 'semua') ...[
                 Material(
-                  color: const Color(0xFF176F63),
+                  color: ThemePalette.of(context).fillTone(0xFF176F63),
                   borderRadius: const BorderRadius.only(
                     topLeft: Radius.circular(16),
                     topRight: Radius.circular(30),
@@ -100,7 +105,7 @@ class _StudentPracticeListPageState extends State<StudentPracticeListPage> {
                       bottomLeft: Radius.circular(16),
                       bottomRight: Radius.circular(16),
                     ),
-                    child: const Padding(
+                    child: Padding(
                       padding: EdgeInsets.symmetric(
                         horizontal: 16,
                         vertical: 15,
@@ -109,7 +114,7 @@ class _StudentPracticeListPageState extends State<StudentPracticeListPage> {
                         children: [
                           Icon(
                             Icons.mic_none_rounded,
-                            color: Color(0xFFFFF0B8),
+                            color: ThemePalette.of(context).tone(0xFFFFF0B8),
                             size: 25,
                           ),
                           SizedBox(width: 12),
@@ -120,7 +125,8 @@ class _StudentPracticeListPageState extends State<StudentPracticeListPage> {
                                 Text(
                                   'Baca dengan Suara',
                                   style: TextStyle(
-                                    color: Colors.white,
+                                    color: ThemePalette.of(context)
+                                        .tone(0xFFFFFFFF),
                                     fontWeight: FontWeight.w700,
                                   ),
                                 ),
@@ -128,7 +134,8 @@ class _StudentPracticeListPageState extends State<StudentPracticeListPage> {
                                 Text(
                                   'Latih bacaan dari Guru menggunakan mikrofon.',
                                   style: TextStyle(
-                                    color: Color(0xFFD5EEE6),
+                                    color: ThemePalette.of(context)
+                                        .tone(0xFFD5EEE6),
                                     fontSize: 11.5,
                                   ),
                                 ),
@@ -137,7 +144,7 @@ class _StudentPracticeListPageState extends State<StudentPracticeListPage> {
                           ),
                           Icon(
                             Icons.arrow_forward_rounded,
-                            color: Color(0xFFFFF0B8),
+                            color: ThemePalette.of(context).tone(0xFFFFF0B8),
                           ),
                         ],
                       ),
@@ -188,7 +195,7 @@ class _StudentPracticeListPageState extends State<StudentPracticeListPage> {
                       subtitle:
                           '${aspectLabel(material.aspect)} · Tingkat ${material.level}${material.id == recommendationId ? ' · Pilihan Guru' : ''}',
                       glyph: _aspectGlyph(material.aspect),
-                      tint: _aspectTint(material.aspect),
+                      tint: _aspectTint(context, material.aspect),
                       progress:
                           (studentStore.practiceScores[material.aspect] ?? 0) /
                           100,
@@ -225,17 +232,20 @@ class _StudentPracticeListPageState extends State<StudentPracticeListPage> {
                   child: Container(
                     padding: const EdgeInsets.all(AppTokens.space12),
                     decoration: BoxDecoration(
-                      color: AppTokens.sunshine,
+                      color: ThemePalette.of(context)
+                          .fill(ThemePalette.of(context).sunshine),
                       borderRadius: BorderRadius.circular(
                         AppTokens.radiusLarge,
                       ),
-                      border: Border.all(color: const Color(0xFFEBD78D)),
+                      border: Border.all(
+                        color: ThemePalette.of(context).strokeTone(0xFFEBD78D),
+                      ),
                     ),
                     child: Row(
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.info_outline_rounded,
-                          color: AppTokens.warning,
+                          color: ThemePalette.of(context).warning,
                           size: 18,
                         ),
                         const SizedBox(width: AppTokens.space10),
@@ -244,10 +254,10 @@ class _StudentPracticeListPageState extends State<StudentPracticeListPage> {
                             studentStore.hasAnyDiagnostic
                                 ? 'Hasil diagnostik belum mencakup semua aspek. Minta bantuan Gurumu untuk melengkapi tes.'
                                 : 'Kerjakan tes diagnostik terlebih dahulu agar latihan yang disarankan sesuai kemampuanmu.',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 12,
                               height: 1.4,
-                              color: AppTokens.warning,
+                              color: ThemePalette.of(context).warning,
                             ),
                           ),
                         ),
@@ -279,14 +289,21 @@ class _AspectFilterChip extends StatelessWidget {
     label: Text(label),
     selected: selected,
     onSelected: onSelected,
-    selectedColor: AppTokens.text,
+    selectedColor: ThemePalette.of(context).fill(ThemePalette.of(context).text),
     labelStyle: TextStyle(
       fontSize: 12.5,
       fontWeight: FontWeight.w700,
-      color: selected ? AppTokens.surface : AppTokens.text,
+      color: selected
+          ? ThemePalette.of(context).onAccent
+          : ThemePalette.of(context).text,
     ),
-    backgroundColor: AppTokens.surface,
-    side: BorderSide(color: selected ? AppTokens.text : AppTokens.outline),
+    backgroundColor: ThemePalette.of(context)
+        .fill(ThemePalette.of(context).surface),
+    side: BorderSide(
+      color: selected
+          ? ThemePalette.of(context).text
+          : ThemePalette.of(context).outline,
+    ),
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(7)),
     padding: const EdgeInsets.symmetric(
       horizontal: AppTokens.space10,
@@ -312,7 +329,7 @@ class _MaterialCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tint = _aspectTint(material.aspect);
+    final tint = _aspectTint(context, material.aspect);
     return Material(
       color: Colors.transparent,
       child: InkWell(
@@ -320,10 +337,13 @@ class _MaterialCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppTokens.radiusLarge),
         child: Container(
           decoration: BoxDecoration(
-            color: AppTokens.surface,
+            color: ThemePalette.of(context)
+                .fill(ThemePalette.of(context).surface),
             borderRadius: BorderRadius.circular(AppTokens.radiusLarge),
             border: Border.all(
-              color: isRecommended ? AppTokens.primary : AppTokens.outline,
+              color: isRecommended
+                  ? ThemePalette.of(context).primary
+                  : ThemePalette.of(context).outline,
             ),
             boxShadow: AppTokens.cardShadow,
           ),
@@ -342,7 +362,7 @@ class _MaterialCard extends StatelessWidget {
                   _aspectGlyph(material.aspect),
                   style: TextStyle(
                     fontSize: 20,
-                    color: AppTokens.text,
+                    color: ThemePalette.of(context).text,
                     fontWeight: FontWeight.w900,
                   ),
                 ),
@@ -359,18 +379,19 @@ class _MaterialCard extends StatelessWidget {
                           vertical: 3,
                         ),
                         decoration: BoxDecoration(
-                          color: AppTokens.sunshine,
+                          color: ThemePalette.of(context)
+                              .fill(ThemePalette.of(context).sunshine),
                           borderRadius: BorderRadius.circular(
                             AppTokens.radiusRound,
                           ),
                         ),
-                        child: const Text(
+                        child: Text(
                           'PILIHAN GURU',
                           style: TextStyle(
                             fontSize: 8.5,
                             letterSpacing: 0.6,
                             fontWeight: FontWeight.w900,
-                            color: AppTokens.warning,
+                            color: ThemePalette.of(context).warning,
                           ),
                         ),
                       ),
@@ -380,18 +401,18 @@ class _MaterialCard extends StatelessWidget {
                       material.title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
-                        color: AppTokens.text,
+                        color: ThemePalette.of(context).text,
                       ),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       '${aspectLabel(material.aspect)} · Tingkat ${material.level}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11.5,
-                        color: AppTokens.mutedText,
+                        color: ThemePalette.of(context).mutedText,
                       ),
                     ),
                     const SizedBox(height: AppTokens.space8),
@@ -402,18 +423,19 @@ class _MaterialCard extends StatelessWidget {
                       child: LinearProgressIndicator(
                         value: (score ?? 0) / 100,
                         minHeight: 4,
-                        backgroundColor: const Color(0xFFE9EEEC),
-                        color: _aspectBarColor(material.aspect),
+                        backgroundColor: ThemePalette.of(context)
+                            .fillTone(0xFFE9EEEC),
+                        color: _aspectBarColor(context, material.aspect),
                       ),
                     ),
                   ],
                 ),
               ),
               const SizedBox(width: AppTokens.space8),
-              const Icon(
+              Icon(
                 Icons.chevron_right_rounded,
                 size: 20,
-                color: AppTokens.mutedText,
+                color: ThemePalette.of(context).mutedText,
               ),
             ],
           ),
@@ -431,18 +453,18 @@ String _aspectGlyph(String aspect) => switch (aspect) {
   _ => 'ba',
 };
 
-Color _aspectTint(String aspect) => switch (aspect) {
-  'huruf' => const Color(0xFFFCEFC9),
-  'suku_kata' => AppTokens.sky,
-  'kata' => AppTokens.coralSoft,
-  _ => const Color(0xFFF1EFE6),
+Color _aspectTint(BuildContext context, String aspect) => switch (aspect) {
+  'huruf' => ThemePalette.of(context).tone(0xFFFCEFC9),
+  'suku_kata' => ThemePalette.of(context).sky,
+  'kata' => ThemePalette.of(context).coralSoft,
+  _ => ThemePalette.of(context).tone(0xFFF1EFE6),
 };
 
-Color _aspectBarColor(String aspect) => switch (aspect) {
-  'huruf' => AppTokens.accent,
-  'suku_kata' => AppTokens.secondary,
-  'kata' => AppTokens.coral,
-  _ => AppTokens.primary,
+Color _aspectBarColor(BuildContext context, String aspect) => switch (aspect) {
+  'huruf' => ThemePalette.of(context).accent,
+  'suku_kata' => ThemePalette.of(context).secondary,
+  'kata' => ThemePalette.of(context).coral,
+  _ => ThemePalette.of(context).primary,
 };
 
 class StudentMaterialDetailPage extends StatelessWidget {
@@ -489,27 +511,30 @@ class StudentMaterialDetailPage extends StatelessWidget {
     Widget artwork() => Container(
       constraints: const BoxConstraints(minHeight: 263, maxHeight: 660),
       decoration: BoxDecoration(
-        color: const Color(0xFF197469),
+        color: ThemePalette.of(context).fillTone(0xFF197469),
         borderRadius: const BorderRadius.only(
           topLeft: Radius.circular(14),
           topRight: Radius.circular(54),
           bottomLeft: Radius.circular(14),
           bottomRight: Radius.circular(14),
         ),
-        boxShadow: const [
-          BoxShadow(color: Color(0xFFF1B83B), offset: Offset(7, 7)),
+        boxShadow: [
+          BoxShadow(
+            color: ThemePalette.of(context).tone(0xFFF1B83B),
+            offset: Offset(7, 7),
+          ),
         ],
       ),
       child: Stack(
         alignment: Alignment.center,
         children: [
-          const Positioned(
+          Positioned(
             top: 24,
             left: 20,
             child: Text(
               'PILIHAN GURU',
               style: TextStyle(
-                color: Color(0xFFFFF0B8),
+                color: ThemePalette.of(context).tone(0xFFFFF0B8),
                 fontSize: 10,
                 fontWeight: FontWeight.w700,
                 letterSpacing: 1,
@@ -531,15 +556,18 @@ class StudentMaterialDetailPage extends StatelessWidget {
             ),
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 28),
             decoration: BoxDecoration(
-              color: const Color(0xFFFFFEFA),
+              color: ThemePalette.of(context).fillTone(0xFFFFFEFA),
               borderRadius: const BorderRadius.only(
                 topLeft: Radius.circular(110),
                 topRight: Radius.circular(110),
                 bottomLeft: Radius.circular(26),
                 bottomRight: Radius.circular(26),
               ),
-              boxShadow: const [
-                BoxShadow(color: Color(0xFF0D514B), offset: Offset(0, 6)),
+              boxShadow: [
+                BoxShadow(
+                  color: ThemePalette.of(context).tone(0xFF0D514B),
+                  offset: Offset(0, 6),
+                ),
               ],
             ),
             child: Column(
@@ -547,8 +575,8 @@ class StudentMaterialDetailPage extends StatelessWidget {
               children: [
                 Text(
                   'KATA DARI MATERI',
-                  style: const TextStyle(
-                    color: Color(0xFF176F63),
+                  style: TextStyle(
+                    color: ThemePalette.of(context).tone(0xFF176F63),
                     fontSize: 8,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 1.3,
@@ -558,8 +586,8 @@ class StudentMaterialDetailPage extends StatelessWidget {
                 Text(
                   samples.isNotEmpty ? samples.first : material.title,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    color: Color(0xFF173B40),
+                  style: TextStyle(
+                    color: ThemePalette.of(context).tone(0xFF173B40),
                     fontSize: 42,
                     height: 1.12,
                     fontWeight: FontWeight.w800,
@@ -570,8 +598,8 @@ class StudentMaterialDetailPage extends StatelessWidget {
                   Text(
                     samples.first.split('').join(' \u00b7 '),
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      color: Color(0xFF5B7378),
+                    style: TextStyle(
+                      color: ThemePalette.of(context).tone(0xFF5B7378),
                       fontSize: 12,
                     ),
                   ),
@@ -587,26 +615,26 @@ class StudentMaterialDetailPage extends StatelessWidget {
       children: [
         StudentSectionLabel(
           oralReadingOnly ? 'Persiapan membaca' : 'Sebelum mulai',
-          color: AppTokens.primary,
+          color: ThemePalette.of(context).primary,
         ),
         const SizedBox(height: 8),
         Text(
           material.title,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 34,
             height: 1.1,
             letterSpacing: -1.2,
             fontWeight: FontWeight.w700,
-            color: AppTokens.text,
+            color: ThemePalette.of(context).text,
           ),
         ),
         const SizedBox(height: 12),
         Text(
           material.content,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 15,
             height: 1.55,
-            color: AppTokens.mutedText,
+            color: ThemePalette.of(context).mutedText,
           ),
         ),
         const SizedBox(height: 18),
@@ -623,7 +651,7 @@ class StudentMaterialDetailPage extends StatelessWidget {
           style: TextStyle(
             fontSize: 21,
             fontWeight: FontWeight.w700,
-            color: AppTokens.text,
+            color: ThemePalette.of(context).text,
           ),
         ),
         const SizedBox(height: 6),
@@ -669,15 +697,15 @@ class StudentMaterialDetailPage extends StatelessWidget {
         const SizedBox(height: 12),
         Container(
           padding: const EdgeInsets.all(14),
-          decoration: const BoxDecoration(
-            color: Color(0xFFFFF0B8),
+          decoration: BoxDecoration(
+            color: ThemePalette.of(context).fillTone(0xFFFFF0B8),
             borderRadius: BorderRadius.all(Radius.circular(16)),
           ),
           child: Row(
             children: [
               Icon(
                 Icons.volume_up_outlined,
-                color: Color(0xFF806116),
+                color: ThemePalette.of(context).tone(0xFF806116),
                 size: 21,
               ),
               SizedBox(width: 12),
@@ -687,7 +715,7 @@ class StudentMaterialDetailPage extends StatelessWidget {
                       ? 'Rekaman disimpan privat dan hanya tersedia untuk penilaian yang diizinkan.'
                       : 'Audio materi dapat diputar jika sudah tersedia; teks tetap bisa dibaca.',
                   style: TextStyle(
-                    color: Color(0xFF604D20),
+                    color: ThemePalette.of(context).tone(0xFF604D20),
                     fontSize: 13,
                     height: 1.4,
                   ),
@@ -814,14 +842,14 @@ class _PrepWordTag extends StatelessWidget {
     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
     decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(24),
-      border: Border.all(color: const Color(0x66FFFFFF)),
+      border: Border.all(color: ThemePalette.of(context).strokeTone(0x66FFFFFF)),
     ),
     child: Text(
       text,
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
-      style: const TextStyle(
-        color: Color(0xFFFFFEFA),
+      style: TextStyle(
+        color: ThemePalette.of(context).tone(0xFFFFFEFA),
         fontSize: 13,
         fontWeight: FontWeight.w600,
       ),
@@ -844,8 +872,8 @@ class _PrepMetric extends StatelessWidget {
             value,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              color: Color(0xFF0D514B),
+            style: TextStyle(
+              color: ThemePalette.of(context).tone(0xFF0D514B),
               fontSize: 14,
               fontWeight: FontWeight.w800,
             ),
@@ -853,7 +881,10 @@ class _PrepMetric extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             label,
-            style: const TextStyle(color: AppTokens.mutedText, fontSize: 10),
+            style: TextStyle(
+              color: ThemePalette.of(context).mutedText,
+              fontSize: 10,
+            ),
           ),
         ],
       ),
@@ -877,7 +908,7 @@ class _PrepInstruction extends StatelessWidget {
       width: 40,
       height: 40,
       decoration: BoxDecoration(
-        color: const Color(0xFFDCEEE5),
+        color: ThemePalette.of(context).fillTone(0xFFDCEEE5),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Icon(
@@ -886,21 +917,29 @@ class _PrepInstruction extends StatelessWidget {
             : number == '02'
             ? Icons.volume_up_outlined
             : Icons.check,
-        color: const Color(0xFF176F63),
+        color: ThemePalette.of(context).tone(0xFF176F63),
         size: 21,
       ),
     );
     final label = Text(
       text,
-      style: const TextStyle(color: AppTokens.text, fontSize: 13, height: 1.4),
+      style: TextStyle(
+        color: ThemePalette.of(context).text,
+        fontSize: 13,
+        height: 1.4,
+      ),
     );
     return Container(
       constraints: BoxConstraints(minHeight: desktop ? 170 : 66),
       padding: EdgeInsets.symmetric(horizontal: desktop ? 14 : 0, vertical: 14),
       decoration: BoxDecoration(
         border: desktop
-            ? Border.all(color: const Color(0xFFD7E1DE))
-            : const Border(top: BorderSide(color: Color(0xFFD7E1DE))),
+            ? Border.all(color: ThemePalette.of(context).strokeTone(0xFFD7E1DE))
+            : Border(
+                top: BorderSide(
+                  color: ThemePalette.of(context).strokeTone(0xFFD7E1DE),
+                ),
+              ),
         borderRadius: desktop
             ? const BorderRadius.only(
                 topLeft: Radius.circular(18),
@@ -990,7 +1029,7 @@ class _PracticeAudioButtonState extends State<_PracticeAudioButton>
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Material(
-            color: const Color(0xFF176F63),
+            color: ThemePalette.of(context).fillTone(0xFF176F63),
             clipBehavior: Clip.antiAlias,
             borderRadius: const BorderRadius.only(
               topLeft: Radius.circular(24),
@@ -1012,9 +1051,12 @@ class _PracticeAudioButtonState extends State<_PracticeAudioButton>
                   horizontal: 17,
                   vertical: 15,
                 ),
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   border: Border(
-                    bottom: BorderSide(color: Color(0xFF0D514B), width: 5),
+                    bottom: BorderSide(
+                      color: ThemePalette.of(context).strokeTone(0xFF0D514B),
+                      width: 5,
+                    ),
                   ),
                 ),
                 child: Row(
@@ -1022,13 +1064,13 @@ class _PracticeAudioButtonState extends State<_PracticeAudioButton>
                     Container(
                       width: 54,
                       height: 54,
-                      decoration: const BoxDecoration(
-                        color: Color(0xFFFFFEFA),
+                      decoration: BoxDecoration(
+                        color: ThemePalette.of(context).fillTone(0xFFFFFEFA),
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
                         busy ? Icons.stop_rounded : Icons.play_arrow_rounded,
-                        color: const Color(0xFF176F63),
+                        color: ThemePalette.of(context).tone(0xFF176F63),
                         size: 30,
                       ),
                     ),
@@ -1038,10 +1080,10 @@ class _PracticeAudioButtonState extends State<_PracticeAudioButton>
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
+                          Text(
                             'DENGARKAN',
                             style: TextStyle(
-                              color: Color(0xFFD5EEE6),
+                              color: ThemePalette.of(context).tone(0xFFD5EEE6),
                               fontSize: 10,
                               fontWeight: FontWeight.w800,
                               letterSpacing: 1,
@@ -1050,8 +1092,8 @@ class _PracticeAudioButtonState extends State<_PracticeAudioButton>
                           const SizedBox(height: 4),
                           Text(
                             busy ? 'Sedang diputar' : 'Dengarkan bunyinya',
-                            style: const TextStyle(
-                              color: Colors.white,
+                            style: TextStyle(
+                              color: ThemePalette.of(context).tone(0xFFFFFFFF),
                               fontWeight: FontWeight.w700,
                               fontSize: 16,
                             ),
@@ -1061,8 +1103,8 @@ class _PracticeAudioButtonState extends State<_PracticeAudioButton>
                             _audio.state == AlphabetAudioState.error
                                 ? 'Bunyi gagal diputar. Coba lagi.'
                                 : 'Tekan untuk memutar ulang',
-                            style: const TextStyle(
-                              color: Color(0xFFD5EEE6),
+                            style: TextStyle(
+                              color: ThemePalette.of(context).tone(0xFFD5EEE6),
                               fontSize: 12,
                             ),
                           ),
@@ -1070,9 +1112,9 @@ class _PracticeAudioButtonState extends State<_PracticeAudioButton>
                       ),
                     ),
                     if (busy)
-                      const Icon(
+                      Icon(
                         Icons.graphic_eq_rounded,
-                        color: Color(0xFFF1B83B),
+                        color: ThemePalette.of(context).tone(0xFFF1B83B),
                         size: 27,
                       ),
                   ],
@@ -1246,32 +1288,65 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
           bottom: false,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(18, 12, 18, 12),
-            child: Row(
-              children: [
-                IconButton(
+            child: LayoutBuilder(
+              builder: (context, bounds) {
+                final back = IconButton(
                   tooltip: 'Kembali',
                   onPressed: leave,
                   icon: const Icon(Icons.chevron_left),
                   style: IconButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    side: const BorderSide(color: AppTokens.outline),
+                    backgroundColor: ThemePalette.of(context).surface,
+                    side: BorderSide(color: ThemePalette.of(context).outline),
                   ),
-                ),
-                Expanded(
-                  child: Text(
-                    _questions.isEmpty
-                        ? 'Latihan membaca'
-                        : 'Latihan ${_questionIndex + 1} dari ${_questions.length}',
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w800,
-                      fontSize: 13,
-                    ),
+                );
+                final heading = Text(
+                  MediaQuery.sizeOf(context).width < 360
+                      ? 'Latihan'
+                      : _questions.isEmpty
+                      ? 'Latihan membaca'
+                      : 'Latihan ${_questionIndex + 1} dari ${_questions.length}',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 13,
                   ),
-                ),
-                const AudioSettingsButton(),
-                TextButton(onPressed: leave, child: const Text('Keluar')),
-              ],
+                );
+                final exit = TextButton(
+                  onPressed: leave,
+                  child: const Text('Keluar'),
+                );
+                if (bounds.maxWidth < 320 ||
+                    MediaQuery.textScalerOf(context).scale(14) > 18) {
+                  return Column(
+                    children: [
+                      Row(
+                        children: [
+                          back,
+                          Expanded(child: heading),
+                          const ThemeToggle(),
+                        ],
+                      ),
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: Wrap(
+                          spacing: 8,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [const AudioSettingsButton(), exit],
+                        ),
+                      ),
+                    ],
+                  );
+                }
+                return Row(
+                  children: [
+                    back,
+                    Expanded(child: heading),
+                    const AudioSettingsButton(),
+                    const ThemeToggle(),
+                    exit,
+                  ],
+                );
+              },
             ),
           ),
         ),
@@ -1295,10 +1370,10 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.error_outline_rounded,
                       size: 40,
-                      color: AppTokens.error,
+                      color: ThemePalette.of(context).error,
                     ),
                     const SizedBox(height: AppTokens.space12),
                     const Text(
@@ -1311,9 +1386,9 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
                     const SizedBox(height: AppTokens.space8),
                     Text(
                       '${state.error}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
-                        color: AppTokens.mutedText,
+                        color: ThemePalette.of(context).mutedText,
                       ),
                       textAlign: TextAlign.center,
                     ),
@@ -1378,18 +1453,18 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
                           Expanded(
                             child: Text(
                               '${_questionIndex + 1} dari ${_questions.length}',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 13,
-                                color: AppTokens.text,
+                                color: ThemePalette.of(context).text,
                               ),
                             ),
                           ),
                           Text(
                             '+${_correct * 10} bintang',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
-                              color: AppTokens.secondary,
+                              color: ThemePalette.of(context).secondary,
                             ),
                           ),
                         ],
@@ -1406,8 +1481,9 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
                                   fontSize: 10,
                                   fontWeight: FontWeight.w700,
                                   color: i == _questionIndex
-                                      ? const Color(0xFF173B40)
-                                      : AppTokens.mutedText,
+                                      ? ThemePalette.of(context)
+                                            .tone(0xFF173B40)
+                                      : ThemePalette.of(context).mutedText,
                                 ),
                               ),
                             ),
@@ -1425,18 +1501,22 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(8),
                                   boxShadow: i == _questionIndex
-                                      ? const [
+                                      ? [
                                           BoxShadow(
-                                            color: Color(0xFFFFF0B8),
+                                            color: ThemePalette.of(context)
+                                                .tone(0xFFFFF0B8),
                                             spreadRadius: 3,
                                           ),
                                         ]
                                       : null,
                                   color: i < _questionIndex
-                                      ? const Color(0xFF176F63)
+                                      ? ThemePalette.of(context)
+                                            .fillTone(0xFF176F63)
                                       : i == _questionIndex
-                                      ? const Color(0xFFF1B83B)
-                                      : const Color(0xFFDCE8E3),
+                                      ? ThemePalette.of(context)
+                                            .fillTone(0xFFF1B83B)
+                                      : ThemePalette.of(context)
+                                            .fillTone(0xFFDCE8E3),
                                 ),
                               ),
                             ),
@@ -1463,7 +1543,10 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
                       else ...[
                         _exercisePrompt(question),
                         const SizedBox(height: 8),
-                        const Divider(height: 1, color: Color(0xFFD7E1DE)),
+                        Divider(
+                          height: 1,
+                          color: ThemePalette.of(context).tone(0xFFD7E1DE),
+                        ),
                         const SizedBox(height: 18),
                         _exerciseAnswer(
                           context,
@@ -1487,9 +1570,11 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
             18,
             12 + MediaQuery.paddingOf(context).bottom,
           ),
-          decoration: const BoxDecoration(
-            color: Color(0xFFFBF8F0),
-            border: Border(top: BorderSide(color: Color(0xFFD7E1DE))),
+          decoration: BoxDecoration(
+            color: ThemePalette.of(context).fillTone(0xFFFBF8F0),
+            border: Border(
+              top: BorderSide(color: ThemePalette.of(context).strokeTone(0xFFD7E1DE)),
+            ),
           ),
           child: Center(
             child: ConstrainedBox(
@@ -1501,8 +1586,13 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
                     key: const ValueKey('exercise-next'),
                     onPressed: answered ? _submitCurrentAnswer : null,
                     style: FilledButton.styleFrom(
-                      backgroundColor: AppTokens.primary,
-                      disabledBackgroundColor: const Color(0xFF9AC7BC),
+                      foregroundColor: ThemePalette.of(context).dark
+                          ? ThemePalette.of(context).background
+                          : null,
+                      backgroundColor: ThemePalette.of(context)
+                          .actionFill(ThemePalette.of(context).primary),
+                      disabledBackgroundColor: ThemePalette.of(context)
+                          .actionFillTone(0xFF9AC7BC),
                       minimumSize: const Size.fromHeight(
                         AppTokens.studentButtonHeight,
                       ),
@@ -1518,9 +1608,9 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
                         ? 'Jawaban siap diperiksa.'
                         : 'Pilih satu jawaban untuk melanjutkan.',
                     textAlign: compact ? TextAlign.center : TextAlign.start,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
-                      color: AppTokens.mutedText,
+                      color: ThemePalette.of(context).mutedText,
                     ),
                   );
                   return compact
@@ -1561,12 +1651,12 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
             child: Text(
               question.prompt,
               textAlign: TextAlign.left,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 31,
                 height: 1.14,
                 letterSpacing: -1.1,
                 fontWeight: FontWeight.w600,
-                color: AppTokens.text,
+                color: ThemePalette.of(context).text,
               ),
             ),
           ),
@@ -1609,19 +1699,22 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
         Container(
           width: double.infinity,
           padding: const EdgeInsets.all(18),
-          decoration: const BoxDecoration(
-            color: Color(0xFFEDF6F0),
+          decoration: BoxDecoration(
+            color: ThemePalette.of(context).fillTone(0xFFEDF6F0),
             border: Border(
-              left: BorderSide(color: Color(0xFF176F63), width: 4),
+              left: BorderSide(
+                color: ThemePalette.of(context).strokeTone(0xFF176F63),
+                width: 4,
+              ),
             ),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
+              Text(
                 'BACAANMU',
                 style: TextStyle(
-                  color: Color(0xFF176F63),
+                  color: ThemePalette.of(context).tone(0xFF176F63),
                   fontWeight: FontWeight.w800,
                   fontSize: 11,
                   letterSpacing: 1,
@@ -1630,11 +1723,11 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
               const SizedBox(height: 10),
               Text(
                 question.targetText ?? '',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 29,
                   height: 1.25,
                   fontWeight: FontWeight.w700,
-                  color: AppTokens.text,
+                  color: ThemePalette.of(context).text,
                 ),
               ),
               const SizedBox(height: 12),
@@ -1671,11 +1764,11 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
             width: double.infinity,
             constraints: const BoxConstraints(minHeight: 96),
             padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
-            decoration: const BoxDecoration(
-              color: Color(0xFFFFF0B8),
+            decoration: BoxDecoration(
+              color: ThemePalette.of(context).fillTone(0xFFFFF0B8),
               borderRadius: BorderRadius.all(Radius.circular(16)),
               border: Border.fromBorderSide(
-                BorderSide(color: Color(0xFFEBD78D)),
+                BorderSide(color: ThemePalette.of(context).strokeTone(0xFFEBD78D)),
               ),
             ),
             child: Row(
@@ -1685,10 +1778,10 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
+                      Text(
                         'PETUNJUK SOAL',
                         style: TextStyle(
-                          color: Color(0xFF806116),
+                          color: ThemePalette.of(context).tone(0xFF806116),
                           fontSize: 10,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 1,
@@ -1701,8 +1794,8 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
                       ).hasMatch(question.picture))
                         Text(
                           question.picture,
-                          style: const TextStyle(
-                            color: AppTokens.text,
+                          style: TextStyle(
+                            color: ThemePalette.of(context).text,
                             fontSize: 18,
                             height: 1.2,
                             fontWeight: FontWeight.w700,
@@ -1722,8 +1815,8 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
           question.type == 'Baca lisan'
               ? 'Siap mengirim bacaan?'
               : 'Pilih jawaban yang paling sesuai.',
-          style: const TextStyle(
-            color: AppTokens.text,
+          style: TextStyle(
+            color: ThemePalette.of(context).text,
             fontSize: 16,
             fontWeight: FontWeight.w700,
           ),
@@ -1771,7 +1864,9 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
             style: TextStyle(
               fontSize: 13,
               height: 1.45,
-              color: _isRight ? AppTokens.primary : AppTokens.coralDark,
+              color: _isRight
+                  ? ThemePalette.of(context).primary
+                  : ThemePalette.of(context).coralDark,
             ),
           ),
         ],
@@ -1852,10 +1947,10 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
         padding: const EdgeInsets.all(24),
         children: [
           const SizedBox(height: 24),
-          const Icon(
+          Icon(
             Icons.mark_email_read_outlined,
             size: 72,
-            color: AppTokens.primary,
+            color: ThemePalette.of(context).primary,
           ),
           const SizedBox(height: 24),
           const StudentPageHeading(
@@ -1866,7 +1961,8 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
           Container(
             padding: const EdgeInsets.all(22),
             decoration: BoxDecoration(
-              color: AppTokens.mint,
+              color: ThemePalette.of(context)
+                  .fill(ThemePalette.of(context).mint),
               borderRadius: BorderRadius.circular(24),
             ),
             child: const Column(
@@ -1923,13 +2019,14 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
                 width: 38,
                 height: 38,
                 margin: const EdgeInsets.only(right: AppTokens.space10),
-                decoration: const BoxDecoration(
-                  color: AppTokens.mint,
+                decoration: BoxDecoration(
+                  color: ThemePalette.of(context)
+                      .fill(ThemePalette.of(context).mint),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.check_rounded,
-                  color: AppTokens.primary,
+                  color: ThemePalette.of(context).primary,
                   size: 23,
                 ),
               ),
@@ -1937,7 +2034,9 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
                 Icon(
                   Icons.star_rounded,
                   size: 30,
-                  color: i < stars ? AppTokens.accent : AppTokens.outline,
+                  color: i < stars
+                      ? ThemePalette.of(context).accent
+                      : ThemePalette.of(context).outline,
                 ),
             ],
           ),
@@ -1946,23 +2045,27 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
         Text(
           'Hebat, ${StudentDemoStore.instance.studentName.split(' ').first}!',
           textAlign: TextAlign.center,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 24,
             fontWeight: FontWeight.w600,
-            color: AppTokens.text,
+            color: ThemePalette.of(context).text,
           ),
         ),
         const SizedBox(height: AppTokens.space8),
         Text(
           'Kamu menyelesaikan latihan ${_material!.title}.',
           textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 12.5, color: AppTokens.mutedText),
+          style: TextStyle(
+            fontSize: 12.5,
+            color: ThemePalette.of(context).mutedText,
+          ),
         ),
         const SizedBox(height: AppTokens.space20),
         Container(
           padding: const EdgeInsets.all(AppTokens.space16),
           decoration: BoxDecoration(
-            color: AppTokens.primary,
+            color: ThemePalette.of(context)
+                .fill(ThemePalette.of(context).primary),
             borderRadius: BorderRadius.circular(AppTokens.radiusXLarge),
           ),
           child: Row(
@@ -1979,8 +2082,9 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
                       child: CircularProgressIndicator(
                         value: score / 100,
                         strokeWidth: 6,
-                        backgroundColor: Colors.white24,
-                        color: AppTokens.accent,
+                        backgroundColor: ThemePalette.of(context)
+                            .fill(Colors.white24),
+                        color: ThemePalette.of(context).accent,
                       ),
                     ),
                     Column(
@@ -1988,15 +2092,19 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
                       children: [
                         Text(
                           '$score%',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.w800,
-                            color: Colors.white,
+                            color: ThemePalette.of(context).tone(0xFFFFFFFF),
                           ),
                         ),
-                        const Text(
+                        Text(
                           'nilai',
-                          style: TextStyle(fontSize: 9, color: Colors.white70),
+                          style: TextStyle(
+                            fontSize: 9,
+                            color: ThemePalette.of(context)
+                                .resolve(Colors.white70),
+                          ),
                         ),
                       ],
                     ),
@@ -2014,37 +2122,38 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
                         vertical: 3,
                       ),
                       decoration: BoxDecoration(
-                        color: AppTokens.mint,
+                        color: ThemePalette.of(context)
+                            .fill(ThemePalette.of(context).mint),
                         borderRadius: BorderRadius.circular(
                           AppTokens.radiusRound,
                         ),
                       ),
                       child: Text(
                         score >= 80 ? 'DIKUASAI' : 'TERUS BERLATIH',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 8.5,
                           letterSpacing: 0.6,
                           fontWeight: FontWeight.w900,
-                          color: AppTokens.primary,
+                          color: ThemePalette.of(context).primary,
                         ),
                       ),
                     ),
                     const SizedBox(height: AppTokens.space6),
                     Text(
                       '$correct dari $total benar',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13.5,
                         fontWeight: FontWeight.w700,
-                        color: Colors.white,
+                        color: ThemePalette.of(context).tone(0xFFFFFFFF),
                       ),
                     ),
                     const SizedBox(height: 2),
-                    const Text(
+                    Text(
                       'Nilai ini berasal dari jawaban yang diperiksa pada latihan ini.',
                       style: TextStyle(
                         fontSize: 11.5,
                         height: 1.4,
-                        color: Colors.white70,
+                        color: ThemePalette.of(context).resolve(Colors.white70),
                       ),
                     ),
                   ],
@@ -2067,8 +2176,8 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
           onPressed: () => Navigator.pushReplacementNamed(context, '/siswa'),
           style: OutlinedButton.styleFrom(
             minimumSize: const Size.fromHeight(AppTokens.studentButtonHeight),
-            side: const BorderSide(color: AppTokens.outline),
-            foregroundColor: AppTokens.primary,
+            side: BorderSide(color: ThemePalette.of(context).outline),
+            foregroundColor: ThemePalette.of(context).primary,
           ),
           child: const Text('Kembali ke beranda'),
         ),
@@ -2094,9 +2203,12 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
                   : null;
               _finished = false;
             }),
-            child: const Text(
+            child: Text(
               'Ulangi latihan',
-              style: TextStyle(fontSize: 12, color: AppTokens.secondary),
+              style: TextStyle(
+                fontSize: 12,
+                color: ThemePalette.of(context).secondary,
+              ),
             ),
           ),
         ),
@@ -2106,7 +2218,7 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
             key: const ValueKey('exercise-record-reading'),
             label: 'Baca dengan suara',
             icon: Icons.mic_none_rounded,
-            color: AppTokens.secondary,
+            color: ThemePalette.of(context).secondary,
             onPressed: () => Navigator.pushNamed(
               context,
               '/siswa/rekaman',

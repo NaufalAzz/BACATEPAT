@@ -1,3 +1,5 @@
+import '../../core/theme/theme_palette.dart';
+
 import 'package:flutter/material.dart';
 
 import '../theme/app_tokens.dart';
@@ -25,14 +27,19 @@ class ReferenceLearningTile extends StatelessWidget {
   final bool teacher;
   @override
   Widget build(BuildContext context) => Material(
-    color: teacher ? Colors.transparent : AppTokens.surface,
+    color: teacher
+        ? Colors.transparent
+        : ThemePalette.of(context).fill(ThemePalette.of(context).surface),
     shape: teacher
-        ? const Border(
-            bottom: BorderSide(color: ReferenceDesign.teacherHairline),
+        ? Border(
+            bottom: BorderSide(
+              color: ThemePalette.of(context)
+                  .stroke(ReferenceDesign.teacherHairline),
+            ),
           )
         : RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
-            side: const BorderSide(color: AppTokens.outline),
+            side: BorderSide(color: ThemePalette.of(context).outline),
           ),
     child: InkWell(
       onTap: onTap,
@@ -46,7 +53,7 @@ class ReferenceLearningTile extends StatelessWidget {
               height: teacher ? 58 : 72,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: tint,
+                color: ThemePalette.of(context).fill(tint),
                 borderRadius: const BorderRadius.only(
                   topLeft: Radius.circular(10),
                   topRight: Radius.circular(26),
@@ -72,11 +79,12 @@ class ReferenceLearningTile extends StatelessWidget {
                       eyebrow!.toUpperCase(),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 9.5,
                         letterSpacing: 0.9,
                         fontWeight: FontWeight.w700,
-                        color: ReferenceDesign.teacherBody,
+                        color: ThemePalette.of(context)
+                            .resolve(ReferenceDesign.teacherBody),
                       ),
                     ),
                     const SizedBox(height: 5),
@@ -91,9 +99,10 @@ class ReferenceLearningTile extends StatelessWidget {
                   const SizedBox(height: 6),
                   Text(
                     subtitle,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 13,
-                      color: ReferenceDesign.teacherBody,
+                      color: ThemePalette.of(context)
+                          .resolve(ReferenceDesign.teacherBody),
                     ),
                   ),
                   if (progress != null) ...[
@@ -101,8 +110,8 @@ class ReferenceLearningTile extends StatelessWidget {
                     LinearProgressIndicator(
                       value: progress!.clamp(0, 1),
                       minHeight: 4,
-                      color: AppTokens.primary,
-                      backgroundColor: AppTokens.outline,
+                      color: ThemePalette.of(context).primary,
+                      backgroundColor: ThemePalette.of(context).outline,
                       borderRadius: BorderRadius.circular(4),
                     ),
                   ],
@@ -111,9 +120,9 @@ class ReferenceLearningTile extends StatelessWidget {
             ),
             const SizedBox(width: 9),
             trailing ??
-                const Icon(
+                Icon(
                   Icons.arrow_forward,
-                  color: AppTokens.mutedText,
+                  color: ThemePalette.of(context).mutedText,
                   size: 20,
                 ),
           ],
@@ -135,11 +144,15 @@ class ReferenceLetterFeature extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: EdgeInsets.only(right: home ? 6 : 0, bottom: home ? 6 : 0),
     decoration: BoxDecoration(
-      color: home ? AppTokens.accent : AppTokens.primaryDark,
+      color: home
+          ? ThemePalette.of(context).fill(ThemePalette.of(context).accent)
+          : ThemePalette.of(context).fill(ThemePalette.of(context).primaryDark),
       borderRadius: ReferenceDesign.panelRadius,
     ),
     child: Material(
-      color: home ? AppTokens.primary : AppTokens.primaryDark,
+      color: home
+          ? ThemePalette.of(context).fill(ThemePalette.of(context).primary)
+          : ThemePalette.of(context).fill(ThemePalette.of(context).primaryDark),
       borderRadius: ReferenceDesign.panelRadius,
       child: InkWell(
         onTap: onTap,
@@ -157,16 +170,16 @@ class ReferenceLetterFeature extends StatelessWidget {
                           child: ReferenceEyebrow(
                             home ? 'Langkah berikutnya' : 'Pengalaman utama',
                             color: home
-                                ? const Color(0xFFFFEAA7)
-                                : AppTokens.accent,
+                                ? ThemePalette.of(context).tone(0xFFFFEAA7)
+                                : ThemePalette.of(context).accent,
                             fontSize: 10,
                           ),
                         ),
                         if (home)
-                          const Text(
+                          Text(
                             '01',
                             style: TextStyle(
-                              color: Color(0xFFFFEAA7),
+                              color: ThemePalette.of(context).tone(0xFFFFEAA7),
                               fontWeight: FontWeight.w800,
                             ),
                           ),
@@ -179,7 +192,7 @@ class ReferenceLetterFeature extends StatelessWidget {
                         fontSize: home ? 30 : 23,
                         height: 1.2,
                         letterSpacing: -1,
-                        color: AppTokens.surface,
+                        color: ThemePalette.of(context).onAccent,
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -187,9 +200,9 @@ class ReferenceLetterFeature extends StatelessWidget {
                       home
                           ? 'Mulai dengan huruf A, lalu dengarkan contoh katanya.'
                           : 'Jelajahi A–Z dengan bunyi dan contoh kata',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 16,
-                        color: Color(0xFFD7EFEB),
+                        color: ThemePalette.of(context).tone(0xFFD7EFEB),
                         height: 1.5,
                       ),
                     ),
@@ -205,8 +218,10 @@ class ReferenceLetterFeature extends StatelessWidget {
                                 height: 3,
                                 margin: const EdgeInsets.only(right: 6),
                                 color: i == 0
-                                    ? AppTokens.accent
-                                    : const Color(0xFF4F9B8E),
+                                    ? ThemePalette.of(context)
+                                          .fill(ThemePalette.of(context).accent)
+                                    : ThemePalette.of(context)
+                                          .fillTone(0xFF4F9B8E),
                               ),
                           ],
                         ),
@@ -215,12 +230,16 @@ class ReferenceLetterFeature extends StatelessWidget {
                       ReferenceAction(
                         label: 'Mulai Kenali Huruf',
                         minimumHeight: 54,
-                        backgroundColor: AppTokens.surface,
+                        backgroundColor: ThemePalette.of(context)
+                            .fill(ThemePalette.of(context).surface),
                         secondary: true,
                         onPressed: onTap,
                       )
                     else
-                      const Icon(Icons.arrow_forward, color: AppTokens.surface),
+                      Icon(
+                        Icons.arrow_forward,
+                        color: ThemePalette.of(context).surface,
+                      ),
                   ],
                 ),
         ),
@@ -237,18 +256,18 @@ class _PracticeFeatureBody extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Row(
+        Row(
           children: [
             Icon(
               Icons.auto_awesome_outlined,
               size: 18,
-              color: AppTokens.accent,
+              color: ThemePalette.of(context).accent,
             ),
             SizedBox(width: 8),
             Expanded(
               child: ReferenceEyebrow(
                 'Pengalaman utama',
-                color: AppTokens.accent,
+                color: ThemePalette.of(context).accent,
               ),
             ),
           ],
@@ -257,11 +276,11 @@ class _PracticeFeatureBody extends StatelessWidget {
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Expanded(
+            Expanded(
               child: Text(
                 'Kenali Huruf',
                 style: TextStyle(
-                  color: Colors.white,
+                  color: ThemePalette.of(context).tone(0xFFFFFFFF),
                   fontSize: 21,
                   fontWeight: FontWeight.w700,
                 ),
@@ -273,7 +292,7 @@ class _PracticeFeatureBody extends StatelessWidget {
               child: Text(
                 'Jelajahi A\u2013Z dengan bunyi dan contoh kata',
                 style: TextStyle(
-                  color: Color(0xFFD7EFEB),
+                  color: ThemePalette.of(context).tone(0xFFD7EFEB),
                   fontSize: 12.7,
                   height: 1.5,
                 ),
@@ -282,9 +301,12 @@ class _PracticeFeatureBody extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 8),
-        const Align(
+        Align(
           alignment: Alignment.centerLeft,
-          child: Icon(Icons.arrow_forward, color: Colors.white),
+          child: Icon(
+            Icons.arrow_forward,
+            color: ThemePalette.of(context).tone(0xFFFFFFFF),
+          ),
         ),
       ],
     ),

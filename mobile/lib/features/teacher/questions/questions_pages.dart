@@ -1,3 +1,4 @@
+import '../../../core/theme/theme_palette.dart';
 import '../../../core/api/learning_session.dart';
 import '../../../core/api/admin_api.dart';
 import '../../../core/components/api_action.dart';
@@ -47,9 +48,10 @@ class _QuestionsPageState extends State<QuestionsPage> {
         const SizedBox(height: 7),
         Text(
           '${store.questions.length} soal · pilihan ganda dan baca lisan',
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 13,
-            color: ReferenceDesign.teacherBody,
+            color: ThemePalette.of(context)
+                .resolve(ReferenceDesign.teacherBody),
           ),
         ),
         const SizedBox(height: 16),
@@ -64,8 +66,12 @@ class _QuestionsPageState extends State<QuestionsPage> {
                 label: const Text('Buat dengan AI'),
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size(0, 48),
-                  foregroundColor: ReferenceDesign.teacher,
-                  side: const BorderSide(color: ReferenceDesign.teacher),
+                  foregroundColor: ThemePalette.of(context)
+                      .resolve(ReferenceDesign.teacher),
+                  side: BorderSide(
+                    color: ThemePalette.of(context)
+                        .stroke(ReferenceDesign.teacher),
+                  ),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
@@ -84,8 +90,12 @@ class _QuestionsPageState extends State<QuestionsPage> {
                 icon: const Icon(Icons.add_rounded, size: 18),
                 label: const Text('Soal baru'),
                 style: FilledButton.styleFrom(
+                  foregroundColor: ThemePalette.of(context).dark
+                      ? ThemePalette.of(context).background
+                      : null,
                   minimumSize: const Size(0, 48),
-                  backgroundColor: ReferenceDesign.teacher,
+                  backgroundColor: ThemePalette.of(context)
+                      .actionFill(ReferenceDesign.teacher),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
@@ -141,8 +151,12 @@ class _QuestionsPageState extends State<QuestionsPage> {
         else
           Container(
             decoration: BoxDecoration(
-              color: AppTokens.surface,
-              border: Border.all(color: ReferenceDesign.teacherHairline),
+              color: ThemePalette.of(context)
+                  .fill(ThemePalette.of(context).surface),
+              border: Border.all(
+                color: ThemePalette.of(context)
+                    .stroke(ReferenceDesign.teacherHairline),
+              ),
               borderRadius: BorderRadius.circular(12),
             ),
             clipBehavior: Clip.antiAlias,
@@ -287,22 +301,25 @@ class _QuestionEditorDialogState extends State<_QuestionEditorDialog> {
       titlePadding: const EdgeInsets.fromLTRB(24, 24, 24, 12),
       contentPadding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
       actionsPadding: const EdgeInsets.fromLTRB(20, 8, 20, 18),
-      shape: const RoundedRectangleBorder(
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(12),
           topRight: Radius.circular(32),
           bottomLeft: Radius.circular(12),
           bottomRight: Radius.circular(12),
         ),
-        side: BorderSide(color: ReferenceDesign.teacherHairline),
+        side: BorderSide(
+          color: ThemePalette.of(context)
+              .stroke(ReferenceDesign.teacherHairline),
+        ),
       ),
       title: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             widget.question == null ? 'Penyusunan soal' : 'Perbarui soal',
-            style: const TextStyle(
-              color: ReferenceDesign.teacher,
+            style: TextStyle(
+              color: ThemePalette.of(context).resolve(ReferenceDesign.teacher),
               fontSize: 11,
               letterSpacing: .8,
               fontWeight: FontWeight.w800,
@@ -311,12 +328,12 @@ class _QuestionEditorDialogState extends State<_QuestionEditorDialog> {
           const SizedBox(height: 5),
           Text(widget.question == null ? 'Tambah soal' : 'Edit soal'),
           const SizedBox(height: 4),
-          const Text(
+          Text(
             'Susun pertanyaan dan bagian yang sesuai dengan jenis soal.',
             style: TextStyle(
               fontSize: 12,
               height: 1.4,
-              color: AppTokens.mutedText,
+              color: ThemePalette.of(context).mutedText,
             ),
           ),
         ],
@@ -584,17 +601,20 @@ class _QuestionRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tone = switch (item.status) {
-      'disetujui' => ReferenceDesign.teacher,
-      'ditolak' => AppTokens.error,
-      _ => AppTokens.warning,
+      'disetujui' => ThemePalette.of(context).resolve(ReferenceDesign.teacher),
+      'ditolak' => ThemePalette.of(context).error,
+      _ => ThemePalette.of(context).warning,
     };
     return InkWell(
       onTap: onEdit,
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 16, 6, 16),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           border: Border(
-            bottom: BorderSide(color: ReferenceDesign.teacherHairline),
+            bottom: BorderSide(
+              color: ThemePalette.of(context)
+                  .stroke(ReferenceDesign.teacherHairline),
+            ),
           ),
         ),
         child: Row(
@@ -604,10 +624,11 @@ class _QuestionRow extends StatelessWidget {
               width: 26,
               child: Text(
                 '${index + 1}'.padLeft(2, '0'),
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
-                  color: ReferenceDesign.teacherBody,
+                  color: ThemePalette.of(context)
+                      .resolve(ReferenceDesign.teacherBody),
                 ),
               ),
             ),
@@ -628,17 +649,19 @@ class _QuestionRow extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(
                     '${aspectLabel(item.aspect)} · Tingkat ${item.level}',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
-                      color: ReferenceDesign.teacherBody,
+                      color: ThemePalette.of(context)
+                          .resolve(ReferenceDesign.teacherBody),
                     ),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     item.type,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
-                      color: ReferenceDesign.teacherBody,
+                      color: ThemePalette.of(context)
+                          .resolve(ReferenceDesign.teacherBody),
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -660,10 +683,11 @@ class _QuestionRow extends StatelessWidget {
             PopupMenuButton<String>(
               tooltip: 'Aksi soal',
               padding: EdgeInsets.zero,
-              icon: const Icon(
+              icon: Icon(
                 Icons.arrow_forward,
                 size: 19,
-                color: ReferenceDesign.teacher,
+                color: ThemePalette.of(context)
+                    .resolve(ReferenceDesign.teacher),
               ),
               onSelected: onAction,
               itemBuilder: (_) => [

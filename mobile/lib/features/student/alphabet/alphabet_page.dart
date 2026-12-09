@@ -1,3 +1,5 @@
+import '../../../core/components/theme_toggle.dart';
+import '../../../core/theme/theme_palette.dart';
 import '../../../core/components/audio_settings_button.dart';
 
 import 'dart:async';
@@ -7,7 +9,6 @@ import 'package:flutter/material.dart';
 import '../../../app/learning_route_observer.dart';
 import '../../../core/components/baca_tepat_mark.dart';
 import '../../../core/components/reference_design.dart';
-import '../../../core/theme/app_tokens.dart';
 import 'alphabet_audio_controller.dart';
 import 'alphabet_data.dart';
 import 'alphabet_illustration.dart';
@@ -110,13 +111,15 @@ class _AlphabetPageState extends State<AlphabetPage>
                   },
                   tooltip: 'Kembali',
                   style: IconButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    side: const BorderSide(color: AppTokens.outline),
+                    backgroundColor: ThemePalette.of(context)
+                        .fillTone(0xFFFFFFFF),
+                    side: BorderSide(color: ThemePalette.of(context).outline),
                   ),
                   icon: const Icon(Icons.chevron_left),
                 ),
                 const Expanded(child: Center(child: BacaTepatMark(size: 36))),
                 const AudioSettingsButton(),
+                const ThemeToggle(),
                 const SizedBox(width: 12),
                 Semantics(
                   liveRegion: true,
@@ -137,12 +140,12 @@ class _AlphabetPageState extends State<AlphabetPage>
               style: TextStyle(fontSize: 32, height: 1.2, letterSpacing: -1.3),
             ),
             const SizedBox(height: 8),
-            const Text(
+            Text(
               'Lihat bentuknya. Dengarkan bunyinya. Ucapkan dengan percaya diri.',
               style: TextStyle(
                 fontSize: 16,
                 height: 1.5,
-                color: AppTokens.mutedText,
+                color: ThemePalette.of(context).mutedText,
               ),
             ),
             const SizedBox(height: 28),
@@ -183,8 +186,10 @@ class _AlphabetPageState extends State<AlphabetPage>
             const SizedBox(height: 16),
             Container(
               decoration: BoxDecoration(
-                color: const Color(0xFFEDF6F0),
-                border: Border.all(color: const Color(0xFFCAE2D8)),
+                color: ThemePalette.of(context).fillTone(0xFFEDF6F0),
+                border: Border.all(
+                  color: ThemePalette.of(context).strokeTone(0xFFCAE2D8),
+                ),
                 borderRadius: ReferenceDesign.panelRadius,
               ),
               padding: const EdgeInsets.fromLTRB(18, 20, 18, 12),
@@ -202,7 +207,7 @@ class _AlphabetPageState extends State<AlphabetPage>
                       Container(
                         width: 1,
                         height: 72,
-                        color: const Color(0xFFBDD5CD),
+                        color: ThemePalette.of(context).fillTone(0xFFBDD5CD),
                       ),
                       Expanded(
                         child: _glyph(
@@ -224,7 +229,11 @@ class _AlphabetPageState extends State<AlphabetPage>
                             key: const ValueKey('alphabet-replay'),
                             onPressed: () => unawaited(_audio.play(_selected)),
                             style: FilledButton.styleFrom(
-                              backgroundColor: AppTokens.primary,
+                              foregroundColor: ThemePalette.of(context).dark
+                                  ? ThemePalette.of(context).background
+                                  : null,
+                              backgroundColor: ThemePalette.of(context)
+                                  .actionFill(ThemePalette.of(context).primary),
                               padding: const EdgeInsets.all(14),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(8),
@@ -235,8 +244,12 @@ class _AlphabetPageState extends State<AlphabetPage>
                                 Container(
                                   width: 40,
                                   height: 40,
-                                  decoration: const BoxDecoration(
-                                    color: Color(0xFF3D8D82),
+                                  decoration: BoxDecoration(
+                                    color: ThemePalette.of(context).dark
+                                        ? ThemePalette.of(context).background
+                                              .withValues(alpha: .1)
+                                        : ThemePalette.of(context)
+                                              .fillTone(0xFF3D8D82),
                                     shape: BoxShape.circle,
                                   ),
                                   child: const Icon(
@@ -250,12 +263,16 @@ class _AlphabetPageState extends State<AlphabetPage>
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      const Text(
+                                      Text(
                                         'DIBACA',
                                         style: TextStyle(
                                           fontSize: 10,
                                           letterSpacing: 1,
-                                          color: Color(0xFFDCEFE7),
+                                          color: ThemePalette.of(context).dark
+                                              ? ThemePalette.of(context)
+                                                    .onPrimaryAction
+                                              : ThemePalette.of(context)
+                                                    .tone(0xFFDCEFE7),
                                         ),
                                       ),
                                       Semantics(
@@ -273,9 +290,9 @@ class _AlphabetPageState extends State<AlphabetPage>
                                   ),
                                 ),
                                 if (_audio.state != AlphabetAudioState.playing)
-                                  const Icon(
+                                  Icon(
                                     Icons.graphic_eq,
-                                    color: AppTokens.accent,
+                                    color: ThemePalette.of(context).accent,
                                     size: 26,
                                   )
                                 else
@@ -310,10 +327,10 @@ class _AlphabetPageState extends State<AlphabetPage>
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  const ReferenceEyebrow(
+                                  ReferenceEyebrow(
                                     'Contoh kata',
                                     fontSize: 8,
-                                    color: AppTokens.mutedText,
+                                    color: ThemePalette.of(context).mutedText,
                                   ),
                                   const SizedBox(height: 5),
                                   Text(
@@ -374,9 +391,9 @@ class _AlphabetPageState extends State<AlphabetPage>
                                     'Audio gagal diputar',
                                   _ => 'Dengarkan, lalu coba ucapkan',
                                 },
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 12,
-                                  color: AppTokens.mutedText,
+                                  color: ThemePalette.of(context).mutedText,
                                 ),
                               ),
                             ),
@@ -392,7 +409,9 @@ class _AlphabetPageState extends State<AlphabetPage>
                             liveRegion: true,
                             child: Text(
                               _audio.error!,
-                              style: const TextStyle(color: AppTokens.error),
+                              style: TextStyle(
+                                color: ThemePalette.of(context).error,
+                              ),
                             ),
                           ),
                       ],
@@ -459,12 +478,14 @@ class _AlphabetPageState extends State<AlphabetPage>
                               padding: EdgeInsets.zero,
                               shape: const CircleBorder(),
                               backgroundColor: _selected == letter
-                                  ? AppTokens.accent
-                                  : Colors.white,
+                                  ? ThemePalette.of(context)
+                                        .fill(ThemePalette.of(context).accent)
+                                  : ThemePalette.of(context)
+                                        .fillTone(0xFFFFFFFF),
                               side: BorderSide(
                                 color: _selected == letter
-                                    ? AppTokens.accent
-                                    : AppTokens.outline,
+                                    ? ThemePalette.of(context).accent
+                                    : ThemePalette.of(context).outline,
                               ),
                             ),
                             child: Text(
@@ -500,7 +521,7 @@ class _AlphabetPageState extends State<AlphabetPage>
           fontFamily: 'Arimo',
           fontSize: MediaQuery.sizeOf(context).width >= 760 ? 150 : 100,
           height: 1.0,
-          color: AppTokens.primaryDark,
+          color: ThemePalette.of(context).primaryDark,
           fontWeight: FontWeight.w700,
         ),
       ),

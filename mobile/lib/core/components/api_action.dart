@@ -1,3 +1,5 @@
+import '../../core/theme/theme_palette.dart';
+
 import 'package:flutter/material.dart';
 
 import '../api/bacatepat_api.dart';
@@ -14,7 +16,10 @@ Future<bool> apiAction(
     builder: (_) => BlockSemantics(
       child: Stack(
         children: [
-          ModalBarrier(dismissible: false, color: Colors.black26),
+          ModalBarrier(
+            dismissible: false,
+            color: ThemePalette.of(context).resolve(Colors.black26),
+          ),
           Center(
             child: Semantics(
               label: 'Menyimpan perubahan',

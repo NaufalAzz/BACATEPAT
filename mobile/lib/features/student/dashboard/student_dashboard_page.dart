@@ -1,3 +1,5 @@
+import '../../../core/theme/theme_palette.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_tokens.dart';
@@ -79,8 +81,8 @@ class StudentDashboardPage extends StatelessWidget {
                       '${aspectLabel(item.aspect)} · Tingkat ${item.level}',
                   glyph: item.aspect == 'kata' ? 'tas' : 'ba',
                   tint: item.aspect == 'kata'
-                      ? AppTokens.sunshine
-                      : AppTokens.coralSoft,
+                      ? ThemePalette.of(context).sunshine
+                      : ThemePalette.of(context).coralSoft,
                   onTap: () => Navigator.pushNamed(
                     context,
                     '/siswa/latihan/materi',
@@ -98,9 +100,11 @@ class StudentDashboardPage extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
+                        Text(
                           'Rangkaian belajar',
-                          style: TextStyle(color: AppTokens.mutedText),
+                          style: TextStyle(
+                            color: ThemePalette.of(context).mutedText,
+                          ),
                         ),
                         const SizedBox(height: 7),
                         Text(
@@ -113,9 +117,9 @@ class StudentDashboardPage extends StatelessWidget {
                         const SizedBox(height: 5),
                         Text(
                           'Terus bertumbuh, ${student.studentName.split(' ').first}.',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 11,
-                            color: AppTokens.mutedText,
+                            color: ThemePalette.of(context).mutedText,
                           ),
                         ),
                       ],
@@ -131,8 +135,9 @@ class StudentDashboardPage extends StatelessWidget {
                               (student.practiceScores.values.firstOrNull ?? 0) /
                               100,
                           strokeWidth: 7,
-                          backgroundColor: AppTokens.mint,
-                          color: AppTokens.accent,
+                          backgroundColor: ThemePalette.of(context)
+                              .fill(ThemePalette.of(context).mint),
+                          color: ThemePalette.of(context).accent,
                         ),
                         Text(
                           '${student.practiceScores.values.firstOrNull ?? 0}%',
@@ -225,7 +230,7 @@ class _VoiceReadingEntry extends StatelessWidget {
               .length
         : null;
     return Material(
-      color: const Color(0xFF176F63),
+      color: ThemePalette.of(context).fillTone(0xFF176F63),
       borderRadius: const BorderRadius.only(
         topLeft: Radius.circular(18),
         topRight: Radius.circular(34),
@@ -244,9 +249,9 @@ class _VoiceReadingEntry extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
           child: Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.mic_none_rounded,
-                color: Color(0xFFFFF0B8),
+                color: ThemePalette.of(context).tone(0xFFFFF0B8),
                 size: 26,
               ),
               const SizedBox(width: 14),
@@ -254,10 +259,10 @@ class _VoiceReadingEntry extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       'Baca dengan Suara',
                       style: TextStyle(
-                        color: Colors.white,
+                        color: ThemePalette.of(context).tone(0xFFFFFFFF),
                         fontWeight: FontWeight.w700,
                         fontSize: 16,
                       ),
@@ -269,17 +274,17 @@ class _VoiceReadingEntry extends StatelessWidget {
                           : available == 0
                           ? 'Belum ada bacaan yang ditugaskan Guru.'
                           : '$available materi dengan bacaan untukmu',
-                      style: const TextStyle(
-                        color: Color(0xFFD5EEE6),
+                      style: TextStyle(
+                        color: ThemePalette.of(context).tone(0xFFD5EEE6),
                         fontSize: 11.5,
                       ),
                     ),
                   ],
                 ),
               ),
-              const Icon(
+              Icon(
                 Icons.arrow_forward_rounded,
-                color: Color(0xFFFFF0B8),
+                color: ThemePalette.of(context).tone(0xFFFFF0B8),
                 size: 21,
               ),
             ],
@@ -321,23 +326,29 @@ class _Greeting extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
+            Text(
               'Selamat pagi,',
-              style: TextStyle(fontSize: 16, color: AppTokens.text),
+              style: TextStyle(
+                fontSize: 16,
+                color: ThemePalette.of(context).text,
+              ),
             ),
             Text(
               '${name.split(' ').first}!',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 42,
                 height: 1.2,
                 fontWeight: FontWeight.w400,
-                color: AppTokens.text,
+                color: ThemePalette.of(context).text,
               ),
             ),
             const SizedBox(height: AppTokens.space4),
             Text(
               'Kelas $className · Langkahmu makin mantap',
-              style: const TextStyle(fontSize: 14, color: AppTokens.mutedText),
+              style: TextStyle(
+                fontSize: 14,
+                color: ThemePalette.of(context).mutedText,
+              ),
             ),
           ],
         ),
@@ -377,16 +388,16 @@ class _ReferenceAvatarPainter extends CustomPainter {
         const Rect.fromLTWH(3, 0, 74, 88),
         const Radius.circular(37),
       ),
-      Paint()..color = const Color(0xFFDCEFE7),
+      Paint()..color = Color(0xFFDCEFE7),
     );
     canvas.drawRRect(
       RRect.fromRectAndRadius(
         const Rect.fromLTWH(14, 57, 53, 27),
         const Radius.circular(20),
       ),
-      Paint()..color = const Color(0xFF2A7086),
+      Paint()..color = Color(0xFF2A7086),
     );
-    final ink = Paint()..color = const Color(0xFF688085);
+    final ink = Paint()..color = Color(0xFF688085);
     canvas.drawCircle(const Offset(26, 39), 3.5, ink);
     canvas.drawCircle(const Offset(54, 39), 3.5, ink);
     canvas.drawArc(
@@ -419,7 +430,7 @@ class _Recommendation extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     decoration: BoxDecoration(
-      color: AppTokens.primary,
+      color: ThemePalette.of(context).fill(ThemePalette.of(context).primary),
       borderRadius: BorderRadius.circular(AppTokens.radiusXLarge),
     ),
     padding: const EdgeInsets.all(AppTokens.space20),
@@ -432,34 +443,38 @@ class _Recommendation extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               decoration: BoxDecoration(
-                color: AppTokens.sunshine,
+                color: ThemePalette.of(context)
+                    .fill(ThemePalette.of(context).sunshine),
                 borderRadius: BorderRadius.circular(AppTokens.radiusRound),
               ),
-              child: const Text(
+              child: Text(
                 'PILIHAN UNTUKMU',
                 style: TextStyle(
                   fontSize: 9,
                   letterSpacing: 0.7,
                   fontWeight: FontWeight.w900,
-                  color: AppTokens.warning,
+                  color: ThemePalette.of(context).warning,
                 ),
               ),
             ),
             const SizedBox(height: AppTokens.space16),
             Text(
               '${aspectLabel(material.aspect)} · Tingkat ${material.level}',
-              style: const TextStyle(fontSize: 11.5, color: Colors.white70),
+              style: TextStyle(
+                fontSize: 11.5,
+                color: ThemePalette.of(context).resolve(Colors.white70),
+              ),
             ),
             const SizedBox(height: 2),
             Padding(
               padding: const EdgeInsets.only(right: 90),
               child: Text(
                 material.title,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 22,
                   height: 1.25,
                   fontWeight: FontWeight.w400,
-                  color: Colors.white,
+                  color: Color(0xFFFFFFFF),
                 ),
               ),
             ),
@@ -473,20 +488,20 @@ class _Recommendation extends StatelessWidget {
                       reason,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11.5,
                         height: 1.4,
-                        color: Colors.white70,
+                        color: ThemePalette.of(context).resolve(Colors.white70),
                       ),
                     ),
                   ),
                   const SizedBox(width: AppTokens.space12),
                   Text(
                     '$progress%',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
-                      color: Colors.white,
+                      color: Color(0xFFFFFFFF),
                     ),
                   ),
                 ],
@@ -500,8 +515,9 @@ class _Recommendation extends StatelessWidget {
                 child: LinearProgressIndicator(
                   value: progress / 100,
                   minHeight: 4,
-                  backgroundColor: Colors.white24,
-                  color: AppTokens.accent,
+                  backgroundColor: ThemePalette.of(context)
+                      .fill(Colors.white24),
+                  color: ThemePalette.of(context).accent,
                 ),
               ),
             ),
@@ -509,21 +525,24 @@ class _Recommendation extends StatelessWidget {
             FilledButton.icon(
               key: const ValueKey('home-start-practice'),
               onPressed: onStart,
-              icon: const Icon(
+              icon: Icon(
                 Icons.play_arrow_rounded,
                 size: 18,
-                color: AppTokens.primary,
+                color: ThemePalette.of(context).primary,
               ),
-              label: const Text(
+              label: Text(
                 'Lanjut membaca',
                 style: TextStyle(
                   fontSize: 12.5,
                   fontWeight: FontWeight.w800,
-                  color: AppTokens.primary,
+                  color: ThemePalette.of(context).primary,
                 ),
               ),
               style: FilledButton.styleFrom(
-                backgroundColor: Colors.white,
+                foregroundColor: ThemePalette.of(context).dark
+                    ? ThemePalette.of(context).text
+                    : null,
+                backgroundColor: ThemePalette.of(context).fillTone(0xFFFFFFFF),
                 minimumSize: const Size(0, 40),
                 padding: const EdgeInsets.symmetric(
                   horizontal: AppTokens.space16,
@@ -543,22 +562,22 @@ class _Recommendation extends StatelessWidget {
             children: [
               _WordSticker(
                 word: 'buku',
-                background: Colors.white,
-                foreground: AppTokens.text,
+                background: Color(0xFFFFFFFF),
+                foreground: ThemePalette.of(context).text,
                 angle: 0.1,
               ),
               const SizedBox(height: AppTokens.space6),
               _WordSticker(
                 word: 'meja',
-                background: AppTokens.accent,
-                foreground: AppTokens.text,
+                background: ThemePalette.of(context).accent,
+                foreground: ThemePalette.of(context).text,
                 angle: -0.08,
               ),
               const SizedBox(height: AppTokens.space6),
               _WordSticker(
                 word: 'tas',
-                background: const Color(0xFFF6C6BC),
-                foreground: AppTokens.coralDark,
+                background: Color(0xFFF6C6BC),
+                foreground: ThemePalette.of(context).coralDark,
                 angle: 0.08,
               ),
             ],
@@ -589,7 +608,7 @@ class _WordSticker extends StatelessWidget {
       decoration: BoxDecoration(
         color: background,
         borderRadius: BorderRadius.circular(4),
-        boxShadow: const [
+        boxShadow: [
           BoxShadow(
             color: Color(0x1A000000),
             blurRadius: 3,
@@ -623,49 +642,52 @@ class _NoRecommendation extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.all(AppTokens.space20),
     decoration: BoxDecoration(
-      color: AppTokens.primary,
+      color: ThemePalette.of(context).fill(ThemePalette.of(context).primary),
       borderRadius: BorderRadius.circular(AppTokens.radiusXLarge),
     ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+        Text(
           'PILIHAN UNTUKMU',
           style: TextStyle(
             fontSize: 9,
             letterSpacing: 0.7,
             fontWeight: FontWeight.w900,
-            color: AppTokens.accent,
+            color: ThemePalette.of(context).accent,
           ),
         ),
         const SizedBox(height: AppTokens.space12),
         Text(
           message,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 20,
             height: 1.3,
             fontWeight: FontWeight.w600,
-            color: Colors.white,
+            color: Color(0xFFFFFFFF),
           ),
         ),
         const SizedBox(height: AppTokens.space16),
         FilledButton.icon(
           onPressed: onOpen,
-          icon: const Icon(
+          icon: Icon(
             Icons.arrow_forward_rounded,
             size: 18,
-            color: AppTokens.primary,
+            color: ThemePalette.of(context).primary,
           ),
           label: Text(
             buttonLabel,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 12.5,
               fontWeight: FontWeight.w800,
-              color: AppTokens.primary,
+              color: ThemePalette.of(context).primary,
             ),
           ),
           style: FilledButton.styleFrom(
-            backgroundColor: Colors.white,
+            foregroundColor: ThemePalette.of(context).dark
+                ? ThemePalette.of(context).text
+                : null,
+            backgroundColor: ThemePalette.of(context).fillTone(0xFFFFFFFF),
             minimumSize: const Size(0, 40),
             padding: const EdgeInsets.symmetric(horizontal: AppTokens.space16),
             shape: RoundedRectangleBorder(
@@ -690,7 +712,7 @@ class _DiagnosticCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Material(
-    color: AppTokens.surface,
+    color: ThemePalette.of(context).fill(ThemePalette.of(context).surface),
     borderRadius: BorderRadius.circular(AppTokens.radiusXLarge),
     child: InkWell(
       onTap: onOpen,
@@ -698,7 +720,7 @@ class _DiagnosticCard extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppTokens.radiusXLarge),
-          border: Border.all(color: AppTokens.outline),
+          border: Border.all(color: ThemePalette.of(context).outline),
         ),
         padding: const EdgeInsets.all(AppTokens.space12),
         child: Row(
@@ -707,7 +729,8 @@ class _DiagnosticCard extends StatelessWidget {
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: AppTokens.sky,
+                color: ThemePalette.of(context)
+                    .fill(ThemePalette.of(context).sky),
                 borderRadius: BorderRadius.circular(AppTokens.radiusSmall),
               ),
               child: Icon(
@@ -715,7 +738,7 @@ class _DiagnosticCard extends StatelessWidget {
                     ? Icons.assignment_turned_in_outlined
                     : Icons.assignment_outlined,
                 size: 20,
-                color: AppTokens.secondary,
+                color: ThemePalette.of(context).secondary,
               ),
             ),
             const SizedBox(width: AppTokens.space12),
@@ -729,10 +752,10 @@ class _DiagnosticCard extends StatelessWidget {
                         : active
                         ? 'Tes membaca siap'
                         : 'Belum ada tes diagnostik',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 13.5,
                       fontWeight: FontWeight.w700,
-                      color: AppTokens.text,
+                      color: ThemePalette.of(context).text,
                     ),
                   ),
                   const SizedBox(height: 2),
@@ -740,17 +763,17 @@ class _DiagnosticCard extends StatelessWidget {
                     completed
                         ? 'Lihat hasil dan rekomendasi'
                         : '10 soal · sekitar 8 menit',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11.5,
-                      color: AppTokens.mutedText,
+                      color: ThemePalette.of(context).mutedText,
                     ),
                   ),
                 ],
               ),
             ),
-            const Icon(
+            Icon(
               Icons.chevron_right_rounded,
-              color: AppTokens.mutedText,
+              color: ThemePalette.of(context).mutedText,
               size: 20,
             ),
           ],
@@ -772,13 +795,13 @@ class _ActivitySection extends StatelessWidget {
       const SizedBox(height: 2),
       Row(
         children: [
-          const Expanded(
+          Expanded(
             child: Text(
               'Teruskan langkahmu',
               style: TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w600,
-                color: AppTokens.text,
+                color: ThemePalette.of(context).text,
               ),
             ),
           ),
@@ -788,12 +811,12 @@ class _ActivitySection extends StatelessWidget {
               minimumSize: const Size(0, 32),
               padding: EdgeInsets.zero,
             ),
-            child: const Text(
+            child: Text(
               'Lihat semua',
               style: TextStyle(
                 fontSize: 11.5,
                 fontWeight: FontWeight.w700,
-                color: AppTokens.secondary,
+                color: ThemePalette.of(context).secondary,
               ),
             ),
           ),
@@ -821,11 +844,11 @@ class _ActivitySection extends StatelessWidget {
               for (var i = 0; i < activities.length; i++) ...[
                 _ActivityTile(activity: activities[i]),
                 if (i != activities.length - 1)
-                  const Divider(
+                  Divider(
                     height: 1,
                     indent: AppTokens.space14,
                     endIndent: AppTokens.space14,
-                    color: AppTokens.outline,
+                    color: ThemePalette.of(context).outline,
                   ),
               ],
           ],
@@ -850,13 +873,18 @@ class _ActivityTile extends StatelessWidget {
             width: 36,
             height: 36,
             decoration: BoxDecoration(
-              color: hasScore ? AppTokens.mint : AppTokens.sunshine,
+              color: hasScore
+                  ? ThemePalette.of(context).fill(ThemePalette.of(context).mint)
+                  : ThemePalette.of(context)
+                        .fill(ThemePalette.of(context).sunshine),
               borderRadius: BorderRadius.circular(AppTokens.radiusSmall),
             ),
             child: Icon(
               hasScore ? Icons.check_rounded : Icons.menu_book_outlined,
               size: 19,
-              color: hasScore ? AppTokens.primary : AppTokens.warning,
+              color: hasScore
+                  ? ThemePalette.of(context).primary
+                  : ThemePalette.of(context).warning,
             ),
           ),
           const SizedBox(width: AppTokens.space12),
@@ -868,18 +896,18 @@ class _ActivityTile extends StatelessWidget {
                   activity.title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13.5,
                     fontWeight: FontWeight.w700,
-                    color: AppTokens.text,
+                    color: ThemePalette.of(context).text,
                   ),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   '${aspectLabel(activity.aspect)} · ${hasScore ? 'Selesai' : 'Belum dinilai'}',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 11.5,
-                    color: AppTokens.mutedText,
+                    color: ThemePalette.of(context).mutedText,
                   ),
                 ),
               ],
@@ -889,23 +917,24 @@ class _ActivityTile extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
-                color: AppTokens.mint,
+                color: ThemePalette.of(context)
+                    .fill(ThemePalette.of(context).mint),
                 borderRadius: BorderRadius.circular(AppTokens.radiusRound),
               ),
               child: Text(
                 '${activity.score}',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w900,
-                  color: AppTokens.primary,
+                  color: ThemePalette.of(context).primary,
                 ),
               ),
             )
           else
-            const Icon(
+            Icon(
               Icons.chevron_right_rounded,
               size: 20,
-              color: AppTokens.mutedText,
+              color: ThemePalette.of(context).mutedText,
             ),
         ],
       ),

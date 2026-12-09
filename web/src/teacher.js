@@ -26,7 +26,7 @@ function emptyState(message='Belum ada data',description='Konten akan muncul set
 function searchbar(placeholder,value=''){return `<div class="t-toolbar"><div class="t-search">${searchIcon}<input type="search" id="search" aria-label="${esc(placeholder)}" placeholder="${esc(placeholder)}" value="${esc(value)}"></div></div>`;}
 function tabs(items,active,attr='data-filter'){return `<div class="t-tabs">${items.map(([v,t])=>`<button ${attr}="${esc(v)}" aria-pressed="${v===active}">${t}</button>`).join('')}</div>`;}
 function go(){return `<span class="t-go">${arrow}</span>`;}
-function track(v,max=100){return `<span class="t-track"><i style="width:${Math.max(0,Math.min(100,Number(v)||0))}%"></i></span>`;}
+function track(v,max=100){return `<span class="t-track"><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="${Math.max(0,Math.min(100,Number(v)||0))}" height="6" rx="1"/></svg></span>`;}
 function statusBadge(v){return `<span class="t-status ${statusTone[v]||''}">${esc(label(v))}</span>`;}
 function wave(){return `<span class="t-wave" aria-hidden="true">${Array.from({length:34},(_,i)=>`<i style="height:${[7,12,18,10,22,14,8,17,24,11,6,15,20,9,13,19][i%16]}px"></i>`).join('')}</span>`;}
 function classOf(d,id){return d.classes.find(c=>c.id===id);}

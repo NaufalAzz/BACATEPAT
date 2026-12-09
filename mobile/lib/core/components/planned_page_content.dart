@@ -1,3 +1,5 @@
+import '../../core/theme/theme_palette.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../app/navigation_plan.dart';
@@ -23,7 +25,7 @@ class PlannedPageContent extends StatelessWidget {
             Text(
               screen.id,
               style: Theme.of(context).textTheme.labelLarge
-                  ?.copyWith(color: AppTokens.primary),
+                  ?.copyWith(color: ThemePalette.of(context).primary),
             ),
             const SizedBox(height: AppTokens.space8),
             Text(

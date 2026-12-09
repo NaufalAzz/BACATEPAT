@@ -1,3 +1,5 @@
+import '../../../core/theme/theme_palette.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_tokens.dart';
@@ -58,6 +60,7 @@ class StudentProgressChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final color = ThemePalette.of(context).resolve(this.color);
     final ordered = studentChartPoints(points);
     if (ordered.isEmpty) {
       return Padding(
@@ -72,10 +75,13 @@ class StudentProgressChart extends StatelessWidget {
               style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 8),
-            const Text(
+            Text(
               'Hasil belajar yang sudah dinilai akan muncul di sini.',
               textAlign: TextAlign.center,
-              style: TextStyle(color: AppTokens.mutedText, height: 1.5),
+              style: TextStyle(
+                color: ThemePalette.of(context).mutedText,
+                height: 1.5,
+              ),
             ),
           ],
         ),
@@ -105,7 +111,7 @@ class StudentProgressChart extends StatelessWidget {
                 children: [
                   SizedBox(
                     width: axisWidth,
-                    child: const Column(
+                    child: Column(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -113,21 +119,21 @@ class StudentProgressChart extends StatelessWidget {
                           '100%',
                           style: TextStyle(
                             fontSize: 11,
-                            color: AppTokens.mutedText,
+                            color: ThemePalette.of(context).mutedText,
                           ),
                         ),
                         Text(
                           '50%',
                           style: TextStyle(
                             fontSize: 11,
-                            color: AppTokens.mutedText,
+                            color: ThemePalette.of(context).mutedText,
                           ),
                         ),
                         Text(
                           '0%',
                           style: TextStyle(
                             fontSize: 11,
-                            color: AppTokens.mutedText,
+                            color: ThemePalette.of(context).mutedText,
                           ),
                         ),
                       ],
@@ -139,7 +145,11 @@ class StudentProgressChart extends StatelessWidget {
                       child: SizedBox.expand(
                         child: CustomPaint(
                           key: const ValueKey('student-mastery-history-chart'),
-                          painter: _StudentProgressPainter(ordered, color),
+                          painter: _StudentProgressPainter(
+                            ordered,
+                            color,
+                            ThemePalette.of(context),
+                          ),
                         ),
                       ),
                     ),
@@ -155,9 +165,9 @@ class StudentProgressChart extends StatelessWidget {
               ? Text(
                   studentChartDate(first, year: true),
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 11,
-                    color: AppTokens.mutedText,
+                    color: ThemePalette.of(context).mutedText,
                   ),
                 )
               : Row(
@@ -166,9 +176,9 @@ class StudentProgressChart extends StatelessWidget {
                     Expanded(
                       child: Text(
                         axisDate(first),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 11,
-                          color: AppTokens.mutedText,
+                          color: ThemePalette.of(context).mutedText,
                         ),
                       ),
                     ),
@@ -177,9 +187,9 @@ class StudentProgressChart extends StatelessWidget {
                       child: Text(
                         axisDate(last),
                         textAlign: TextAlign.right,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 11,
-                          color: AppTokens.mutedText,
+                          color: ThemePalette.of(context).mutedText,
                         ),
                       ),
                     ),
@@ -193,10 +203,10 @@ class StudentProgressChart extends StatelessWidget {
               : sameTime
               ? 'Hasil ini dicatat pada waktu yang sama; belum menunjukkan perubahan dari waktu ke waktu.'
               : 'Titik menunjukkan hasil yang tercatat. Jarak mendatar mengikuti waktu belajar.',
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 12,
             height: 1.6,
-            color: AppTokens.mutedText,
+            color: ThemePalette.of(context).mutedText,
           ),
         ),
         const SizedBox(height: 10),
@@ -246,14 +256,15 @@ class StudentProgressChart extends StatelessWidget {
 }
 
 class _StudentProgressPainter extends CustomPainter {
-  const _StudentProgressPainter(this.points, this.color);
+  const _StudentProgressPainter(this.points, this.color, this.palette);
   final List<MasteryPoint> points;
   final Color color;
 
+  final ThemePalette palette;
   @override
   void paint(Canvas canvas, Size size) {
     final grid = Paint()
-      ..color = AppTokens.outline
+      ..color = palette.outline
       ..strokeWidth = 1;
     for (final fraction in [0.0, .5, 1.0]) {
       canvas.drawLine(
@@ -298,11 +309,14 @@ class _StudentProgressPainter extends CustomPainter {
     }
     for (final position in positions) {
       canvas.drawCircle(position, 5, Paint()..color = color);
-      canvas.drawCircle(position, 2.5, Paint()..color = AppTokens.surface);
+      canvas.drawCircle(position, 2.5, Paint()..color = palette.surface);
     }
   }
 
   @override
   bool shouldRepaint(covariant _StudentProgressPainter oldDelegate) =>
-      oldDelegate.color != color || oldDelegate.points != points;
+      oldDelegate.palette.surface != palette.surface ||
+      oldDelegate.palette.primary != palette.primary ||
+      oldDelegate.color != color ||
+      oldDelegate.points != points;
 }

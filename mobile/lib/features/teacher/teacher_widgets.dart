@@ -1,3 +1,5 @@
+import '../../core/theme/theme_palette.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_tokens.dart';
@@ -29,11 +31,11 @@ class TeacherPageHeading extends StatelessWidget {
         if (section != null) ...[
           Text(
             section!.toUpperCase(),
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 11,
               letterSpacing: 1.1,
               fontWeight: FontWeight.w800,
-              color: ReferenceDesign.teacher,
+              color: ThemePalette.of(context).resolve(ReferenceDesign.teacher),
             ),
           ),
           const SizedBox(height: 7),
@@ -44,17 +46,18 @@ class TeacherPageHeading extends StatelessWidget {
             fontSize: titleSize,
             letterSpacing: -1.1,
             height: 1.2,
-            color: AppTokens.text,
+            color: ThemePalette.of(context).text,
           ),
         ),
         if (subtitle.isNotEmpty) const SizedBox(height: 7),
         if (subtitle.isNotEmpty)
           Text(
             subtitle,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 13,
               height: 1.45,
-              color: ReferenceDesign.teacherBody,
+              color: ThemePalette.of(context)
+                  .resolve(ReferenceDesign.teacherBody),
             ),
           ),
         if (action != null) ...[
@@ -75,9 +78,13 @@ class TeacherPageHeading extends StatelessWidget {
                   height: 42,
                   margin: const EdgeInsets.only(top: 2, right: 12),
                   decoration: BoxDecoration(
-                    color: AppTokens.surface,
+                    color: ThemePalette.of(context)
+                        .fill(ThemePalette.of(context).surface),
                     shape: BoxShape.circle,
-                    border: Border.all(color: ReferenceDesign.teacherHairline),
+                    border: Border.all(
+                      color: ThemePalette.of(context)
+                          .stroke(ReferenceDesign.teacherHairline),
+                    ),
                   ),
                   child: IconButton(
                     padding: EdgeInsets.zero,
@@ -114,9 +121,14 @@ class TeacherPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     decoration: BoxDecoration(
-      color: color ?? AppTokens.surface,
+      color: color == null
+          ? ThemePalette.of(context).fill(ThemePalette.of(context).surface)
+          : ThemePalette.of(context).fill(color!),
       borderRadius: ReferenceDesign.panelRadius,
-      border: Border.all(color: ReferenceDesign.teacherHairline),
+      border: Border.all(
+        color: ThemePalette.of(context)
+            .stroke(ReferenceDesign.teacherHairline),
+      ),
     ),
     // ListTile needs a Material ancestor to paint ink and its own background.
     child: Material(
@@ -130,11 +142,12 @@ class TeacherPanel extends StatelessWidget {
               if (eyebrow != null) ...[
                 Text(
                   eyebrow!.toUpperCase(),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 10,
                     letterSpacing: 1.1,
                     fontWeight: FontWeight.w900,
-                    color: ReferenceDesign.teacherBody,
+                    color: ThemePalette.of(context)
+                        .resolve(ReferenceDesign.teacherBody),
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -144,10 +157,10 @@ class TeacherPanel extends StatelessWidget {
                   Expanded(
                     child: Text(
                       title!,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
-                        color: AppTokens.text,
+                        color: ThemePalette.of(context).text,
                       ),
                     ),
                   ),
@@ -182,9 +195,12 @@ class TeacherFormPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     decoration: BoxDecoration(
-      color: AppTokens.surface,
+      color: ThemePalette.of(context).fill(ThemePalette.of(context).surface),
       borderRadius: ReferenceDesign.tileRadius,
-      border: Border.all(color: ReferenceDesign.teacherHairline),
+      border: Border.all(
+        color: ThemePalette.of(context)
+            .stroke(ReferenceDesign.teacherHairline),
+      ),
     ),
     clipBehavior: Clip.antiAlias,
     child: Column(
@@ -195,11 +211,15 @@ class TeacherFormPanel extends StatelessWidget {
             child: sections[i],
           ),
           if (i < sections.length - 1)
-            const Divider(height: 1, color: ReferenceDesign.teacherHairline),
+            Divider(
+              height: 1,
+              color: ThemePalette.of(context)
+                  .resolve(ReferenceDesign.teacherHairline),
+            ),
         ],
         Container(
           width: double.infinity,
-          color: ReferenceDesign.teacherCanvas,
+          color: ThemePalette.of(context).fill(ReferenceDesign.teacherCanvas),
           padding: const EdgeInsets.fromLTRB(16, 10, 12, 10),
           child: Wrap(
             alignment: WrapAlignment.end,
@@ -210,7 +230,7 @@ class TeacherFormPanel extends StatelessWidget {
               TextButton(
                 onPressed: onCancel,
                 style: TextButton.styleFrom(
-                  foregroundColor: AppTokens.text,
+                  foregroundColor: ThemePalette.of(context).text,
                   minimumSize: const Size(0, 40),
                 ),
                 child: const Text(
@@ -255,8 +275,8 @@ class TeacherInfoCard extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     width: double.infinity,
     padding: const EdgeInsets.fromLTRB(20, 22, 22, 24),
-    decoration: const BoxDecoration(
-      color: ReferenceDesign.teacherDeep,
+    decoration: BoxDecoration(
+      color: ThemePalette.of(context).fill(ReferenceDesign.teacherDeep),
       borderRadius: BorderRadius.only(
         topLeft: Radius.circular(8),
         topRight: Radius.circular(34),
@@ -269,31 +289,32 @@ class TeacherInfoCard extends StatelessWidget {
       children: [
         Text(
           eyebrow.toUpperCase(),
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 10,
             letterSpacing: 1,
             fontWeight: FontWeight.w800,
-            color: ReferenceDesign.orange,
+            color: ThemePalette.of(context).resolve(ReferenceDesign.orange),
           ),
         ),
         const SizedBox(height: 16),
         Text(
           title,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 21,
             height: 1.32,
             letterSpacing: -0.4,
             fontWeight: FontWeight.w500,
-            color: Colors.white,
+            color: ThemePalette.of(context).tone(0xFFFFFFFF),
           ),
         ),
         const SizedBox(height: 14),
         Text(
           body,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 13,
             height: 1.55,
-            color: ReferenceDesign.teacherTint,
+            color: ThemePalette.of(context)
+                .resolve(ReferenceDesign.teacherTint),
           ),
         ),
       ],
@@ -313,9 +334,12 @@ class TeacherFormSheet extends StatelessWidget {
     width: double.infinity,
     padding: const EdgeInsets.fromLTRB(20, 22, 20, 18),
     decoration: BoxDecoration(
-      color: AppTokens.surface,
+      color: ThemePalette.of(context).fill(ThemePalette.of(context).surface),
       borderRadius: ReferenceDesign.tileRadius,
-      border: Border.all(color: ReferenceDesign.teacherHairline),
+      border: Border.all(
+        color: ThemePalette.of(context)
+            .stroke(ReferenceDesign.teacherHairline),
+      ),
     ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -326,7 +350,11 @@ class TeacherFormSheet extends StatelessWidget {
         ],
         if (footer != null) ...[
           const SizedBox(height: 18),
-          const Divider(height: 1, color: ReferenceDesign.teacherHairline),
+          Divider(
+            height: 1,
+            color: ThemePalette.of(context)
+                .resolve(ReferenceDesign.teacherHairline),
+          ),
           const SizedBox(height: 16),
           footer!,
         ],
@@ -358,8 +386,12 @@ class TeacherFormFooter extends StatelessWidget {
         child: OutlinedButton(
           onPressed: onCancel,
           style: OutlinedButton.styleFrom(
-            foregroundColor: ReferenceDesign.teacherDeep,
-            side: const BorderSide(color: ReferenceDesign.teacherHairline),
+            foregroundColor: ThemePalette.of(context)
+                .resolve(ReferenceDesign.teacherDeep),
+            side: BorderSide(
+              color: ThemePalette.of(context)
+                  .stroke(ReferenceDesign.teacherHairline),
+            ),
             minimumSize: const Size(0, 46),
             padding: const EdgeInsets.symmetric(horizontal: 18),
             shape: RoundedRectangleBorder(
@@ -386,7 +418,11 @@ class TeacherFormFooter extends StatelessWidget {
             style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
           ),
           style: FilledButton.styleFrom(
-            backgroundColor: ReferenceDesign.teacher,
+            foregroundColor: ThemePalette.of(context).dark
+                ? ThemePalette.of(context).background
+                : null,
+            backgroundColor: ThemePalette.of(context)
+                .actionFill(ReferenceDesign.teacher),
             minimumSize: const Size(0, 46),
             padding: const EdgeInsets.symmetric(horizontal: 16),
             shape: RoundedRectangleBorder(
@@ -417,17 +453,21 @@ class TeacherFormSection extends StatelessWidget {
     children: [
       Text(
         title,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 17,
           fontWeight: FontWeight.w400,
-          color: AppTokens.text,
+          color: ThemePalette.of(context).text,
         ),
       ),
       if (description != null) ...[
         const SizedBox(height: 2),
         Text(
           description!,
-          style: const TextStyle(fontSize: 11.5, color: ReferenceDesign.teacherBody),
+          style: TextStyle(
+            fontSize: 11.5,
+            color: ThemePalette.of(context)
+                .resolve(ReferenceDesign.teacherBody),
+          ),
         ),
       ],
       const SizedBox(height: AppTokens.space16),
@@ -465,7 +505,11 @@ class MetricTile extends StatelessWidget {
           color: tint.withValues(alpha: 0.14),
           borderRadius: BorderRadius.circular(AppTokens.radiusMedium),
         ),
-        child: Icon(icon, color: tint, size: 24),
+        child: Icon(
+          icon,
+          color: ThemePalette.of(context).resolve(tint),
+          size: 24,
+        ),
       );
       final texts = Column(
         mainAxisSize: MainAxisSize.min,
@@ -473,30 +517,32 @@ class MetricTile extends StatelessWidget {
         children: [
           Text(
             label.toUpperCase(),
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 9.5,
               letterSpacing: 0.8,
-              color: ReferenceDesign.teacherBody,
+              color: ThemePalette.of(context)
+                  .resolve(ReferenceDesign.teacherBody),
               fontWeight: FontWeight.w800,
             ),
           ),
           const SizedBox(height: 2),
           Text(
             value,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 26,
               height: 1.2,
               fontWeight: FontWeight.w700,
-              color: AppTokens.text,
+              color: ThemePalette.of(context).text,
             ),
           ),
           if (subtitle != null) ...[
             const SizedBox(height: 2),
             Text(
               subtitle!,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 11.5,
-                color: ReferenceDesign.teacherBody,
+                color: ThemePalette.of(context)
+                    .resolve(ReferenceDesign.teacherBody),
               ),
             ),
           ],
@@ -504,12 +550,17 @@ class MetricTile extends StatelessWidget {
       );
       return Container(
         decoration: BoxDecoration(
-          color: AppTokens.surface,
+          color: ThemePalette.of(context)
+              .fill(ThemePalette.of(context).surface),
           borderRadius: BorderRadius.circular(AppTokens.radiusXLarge),
-          border: Border.all(color: ReferenceDesign.teacherHairline, width: 1),
+          border: Border.all(
+            color: ThemePalette.of(context)
+                .stroke(ReferenceDesign.teacherHairline),
+            width: 1,
+          ),
           boxShadow: [
             BoxShadow(
-              color: AppTokens.text.withValues(alpha: 0.04),
+              color: ThemePalette.of(context).text.withValues(alpha: 0.04),
               blurRadius: 8,
               offset: const Offset(0, 2),
             ),
@@ -556,32 +607,36 @@ class StatusBadge extends StatelessWidget {
 
     switch (variant) {
       case StatusVariant.success:
-        bgColor = AppTokens.success.withValues(alpha: 0.12);
-        fgColor = AppTokens.success;
+        bgColor = ThemePalette.of(context).success.withValues(alpha: 0.12);
+        fgColor = ThemePalette.of(context).success;
         break;
       case StatusVariant.warning:
-        bgColor = AppTokens.warning.withValues(alpha: 0.12);
-        fgColor = AppTokens.warning;
+        bgColor = ThemePalette.of(context).warning.withValues(alpha: 0.12);
+        fgColor = ThemePalette.of(context).warning;
         break;
       case StatusVariant.error:
-        bgColor = AppTokens.error.withValues(alpha: 0.12);
-        fgColor = AppTokens.error;
+        bgColor = ThemePalette.of(context).error.withValues(alpha: 0.12);
+        fgColor = ThemePalette.of(context).error;
         break;
       case StatusVariant.info:
-        bgColor = AppTokens.secondary.withValues(alpha: 0.12);
-        fgColor = AppTokens.secondary;
+        bgColor = ThemePalette.of(context).secondary.withValues(alpha: 0.12);
+        fgColor = ThemePalette.of(context).secondary;
         break;
       case StatusVariant.active:
-        bgColor = ReferenceDesign.teacher.withValues(alpha: 0.12);
-        fgColor = ReferenceDesign.teacher;
+        bgColor = ThemePalette.of(context)
+            .resolve(ReferenceDesign.teacher)
+            .withValues(alpha: 0.12);
+        fgColor = ThemePalette.of(context).resolve(ReferenceDesign.teacher);
         break;
       case StatusVariant.pending:
-        bgColor = AppTokens.accent.withValues(alpha: 0.12);
-        fgColor = AppTokens.accent;
+        bgColor = ThemePalette.of(context).accent.withValues(alpha: 0.12);
+        fgColor = ThemePalette.of(context).accent;
         break;
       default:
-        bgColor = ReferenceDesign.teacherHairline.withValues(alpha: 0.2);
-        fgColor = ReferenceDesign.teacherBody;
+        bgColor = ThemePalette.of(context)
+            .resolve(ReferenceDesign.teacherHairline)
+            .withValues(alpha: 0.2);
+        fgColor = ThemePalette.of(context).resolve(ReferenceDesign.teacherBody);
     }
 
     return Container(
@@ -628,13 +683,17 @@ class EmptyState extends StatelessWidget {
     child: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 56, color: iconColor),
+        Icon(
+          icon,
+          size: 56,
+          color: ThemePalette.of(context).resolve(iconColor),
+        ),
         const SizedBox(height: AppTokens.space16),
         Text(
           message,
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.bodyLarge
-              ?.copyWith(color: AppTokens.text, height: 1.5),
+              ?.copyWith(color: ThemePalette.of(context).text, height: 1.5),
         ),
         if (action != null) ...[
           const SizedBox(height: AppTokens.space20),
@@ -665,8 +724,12 @@ class TeacherChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final color = ThemePalette.of(context).resolve(this.color);
     final bgColor =
-        backgroundColor ?? color.withValues(alpha: selected ? 0.15 : 0.08);
+        (backgroundColor == null
+            ? null
+            : ThemePalette.of(context).fill(backgroundColor!)) ??
+        color.withValues(alpha: selected ? 0.15 : 0.08);
     final fgColor = selected ? color : color.withValues(alpha: 0.8);
 
     return InkWell(
@@ -720,13 +783,18 @@ class TeacherAvatar extends StatelessWidget {
   Widget build(BuildContext context) => CircleAvatar(
     radius: radius,
     backgroundColor:
-        backgroundColor ?? AppTokens.secondary.withValues(alpha: 0.12),
+        backgroundColor ??
+        ThemePalette.of(context)
+            .fill(ThemePalette.of(context).secondary)
+            .withValues(alpha: 0.12),
     child: Text(
       name.characters.first.toUpperCase(),
       style: TextStyle(
         fontSize: radius * 0.65,
         fontWeight: FontWeight.w800,
-        color: backgroundColor != null ? Colors.white : AppTokens.secondary,
+        color: backgroundColor != null
+            ? ThemePalette.of(context).tone(0xFFFFFFFF)
+            : ThemePalette.of(context).secondary,
       ),
     ),
   );

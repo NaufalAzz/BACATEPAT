@@ -1,3 +1,4 @@
+import '../../../core/theme/theme_palette.dart';
 import '../../../core/api/admin_api.dart';
 import '../../../core/components/api_action.dart';
 
@@ -47,9 +48,13 @@ class _DiagnosticsPageState extends State<DiagnosticsPage> {
           style: TextStyle(fontSize: 30, height: 1.2, letterSpacing: -1.1),
         ),
         const SizedBox(height: 7),
-        const Text(
+        Text(
           'Susun, aktifkan, dan pantau tes per kelas',
-          style: TextStyle(fontSize: 13, color: ReferenceDesign.teacherBody),
+          style: TextStyle(
+            fontSize: 13,
+            color: ThemePalette.of(context)
+                .resolve(ReferenceDesign.teacherBody),
+          ),
         ),
         const SizedBox(height: 18),
         Align(
@@ -61,9 +66,13 @@ class _DiagnosticsPageState extends State<DiagnosticsPage> {
             icon: const Icon(Icons.add_rounded, size: 18),
             label: const Text('Buat tes'),
             style: FilledButton.styleFrom(
+              foregroundColor: ThemePalette.of(context).dark
+                  ? ThemePalette.of(context).background
+                  : null,
               minimumSize: const Size(0, 50),
               padding: const EdgeInsets.symmetric(horizontal: 18),
-              backgroundColor: ReferenceDesign.teacher,
+              backgroundColor: ThemePalette.of(context)
+                  .actionFill(ReferenceDesign.teacher),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -160,9 +169,12 @@ class _DiagnosticRow extends StatelessWidget {
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 14),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           border: Border(
-            bottom: BorderSide(color: ReferenceDesign.teacherHairline),
+            bottom: BorderSide(
+              color: ThemePalette.of(context)
+                  .stroke(ReferenceDesign.teacherHairline),
+            ),
           ),
         ),
         child: Row(
@@ -171,8 +183,9 @@ class _DiagnosticRow extends StatelessWidget {
               width: 58,
               height: 62,
               alignment: Alignment.center,
-              decoration: const BoxDecoration(
-                color: ReferenceDesign.teacherTile,
+              decoration: BoxDecoration(
+                color: ThemePalette.of(context)
+                    .fill(ReferenceDesign.teacherTile),
                 borderRadius: ReferenceDesign.tileRadius,
               ),
               child: Text(
@@ -201,8 +214,10 @@ class _DiagnosticRow extends StatelessWidget {
                       letterSpacing: 0.9,
                       fontWeight: FontWeight.w800,
                       color: status == 'aktif'
-                          ? ReferenceDesign.teacher
-                          : ReferenceDesign.teacherBody,
+                          ? ThemePalette.of(context)
+                                .resolve(ReferenceDesign.teacher)
+                          : ThemePalette.of(context)
+                                .resolve(ReferenceDesign.teacherBody),
                     ),
                   ),
                   const SizedBox(height: 5),
@@ -217,9 +232,10 @@ class _DiagnosticRow extends StatelessWidget {
                   const SizedBox(height: 6),
                   Text(
                     detail,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
-                      color: ReferenceDesign.teacherBody,
+                      color: ThemePalette.of(context)
+                          .resolve(ReferenceDesign.teacherBody),
                     ),
                   ),
                 ],
@@ -229,7 +245,8 @@ class _DiagnosticRow extends StatelessWidget {
               TextButton(
                 onPressed: onActivate,
                 style: TextButton.styleFrom(
-                  foregroundColor: ReferenceDesign.teacher,
+                  foregroundColor: ThemePalette.of(context)
+                      .resolve(ReferenceDesign.teacher),
                   minimumSize: const Size(0, 44),
                 ),
                 child: const Text(
@@ -240,7 +257,7 @@ class _DiagnosticRow extends StatelessWidget {
             Icon(
               onActivate != null ? Icons.chevron_right : Icons.arrow_forward,
               size: 19,
-              color: ReferenceDesign.teacher,
+              color: ThemePalette.of(context).resolve(ReferenceDesign.teacher),
             ),
           ],
         ),
@@ -312,9 +329,13 @@ class _DiagnosticBuilderPageState extends State<DiagnosticBuilderPage> {
           ),
           Container(
             decoration: BoxDecoration(
-              color: AppTokens.surface,
+              color: ThemePalette.of(context)
+                  .fill(ThemePalette.of(context).surface),
               borderRadius: ReferenceDesign.tileRadius,
-              border: Border.all(color: ReferenceDesign.teacherHairline),
+              border: Border.all(
+                color: ThemePalette.of(context)
+                    .stroke(ReferenceDesign.teacherHairline),
+              ),
             ),
             padding: const EdgeInsets.fromLTRB(18, 18, 18, 6),
             child: Column(
@@ -345,12 +366,16 @@ class _DiagnosticBuilderPageState extends State<DiagnosticBuilderPage> {
                   }),
                 ),
                 const SizedBox(height: 16),
-                Container(height: 1, color: ReferenceDesign.teacherHairline),
+                Container(
+                  height: 1,
+                  color: ThemePalette.of(context)
+                      .fill(ReferenceDesign.teacherHairline),
+                ),
                 const SizedBox(height: 14),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    const SizedBox(
+                    SizedBox(
                       width: 58,
                       child: Text(
                         'Bank\nsoal\ndisetujui',
@@ -358,7 +383,8 @@ class _DiagnosticBuilderPageState extends State<DiagnosticBuilderPage> {
                           fontSize: 13,
                           height: 1.35,
                           fontWeight: FontWeight.w700,
-                          color: ReferenceDesign.teacherDeep,
+                          color: ThemePalette.of(context)
+                              .resolve(ReferenceDesign.teacherDeep),
                         ),
                       ),
                     ),
@@ -378,13 +404,14 @@ class _DiagnosticBuilderPageState extends State<DiagnosticBuilderPage> {
                 ),
                 const SizedBox(height: 8),
                 if (bank.isEmpty)
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.symmetric(vertical: 18),
                     child: Text(
                       'Setujui soal di bank soal terlebih dahulu.',
                       style: TextStyle(
                         fontSize: 12.5,
-                        color: ReferenceDesign.teacherBody,
+                        color: ThemePalette.of(context)
+                            .resolve(ReferenceDesign.teacherBody),
                       ),
                     ),
                   ),
@@ -403,8 +430,8 @@ class _DiagnosticBuilderPageState extends State<DiagnosticBuilderPage> {
           ),
           const SizedBox(height: 16),
           Container(
-            decoration: const BoxDecoration(
-              color: ReferenceDesign.teacherTint,
+            decoration: BoxDecoration(
+              color: ThemePalette.of(context).fill(ReferenceDesign.teacherTint),
               borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(8),
                 topRight: Radius.circular(30),
@@ -416,43 +443,49 @@ class _DiagnosticBuilderPageState extends State<DiagnosticBuilderPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
+                Text(
                   'SUSUNAN TES',
                   style: TextStyle(
                     fontSize: 9.5,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 1,
-                    color: ReferenceDesign.teacherBody,
+                    color: ThemePalette.of(context)
+                        .resolve(ReferenceDesign.teacherBody),
                   ),
                 ),
                 const SizedBox(height: 6),
                 Text(
                   '${picked.length} soal dipilih',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w600,
-                    color: ReferenceDesign.teacherDeep,
+                    color: ThemePalette.of(context)
+                        .resolve(ReferenceDesign.teacherDeep),
                   ),
                 ),
                 const SizedBox(height: 10),
                 if (picked.isEmpty)
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.only(bottom: 6),
                     child: Text(
                       'Pilih soal dari bank untuk menyusun tes.',
                       style: TextStyle(
                         fontSize: 12.5,
-                        color: ReferenceDesign.teacherBody,
+                        color: ThemePalette.of(context)
+                            .resolve(ReferenceDesign.teacherBody),
                       ),
                     ),
                   ),
-                for (final (index, entry) in _groupByAspect(picked).entries.indexed)
+                for (final (index, entry) in _groupByAspect(
+                  picked,
+                ).entries.indexed)
                   Container(
                     padding: const EdgeInsets.symmetric(vertical: 10),
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       border: Border(
                         bottom: BorderSide(
-                          color: ReferenceDesign.teacherHairline,
+                          color: ThemePalette.of(context)
+                              .stroke(ReferenceDesign.teacherHairline),
                         ),
                       ),
                     ),
@@ -462,16 +495,17 @@ class _DiagnosticBuilderPageState extends State<DiagnosticBuilderPage> {
                           width: 24,
                           height: 24,
                           alignment: Alignment.center,
-                          decoration: const BoxDecoration(
-                            color: ReferenceDesign.teacher,
+                          decoration: BoxDecoration(
+                            color: ThemePalette.of(context)
+                                .fill(ReferenceDesign.teacher),
                             shape: BoxShape.circle,
                           ),
                           child: Text(
                             '${index + 1}',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 11.5,
                               fontWeight: FontWeight.w700,
-                              color: Colors.white,
+                              color: ThemePalette.of(context).tone(0xFFFFFFFF),
                             ),
                           ),
                         ),
@@ -479,10 +513,11 @@ class _DiagnosticBuilderPageState extends State<DiagnosticBuilderPage> {
                         Expanded(
                           child: Text(
                             '${aspectLabel(entry.key)} · ${entry.value} soal',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 13.5,
                               fontWeight: FontWeight.w600,
-                              color: ReferenceDesign.teacherDeep,
+                              color: ThemePalette.of(context)
+                                  .resolve(ReferenceDesign.teacherDeep),
                             ),
                           ),
                         ),
@@ -517,8 +552,12 @@ class _DiagnosticBuilderPageState extends State<DiagnosticBuilderPage> {
                       ),
                     ),
                     style: FilledButton.styleFrom(
+                      foregroundColor: ThemePalette.of(context).dark
+                          ? ThemePalette.of(context).background
+                          : null,
                       minimumSize: const Size(0, 48),
-                      backgroundColor: ReferenceDesign.teacher,
+                      backgroundColor: ThemePalette.of(context)
+                          .actionFill(ReferenceDesign.teacher),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),
                       ),
@@ -580,9 +619,12 @@ class _BankRow extends StatelessWidget {
       onTap: onToggle,
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 11),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           border: Border(
-            bottom: BorderSide(color: ReferenceDesign.teacherHairline),
+            bottom: BorderSide(
+              color: ThemePalette.of(context)
+                  .stroke(ReferenceDesign.teacherHairline),
+            ),
           ),
         ),
         child: Row(
@@ -593,7 +635,10 @@ class _BankRow extends StatelessWidget {
               height: 34,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: oral ? const Color(0xFFF9E4DF) : ReferenceDesign.teacherTile,
+                color: oral
+                    ? ThemePalette.of(context).fillTone(0xFFF9E4DF)
+                    : ThemePalette.of(context)
+                          .fill(ReferenceDesign.teacherTile),
                 borderRadius: BorderRadius.circular(6),
               ),
               child: Text(
@@ -602,8 +647,9 @@ class _BankRow extends StatelessWidget {
                   fontSize: 10.5,
                   fontWeight: FontWeight.w800,
                   color: oral
-                      ? const Color(0xFFA86614)
-                      : ReferenceDesign.teacherDeep,
+                      ? ThemePalette.of(context).tone(0xFFA86614)
+                      : ThemePalette.of(context)
+                            .resolve(ReferenceDesign.teacherDeep),
                 ),
               ),
             ),
@@ -614,19 +660,21 @@ class _BankRow extends StatelessWidget {
                 children: [
                   Text(
                     question.prompt,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 14,
                       height: 1.35,
                       fontWeight: FontWeight.w700,
-                      color: ReferenceDesign.teacherDeep,
+                      color: ThemePalette.of(context)
+                          .resolve(ReferenceDesign.teacherDeep),
                     ),
                   ),
                   const SizedBox(height: 3),
                   Text(
                     '${oral ? 'Baca lisan' : 'Pilihan ganda'} · ${aspectLabel(question.aspect)}',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11.5,
-                      color: ReferenceDesign.teacherBody,
+                      color: ThemePalette.of(context)
+                          .resolve(ReferenceDesign.teacherBody),
                     ),
                   ),
                 ],
@@ -637,8 +685,9 @@ class _BankRow extends StatelessWidget {
               selected ? Icons.check_circle_rounded : Icons.add_rounded,
               size: selected ? 22 : 20,
               color: selected
-                  ? ReferenceDesign.teacher
-                  : ReferenceDesign.teacherBody,
+                  ? ThemePalette.of(context).resolve(ReferenceDesign.teacher)
+                  : ThemePalette.of(context)
+                        .resolve(ReferenceDesign.teacherBody),
             ),
           ],
         ),
@@ -789,15 +838,19 @@ class _DiagnosticResultsPageState extends State<DiagnosticResultsPage> {
         else
           Container(
             decoration: BoxDecoration(
-              color: Colors.white,
-              border: Border.all(color: ReferenceDesign.teacherHairline),
+              color: ThemePalette.of(context).fillTone(0xFFFFFFFF),
+              border: Border.all(
+                color: ThemePalette.of(context)
+                    .stroke(ReferenceDesign.teacherHairline),
+              ),
               borderRadius: BorderRadius.circular(12),
             ),
             clipBehavior: Clip.antiAlias,
             child: Column(
               children: [
                 Container(
-                  color: ReferenceDesign.teacherTint,
+                  color: ThemePalette.of(context)
+                      .fill(ReferenceDesign.teacherTint),
                   padding: const EdgeInsets.symmetric(
                     horizontal: 10,
                     vertical: 12,
@@ -877,17 +930,18 @@ class _DiagnosticResultsPageState extends State<DiagnosticResultsPage> {
                                   rows[index].student.name,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 11,
                                     fontWeight: FontWeight.w800,
-                                    color: AppTokens.text,
+                                    color: ThemePalette.of(context).text,
                                   ),
                                 ),
                                 Text(
                                   store.className(rows[index].student.classId),
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 9,
-                                    color: ReferenceDesign.teacherBody,
+                                    color: ThemePalette.of(context)
+                                        .resolve(ReferenceDesign.teacherBody),
                                   ),
                                 ),
                               ],
@@ -915,8 +969,8 @@ class _DiagnosticResultsPageState extends State<DiagnosticResultsPage> {
                                                   .aspectScores[aspect] ??
                                               0) <
                                           60
-                                      ? AppTokens.coral
-                                      : AppTokens.text,
+                                      ? ThemePalette.of(context).coral
+                                      : ThemePalette.of(context).text,
                                 ),
                               ),
                             ),
@@ -925,7 +979,11 @@ class _DiagnosticResultsPageState extends State<DiagnosticResultsPage> {
                     ),
                   ),
                   if (index < rows.length - 1)
-                    const Divider(height: 1, color: ReferenceDesign.teacherHairline),
+                    Divider(
+                      height: 1,
+                      color: ThemePalette.of(context)
+                          .resolve(ReferenceDesign.teacherHairline),
+                    ),
                 ],
               ],
             ),

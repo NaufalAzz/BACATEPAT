@@ -1,3 +1,5 @@
+import '../../core/theme/theme_palette.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_tokens.dart';
@@ -29,7 +31,7 @@ class StudentSectionLabel extends StatelessWidget {
       height: 1.4,
       letterSpacing: 1.1,
       fontWeight: FontWeight.w900,
-      color: color,
+      color: ThemePalette.of(context).resolve(color),
     ),
   );
 }
@@ -60,8 +62,10 @@ class StudentPageHeading extends StatelessWidget {
         const SizedBox(height: AppTokens.space8),
         Text(
           subtitle,
-          style: Theme.of(context).textTheme.bodyMedium
-              ?.copyWith(color: subtitleColor, height: 1.5),
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+            color: ThemePalette.of(context).resolve(subtitleColor),
+            height: 1.5,
+          ),
         ),
       ],
     ),
@@ -83,9 +87,11 @@ class StudentPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     decoration: BoxDecoration(
-      color: color ?? AppTokens.surface,
+      color: color == null
+          ? ThemePalette.of(context).fill(ThemePalette.of(context).surface)
+          : ThemePalette.of(context).fill(color!),
       borderRadius: ReferenceDesign.panelRadius,
-      border: Border.all(color: AppTokens.outline),
+      border: Border.all(color: ThemePalette.of(context).outline),
       boxShadow: AppTokens.cardShadow,
     ),
     // ListTile needs a Material ancestor to paint ink and its own background.
@@ -122,11 +128,23 @@ class StudentAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) => FilledButton.icon(
     onPressed: onPressed,
-    icon: Icon(icon, color: iconColor, size: 20),
+    icon: Icon(
+      icon,
+      color: ThemePalette.of(context).dark
+          ? ThemePalette.of(context).onPrimaryAction
+          : iconColor == null
+          ? null
+          : ThemePalette.of(context).resolve(iconColor!),
+      size: 20,
+    ),
     label: Text(
       label,
       style: Theme.of(context).textTheme.labelLarge?.copyWith(
-        color: textColor ?? AppTokens.surface,
+        color: ThemePalette.of(context).dark
+            ? ThemePalette.of(context).onPrimaryAction
+            : textColor == null
+            ? ThemePalette.of(context).surface
+            : ThemePalette.of(context).resolve(textColor!),
         fontWeight: FontWeight.w700,
         fontSize: 14,
       ),
@@ -136,8 +154,12 @@ class StudentAction extends StatelessWidget {
         expanded ? double.infinity : AppTokens.minimumTouchTarget,
         AppTokens.studentButtonHeight,
       ),
-      backgroundColor: color,
-      foregroundColor: textColor ?? AppTokens.surface,
+      backgroundColor: ThemePalette.of(context).actionFill(color),
+      foregroundColor: ThemePalette.of(context).dark
+          ? ThemePalette.of(context).onPrimaryAction
+          : textColor == null
+          ? ThemePalette.of(context).onAccent
+          : ThemePalette.of(context).resolve(textColor!),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppTokens.radiusMedium),
       ),
@@ -173,13 +195,19 @@ class StudentEmptyState extends StatelessWidget {
     child: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 40, color: iconColor),
+        Icon(
+          icon,
+          size: 40,
+          color: ThemePalette.of(context).resolve(iconColor),
+        ),
         const SizedBox(height: AppTokens.space12),
         Text(
           message,
           textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.bodyMedium
-              ?.copyWith(color: AppTokens.mutedText, height: 1.5),
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+            color: ThemePalette.of(context).mutedText,
+            height: 1.5,
+          ),
         ),
         if (action != null) ...[
           const SizedBox(height: AppTokens.space16),
@@ -214,15 +242,15 @@ class StudentChoiceTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final background = !selected
-        ? AppTokens.surface
+        ? ThemePalette.of(context).surface
         : correct
         ? StudentColors.mint
         : StudentColors.peach;
     final border = !selected
-        ? AppTokens.outline
+        ? ThemePalette.of(context).outline
         : correct
-        ? AppTokens.primary
-        : AppTokens.coral;
+        ? ThemePalette.of(context).primary
+        : ThemePalette.of(context).coral;
     return Material(
       color: Colors.transparent,
       child: InkWell(
@@ -240,11 +268,13 @@ class StudentChoiceTile extends StatelessWidget {
           height: largeVisual ? 122 : 80,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: background,
+            color: ThemePalette.of(context).fill(background),
             boxShadow: largeVisual
                 ? [
                     BoxShadow(
-                      color: selected ? border : const Color(0xFFCBDAD5),
+                      color: selected
+                          ? border
+                          : ThemePalette.of(context).tone(0xFFCBDAD5),
                       offset: const Offset(0, 4),
                     ),
                   ]
@@ -272,16 +302,17 @@ class StudentChoiceTile extends StatelessWidget {
                             horizontal: 5,
                             vertical: 3,
                           ),
-                          decoration: const BoxDecoration(
-                            color: Color(0xFFF8F6EF),
+                          decoration: BoxDecoration(
+                            color: ThemePalette.of(context)
+                                .fillTone(0xFFF8F6EF),
                             borderRadius: BorderRadius.all(Radius.circular(7)),
                           ),
                           child: Text(
                             marker!,
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 10,
-                              color: AppTokens.mutedText,
+                              color: ThemePalette.of(context).mutedText,
                               fontWeight: FontWeight.w800,
                             ),
                           ),
@@ -297,8 +328,8 @@ class StudentChoiceTile extends StatelessWidget {
                           shape: BoxShape.circle,
                           border: Border.all(
                             color: selected
-                                ? AppTokens.primary
-                                : AppTokens.outline,
+                                ? ThemePalette.of(context).primary
+                                : ThemePalette.of(context).outline,
                             width: selected ? 5 : 1,
                           ),
                         ),
@@ -316,7 +347,7 @@ class StudentChoiceTile extends StatelessWidget {
                             fontSize: text.length <= 2 ? 48 : 21,
                             height: 1.1,
                             fontWeight: FontWeight.w800,
-                            color: AppTokens.text,
+                            color: ThemePalette.of(context).text,
                           ),
                         ),
                       ),
@@ -328,7 +359,7 @@ class StudentChoiceTile extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                     fontWeight: FontWeight.w800,
-                    color: AppTokens.text,
+                    color: ThemePalette.of(context).text,
                   ),
                 ),
         ),
@@ -353,10 +384,10 @@ class StudentProgressBar extends StatelessWidget {
   final double height;
   final bool showPercent;
 
-  Color get _progressColor {
-    if (value < 60) return AppTokens.coral;
-    if (value < 80) return AppTokens.accent;
-    return AppTokens.primary;
+  Color _progressColor(BuildContext context) {
+    if (value < 60) return ThemePalette.of(context).coral;
+    if (value < 80) return ThemePalette.of(context).accent;
+    return ThemePalette.of(context).primary;
   }
 
   @override
@@ -369,7 +400,7 @@ class StudentProgressBar extends StatelessWidget {
           child: Text(
             label,
             style: Theme.of(context).textTheme.bodyMedium
-                ?.copyWith(color: AppTokens.text),
+                ?.copyWith(color: ThemePalette.of(context).text),
           ),
         ),
         Expanded(
@@ -379,8 +410,8 @@ class StudentProgressBar extends StatelessWidget {
             child: LinearProgressIndicator(
               value: (value / max).clamp(0.0, 1.0),
               minHeight: height,
-              backgroundColor: const Color(0xFFE9EEEC),
-              color: _progressColor,
+              backgroundColor: ThemePalette.of(context).fillTone(0xFFE9EEEC),
+              color: _progressColor(context),
             ),
           ),
         ),
@@ -393,7 +424,7 @@ class StudentProgressBar extends StatelessWidget {
               textAlign: TextAlign.end,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 fontWeight: FontWeight.w700,
-                color: AppTokens.text,
+                color: ThemePalette.of(context).text,
               ),
             ),
           ),
@@ -432,23 +463,39 @@ class StudentChip extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color:
-            backgroundColor ?? (selected ? AppTokens.text : AppTokens.surface),
+            (backgroundColor == null
+                ? null
+                : ThemePalette.of(context).fill(backgroundColor!)) ??
+            (selected
+                ? ThemePalette.of(context).fill(ThemePalette.of(context).text)
+                : ThemePalette.of(context)
+                      .fill(ThemePalette.of(context).surface)),
         borderRadius: BorderRadius.circular(AppTokens.radiusRound),
         border: Border.all(
-          color: selected ? AppTokens.text : AppTokens.outline,
+          color: selected
+              ? ThemePalette.of(context).text
+              : ThemePalette.of(context).outline,
         ),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           if (icon != null) ...[
-            Icon(icon, size: 15, color: selected ? Colors.white : color),
+            Icon(
+              icon,
+              size: 15,
+              color: selected
+                  ? ThemePalette.of(context).tone(0xFFFFFFFF)
+                  : ThemePalette.of(context).resolve(color),
+            ),
             const SizedBox(width: AppTokens.space6),
           ],
           Text(
             label,
             style: Theme.of(context).textTheme.labelMedium?.copyWith(
-              color: selected ? Colors.white : color,
+              color: selected
+                  ? ThemePalette.of(context).tone(0xFFFFFFFF)
+                  : ThemePalette.of(context).resolve(color),
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -473,13 +520,17 @@ class StudentAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) => CircleAvatar(
     radius: radius,
-    backgroundColor: backgroundColor ?? AppTokens.sunshine,
+    backgroundColor:
+        backgroundColor ??
+        ThemePalette.of(context).fill(ThemePalette.of(context).sunshine),
     child: Text(
       name.characters.first.toUpperCase(),
       style: TextStyle(
         fontSize: radius * 0.6,
         fontWeight: FontWeight.w800,
-        color: backgroundColor != null ? Colors.white : AppTokens.text,
+        color: backgroundColor != null
+            ? ThemePalette.of(context).tone(0xFFFFFFFF)
+            : ThemePalette.of(context).text,
       ),
     ),
   );

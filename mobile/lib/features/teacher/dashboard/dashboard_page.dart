@@ -1,3 +1,5 @@
+import '../../../core/theme/theme_palette.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../../app/app_session.dart';
@@ -92,27 +94,31 @@ class DashboardPage extends StatelessWidget {
           Text(
             '${_days[now.weekday - 1].toUpperCase()}, ${now.day} '
             '${_months[now.month - 1].toUpperCase()} ${now.year}',
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 11,
               letterSpacing: 1.1,
               fontWeight: FontWeight.w800,
-              color: ReferenceDesign.teacher,
+              color: ThemePalette.of(context).resolve(ReferenceDesign.teacher),
             ),
           ),
           const SizedBox(height: 9),
           Text(
             '${_greeting(now.hour)}, Bu ${store.teacherName.split(' ').first}.',
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 30,
               height: 1.2,
               letterSpacing: -1.1,
-              color: AppTokens.text,
+              color: ThemePalette.of(context).text,
             ),
           ),
           const SizedBox(height: 7),
-          const Text(
+          Text(
             'Yang perlu perhatian hari ini.',
-            style: TextStyle(fontSize: 13, color: ReferenceDesign.teacherBody),
+            style: TextStyle(
+              fontSize: 13,
+              color: ThemePalette.of(context)
+                  .resolve(ReferenceDesign.teacherBody),
+            ),
           ),
           const SizedBox(height: 18),
           Align(
@@ -122,9 +128,13 @@ class DashboardPage extends StatelessWidget {
               icon: const Icon(Icons.add_rounded, size: 18),
               label: const Text('Tambah siswa'),
               style: FilledButton.styleFrom(
+                foregroundColor: ThemePalette.of(context).dark
+                    ? ThemePalette.of(context).background
+                    : null,
                 minimumSize: const Size(0, 50),
                 padding: const EdgeInsets.symmetric(horizontal: 18),
-                backgroundColor: ReferenceDesign.teacher,
+                backgroundColor: ThemePalette.of(context)
+                    .actionFill(ReferenceDesign.teacher),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
@@ -138,8 +148,8 @@ class DashboardPage extends StatelessWidget {
           const SizedBox(height: 22),
           if (pending.isNotEmpty)
             Container(
-              decoration: const BoxDecoration(
-                color: ReferenceDesign.teacher,
+              decoration: BoxDecoration(
+                color: ThemePalette.of(context).fill(ReferenceDesign.teacher),
                 borderRadius: ReferenceDesign.tileRadius,
               ),
               clipBehavior: Clip.antiAlias,
@@ -148,30 +158,26 @@ class DashboardPage extends StatelessWidget {
                   Positioned(
                     top: -46,
                     right: -34,
-                    child: _bubble(168),
+                    child: _bubble(context, 168),
                   ),
-                  Positioned(
-                    top: 34,
-                    right: 34,
-                    child: _bubble(96),
-                  ),
+                  Positioned(top: 34, right: 34, child: _bubble(context, 96)),
                   Padding(
                     padding: const EdgeInsets.all(20),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const ReferenceEyebrow(
+                        ReferenceEyebrow(
                           'Prioritas hari ini',
-                          color: Color(0xFFE9C46A),
+                          color: ThemePalette.of(context).tone(0xFFE9C46A),
                         ),
                         const SizedBox(height: 12),
                         Text(
                           '${pending.length} rekaman menunggu penilaian',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 24,
                             height: 1.25,
                             letterSpacing: -0.4,
-                            color: Colors.white,
+                            color: ThemePalette.of(context).tone(0xFFFFFFFF),
                           ),
                         ),
                         const SizedBox(height: 10),
@@ -180,21 +186,22 @@ class DashboardPage extends StatelessWidget {
                               ? 'Latihan baca lisan menunggu umpan balik Anda.'
                               : '${pendingNames.join(' dan ')} mengirim latihan '
                                     'baca lisan pagi ini.',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 13,
                             height: 1.5,
-                            color: ReferenceDesign.teacherTile,
+                            color: ThemePalette.of(context)
+                                .resolve(ReferenceDesign.teacherTile),
                           ),
                         ),
                         const SizedBox(height: 18),
                         Material(
-                          color: Colors.white,
+                          color: ThemePalette.of(context).fillTone(0xFFFFFFFF),
                           borderRadius: BorderRadius.circular(10),
                           child: InkWell(
                             borderRadius: BorderRadius.circular(10),
                             onTap: () =>
                                 Navigator.pushNamed(context, '/guru/rekaman'),
-                            child: const Padding(
+                            child: Padding(
                               padding: EdgeInsets.symmetric(
                                 horizontal: 16,
                                 vertical: 15,
@@ -207,14 +214,17 @@ class DashboardPage extends StatelessWidget {
                                       style: TextStyle(
                                         fontSize: 15,
                                         fontWeight: FontWeight.w700,
-                                        color: ReferenceDesign.teacherDeep,
+                                        color: ThemePalette.of(
+                                          context,
+                                        ).resolve(ReferenceDesign.teacherDeep),
                                       ),
                                     ),
                                   ),
                                   Icon(
                                     Icons.arrow_forward,
                                     size: 19,
-                                    color: ReferenceDesign.teacherDeep,
+                                    color: ThemePalette.of(context)
+                                        .resolve(ReferenceDesign.teacherDeep),
                                   ),
                                 ],
                               ),
@@ -231,16 +241,21 @@ class DashboardPage extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               decoration: BoxDecoration(
-                color: AppTokens.surface,
-                border: Border.all(color: ReferenceDesign.teacherHairline),
+                color: ThemePalette.of(context)
+                    .fill(ThemePalette.of(context).surface),
+                border: Border.all(
+                  color: ThemePalette.of(context)
+                      .stroke(ReferenceDesign.teacherHairline),
+                ),
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: const Row(
+              child: Row(
                 children: [
                   Icon(
                     Icons.check_circle_outline,
                     size: 19,
-                    color: ReferenceDesign.teacher,
+                    color: ThemePalette.of(context)
+                        .resolve(ReferenceDesign.teacher),
                   ),
                   SizedBox(width: 10),
                   Expanded(
@@ -248,7 +263,8 @@ class DashboardPage extends StatelessWidget {
                       'Tidak ada rekaman menunggu penilaian.',
                       style: TextStyle(
                         fontSize: 13,
-                        color: ReferenceDesign.teacherBody,
+                        color: ThemePalette.of(context)
+                            .resolve(ReferenceDesign.teacherBody),
                       ),
                     ),
                   ),
@@ -256,7 +272,11 @@ class DashboardPage extends StatelessWidget {
               ),
             ),
           const SizedBox(height: 24),
-          Container(height: 2, color: AppTokens.accent),
+          Container(
+            height: 2,
+            color: ThemePalette.of(context)
+                .fill(ThemePalette.of(context).accent),
+          ),
           const SizedBox(height: 18),
           const ReferenceEyebrow('Hari ini'),
           const SizedBox(height: 12),
@@ -266,20 +286,27 @@ class DashboardPage extends StatelessWidget {
               children: [
                 Expanded(
                   child: _todayStat(
+                    context,
                     '${active.length}',
                     'Siswa aktif',
                     'di ${store.accessibleClasses.length} kelas',
                   ),
                 ),
-                Container(width: 1, color: ReferenceDesign.teacherHairline),
+                Container(
+                  width: 1,
+                  color: ThemePalette.of(context)
+                      .fill(ReferenceDesign.teacherHairline),
+                ),
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.only(left: 18),
                     child: _todayStat(
+                      context,
                       '$today',
                       'Latihan selesai',
                       'sejak pukul 07.00',
-                      color: ReferenceDesign.teacher,
+                      color: ThemePalette.of(context)
+                          .resolve(ReferenceDesign.teacher),
                     ),
                   ),
                 ),
@@ -299,17 +326,19 @@ class DashboardPage extends StatelessWidget {
                       Expanded(
                         child: Text(
                           '$supportCount siswa perlu pendampingan',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
-                            color: ReferenceDesign.teacher,
+                            color: ThemePalette.of(context)
+                                .resolve(ReferenceDesign.teacher),
                           ),
                         ),
                       ),
-                      const Icon(
+                      Icon(
                         Icons.arrow_forward,
                         size: 18,
-                        color: ReferenceDesign.teacher,
+                        color: ThemePalette.of(context)
+                            .resolve(ReferenceDesign.teacher),
                       ),
                     ],
                   ),
@@ -331,7 +360,8 @@ class DashboardPage extends StatelessWidget {
               TextButton(
                 onPressed: () => Navigator.pushNamed(context, '/guru/kelas'),
                 style: TextButton.styleFrom(
-                  foregroundColor: ReferenceDesign.teacher,
+                  foregroundColor: ThemePalette.of(context)
+                      .resolve(ReferenceDesign.teacher),
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                 ),
                 child: const Row(
@@ -378,15 +408,18 @@ class DashboardPage extends StatelessWidget {
           ),
           const SizedBox(height: 14),
           if (recent.isEmpty)
-            const Text(
+            Text(
               'Belum ada aktivitas belajar yang selesai.',
-              style: TextStyle(fontSize: 13, color: ReferenceDesign.teacherBody),
+              style: TextStyle(
+                fontSize: 13,
+                color: ThemePalette.of(context)
+                    .resolve(ReferenceDesign.teacherBody),
+              ),
             )
           else
             for (final (index, record) in recent.take(3).indexed)
               _TraceRow(
-                name:
-                    store.studentById(record.studentId)?.name ?? 'Siswa',
+                name: store.studentById(record.studentId)?.name ?? 'Siswa',
                 detail:
                     '${aspectLabel(record.aspect)} · '
                     '${_relative(record.recordedAt, now)}',
@@ -404,7 +437,10 @@ class DashboardPage extends StatelessWidget {
                 padding: const EdgeInsets.only(bottom: AppTokens.space16),
                 child: Text(
                   'Selamat pagi, ${store.teacherName}',
-                  style: const TextStyle(fontSize: 15, color: AppTokens.text),
+                  style: TextStyle(
+                    fontSize: 15,
+                    color: ThemePalette.of(context).text,
+                  ),
                 ),
               ),
               if (store.pendingRecordingCount > 0)
@@ -482,7 +518,7 @@ class _MetricsGrid extends StatelessWidget {
               label: 'Siswa aktif',
               value: '$activeCount',
               icon: Icons.people_alt_outlined,
-              tint: ReferenceDesign.teacher,
+              tint: ThemePalette.of(context).resolve(ReferenceDesign.teacher),
               subtitle: 'di $classCount kelas',
             ),
           ),
@@ -492,7 +528,7 @@ class _MetricsGrid extends StatelessWidget {
               label: 'Tes aktif',
               value: '$activeTests',
               icon: Icons.assignment_outlined,
-              tint: AppTokens.secondary,
+              tint: ThemePalette.of(context).secondary,
               subtitle: '$diagnosticPercent siswa sudah selesai',
             ),
           ),
@@ -502,7 +538,7 @@ class _MetricsGrid extends StatelessWidget {
               label: 'Perlu dampingan',
               value: '$supportCount',
               icon: Icons.warning_amber_rounded,
-              tint: AppTokens.coral,
+              tint: ThemePalette.of(context).coral,
               subtitle: 'Tindak lanjut siswa',
             ),
           ),
@@ -512,7 +548,7 @@ class _MetricsGrid extends StatelessWidget {
               label: 'Rata-rata kelas',
               value: '${averageScore ?? 0}',
               icon: Icons.bar_chart_rounded,
-              tint: AppTokens.warning,
+              tint: ThemePalette.of(context).warning,
             ),
           ),
         ],
@@ -530,8 +566,8 @@ class _PendingRecordingNotice extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.all(AppTokens.space16),
     decoration: BoxDecoration(
-      color: AppTokens.sunshine,
-      border: Border.all(color: const Color(0xFFEBD78D)),
+      color: ThemePalette.of(context).fill(ThemePalette.of(context).sunshine),
+      border: Border.all(color: ThemePalette.of(context).strokeTone(0xFFEBD78D)),
       borderRadius: BorderRadius.circular(AppTokens.radiusXLarge),
     ),
     child: Column(
@@ -539,10 +575,10 @@ class _PendingRecordingNotice extends StatelessWidget {
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Icon(
+            Icon(
               Icons.mic_none_rounded,
               size: 20,
-              color: AppTokens.warning,
+              color: ThemePalette.of(context).warning,
             ),
             const SizedBox(width: AppTokens.space12),
             Expanded(
@@ -551,16 +587,19 @@ class _PendingRecordingNotice extends StatelessWidget {
                 children: [
                   Text(
                     '$count rekaman menunggu penilaian',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 13.5,
                       fontWeight: FontWeight.w700,
-                      color: AppTokens.text,
+                      color: ThemePalette.of(context).text,
                     ),
                   ),
                   const SizedBox(height: 2),
-                  const Text(
+                  Text(
                     'Dua rekaman sudah menunggu lebih dari 24 jam.',
-                    style: TextStyle(fontSize: 11.5, color: AppTokens.warning),
+                    style: TextStyle(
+                      fontSize: 11.5,
+                      color: ThemePalette.of(context).warning,
+                    ),
                   ),
                 ],
               ),
@@ -610,12 +649,12 @@ class _SkillsAndSupportSection extends StatelessWidget {
           onPressed: () =>
               Navigator.pushReplacementNamed(context, '/guru/perkembangan'),
           style: TextButton.styleFrom(minimumSize: const Size(0, 30)),
-          child: const Text(
+          child: Text(
             'Lihat grafik  ›',
             style: TextStyle(
               fontSize: 11.5,
               fontWeight: FontWeight.w700,
-              color: ReferenceDesign.teacher,
+              color: ThemePalette.of(context).resolve(ReferenceDesign.teacher),
             ),
           ),
         ),
@@ -647,16 +686,16 @@ class _SkillsAndSupportSection extends StatelessWidget {
           child: Text(
             'Semua siswa',
             style: Theme.of(context).textTheme.labelMedium?.copyWith(
-              color: ReferenceDesign.teacher,
+              color: ThemePalette.of(context).resolve(ReferenceDesign.teacher),
               fontWeight: FontWeight.w700,
             ),
           ),
         ),
         child: supportStudents.isEmpty
-            ? const EmptyState(
+            ? EmptyState(
                 message: 'Tidak ada siswa yang perlu pendampingan saat ini.',
                 icon: Icons.celebration_rounded,
-                iconColor: AppTokens.success,
+                iconColor: ThemePalette.of(context).success,
               )
             : Column(
                 children: [
@@ -671,12 +710,15 @@ class _SkillsAndSupportSection extends StatelessWidget {
                       ),
                       subtitle: Text(
                         '${store.className(student.classId)} • ${masterySummaryFor({for (final entry in (latestByStudent[student.id] ?? const <String, MasteryRecord>{}).entries) entry.key: entry.value.score})}',
-                        style: Theme.of(context).textTheme.bodySmall
-                            ?.copyWith(color: ReferenceDesign.teacherBody),
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: ThemePalette.of(context)
+                              .resolve(ReferenceDesign.teacherBody),
+                        ),
                       ),
                       trailing: Icon(
                         Icons.chevron_right_rounded,
-                        color: ReferenceDesign.teacherBody,
+                        color: ThemePalette.of(context)
+                            .resolve(ReferenceDesign.teacherBody),
                       ),
                       onTap: () => Navigator.pushNamed(
                         context,
@@ -731,7 +773,8 @@ class _ActiveRecommendationsSection extends StatelessWidget {
           ? Text(
               '${recommendations.length} aktif',
               style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                color: ReferenceDesign.teacher,
+                color: ThemePalette.of(context)
+                    .resolve(ReferenceDesign.teacher),
                 fontWeight: FontWeight.w700,
               ),
             )
@@ -754,14 +797,17 @@ class _ActiveRecommendationsSection extends StatelessWidget {
                           width: 44,
                           height: 44,
                           decoration: BoxDecoration(
-                            color: ReferenceDesign.teacher.withValues(alpha: 0.1),
+                            color: ThemePalette.of(context)
+                                .fill(ReferenceDesign.teacher)
+                                .withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(
                               AppTokens.radiusMedium,
                             ),
                           ),
                           child: Icon(
                             Icons.auto_stories_rounded,
-                            color: ReferenceDesign.teacher,
+                            color: ThemePalette.of(context)
+                                .resolve(ReferenceDesign.teacher),
                             size: 22,
                           ),
                         ),
@@ -784,7 +830,10 @@ class _ActiveRecommendationsSection extends StatelessWidget {
                                         ?.title ??
                                     'Materi tidak tersedia',
                                 style: Theme.of(context).textTheme.bodySmall
-                                    ?.copyWith(color: ReferenceDesign.teacherBody),
+                                    ?.copyWith(
+                                      color: ThemePalette.of(context)
+                                          .resolve(ReferenceDesign.teacherBody),
+                                    ),
                               ),
                             ],
                           ),
@@ -793,7 +842,8 @@ class _ActiveRecommendationsSection extends StatelessWidget {
                           'Tingkat ${recommendation.level}',
                           style: Theme.of(context).textTheme.labelMedium
                               ?.copyWith(
-                                color: ReferenceDesign.teacher,
+                                color: ThemePalette.of(context)
+                                    .resolve(ReferenceDesign.teacher),
                                 fontWeight: FontWeight.w700,
                               ),
                         ),
@@ -835,16 +885,16 @@ class _MaterialGapsSection extends StatelessWidget {
           ? Text(
               '${gaps.length} item',
               style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                color: AppTokens.warning,
+                color: ThemePalette.of(context).warning,
                 fontWeight: FontWeight.w700,
               ),
             )
           : null,
       child: gaps.isEmpty
-          ? const EmptyState(
+          ? EmptyState(
               message: 'Tidak ada kekurangan materi saat ini.',
               icon: Icons.check_circle_outline_rounded,
-              iconColor: AppTokens.success,
+              iconColor: ThemePalette.of(context).success,
             )
           : Column(
               children: [
@@ -859,14 +909,16 @@ class _MaterialGapsSection extends StatelessWidget {
                           width: 44,
                           height: 44,
                           decoration: BoxDecoration(
-                            color: AppTokens.warning.withValues(alpha: 0.1),
+                            color: ThemePalette.of(context)
+                                .fill(ThemePalette.of(context).warning)
+                                .withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(
                               AppTokens.radiusMedium,
                             ),
                           ),
                           child: Icon(
                             Icons.library_add_rounded,
-                            color: AppTokens.warning,
+                            color: ThemePalette.of(context).warning,
                             size: 22,
                           ),
                         ),
@@ -884,7 +936,10 @@ class _MaterialGapsSection extends StatelessWidget {
                               Text(
                                 '${aspectLabel(gap.aspect)} tingkat ${gap.level}',
                                 style: Theme.of(context).textTheme.bodySmall
-                                    ?.copyWith(color: ReferenceDesign.teacherBody),
+                                    ?.copyWith(
+                                      color: ThemePalette.of(context)
+                                          .resolve(ReferenceDesign.teacherBody),
+                                    ),
                               ),
                             ],
                           ),
@@ -893,7 +948,7 @@ class _MaterialGapsSection extends StatelessWidget {
                           gap.reason,
                           style: Theme.of(context).textTheme.bodySmall
                               ?.copyWith(
-                                color: AppTokens.warning,
+                                color: ThemePalette.of(context).warning,
                                 fontWeight: FontWeight.w600,
                               ),
                         ),
@@ -924,8 +979,10 @@ class _RecordingQueueSection extends StatelessWidget {
             Navigator.pushReplacementNamed(context, '/guru/rekaman'),
         child: Text(
           'Buka antrean',
-          style: Theme.of(context).textTheme.labelMedium
-              ?.copyWith(color: ReferenceDesign.teacher, fontWeight: FontWeight.w700),
+          style: Theme.of(context).textTheme.labelMedium?.copyWith(
+            color: ThemePalette.of(context).resolve(ReferenceDesign.teacher),
+            fontWeight: FontWeight.w700,
+          ),
         ),
       ),
       child: pending.isEmpty
@@ -942,12 +999,12 @@ class _RecordingQueueSection extends StatelessWidget {
                       return ListTile(
                         contentPadding: EdgeInsets.zero,
                         leading: CircleAvatar(
-                          backgroundColor: AppTokens.secondary.withValues(
-                            alpha: 0.12,
-                          ),
+                          backgroundColor: ThemePalette.of(context)
+                              .fill(ThemePalette.of(context).secondary)
+                              .withValues(alpha: 0.12),
                           child: Icon(
                             Icons.graphic_eq_rounded,
-                            color: AppTokens.secondary,
+                            color: ThemePalette.of(context).secondary,
                             size: 20,
                           ),
                         ),
@@ -959,7 +1016,10 @@ class _RecordingQueueSection extends StatelessWidget {
                         subtitle: Text(
                           '${aspectLabel(recording.aspect)} • ${recording.durationSeconds} detik',
                           style: Theme.of(context).textTheme.bodySmall
-                              ?.copyWith(color: ReferenceDesign.teacherBody),
+                              ?.copyWith(
+                                color: ThemePalette.of(context)
+                                    .resolve(ReferenceDesign.teacherBody),
+                              ),
                         ),
                         trailing: StatusBadge(
                           label: 'Menunggu',
@@ -1015,11 +1075,11 @@ class _AspectAverageCard extends StatelessWidget {
     final hasValue = value != null;
     final progressColor = hasValue
         ? (value! < 60
-              ? AppTokens.warning
+              ? ThemePalette.of(context).warning
               : value! < 80
-              ? AppTokens.accent
-              : AppTokens.success)
-        : ReferenceDesign.teacherHairline;
+              ? ThemePalette.of(context).accent
+              : ThemePalette.of(context).success)
+        : ThemePalette.of(context).resolve(ReferenceDesign.teacherHairline);
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AppTokens.space8),
@@ -1040,7 +1100,8 @@ class _AspectAverageCard extends StatelessWidget {
               child: LinearProgressIndicator(
                 value: hasValue ? value! / 100 : 0,
                 minHeight: 10,
-                backgroundColor: ReferenceDesign.teacherHairline,
+                backgroundColor: ThemePalette.of(context)
+                    .fill(ReferenceDesign.teacherHairline),
                 color: progressColor,
               ),
             ),
@@ -1053,7 +1114,10 @@ class _AspectAverageCard extends StatelessWidget {
               textAlign: TextAlign.end,
               style: Theme.of(context).textTheme.labelLarge?.copyWith(
                 fontWeight: FontWeight.w800,
-                color: hasValue ? progressColor : ReferenceDesign.teacherBody,
+                color: hasValue
+                    ? progressColor
+                    : ThemePalette.of(context)
+                          .resolve(ReferenceDesign.teacherBody),
               ),
             ),
           ),
@@ -1103,43 +1167,50 @@ int _classScore(List<MasteryRecord> history, int classId) {
       .round();
 }
 
-Widget _bubble(double size) => Container(
+Widget _bubble(BuildContext context, double size) => Container(
   width: size,
   height: size,
   decoration: BoxDecoration(
     shape: BoxShape.circle,
-    color: Colors.white.withValues(alpha: 0.06),
+    color: ThemePalette.of(context)
+        .fillTone(0xFFFFFFFF)
+        .withValues(alpha: 0.06),
   ),
 );
 
-Widget _todayStat(String value, String label, String meta, {Color? color}) =>
-    Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          value,
-          style: TextStyle(
-            fontSize: 34,
-            height: 1.1,
-            letterSpacing: -1,
-            color: color ?? AppTokens.text,
-          ),
-        ),
-        const SizedBox(height: 6),
-        Text(
-          label,
-          style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700),
-        ),
-        const SizedBox(height: 3),
-        Text(
-          meta,
-          style: const TextStyle(
-            fontSize: 11.5,
-            color: ReferenceDesign.teacherBody,
-          ),
-        ),
-      ],
-    );
+Widget _todayStat(
+  BuildContext context,
+  String value,
+  String label,
+  String meta, {
+  Color? color,
+}) => Column(
+  crossAxisAlignment: CrossAxisAlignment.start,
+  children: [
+    Text(
+      value,
+      style: TextStyle(
+        fontSize: 34,
+        height: 1.1,
+        letterSpacing: -1,
+        color: color ?? ThemePalette.of(context).text,
+      ),
+    ),
+    const SizedBox(height: 6),
+    Text(
+      label,
+      style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700),
+    ),
+    const SizedBox(height: 3),
+    Text(
+      meta,
+      style: TextStyle(
+        fontSize: 11.5,
+        color: ThemePalette.of(context).resolve(ReferenceDesign.teacherBody),
+      ),
+    ),
+  ],
+);
 
 class _ClassStep extends StatelessWidget {
   const _ClassStep({
@@ -1162,9 +1233,12 @@ class _ClassStep extends StatelessWidget {
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 14),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           border: Border(
-            bottom: BorderSide(color: ReferenceDesign.teacherHairline),
+            bottom: BorderSide(
+              color: ThemePalette.of(context)
+                  .stroke(ReferenceDesign.teacherHairline),
+            ),
           ),
         ),
         child: Row(
@@ -1173,18 +1247,19 @@ class _ClassStep extends StatelessWidget {
               width: 58,
               height: 62,
               alignment: Alignment.center,
-              decoration: const BoxDecoration(
-                color: ReferenceDesign.teacherTile,
+              decoration: BoxDecoration(
+                color: ThemePalette.of(context)
+                    .fill(ReferenceDesign.teacherTile),
                 borderRadius: ReferenceDesign.tileRadius,
               ),
               child: Text(
                 mark,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 19,
                   fontWeight: FontWeight.w800,
-                  color: AppTokens.text,
+                  color: ThemePalette.of(context).text,
                 ),
               ),
             ),
@@ -1203,9 +1278,10 @@ class _ClassStep extends StatelessWidget {
                   const SizedBox(height: 5),
                   Text(
                     '$students siswa · $weekActive aktif minggu ini',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
-                      color: ReferenceDesign.teacherBody,
+                      color: ThemePalette.of(context)
+                          .resolve(ReferenceDesign.teacherBody),
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -1217,18 +1293,21 @@ class _ClassStep extends StatelessWidget {
                           child: LinearProgressIndicator(
                             value: score / 100,
                             minHeight: 4,
-                            color: ReferenceDesign.teacher,
-                            backgroundColor: AppTokens.surface,
+                            color: ThemePalette.of(context)
+                                .resolve(ReferenceDesign.teacher),
+                            backgroundColor: ThemePalette.of(context)
+                                .fill(ThemePalette.of(context).surface),
                           ),
                         ),
                       ),
                       const SizedBox(width: 10),
                       Text(
                         '$score%',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
-                          color: ReferenceDesign.teacherBody,
+                          color: ThemePalette.of(context)
+                              .resolve(ReferenceDesign.teacherBody),
                         ),
                       ),
                     ],
@@ -1237,10 +1316,10 @@ class _ClassStep extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 8),
-            const Icon(
+            Icon(
               Icons.arrow_forward,
               size: 18,
-              color: ReferenceDesign.teacher,
+              color: ThemePalette.of(context).resolve(ReferenceDesign.teacher),
             ),
           ],
         ),
@@ -1267,17 +1346,19 @@ class _TraceRow extends StatelessWidget {
         children: [
           CircleAvatar(
             radius: 18,
-            backgroundColor: ReferenceDesign.teacherTile,
+            backgroundColor: ThemePalette.of(context)
+                .fill(ReferenceDesign.teacherTile),
             child: Text(
               name
                   .split(' ')
                   .map((part) => part.characters.first)
                   .take(2)
                   .join(),
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w800,
-                color: ReferenceDesign.teacherDeep,
+                color: ThemePalette.of(context)
+                    .resolve(ReferenceDesign.teacherDeep),
               ),
             ),
           ),
@@ -1286,7 +1367,8 @@ class _TraceRow extends StatelessWidget {
               width: 1,
               height: 24,
               margin: const EdgeInsets.symmetric(vertical: 4),
-              color: ReferenceDesign.teacherHairline,
+              color: ThemePalette.of(context)
+                  .fill(ReferenceDesign.teacherHairline),
             ),
         ],
       ),
@@ -1307,9 +1389,10 @@ class _TraceRow extends StatelessWidget {
               const SizedBox(height: 3),
               Text(
                 detail,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12,
-                  color: ReferenceDesign.teacherBody,
+                  color: ThemePalette.of(context)
+                      .resolve(ReferenceDesign.teacherBody),
                 ),
               ),
             ],

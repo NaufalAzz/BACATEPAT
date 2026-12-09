@@ -1,8 +1,9 @@
+import '../../../core/theme/theme_palette.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../../app/app_session.dart';
 import '../../../core/components/reference_design.dart';
-import '../../../core/theme/app_tokens.dart';
 import '../../student/mastery_history_chart.dart';
 import '../../student/student_demo_store.dart';
 import '../teacher_demo_store.dart';
@@ -98,10 +99,7 @@ class _ProgressPageState extends State<ProgressPage> {
                     child: Text('Suku kata'),
                   ),
                   DropdownMenuItem(value: 'kata', child: Text('Kata')),
-                  DropdownMenuItem(
-                    value: 'kalimat',
-                    child: Text('Kalimat'),
-                  ),
+                  DropdownMenuItem(value: 'kalimat', child: Text('Kalimat')),
                 ],
                 onChanged: (value) =>
                     setState(() => _aspect = value ?? _aspect),
@@ -112,8 +110,9 @@ class _ProgressPageState extends State<ProgressPage> {
         const SizedBox(height: 18),
         Container(
           padding: const EdgeInsets.fromLTRB(18, 18, 18, 14),
-          decoration: const BoxDecoration(
-            color: AppTokens.surface,
+          decoration: BoxDecoration(
+            color: ThemePalette.of(context)
+                .fill(ThemePalette.of(context).surface),
             borderRadius: ReferenceDesign.panelRadius,
           ),
           child: Column(
@@ -131,20 +130,21 @@ class _ProgressPageState extends State<ProgressPage> {
                                   ? 'Rata-rata kelas'
                                   : 'Riwayat siswa')
                               .toUpperCase(),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 9.5,
                             letterSpacing: 1.2,
                             fontWeight: FontWeight.w800,
-                            color: ReferenceDesign.teacher,
+                            color: ThemePalette.of(context)
+                                .resolve(ReferenceDesign.teacher),
                           ),
                         ),
                         const SizedBox(height: 6),
-                        const Text(
+                        Text(
                           'Penguasaan membaca',
                           style: TextStyle(
                             fontSize: 22,
                             letterSpacing: -.7,
-                            color: AppTokens.text,
+                            color: ThemePalette.of(context).text,
                           ),
                         ),
                       ],
@@ -152,16 +152,21 @@ class _ProgressPageState extends State<ProgressPage> {
                   ),
                   Text(
                     hero == null ? '–' : '$hero%',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 28,
                       fontWeight: FontWeight.w700,
-                      color: ReferenceDesign.teacherDeep,
+                      color: ThemePalette.of(context)
+                          .resolve(ReferenceDesign.teacherDeep),
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: 10),
-              const Divider(height: 1, color: ReferenceDesign.teacherHairline),
+              Divider(
+                height: 1,
+                color: ThemePalette.of(context)
+                    .resolve(ReferenceDesign.teacherHairline),
+              ),
               const SizedBox(height: 10),
               if (chartPoints.isEmpty)
                 const EmptyState(
@@ -176,7 +181,10 @@ class _ProgressPageState extends State<ProgressPage> {
           ),
         ),
         const SizedBox(height: 16),
-        Container(height: 2, color: ReferenceDesign.orange),
+        Container(
+          height: 2,
+          color: ThemePalette.of(context).fill(ReferenceDesign.orange),
+        ),
         const SizedBox(height: 14),
         Text(
           'Aspek terbaru',
@@ -184,7 +192,9 @@ class _ProgressPageState extends State<ProgressPage> {
             fontSize: 9.5,
             letterSpacing: 1.2,
             fontWeight: FontWeight.w800,
-            color: ReferenceDesign.teacherBody.withValues(alpha: .75),
+            color: ThemePalette.of(context)
+                .resolve(ReferenceDesign.teacherBody)
+                .withValues(alpha: .75),
           ),
         ),
         const SizedBox(height: 8),
@@ -202,7 +212,9 @@ class _ProgressPageState extends State<ProgressPage> {
             fontSize: 9.5,
             letterSpacing: 1.2,
             fontWeight: FontWeight.w800,
-            color: ReferenceDesign.teacherBody.withValues(alpha: .75),
+            color: ThemePalette.of(context)
+                .resolve(ReferenceDesign.teacherBody)
+                .withValues(alpha: .75),
           ),
         ),
         const SizedBox(height: 10),
@@ -212,8 +224,9 @@ class _ProgressPageState extends State<ProgressPage> {
           )
         else
           Container(
-            decoration: const BoxDecoration(
-              color: AppTokens.surface,
+            decoration: BoxDecoration(
+              color: ThemePalette.of(context)
+                  .fill(ThemePalette.of(context).surface),
               borderRadius: ReferenceDesign.panelRadius,
             ),
             child: Column(
@@ -221,10 +234,11 @@ class _ProgressPageState extends State<ProgressPage> {
                 for (final record in records)
                   Container(
                     padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       border: Border(
                         bottom: BorderSide(
-                          color: ReferenceDesign.teacherHairline,
+                          color: ThemePalette.of(context)
+                              .stroke(ReferenceDesign.teacherHairline),
                         ),
                       ),
                     ),
@@ -236,18 +250,19 @@ class _ProgressPageState extends State<ProgressPage> {
                             children: [
                               Text(
                                 '${store.studentById(record.studentId)?.name ?? 'Siswa'} · ${_masteryStatus(record.status)}',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 14.5,
                                   fontWeight: FontWeight.w700,
-                                  color: AppTokens.text,
+                                  color: ThemePalette.of(context).text,
                                 ),
                               ),
                               const SizedBox(height: 3),
                               Text(
                                 '${record.source == 'diagnostik' ? 'Diagnostik' : 'Latihan'} · Tingkat ${record.level} · ${_formatDate(record.recordedAt)}',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 11.5,
-                                  color: ReferenceDesign.teacherBody,
+                                  color: ThemePalette.of(context)
+                                      .resolve(ReferenceDesign.teacherBody),
                                 ),
                               ),
                               const SizedBox(height: 2),
@@ -257,7 +272,8 @@ class _ProgressPageState extends State<ProgressPage> {
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
                                   fontSize: 11,
-                                  color: ReferenceDesign.teacherBody
+                                  color: ThemePalette.of(context)
+                                      .resolve(ReferenceDesign.teacherBody)
                                       .withValues(alpha: .8),
                                 ),
                               ),
@@ -267,10 +283,11 @@ class _ProgressPageState extends State<ProgressPage> {
                         const SizedBox(width: 12),
                         Text(
                           '${record.score}%',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w800,
-                            color: ReferenceDesign.teacherDeep,
+                            color: ThemePalette.of(context)
+                                .resolve(ReferenceDesign.teacherDeep),
                           ),
                         ),
                       ],
@@ -280,12 +297,13 @@ class _ProgressPageState extends State<ProgressPage> {
             ),
           ),
         const SizedBox(height: 18),
-        const Text(
+        Text(
           'Grafik dan riwayat memakai catatan penguasaan aktual. Catatan lama tetap tersimpan saat hasil baru masuk.',
           style: TextStyle(
             fontSize: 12,
             height: 1.5,
-            color: ReferenceDesign.teacherBody,
+            color: ThemePalette.of(context)
+                .resolve(ReferenceDesign.teacherBody),
           ),
         ),
       ],
@@ -310,7 +328,7 @@ class _ProgressPageState extends State<ProgressPage> {
               style: TextStyle(
                 fontSize: 13.5,
                 fontWeight: active ? FontWeight.w700 : FontWeight.w500,
-                color: AppTokens.text,
+                color: ThemePalette.of(context).text,
               ),
             ),
           ),
@@ -320,11 +338,15 @@ class _ProgressPageState extends State<ProgressPage> {
               child: LinearProgressIndicator(
                 value: (score ?? 0) / 100,
                 minHeight: 5,
-                backgroundColor: ReferenceDesign.teacherTile,
+                backgroundColor: ThemePalette.of(context)
+                    .fill(ReferenceDesign.teacherTile),
                 valueColor: AlwaysStoppedAnimation<Color>(
                   active
-                      ? ReferenceDesign.teacher
-                      : ReferenceDesign.teacher.withValues(alpha: .55),
+                      ? ThemePalette.of(context)
+                            .resolve(ReferenceDesign.teacher)
+                      : ThemePalette.of(context)
+                            .resolve(ReferenceDesign.teacher)
+                            .withValues(alpha: .55),
                 ),
               ),
             ),
@@ -334,10 +356,11 @@ class _ProgressPageState extends State<ProgressPage> {
             child: Text(
               score == null ? '–' : '$score%',
               textAlign: TextAlign.right,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
-                color: ReferenceDesign.teacherDeep,
+                color: ThemePalette.of(context)
+                    .resolve(ReferenceDesign.teacherDeep),
               ),
             ),
           ),
@@ -360,9 +383,9 @@ Map<String, int> _aspectScores(List<MasteryRecord> all, int? studentId) {
   return {
     for (final entry in latest.entries)
       entry.key:
-          (entry.value.values.map((record) => record.score).reduce(
-                    (a, b) => a + b,
-                  ) /
+          (entry.value.values
+                      .map((record) => record.score)
+                      .reduce((a, b) => a + b) /
                   entry.value.length)
               .round(),
   };

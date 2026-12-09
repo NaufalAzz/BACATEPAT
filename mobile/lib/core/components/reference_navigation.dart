@@ -1,6 +1,7 @@
+import '../../core/theme/theme_palette.dart';
+
 import 'package:flutter/material.dart';
 
-import '../theme/app_tokens.dart';
 import 'reference_design.dart';
 
 class ReferenceNavigation extends StatelessWidget {
@@ -21,13 +22,15 @@ class ReferenceNavigation extends StatelessWidget {
   final List<Key>? itemKeys;
   @override
   Widget build(BuildContext context) => Material(
-    color: AppTokens.surface,
+    color: ThemePalette.of(context).fill(ThemePalette.of(context).surface),
     child: SafeArea(
       top: false,
       child: Container(
         height: 80,
-        decoration: const BoxDecoration(
-          border: Border(top: BorderSide(color: AppTokens.outline)),
+        decoration: BoxDecoration(
+          border: Border(
+            top: BorderSide(color: ThemePalette.of(context).outline),
+          ),
         ),
         child: Row(
           children: [
@@ -49,7 +52,8 @@ class ReferenceNavigation extends StatelessWidget {
                               width: 32,
                               height: 3,
                               decoration: BoxDecoration(
-                                color: AppTokens.accent,
+                                color: ThemePalette.of(context)
+                                    .fill(ThemePalette.of(context).accent),
                                 borderRadius: const BorderRadius.vertical(
                                   bottom: Radius.circular(3),
                                 ),
@@ -65,9 +69,10 @@ class ReferenceNavigation extends StatelessWidget {
                               height: 24,
                               color: selected == i
                                   ? (teacher
-                                        ? ReferenceDesign.teacher
-                                        : AppTokens.primary)
-                                  : const Color(0xFF758888),
+                                        ? ThemePalette.of(context)
+                                              .resolve(ReferenceDesign.teacher)
+                                        : ThemePalette.of(context).primary)
+                                  : ThemePalette.of(context).tone(0xFF758888),
                               colorBlendMode: BlendMode.srcIn,
                               excludeFromSemantics: true,
                             ),
@@ -82,9 +87,11 @@ class ReferenceNavigation extends StatelessWidget {
                                     : FontWeight.w400,
                                 color: selected == i
                                     ? (teacher
-                                          ? ReferenceDesign.teacher
-                                          : AppTokens.primary)
-                                    : AppTokens.mutedText,
+                                          ? ThemePalette.of(
+                                              context,
+                                            ).resolve(ReferenceDesign.teacher)
+                                          : ThemePalette.of(context).primary)
+                                    : ThemePalette.of(context).mutedText,
                               ),
                             ),
                           ],

@@ -1,3 +1,7 @@
+import 'core/theme/theme_preferences.dart';
+import 'app/app_session.dart';
+import 'app/navigation_plan.dart';
+
 import 'package:flutter/material.dart';
 
 import 'app/app.dart';
@@ -13,5 +17,7 @@ Future<void> main() async {
       LearningSession.clear();
     }
   }
+  await ThemePreferences.instance.load();
+  ThemePreferences.instance.setTeacher(AppSession.role == AppRole.teacher);
   runApp(const BacaTepatApp());
 }

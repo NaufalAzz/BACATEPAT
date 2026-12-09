@@ -1,6 +1,7 @@
+import '../../core/theme/theme_palette.dart';
+
 import 'package:flutter/material.dart';
 
-import '../theme/app_tokens.dart';
 import 'reference_design.dart';
 
 class ReferencePersonRow extends StatelessWidget {
@@ -23,7 +24,7 @@ class ReferencePersonRow extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: 12),
     child: Material(
-      color: AppTokens.surface,
+      color: ThemePalette.of(context).fill(ThemePalette.of(context).surface),
       borderRadius: ReferenceDesign.tileRadius,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -36,14 +37,17 @@ class ReferencePersonRow extends StatelessWidget {
               CircleAvatar(
                 radius: 20,
                 backgroundColor: support
-                    ? AppTokens.coralSoft
-                    : ReferenceDesign.teacherTile,
+                    ? ThemePalette.of(context)
+                          .fill(ThemePalette.of(context).coralSoft)
+                    : ThemePalette.of(context)
+                          .fill(ReferenceDesign.teacherTile),
                 child: Text(
                   name.split(' ').map((p) => p.characters.first).take(2).join(),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w800,
-                    color: ReferenceDesign.teacherDeep,
+                    color: ThemePalette.of(context)
+                        .resolve(ReferenceDesign.teacherDeep),
                   ),
                 ),
               ),
@@ -67,10 +71,11 @@ class ReferencePersonRow extends StatelessWidget {
                           tooltip: 'Aksi siswa',
                           padding: EdgeInsets.zero,
                           iconSize: 18,
-                          icon: const Icon(
+                          icon: Icon(
                             Icons.arrow_forward,
                             size: 18,
-                            color: ReferenceDesign.teacher,
+                            color: ThemePalette.of(context)
+                                .resolve(ReferenceDesign.teacher),
                           ),
                           onSelected: (value) =>
                               value == 'edit' ? onEdit() : onStatus(),
@@ -81,9 +86,7 @@ class ReferencePersonRow extends StatelessWidget {
                             ),
                             PopupMenuItem(
                               value: 'status',
-                              child: Text(
-                                active ? 'Nonaktifkan' : 'Aktifkan',
-                              ),
+                              child: Text(active ? 'Nonaktifkan' : 'Aktifkan'),
                             ),
                           ],
                         ),
@@ -91,9 +94,10 @@ class ReferencePersonRow extends StatelessWidget {
                     ),
                     Text(
                       support ? '$subtitle · perlu pendampingan' : subtitle,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12.5,
-                        color: ReferenceDesign.teacherBody,
+                        color: ThemePalette.of(context)
+                            .resolve(ReferenceDesign.teacherBody),
                       ),
                     ),
                     if (score != null) ...[
@@ -106,18 +110,21 @@ class ReferencePersonRow extends StatelessWidget {
                               child: LinearProgressIndicator(
                                 value: score! / 100,
                                 minHeight: 4,
-                                color: ReferenceDesign.teacher,
-                                backgroundColor: ReferenceDesign.teacherCanvas,
+                                color: ThemePalette.of(context)
+                                    .resolve(ReferenceDesign.teacher),
+                                backgroundColor: ThemePalette.of(context)
+                                    .fill(ReferenceDesign.teacherCanvas),
                               ),
                             ),
                           ),
                           const SizedBox(width: 10),
                           Text(
                             '$score%',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w700,
-                              color: ReferenceDesign.teacherBody,
+                              color: ThemePalette.of(context)
+                                  .resolve(ReferenceDesign.teacherBody),
                             ),
                           ),
                         ],
@@ -154,9 +161,12 @@ class ReferenceClassRow extends StatelessWidget {
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 14),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           border: Border(
-            bottom: BorderSide(color: ReferenceDesign.teacherHairline),
+            bottom: BorderSide(
+              color: ThemePalette.of(context)
+                  .stroke(ReferenceDesign.teacherHairline),
+            ),
           ),
         ),
         child: Row(
@@ -165,8 +175,9 @@ class ReferenceClassRow extends StatelessWidget {
               width: 58,
               height: 62,
               alignment: Alignment.center,
-              decoration: const BoxDecoration(
-                color: ReferenceDesign.teacherTile,
+              decoration: BoxDecoration(
+                color: ThemePalette.of(context)
+                    .fill(ReferenceDesign.teacherTile),
                 borderRadius: ReferenceDesign.tileRadius,
               ),
               child: Semantics(
@@ -176,10 +187,10 @@ class ReferenceClassRow extends StatelessWidget {
                     _classMark(name),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 19,
                       fontWeight: FontWeight.w800,
-                      color: AppTokens.text,
+                      color: ThemePalette.of(context).text,
                     ),
                   ),
                 ),
@@ -192,9 +203,10 @@ class ReferenceClassRow extends StatelessWidget {
                 children: [
                   Text(
                     year,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11,
-                      color: ReferenceDesign.teacherBody,
+                      color: ThemePalette.of(context)
+                          .resolve(ReferenceDesign.teacherBody),
                     ),
                   ),
                   const SizedBox(height: 3),
@@ -208,9 +220,10 @@ class ReferenceClassRow extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     '$count siswa',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
-                      color: ReferenceDesign.teacherBody,
+                      color: ThemePalette.of(context)
+                          .resolve(ReferenceDesign.teacherBody),
                     ),
                   ),
                 ],
@@ -219,10 +232,11 @@ class ReferenceClassRow extends StatelessWidget {
             PopupMenuButton<String>(
               tooltip: 'Aksi kelas',
               padding: EdgeInsets.zero,
-              icon: const Icon(
+              icon: Icon(
                 Icons.arrow_forward,
                 size: 18,
-                color: ReferenceDesign.teacher,
+                color: ThemePalette.of(context)
+                    .resolve(ReferenceDesign.teacher),
               ),
               onSelected: (value) => value == 'edit' ? onEdit() : onDelete(),
               itemBuilder: (_) => const [

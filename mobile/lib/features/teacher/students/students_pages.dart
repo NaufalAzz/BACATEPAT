@@ -1,3 +1,4 @@
+import '../../../core/theme/theme_palette.dart';
 import '../../../core/api/learning_session.dart';
 import '../../../core/api/admin_api.dart';
 import '../../../core/components/api_action.dart';
@@ -81,9 +82,10 @@ class _StudentsPageState extends State<StudentsPage> {
         const SizedBox(height: 7),
         Text(
           '$activeCount siswa aktif di ${store.accessibleClasses.length} kelas',
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 13,
-            color: ReferenceDesign.teacherBody,
+            color: ThemePalette.of(context)
+                .resolve(ReferenceDesign.teacherBody),
           ),
         ),
         const SizedBox(height: 18),
@@ -95,9 +97,13 @@ class _StudentsPageState extends State<StudentsPage> {
             icon: const Icon(Icons.add_rounded, size: 18),
             label: const Text('Tambah siswa'),
             style: FilledButton.styleFrom(
+              foregroundColor: ThemePalette.of(context).dark
+                  ? ThemePalette.of(context).background
+                  : null,
               minimumSize: const Size(0, 50),
               padding: const EdgeInsets.symmetric(horizontal: 18),
-              backgroundColor: ReferenceDesign.teacher,
+              backgroundColor: ThemePalette.of(context)
+                  .actionFill(ReferenceDesign.teacher),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -132,8 +138,10 @@ class _StudentsPageState extends State<StudentsPage> {
                       border: Border(
                         bottom: BorderSide(
                           color: _classFilter == item?.id
-                              ? ReferenceDesign.teacher
-                              : ReferenceDesign.teacherHairline,
+                              ? ThemePalette.of(context)
+                                    .resolve(ReferenceDesign.teacher)
+                              : ThemePalette.of(context)
+                                    .resolve(ReferenceDesign.teacherHairline),
                           width: _classFilter == item?.id ? 2.5 : 1,
                         ),
                       ),
@@ -145,8 +153,10 @@ class _StudentsPageState extends State<StudentsPage> {
                       style: TextStyle(
                         fontSize: 13.5,
                         color: _classFilter == item?.id
-                            ? ReferenceDesign.teacher
-                            : ReferenceDesign.teacherBody,
+                            ? ThemePalette.of(context)
+                                  .resolve(ReferenceDesign.teacher)
+                            : ThemePalette.of(context)
+                                  .resolve(ReferenceDesign.teacherBody),
                         fontWeight: _classFilter == item?.id
                             ? FontWeight.w700
                             : FontWeight.w400,
@@ -221,9 +231,9 @@ class _StudentsPageState extends State<StudentsPage> {
                   child: DropdownButtonFormField<int?>(
                     isExpanded: true,
                     initialValue: _classFilter,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12.5,
-                      color: AppTokens.text,
+                      color: ThemePalette.of(context).text,
                     ),
                     decoration: const InputDecoration(
                       contentPadding: EdgeInsets.symmetric(horizontal: 10),
@@ -267,9 +277,10 @@ class _StudentsPageState extends State<StudentsPage> {
                     const _TableHeader(),
                     for (var i = 0; i < filtered.length; i++) ...[
                       if (i > 0)
-                        const Divider(
+                        Divider(
                           height: 1,
-                          color: ReferenceDesign.teacherHairline,
+                          color: ThemePalette.of(context)
+                              .resolve(ReferenceDesign.teacherHairline),
                         ),
                       _StudentRow(
                         key: ValueKey('student-row-${filtered[i].id}'),
@@ -324,16 +335,19 @@ class _StatusChip extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 14),
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: AppTokens.surface,
+        color: ThemePalette.of(context).fill(ThemePalette.of(context).surface),
         borderRadius: BorderRadius.circular(AppTokens.radiusSmall),
-        border: Border.all(color: ReferenceDesign.teacherHairline),
+        border: Border.all(
+          color: ThemePalette.of(context)
+              .stroke(ReferenceDesign.teacherHairline),
+        ),
       ),
       child: Text(
         label,
         style: TextStyle(
           fontSize: 12.5,
           fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-          color: AppTokens.text,
+          color: ThemePalette.of(context).text,
         ),
       ),
     ),
@@ -346,8 +360,8 @@ class _TableHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.fromLTRB(16, 10, 12, 10),
-    decoration: const BoxDecoration(
-      color: ReferenceDesign.teacherCanvas,
+    decoration: BoxDecoration(
+      color: ThemePalette.of(context).fill(ReferenceDesign.teacherCanvas),
       borderRadius: BorderRadius.vertical(
         top: Radius.circular(AppTokens.radiusXLarge),
       ),
@@ -376,11 +390,11 @@ class _HeaderLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Text(
     label.toUpperCase(),
-    style: const TextStyle(
+    style: TextStyle(
       fontSize: 9.5,
       letterSpacing: 0.7,
       fontWeight: FontWeight.w800,
-      color: ReferenceDesign.teacherBody,
+      color: ThemePalette.of(context).resolve(ReferenceDesign.teacherBody),
     ),
   );
 }
@@ -419,7 +433,8 @@ class _StudentRow extends StatelessWidget {
                   TeacherAvatar(
                     name: student.name,
                     radius: 16,
-                    backgroundColor: ReferenceDesign.teacherTile,
+                    backgroundColor: ThemePalette.of(context)
+                        .fill(ReferenceDesign.teacherTile),
                   ),
                   const SizedBox(width: AppTokens.space10),
                   Expanded(
@@ -430,19 +445,20 @@ class _StudentRow extends StatelessWidget {
                           student.name,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w700,
-                            color: AppTokens.text,
+                            color: ThemePalette.of(context).text,
                           ),
                         ),
                         Text(
                           student.username,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 10.5,
-                            color: ReferenceDesign.teacherBody,
+                            color: ThemePalette.of(context)
+                                .resolve(ReferenceDesign.teacherBody),
                           ),
                         ),
                       ],
@@ -455,7 +471,10 @@ class _StudentRow extends StatelessWidget {
               flex: 2,
               child: Text(
                 store.className(student.classId),
-                style: const TextStyle(fontSize: 11.5, color: AppTokens.text),
+                style: TextStyle(
+                  fontSize: 11.5,
+                  color: ThemePalette.of(context).text,
+                ),
               ),
             ),
             Expanded(
@@ -468,12 +487,12 @@ class _StudentRow extends StatelessWidget {
                   if (!student.active)
                     const _StatusPill(label: 'Nonaktif', muted: true)
                   else if (needsSupport)
-                    const Text(
+                    Text(
                       'Perlu dampingan',
                       style: TextStyle(
                         fontSize: 10.5,
                         fontWeight: FontWeight.w700,
-                        color: AppTokens.coralDark,
+                        color: ThemePalette.of(context).coralDark,
                       ),
                     )
                   else
@@ -532,7 +551,9 @@ class _StatusPill extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
     decoration: BoxDecoration(
-      color: muted ? const Color(0xFFF0F2F1) : ReferenceDesign.teacherTint,
+      color: muted
+          ? ThemePalette.of(context).fillTone(0xFFF0F2F1)
+          : ThemePalette.of(context).fill(ReferenceDesign.teacherTint),
       borderRadius: BorderRadius.circular(AppTokens.radiusRound),
     ),
     child: Text(
@@ -540,7 +561,9 @@ class _StatusPill extends StatelessWidget {
       style: TextStyle(
         fontSize: 9.5,
         fontWeight: FontWeight.w800,
-        color: muted ? ReferenceDesign.teacherBody : ReferenceDesign.teacher,
+        color: muted
+            ? ThemePalette.of(context).resolve(ReferenceDesign.teacherBody)
+            : ThemePalette.of(context).resolve(ReferenceDesign.teacher),
       ),
     ),
   );
@@ -694,7 +717,11 @@ class _StudentFormPageState extends State<StudentFormPage> {
                     ? 'Nama wali perlu diisi.'
                     : null,
               ),
-              const Divider(height: 1, color: ReferenceDesign.teacherHairline),
+              Divider(
+                height: 1,
+                color: ThemePalette.of(context)
+                    .resolve(ReferenceDesign.teacherHairline),
+              ),
               Material(
                 color: Colors.transparent,
                 child: Column(
@@ -714,7 +741,8 @@ class _StudentFormPageState extends State<StudentFormPage> {
                         style: TextStyle(fontSize: 12),
                       ),
                       value: _parentConsent,
-                      activeThumbColor: ReferenceDesign.teacher,
+                      activeThumbColor: ThemePalette.of(context)
+                          .resolve(ReferenceDesign.teacher),
                       onChanged: (value) => setState(() {
                         _parentConsent = value;
                         if (!value) _aiConsent = false;
@@ -735,7 +763,8 @@ class _StudentFormPageState extends State<StudentFormPage> {
                         style: TextStyle(fontSize: 12),
                       ),
                       value: _aiConsent,
-                      activeThumbColor: ReferenceDesign.teacher,
+                      activeThumbColor: ThemePalette.of(context)
+                          .resolve(ReferenceDesign.teacher),
                       onChanged: _parentConsent
                           ? (value) => setState(() => _aiConsent = value)
                           : null,
@@ -907,9 +936,11 @@ class StudentDetailPage extends StatelessWidget {
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size(0, 44),
                     padding: const EdgeInsets.symmetric(horizontal: 16),
-                    foregroundColor: ReferenceDesign.teacherDeep,
-                    side: const BorderSide(
-                      color: ReferenceDesign.teacherHairline,
+                    foregroundColor: ThemePalette.of(context)
+                        .resolve(ReferenceDesign.teacherDeep),
+                    side: BorderSide(
+                      color: ThemePalette.of(context)
+                          .stroke(ReferenceDesign.teacherHairline),
                     ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
@@ -920,7 +951,10 @@ class StudentDetailPage extends StatelessWidget {
                 const SizedBox(width: 10),
                 Container(
                   decoration: BoxDecoration(
-                    border: Border.all(color: ReferenceDesign.teacherHairline),
+                    border: Border.all(
+                      color: ThemePalette.of(context)
+                          .stroke(ReferenceDesign.teacherHairline),
+                    ),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: PopupMenuButton<String>(
@@ -982,7 +1016,8 @@ class StudentDetailPage extends StatelessWidget {
       backgroundColor: Colors.transparent,
       builder: (sheetContext) => Container(
         decoration: BoxDecoration(
-          color: AppTokens.surface,
+          color: ThemePalette.of(context)
+              .fill(ThemePalette.of(context).surface),
           borderRadius: const BorderRadius.vertical(
             top: Radius.circular(AppTokens.radiusXLarge),
           ),
@@ -1117,12 +1152,12 @@ class _RecommendationMaterialTile extends StatelessWidget {
         width: 44,
         height: 44,
         decoration: BoxDecoration(
-          color: _aspectColor(item.aspect).withValues(alpha: 0.15),
+          color: _aspectColor(context, item.aspect).withValues(alpha: 0.15),
           borderRadius: BorderRadius.circular(AppTokens.radiusMedium),
         ),
         child: Icon(
           _aspectIcon(item.aspect),
-          color: _aspectColor(item.aspect),
+          color: _aspectColor(context, item.aspect),
           size: 22,
         ),
       ),
@@ -1133,20 +1168,21 @@ class _RecommendationMaterialTile extends StatelessWidget {
       ),
       subtitle: Text(
         '${aspectLabel(item.aspect)} • tingkat ${item.level}',
-        style: Theme.of(context).textTheme.bodySmall
-            ?.copyWith(color: ReferenceDesign.teacherBody),
+        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+          color: ThemePalette.of(context).resolve(ReferenceDesign.teacherBody),
+        ),
       ),
       trailing: const Icon(Icons.chevron_right_rounded),
     ),
   );
 }
 
-Color _aspectColor(String aspect) => switch (aspect) {
-  'huruf' => const Color(0xFFFFB74D),
-  'suku_kata' => const Color(0xFF81C784),
-  'kata' => const Color(0xFF64B5F6),
-  'kalimat' => const Color(0xFFE57373),
-  _ => ReferenceDesign.teacher,
+Color _aspectColor(BuildContext context, String aspect) => switch (aspect) {
+  'huruf' => ThemePalette.of(context).tone(0xFFFFB74D),
+  'suku_kata' => ThemePalette.of(context).tone(0xFF81C784),
+  'kata' => ThemePalette.of(context).tone(0xFF64B5F6),
+  'kalimat' => ThemePalette.of(context).tone(0xFFE57373),
+  _ => ThemePalette.of(context).resolve(ReferenceDesign.teacher),
 };
 
 IconData _aspectIcon(String aspect) => switch (aspect) {
@@ -1186,10 +1222,13 @@ class _StudentBanner extends StatelessWidget {
         .map((word) => word[0].toUpperCase())
         .join();
     return Container(
-      decoration: const BoxDecoration(
-        color: ReferenceDesign.teacherTint,
+      decoration: BoxDecoration(
+        color: ThemePalette.of(context).fill(ReferenceDesign.teacherTint),
         border: Border(
-          left: BorderSide(color: ReferenceDesign.teacher, width: 4),
+          left: BorderSide(
+            color: ThemePalette.of(context).stroke(ReferenceDesign.teacher),
+            width: 4,
+          ),
         ),
       ),
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
@@ -1206,8 +1245,8 @@ class _StudentBanner extends StatelessWidget {
                     width: 66,
                     height: 76,
                     alignment: Alignment.center,
-                    decoration: const BoxDecoration(
-                      color: Color(0xFFF7DCC0),
+                    decoration: BoxDecoration(
+                      color: ThemePalette.of(context).fillTone(0xFFF7DCC0),
                       borderRadius: BorderRadius.only(
                         topLeft: Radius.circular(33),
                         topRight: Radius.circular(33),
@@ -1217,10 +1256,10 @@ class _StudentBanner extends StatelessWidget {
                     ),
                     child: Text(
                       initials,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF3B2A1A),
+                        color: ThemePalette.of(context).tone(0xFF3B2A1A),
                       ),
                     ),
                   ),
@@ -1230,8 +1269,9 @@ class _StudentBanner extends StatelessWidget {
                     child: Container(
                       width: 9,
                       height: 9,
-                      decoration: const BoxDecoration(
-                        color: ReferenceDesign.orange,
+                      decoration: BoxDecoration(
+                        color: ThemePalette.of(context)
+                            .fill(ReferenceDesign.orange),
                         shape: BoxShape.circle,
                       ),
                     ),
@@ -1243,13 +1283,14 @@ class _StudentBanner extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       'TAHAP MEMBACA SAAT INI',
                       style: TextStyle(
                         fontSize: 9.5,
                         fontWeight: FontWeight.w800,
                         letterSpacing: 0.9,
-                        color: ReferenceDesign.teacherBody,
+                        color: ThemePalette.of(context)
+                            .resolve(ReferenceDesign.teacherBody),
                       ),
                     ),
                     const SizedBox(height: 6),
@@ -1257,10 +1298,11 @@ class _StudentBanner extends StatelessWidget {
                       stage == null
                           ? 'Belum ada pengamatan'
                           : '${aspectLabel(stage.aspect)} · Tingkat ${stage.level}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w600,
-                        color: ReferenceDesign.teacherDeep,
+                        color: ThemePalette.of(context)
+                            .resolve(ReferenceDesign.teacherDeep),
                       ),
                     ),
                     const SizedBox(height: 6),
@@ -1268,9 +1310,10 @@ class _StudentBanner extends StatelessWidget {
                       lastSeen == null
                           ? 'Belum ada catatan belajar'
                           : 'Terakhir belajar ${_shortDate(lastSeen)}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12.5,
-                        color: ReferenceDesign.teacherBody,
+                        color: ThemePalette.of(context)
+                            .resolve(ReferenceDesign.teacherBody),
                       ),
                     ),
                   ],
@@ -1279,26 +1322,32 @@ class _StudentBanner extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 14),
-          Container(height: 1, color: ReferenceDesign.teacherHairline),
+          Container(
+            height: 1,
+            color: ThemePalette.of(context)
+                .fill(ReferenceDesign.teacherHairline),
+          ),
           const SizedBox(height: 12),
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              const Text(
+              Text(
                 'Penguasaan',
                 style: TextStyle(
                   fontSize: 12.5,
-                  color: ReferenceDesign.teacherBody,
+                  color: ThemePalette.of(context)
+                      .resolve(ReferenceDesign.teacherBody),
                 ),
               ),
               const SizedBox(width: 10),
               Text(
                 average == null ? '—' : '$average%',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.w600,
                   height: 1,
-                  color: ReferenceDesign.teacherDeep,
+                  color: ThemePalette.of(context)
+                      .resolve(ReferenceDesign.teacherDeep),
                 ),
               ),
             ],
@@ -1350,7 +1399,9 @@ class _StudentActionSection extends StatelessWidget {
           constraints: const BoxConstraints(minHeight: 48),
           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
           decoration: BoxDecoration(
-            color: highlighted ? const Color(0xFFE7EEF5) : Colors.transparent,
+            color: highlighted
+                ? ThemePalette.of(context).fillTone(0xFFE7EEF5)
+                : Colors.transparent,
             borderRadius: const BorderRadius.only(
               topLeft: Radius.circular(8),
               topRight: Radius.circular(16),
@@ -1365,8 +1416,9 @@ class _StudentActionSection extends StatelessWidget {
                 height: 34,
                 decoration: BoxDecoration(
                   color: destructive
-                      ? const Color(0xFFF7E4E0)
-                      : ReferenceDesign.teacherTile,
+                      ? ThemePalette.of(context).fillTone(0xFFF7E4E0)
+                      : ThemePalette.of(context)
+                            .fill(ReferenceDesign.teacherTile),
                   borderRadius: const BorderRadius.only(
                     topLeft: Radius.circular(9),
                     topRight: Radius.circular(13),
@@ -1378,8 +1430,9 @@ class _StudentActionSection extends StatelessWidget {
                   icon,
                   size: 16,
                   color: destructive
-                      ? const Color(0xFFB74439)
-                      : ReferenceDesign.teacher,
+                      ? ThemePalette.of(context).tone(0xFFB74439)
+                      : ThemePalette.of(context)
+                            .resolve(ReferenceDesign.teacher),
                 ),
               ),
               const SizedBox(width: 8),
@@ -1391,8 +1444,9 @@ class _StudentActionSection extends StatelessWidget {
                     height: 1.2,
                     fontWeight: FontWeight.w700,
                     color: destructive
-                        ? const Color(0xFFB74439)
-                        : ReferenceDesign.teacherDeep,
+                        ? ThemePalette.of(context).tone(0xFFB74439)
+                        : ThemePalette.of(context)
+                              .resolve(ReferenceDesign.teacherDeep),
                   ),
                 ),
               ),
@@ -1422,7 +1476,11 @@ class _StudentActionSection extends StatelessWidget {
           FilledButton(
             style: deactivate
                 ? FilledButton.styleFrom(
-                    backgroundColor: const Color(0xFFB74439),
+                    foregroundColor: ThemePalette.of(context).dark
+                        ? ThemePalette.of(context).background
+                        : null,
+                    backgroundColor: ThemePalette.of(context)
+                        .actionFillTone(0xFFB74439),
                   )
                 : null,
             onPressed: () => Navigator.pop(dialogContext, true),
@@ -1545,11 +1603,12 @@ class _StudentActionSection extends StatelessWidget {
           children: [
             Text(
               title,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 10,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 1.2,
-                color: ReferenceDesign.teacherBody,
+                color: ThemePalette.of(context)
+                    .resolve(ReferenceDesign.teacherBody),
               ),
             ),
             const SizedBox(height: 5),
@@ -1587,7 +1646,7 @@ class _StudentActionSection extends StatelessWidget {
 
       final groupDivider = Container(
         width: 1,
-        color: ReferenceDesign.teacherHairline,
+        color: ThemePalette.of(context).fill(ReferenceDesign.teacherHairline),
       );
       final groups = [
         group('PEMBELAJARAN', learning, learningGroup: true),
@@ -1599,29 +1658,34 @@ class _StudentActionSection extends StatelessWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
+          Text(
             'KONTEKS SISWA',
             style: TextStyle(
               fontSize: 9,
               fontWeight: FontWeight.w800,
               letterSpacing: 1.4,
-              color: ReferenceDesign.teacher,
+              color: ThemePalette.of(context).resolve(ReferenceDesign.teacher),
             ),
           ),
           const SizedBox(height: 2),
-          const Text(
+          Text(
             'Tindakan',
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w500,
-              color: ReferenceDesign.teacherDeep,
+              color: ThemePalette.of(context)
+                  .resolve(ReferenceDesign.teacherDeep),
             ),
           ),
           const SizedBox(height: 8),
           Container(
             decoration: BoxDecoration(
-              color: AppTokens.surface,
-              border: Border.all(color: ReferenceDesign.teacherHairline),
+              color: ThemePalette.of(context)
+                  .fill(ThemePalette.of(context).surface),
+              border: Border.all(
+                color: ThemePalette.of(context)
+                    .stroke(ReferenceDesign.teacherHairline),
+              ),
             ),
             child: wide
                 ? IntrinsicHeight(
@@ -1641,19 +1705,22 @@ class _StudentActionSection extends StatelessWidget {
                 : Column(
                     children: [
                       groups[0],
-                      const Divider(
+                      Divider(
                         height: 1,
-                        color: ReferenceDesign.teacherHairline,
+                        color: ThemePalette.of(context)
+                            .resolve(ReferenceDesign.teacherHairline),
                       ),
                       groups[1],
-                      const Divider(
+                      Divider(
                         height: 1,
-                        color: ReferenceDesign.teacherHairline,
+                        color: ThemePalette.of(context)
+                            .resolve(ReferenceDesign.teacherHairline),
                       ),
                       groups[2],
-                      const Divider(
+                      Divider(
                         height: 1,
-                        color: ReferenceDesign.teacherHairline,
+                        color: ThemePalette.of(context)
+                            .resolve(ReferenceDesign.teacherHairline),
                       ),
                       groups[3],
                     ],
@@ -1672,19 +1739,25 @@ class _StudentInfoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    decoration: const BoxDecoration(
-      border: Border(top: BorderSide(color: ReferenceDesign.orange, width: 2)),
+    decoration: BoxDecoration(
+      border: Border(
+        top: BorderSide(
+          color: ThemePalette.of(context).stroke(ReferenceDesign.orange),
+          width: 2,
+        ),
+      ),
     ),
     padding: const EdgeInsets.only(top: 16),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+        Text(
           'Informasi siswa',
           style: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.w600,
-            color: ReferenceDesign.teacherDeep,
+            color: ThemePalette.of(context)
+                .resolve(ReferenceDesign.teacherDeep),
           ),
         ),
         const SizedBox(height: 4),
@@ -1720,9 +1793,12 @@ class _InfoRow extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     width: double.infinity,
     padding: const EdgeInsets.symmetric(vertical: 12),
-    decoration: const BoxDecoration(
+    decoration: BoxDecoration(
       border: Border(
-        bottom: BorderSide(color: ReferenceDesign.teacherHairline),
+        bottom: BorderSide(
+          color: ThemePalette.of(context)
+              .stroke(ReferenceDesign.teacherHairline),
+        ),
       ),
     ),
     child: Column(
@@ -1730,18 +1806,20 @@ class _InfoRow extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 11.5,
-            color: ReferenceDesign.teacherBody,
+            color: ThemePalette.of(context)
+                .resolve(ReferenceDesign.teacherBody),
           ),
         ),
         const SizedBox(height: 3),
         Text(
           value,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w600,
-            color: ReferenceDesign.teacherDeep,
+            color: ThemePalette.of(context)
+                .resolve(ReferenceDesign.teacherDeep),
           ),
         ),
       ],
@@ -1852,8 +1930,10 @@ class _StudentDetailTabsState extends State<_StudentDetailTabs> {
               border: Border(
                 bottom: BorderSide(
                   color: selected
-                      ? ReferenceDesign.teacher
-                      : ReferenceDesign.teacherHairline,
+                      ? ThemePalette.of(context)
+                            .resolve(ReferenceDesign.teacher)
+                      : ThemePalette.of(context)
+                            .resolve(ReferenceDesign.teacherHairline),
                   width: selected ? 3 : 1,
                 ),
               ),
@@ -1866,8 +1946,9 @@ class _StudentDetailTabsState extends State<_StudentDetailTabs> {
                 fontSize: 12,
                 fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
                 color: selected
-                    ? ReferenceDesign.teacher
-                    : ReferenceDesign.teacherBody,
+                    ? ThemePalette.of(context).resolve(ReferenceDesign.teacher)
+                    : ThemePalette.of(context)
+                          .resolve(ReferenceDesign.teacherBody),
               ),
             ),
           ),
@@ -1963,8 +2044,11 @@ class _StudentDetailTabsState extends State<_StudentDetailTabs> {
             final mastery = Container(
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
-                color: Colors.white,
-                border: Border.all(color: ReferenceDesign.teacherHairline),
+                color: ThemePalette.of(context).fillTone(0xFFFFFFFF),
+                border: Border.all(
+                  color: ThemePalette.of(context)
+                      .stroke(ReferenceDesign.teacherHairline),
+                ),
                 borderRadius: ReferenceDesign.panelRadius,
               ),
               child: _MasteryCard(
@@ -2090,8 +2174,9 @@ class _StudentDetailTabsState extends State<_StudentDetailTabs> {
           trailing: all.length > 1
               ? Text(
                   '${all.last.score - all.first.score > 0 ? '+' : ''}${all.last.score - all.first.score} poin',
-                  style: const TextStyle(
-                    color: ReferenceDesign.teacher,
+                  style: TextStyle(
+                    color: ThemePalette.of(context)
+                        .resolve(ReferenceDesign.teacher),
                     fontWeight: FontWeight.w800,
                   ),
                 )
@@ -2104,7 +2189,10 @@ class _StudentDetailTabsState extends State<_StudentDetailTabs> {
               : SizedBox(
                   height: 190,
                   child: CustomPaint(
-                    painter: _MasteryProgressPainter(all),
+                    painter: _MasteryProgressPainter(
+                      all,
+                      ThemePalette.of(context),
+                    ),
                     child: const SizedBox.expand(),
                   ),
                 ),
@@ -2129,19 +2217,22 @@ class _StudentDetailTabsState extends State<_StudentDetailTabs> {
             );
             final next = TeacherPanel(
               title: 'Target belajar berikutnya',
-              color: ReferenceDesign.teacherDeep,
+              color: ThemePalette.of(context)
+                  .resolve(ReferenceDesign.teacherDeep),
               child: nextAspect == null
-                  ? const Text(
+                  ? Text(
                       'Target berikutnya belum tersedia.',
-                      style: TextStyle(color: Colors.white),
+                      style: TextStyle(
+                        color: ThemePalette.of(context).tone(0xFFFFFFFF),
+                      ),
                     )
                   : Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           aspectLabel(nextAspect),
-                          style: const TextStyle(
-                            color: Colors.white,
+                          style: TextStyle(
+                            color: ThemePalette.of(context).tone(0xFFFFFFFF),
                             fontSize: 19,
                             fontWeight: FontWeight.w700,
                           ),
@@ -2153,8 +2244,9 @@ class _StudentDetailTabsState extends State<_StudentDetailTabs> {
                               : widget.materialGaps.isNotEmpty
                               ? widget.materialGaps.first.reason
                               : 'Target ini tercatat dari hasil belajar terakhir.',
-                          style: const TextStyle(
-                            color: ReferenceDesign.teacherTint,
+                          style: TextStyle(
+                            color: ThemePalette.of(context)
+                                .resolve(ReferenceDesign.teacherTint),
                             height: 1.45,
                           ),
                         ),
@@ -2162,7 +2254,10 @@ class _StudentDetailTabsState extends State<_StudentDetailTabs> {
                           const SizedBox(height: 8),
                           Text(
                             'Tingkat ${target!.recommendedLevel}',
-                            style: const TextStyle(color: Colors.white70),
+                            style: TextStyle(
+                              color: ThemePalette.of(context)
+                                  .resolve(Colors.white70),
+                            ),
                           ),
                         ],
                       ],
@@ -2293,10 +2388,11 @@ class _StudentDetailTabsState extends State<_StudentDetailTabs> {
                         : 'rata-rata durasi latihan dan tes',
                   ),
                   const SizedBox(height: 8),
-                  const Text(
+                  Text(
                     'Ringkasan hanya memakai aktivitas yang tercatat.',
                     style: TextStyle(
-                      color: ReferenceDesign.teacherBody,
+                      color: ThemePalette.of(context)
+                          .resolve(ReferenceDesign.teacherBody),
                       fontSize: 12,
                     ),
                   ),
@@ -2371,9 +2467,10 @@ class _StudentDetailTabsState extends State<_StudentDetailTabs> {
             padding: const EdgeInsets.only(bottom: 12),
             child: Text(
               '$pendingCount rekaman masih menunggu penilaian guru.',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12,
-                color: ReferenceDesign.teacherBody,
+                color: ThemePalette.of(context)
+                    .resolve(ReferenceDesign.teacherBody),
               ),
             ),
           ),
@@ -2396,11 +2493,12 @@ class _StudentDetailTabsState extends State<_StudentDetailTabs> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Text(
+                  Text(
                     'Tanggal evaluasi tidak tersedia pada data halaman ini.',
                     style: TextStyle(
                       fontSize: 10.5,
-                      color: ReferenceDesign.teacherBody,
+                      color: ThemePalette.of(context)
+                          .resolve(ReferenceDesign.teacherBody),
                     ),
                   ),
                   const SizedBox(height: 6),
@@ -2453,42 +2551,46 @@ class _StudentDetailTabsState extends State<_StudentDetailTabs> {
     );
   }
 
-  Widget _filterChip(
-    String label,
-    bool selected,
-    VoidCallback onTap,
-  ) => Semantics(
-    button: true,
-    selected: selected,
-    child: InkWell(
-      onTap: onTap,
-      borderRadius: const BorderRadius.only(topRight: Radius.circular(12)),
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 38),
-        alignment: Alignment.center,
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-        decoration: BoxDecoration(
-          color: selected ? ReferenceDesign.teacherTint : Colors.transparent,
-          border: Border.all(
-            color: selected
-                ? ReferenceDesign.teacher
-                : ReferenceDesign.teacherHairline,
-          ),
+  Widget _filterChip(String label, bool selected, VoidCallback onTap) =>
+      Semantics(
+        button: true,
+        selected: selected,
+        child: InkWell(
+          onTap: onTap,
           borderRadius: const BorderRadius.only(topRight: Radius.circular(12)),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            color: selected
-                ? ReferenceDesign.teacherDeep
-                : ReferenceDesign.teacherBody,
-            fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
-            fontSize: 11,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 38),
+            alignment: Alignment.center,
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+            decoration: BoxDecoration(
+              color: selected
+                  ? ThemePalette.of(context).fill(ReferenceDesign.teacherTint)
+                  : Colors.transparent,
+              border: Border.all(
+                color: selected
+                    ? ThemePalette.of(context).resolve(ReferenceDesign.teacher)
+                    : ThemePalette.of(context)
+                          .resolve(ReferenceDesign.teacherHairline),
+              ),
+              borderRadius: const BorderRadius.only(
+                topRight: Radius.circular(12),
+              ),
+            ),
+            child: Text(
+              label,
+              style: TextStyle(
+                color: selected
+                    ? ThemePalette.of(context)
+                          .resolve(ReferenceDesign.teacherDeep)
+                    : ThemePalette.of(context)
+                          .resolve(ReferenceDesign.teacherBody),
+                fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+                fontSize: 11,
+              ),
+            ),
           ),
         ),
-      ),
-    ),
-  );
+      );
 
   Widget _detailMetricGrid(List<(String, String, String)> metrics) =>
       LayoutBuilder(
@@ -2504,12 +2606,16 @@ class _StudentDetailTabsState extends State<_StudentDetailTabs> {
                   child: Container(
                     constraints: const BoxConstraints(minHeight: 100),
                     padding: const EdgeInsets.fromLTRB(14, 13, 12, 12),
-                    decoration: const BoxDecoration(
-                      color: Colors.white,
+                    decoration: BoxDecoration(
+                      color: ThemePalette.of(context).fillTone(0xFFFFFFFF),
                       border: Border(
-                        top: BorderSide(color: ReferenceDesign.teacherHairline),
+                        top: BorderSide(
+                          color: ThemePalette.of(context)
+                              .stroke(ReferenceDesign.teacherHairline),
+                        ),
                         bottom: BorderSide(
-                          color: ReferenceDesign.teacherHairline,
+                          color: ThemePalette.of(context)
+                              .stroke(ReferenceDesign.teacherHairline),
                         ),
                       ),
                     ),
@@ -2518,11 +2624,12 @@ class _StudentDetailTabsState extends State<_StudentDetailTabs> {
                       children: [
                         Text(
                           item.$1.toUpperCase(),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 9,
                             letterSpacing: .6,
                             fontWeight: FontWeight.w800,
-                            color: ReferenceDesign.teacherBody,
+                            color: ThemePalette.of(context)
+                                .resolve(ReferenceDesign.teacherBody),
                           ),
                         ),
                         const SizedBox(height: 7),
@@ -2530,11 +2637,12 @@ class _StudentDetailTabsState extends State<_StudentDetailTabs> {
                           item.$2,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 21,
                             height: 1.1,
                             fontWeight: FontWeight.w700,
-                            color: ReferenceDesign.teacherDeep,
+                            color: ThemePalette.of(context)
+                                .resolve(ReferenceDesign.teacherDeep),
                           ),
                         ),
                         const SizedBox(height: 5),
@@ -2542,10 +2650,11 @@ class _StudentDetailTabsState extends State<_StudentDetailTabs> {
                           item.$3,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 10.5,
                             height: 1.35,
-                            color: ReferenceDesign.teacherBody,
+                            color: ThemePalette.of(context)
+                                .resolve(ReferenceDesign.teacherBody),
                           ),
                         ),
                       ],
@@ -2573,19 +2682,21 @@ class _StudentDetailTabsState extends State<_StudentDetailTabs> {
               Expanded(
                 child: Text(
                   aspectLabel(aspect),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
-                    color: ReferenceDesign.teacherDeep,
+                    color: ThemePalette.of(context)
+                        .resolve(ReferenceDesign.teacherDeep),
                   ),
                 ),
               ),
               Text(
                 score == null ? '—' : '$score%',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w800,
-                  color: ReferenceDesign.teacherDeep,
+                  color: ThemePalette.of(context)
+                      .resolve(ReferenceDesign.teacherDeep),
                 ),
               ),
             ],
@@ -2596,8 +2707,9 @@ class _StudentDetailTabsState extends State<_StudentDetailTabs> {
             child: LinearProgressIndicator(
               value: score == null ? 0 : score / 100,
               minHeight: 6,
-              backgroundColor: ReferenceDesign.teacherTile,
-              color: ReferenceDesign.teacher,
+              backgroundColor: ThemePalette.of(context)
+                  .fill(ReferenceDesign.teacherTile),
+              color: ThemePalette.of(context).resolve(ReferenceDesign.teacher),
             ),
           ),
           const SizedBox(height: 4),
@@ -2607,9 +2719,10 @@ class _StudentDetailTabsState extends State<_StudentDetailTabs> {
               change == null
                   ? 'Perubahan belum tersedia'
                   : '${change > 0 ? '+' : ''}$change poin',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 10,
-                color: ReferenceDesign.teacherBody,
+                color: ThemePalette.of(context)
+                    .resolve(ReferenceDesign.teacherBody),
               ),
             ),
           ),
@@ -2620,9 +2733,12 @@ class _StudentDetailTabsState extends State<_StudentDetailTabs> {
 
   Widget _historyRow(_DetailActivity item) => Container(
     padding: const EdgeInsets.symmetric(vertical: 13),
-    decoration: const BoxDecoration(
+    decoration: BoxDecoration(
       border: Border(
-        bottom: BorderSide(color: ReferenceDesign.teacherHairline),
+        bottom: BorderSide(
+          color: ThemePalette.of(context)
+              .stroke(ReferenceDesign.teacherHairline),
+        ),
       ),
     ),
     child: Row(
@@ -2630,12 +2746,12 @@ class _StudentDetailTabsState extends State<_StudentDetailTabs> {
         CircleAvatar(
           radius: 18,
           backgroundColor: item.type == 'Baca lisan'
-              ? const Color(0xFFF5E8D6)
-              : ReferenceDesign.teacherTint,
+              ? ThemePalette.of(context).fillTone(0xFFF5E8D6)
+              : ThemePalette.of(context).fill(ReferenceDesign.teacherTint),
           child: Text(
             item.type.substring(0, 1),
-            style: const TextStyle(
-              color: ReferenceDesign.teacher,
+            style: TextStyle(
+              color: ThemePalette.of(context).resolve(ReferenceDesign.teacher),
               fontWeight: FontWeight.w800,
             ),
           ),
@@ -2647,9 +2763,10 @@ class _StudentDetailTabsState extends State<_StudentDetailTabs> {
             children: [
               Text(
                 '${item.type} · ${item.date == null ? 'Tanggal tidak tersedia' : _studentDate(item.date!)}',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 10,
-                  color: ReferenceDesign.teacherBody,
+                  color: ThemePalette.of(context)
+                      .resolve(ReferenceDesign.teacherBody),
                 ),
               ),
               const SizedBox(height: 3),
@@ -2657,10 +2774,11 @@ class _StudentDetailTabsState extends State<_StudentDetailTabs> {
                 item.title,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12.5,
                   fontWeight: FontWeight.w700,
-                  color: ReferenceDesign.teacherDeep,
+                  color: ThemePalette.of(context)
+                      .resolve(ReferenceDesign.teacherDeep),
                 ),
               ),
             ],
@@ -2672,16 +2790,18 @@ class _StudentDetailTabsState extends State<_StudentDetailTabs> {
           children: [
             Text(
               item.score == null ? '—' : '${item.score}%',
-              style: const TextStyle(
+              style: TextStyle(
                 fontWeight: FontWeight.w800,
-                color: ReferenceDesign.teacherDeep,
+                color: ThemePalette.of(context)
+                    .resolve(ReferenceDesign.teacherDeep),
               ),
             ),
             Text(
               item.status,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 9.5,
-                color: ReferenceDesign.teacherBody,
+                color: ThemePalette.of(context)
+                    .resolve(ReferenceDesign.teacherBody),
               ),
             ),
           ],
@@ -2693,8 +2813,8 @@ class _StudentDetailTabsState extends State<_StudentDetailTabs> {
   Widget _teacherFeedback(String label, String value) => Container(
     width: double.infinity,
     padding: const EdgeInsets.all(12),
-    decoration: const BoxDecoration(
-      color: ReferenceDesign.teacherTint,
+    decoration: BoxDecoration(
+      color: ThemePalette.of(context).fill(ReferenceDesign.teacherTint),
       borderRadius: BorderRadius.only(topRight: Radius.circular(14)),
     ),
     child: Column(
@@ -2702,20 +2822,22 @@ class _StudentDetailTabsState extends State<_StudentDetailTabs> {
       children: [
         Text(
           label.toUpperCase(),
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 9,
             letterSpacing: .7,
             fontWeight: FontWeight.w800,
-            color: ReferenceDesign.teacherBody,
+            color: ThemePalette.of(context)
+                .resolve(ReferenceDesign.teacherBody),
           ),
         ),
         const SizedBox(height: 5),
         Text(
           value,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 12.5,
             height: 1.45,
-            color: ReferenceDesign.teacherDeep,
+            color: ThemePalette.of(context)
+                .resolve(ReferenceDesign.teacherDeep),
           ),
         ),
       ],
@@ -2755,11 +2877,11 @@ class _DetailEyebrow extends StatelessWidget {
     padding: const EdgeInsets.only(bottom: 8),
     child: Text(
       text,
-      style: const TextStyle(
+      style: TextStyle(
         fontSize: 9.5,
         letterSpacing: 1,
         fontWeight: FontWeight.w800,
-        color: ReferenceDesign.teacherBody,
+        color: ThemePalette.of(context).resolve(ReferenceDesign.teacherBody),
       ),
     ),
   );
@@ -2778,19 +2900,20 @@ class _DetailStat extends StatelessWidget {
           width: 52,
           child: Text(
             value,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 23,
               fontWeight: FontWeight.w800,
-              color: ReferenceDesign.teacher,
+              color: ThemePalette.of(context).resolve(ReferenceDesign.teacher),
             ),
           ),
         ),
         Expanded(
           child: Text(
             label,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 11.5,
-              color: ReferenceDesign.teacherDeep,
+              color: ThemePalette.of(context)
+                  .resolve(ReferenceDesign.teacherDeep),
             ),
           ),
         ),
@@ -2806,9 +2929,12 @@ class _DetailScore extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(vertical: 10),
-    decoration: const BoxDecoration(
+    decoration: BoxDecoration(
       border: Border(
-        bottom: BorderSide(color: ReferenceDesign.teacherHairline),
+        bottom: BorderSide(
+          color: ThemePalette.of(context)
+              .stroke(ReferenceDesign.teacherHairline),
+        ),
       ),
     ),
     child: Column(
@@ -2816,18 +2942,20 @@ class _DetailScore extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 11,
-            color: ReferenceDesign.teacherBody,
+            color: ThemePalette.of(context)
+                .resolve(ReferenceDesign.teacherBody),
           ),
         ),
         const SizedBox(height: 4),
         Text(
           score == null ? '—' : '$score%',
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.w800,
-            color: ReferenceDesign.teacherDeep,
+            color: ThemePalette.of(context)
+                .resolve(ReferenceDesign.teacherDeep),
           ),
         ),
       ],
@@ -2836,7 +2964,7 @@ class _DetailScore extends StatelessWidget {
 }
 
 class _MasteryProgressPainter extends CustomPainter {
-  const _MasteryProgressPainter(this.records);
+  const _MasteryProgressPainter(this.records, this.palette);
   final List<MasteryRecord> records;
   static const _aspects = ['huruf', 'suku_kata', 'kata', 'kalimat'];
   static const _colors = [
@@ -2845,6 +2973,7 @@ class _MasteryProgressPainter extends CustomPainter {
     Color(0xFFC38A42),
     Color(0xFF738D78),
   ];
+  final ThemePalette palette;
   @override
   void paint(Canvas canvas, Size size) {
     const left = 35.0, right = 10.0, top = 12.0, bottom = 38.0;
@@ -2855,7 +2984,7 @@ class _MasteryProgressPainter extends CustomPainter {
       size.height - bottom,
     );
     final gridPaint = Paint()
-      ..color = ReferenceDesign.teacherHairline
+      ..color = palette.resolve(ReferenceDesign.teacherHairline)
       ..strokeWidth = 1;
     final label = TextPainter(textDirection: TextDirection.ltr);
     for (final value in [0, 25, 50, 75, 100]) {
@@ -2863,7 +2992,10 @@ class _MasteryProgressPainter extends CustomPainter {
       canvas.drawLine(Offset(chart.left, y), Offset(chart.right, y), gridPaint);
       label.text = TextSpan(
         text: '$value%',
-        style: const TextStyle(fontSize: 9, color: ReferenceDesign.teacherBody),
+        style: TextStyle(
+          fontSize: 9,
+          color: palette.resolve(ReferenceDesign.teacherBody),
+        ),
       );
       label.layout();
       label.paint(canvas, Offset(0, y - label.height / 2));
@@ -2880,7 +3012,9 @@ class _MasteryProgressPainter extends CustomPainter {
         .toList();
     for (var seriesIndex = 0; seriesIndex < series.length; seriesIndex++) {
       final items = series[seriesIndex];
-      final color = _colors[_aspects.indexOf(items.first.aspect)];
+      final color = palette.resolve(
+        _colors[_aspects.indexOf(items.first.aspect)],
+      );
       final points = items.map((item) {
         final x = span == 0
             ? chart.center.dx
@@ -2926,15 +3060,19 @@ class _MasteryProgressPainter extends CustomPainter {
           ..strokeJoin = StrokeJoin.round,
       );
       for (final point in points) {
-        canvas.drawCircle(point, 4.8, Paint()..color = Colors.white);
+        canvas.drawCircle(
+          point,
+          4.8,
+          Paint()..color = palette.tone(0xFFFFFFFF),
+        );
         canvas.drawCircle(point, 3.8, Paint()..color = color);
       }
       final legendText = TextPainter(
         text: TextSpan(
           text: aspectLabel(items.first.aspect),
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 9,
-            color: ReferenceDesign.teacherBody,
+            color: palette.resolve(ReferenceDesign.teacherBody),
           ),
         ),
         textDirection: TextDirection.ltr,
@@ -2950,9 +3088,9 @@ class _MasteryProgressPainter extends CustomPainter {
         Offset(legendX + 10, size.height - legendText.height - 3),
       );
     }
-    final dateTextStyle = const TextStyle(
+    final dateTextStyle = TextStyle(
       fontSize: 8,
-      color: ReferenceDesign.teacherBody,
+      color: palette.resolve(ReferenceDesign.teacherBody),
     );
     final firstDate = TextPainter(
       text: TextSpan(text: _shortDate(earliest), style: dateTextStyle),
@@ -2973,6 +3111,8 @@ class _MasteryProgressPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _MasteryProgressPainter oldDelegate) =>
+      oldDelegate.palette.surface != palette.surface ||
+      oldDelegate.palette.primary != palette.primary ||
       oldDelegate.records != records;
 }
 
@@ -3054,15 +3194,19 @@ class _StudentRecordingPlaybackState extends State<_StudentRecordingPlayback> {
             : Icon(_playing ? Icons.stop_rounded : Icons.play_arrow_rounded),
         label: Text(
           _loading
-              ? 'Memuat rekamanâ€¦'
+              ? 'Memuat rekamanÃ¢â‚¬Â¦'
               : _playing
               ? 'Hentikan rekaman'
               : 'Dengarkan rekaman',
         ),
         style: OutlinedButton.styleFrom(
           minimumSize: const Size(0, 44),
-          foregroundColor: ReferenceDesign.teacher,
-          side: const BorderSide(color: ReferenceDesign.teacherHairline),
+          foregroundColor: ThemePalette.of(context)
+              .resolve(ReferenceDesign.teacher),
+          side: BorderSide(
+            color: ThemePalette.of(context)
+                .stroke(ReferenceDesign.teacherHairline),
+          ),
           shape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.only(topRight: Radius.circular(14)),
           ),
@@ -3072,7 +3216,7 @@ class _StudentRecordingPlaybackState extends State<_StudentRecordingPlayback> {
         const SizedBox(height: 7),
         Text(
           _error!,
-          style: const TextStyle(fontSize: 11, color: AppTokens.error),
+          style: TextStyle(fontSize: 11, color: ThemePalette.of(context).error),
         ),
       ],
     ],
@@ -3098,10 +3242,10 @@ class _MasteryCard extends StatelessWidget {
         studentName.isEmpty
             ? 'Langkah belajar'
             : 'Langkah belajar ${studentName.split(' ').first}',
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 20,
           fontWeight: FontWeight.w600,
-          color: ReferenceDesign.teacherDeep,
+          color: ThemePalette.of(context).resolve(ReferenceDesign.teacherDeep),
         ),
       ),
       const SizedBox(height: 10),
@@ -3138,8 +3282,10 @@ class _MasteryRow extends StatelessWidget {
                 fontSize: 15,
                 fontWeight: isMastered ? FontWeight.w600 : FontWeight.w400,
                 color: isMastered
-                    ? ReferenceDesign.teacherDeep
-                    : ReferenceDesign.teacherBody,
+                    ? ThemePalette.of(context)
+                          .resolve(ReferenceDesign.teacherDeep)
+                    : ThemePalette.of(context)
+                          .resolve(ReferenceDesign.teacherBody),
               ),
             ),
           ),
@@ -3150,8 +3296,10 @@ class _MasteryRow extends StatelessWidget {
               child: LinearProgressIndicator(
                 value: record.score / 100,
                 minHeight: 6,
-                backgroundColor: ReferenceDesign.teacherTile,
-                color: ReferenceDesign.teacher,
+                backgroundColor: ThemePalette.of(context)
+                    .fill(ReferenceDesign.teacherTile),
+                color: ThemePalette.of(context)
+                    .resolve(ReferenceDesign.teacher),
               ),
             ),
           ),
@@ -3161,10 +3309,11 @@ class _MasteryRow extends StatelessWidget {
             child: Text(
               '${record.score}%',
               textAlign: TextAlign.right,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 13.5,
                 fontWeight: FontWeight.w700,
-                color: ReferenceDesign.teacherDeep,
+                color: ThemePalette.of(context)
+                    .resolve(ReferenceDesign.teacherDeep),
               ),
             ),
           ),
@@ -3198,8 +3347,8 @@ class _RecommendationCard extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       Container(
-        decoration: const BoxDecoration(
-          color: ReferenceDesign.teacherDeep,
+        decoration: BoxDecoration(
+          color: ThemePalette.of(context).fill(ReferenceDesign.teacherDeep),
           borderRadius: BorderRadius.only(
             topLeft: Radius.circular(8),
             topRight: Radius.circular(26),
@@ -3211,13 +3360,13 @@ class _RecommendationCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
+            Text(
               'REKOMENDASI AKTIF',
               style: TextStyle(
                 fontSize: 9.5,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 1,
-                color: ReferenceDesign.orange,
+                color: ThemePalette.of(context).resolve(ReferenceDesign.orange),
               ),
             ),
             const SizedBox(height: 12),
@@ -3226,11 +3375,11 @@ class _RecommendationCard extends StatelessWidget {
                   ? 'Belum ada rekomendasi'
                   : store.materialById(recommendation!.materialId)?.title ??
                         'Materi tidak tersedia',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 19,
                 height: 1.3,
                 fontWeight: FontWeight.w600,
-                color: Colors.white,
+                color: ThemePalette.of(context).tone(0xFFFFFFFF),
               ),
             ),
             const SizedBox(height: 8),
@@ -3238,17 +3387,18 @@ class _RecommendationCard extends StatelessWidget {
               recommendation == null
                   ? 'Lengkapi diagnostik agar sistem dapat menyarankan materi.'
                   : 'Diberikan oleh ${recommendation!.source == 'guru' ? 'guru' : 'sistem'} berdasarkan hasil diagnostik terakhir.',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12.5,
                 height: 1.5,
-                color: ReferenceDesign.teacherTint,
+                color: ThemePalette.of(context)
+                    .resolve(ReferenceDesign.teacherTint),
               ),
             ),
             const SizedBox(height: 14),
             InkWell(
               key: const ValueKey('change-recommendation'),
               onTap: onChangeRecommendation,
-              child: const Padding(
+              child: Padding(
                 padding: EdgeInsets.symmetric(vertical: 4),
                 child: Row(
                   children: [
@@ -3257,14 +3407,14 @@ class _RecommendationCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
-                        color: Colors.white,
+                        color: ThemePalette.of(context).tone(0xFFFFFFFF),
                       ),
                     ),
                     SizedBox(width: 8),
                     Icon(
                       Icons.arrow_forward_rounded,
                       size: 17,
-                      color: Colors.white,
+                      color: ThemePalette.of(context).tone(0xFFFFFFFF),
                     ),
                   ],
                 ),
@@ -3281,20 +3431,20 @@ class _RecommendationCard extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(
+                Icon(
                   Icons.library_add_rounded,
                   size: 17,
-                  color: AppTokens.warning,
+                  color: ThemePalette.of(context).warning,
                 ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     'Materi perlu disiapkan: ${aspectLabel(gap.aspect)} tingkat ${gap.level}. ${gap.reason}',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       height: 1.45,
                       fontWeight: FontWeight.w600,
-                      color: AppTokens.warning,
+                      color: ThemePalette.of(context).warning,
                     ),
                   ),
                 ),
@@ -3314,7 +3464,8 @@ class _RecommendationCard extends StatelessWidget {
           style: TextStyle(fontSize: 12),
         ),
         value: learningStore.needsSupportForStudent(student.id),
-        activeThumbColor: ReferenceDesign.teacher,
+        activeThumbColor: ThemePalette.of(context)
+            .resolve(ReferenceDesign.teacher),
         onChanged: (value) =>
             apiAction(context, () => AdminApi.support(student.id, value)),
       ),

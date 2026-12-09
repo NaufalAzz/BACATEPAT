@@ -1,3 +1,4 @@
+import '../../../core/theme/theme_palette.dart';
 import '../../../core/api/admin_api.dart';
 import '../../../core/components/api_action.dart';
 
@@ -126,7 +127,7 @@ class _ProfilePageState extends State<ProfilePage> {
           children: [
             CircleAvatar(
               radius: 32,
-              backgroundColor: const Color(0xFFFBE7B5),
+              backgroundColor: ThemePalette.of(context).fillTone(0xFFFBE7B5),
               child: Text(
                 store.teacherName
                     .split(' ')
@@ -134,10 +135,10 @@ class _ProfilePageState extends State<ProfilePage> {
                     .take(2)
                     .join()
                     .toUpperCase(),
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w800,
-                  color: AppTokens.text,
+                  color: ThemePalette.of(context).text,
                 ),
               ),
             ),
@@ -148,15 +149,19 @@ class _ProfilePageState extends State<ProfilePage> {
                 children: [
                   Text(
                     store.teacherName,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
-                      color: AppTokens.text,
+                      color: ThemePalette.of(context).text,
                     ),
                   ),
-                  const Text(
+                  Text(
                     'Guru Kelas · SD Pelita Bangsa',
-                    style: TextStyle(fontSize: 12, color: ReferenceDesign.teacherBody),
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: ThemePalette.of(context)
+                          .resolve(ReferenceDesign.teacherBody),
+                    ),
                   ),
                 ],
               ),
@@ -176,12 +181,12 @@ class _ProfilePageState extends State<ProfilePage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
+                      Text(
                         'Informasi profil',
                         style: TextStyle(
                           fontSize: 17,
                           fontWeight: FontWeight.w500,
-                          color: AppTokens.text,
+                          color: ThemePalette.of(context).text,
                         ),
                       ),
                       const SizedBox(height: AppTokens.space12),
@@ -223,26 +228,31 @@ class _ProfilePageState extends State<ProfilePage> {
                   ),
                 ),
               ),
-              const Divider(height: 1, color: ReferenceDesign.teacherHairline),
+              Divider(
+                height: 1,
+                color: ThemePalette.of(context)
+                    .resolve(ReferenceDesign.teacherHairline),
+              ),
               Padding(
                 padding: const EdgeInsets.all(AppTokens.space16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       'Keamanan',
                       style: TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w500,
-                        color: AppTokens.text,
+                        color: ThemePalette.of(context).text,
                       ),
                     ),
                     const SizedBox(height: 2),
-                    const Text(
+                    Text(
                       'Perbarui kata sandi secara berkala.',
                       style: TextStyle(
                         fontSize: 11.5,
-                        color: ReferenceDesign.teacherBody,
+                        color: ThemePalette.of(context)
+                            .resolve(ReferenceDesign.teacherBody),
                       ),
                     ),
                     const SizedBox(height: AppTokens.space12),
@@ -257,9 +267,10 @@ class _ProfilePageState extends State<ProfilePage> {
                     const SizedBox(height: AppTokens.space16),
                     Text(
                       'Hapus rekaman yang sudah dievaluasi setelah ${_retention.round()} hari.',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11.5,
-                        color: ReferenceDesign.teacherBody,
+                        color: ThemePalette.of(context)
+                            .resolve(ReferenceDesign.teacherBody),
                       ),
                     ),
                     Slider(
@@ -275,16 +286,21 @@ class _ProfilePageState extends State<ProfilePage> {
                   ],
                 ),
               ),
-              const Divider(height: 1, color: ReferenceDesign.teacherHairline),
+              Divider(
+                height: 1,
+                color: ThemePalette.of(context)
+                    .resolve(ReferenceDesign.teacherHairline),
+              ),
               Material(
                 color: Colors.transparent,
                 child: ListTile(
                   key: const ValueKey('teacher-logout'),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-                  leading: const Icon(
+                  leading: Icon(
                     Icons.logout_rounded,
                     size: 20,
-                    color: ReferenceDesign.teacher,
+                    color: ThemePalette.of(context)
+                        .resolve(ReferenceDesign.teacher),
                   ),
                   title: const Text(
                     'Keluar dari akun',

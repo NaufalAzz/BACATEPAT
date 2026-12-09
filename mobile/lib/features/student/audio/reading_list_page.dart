@@ -1,7 +1,8 @@
+import '../../../core/theme/theme_palette.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../../core/api/learning_session.dart';
-import '../../../core/theme/app_tokens.dart';
 import '../../teacher/teacher_demo_store.dart';
 import '../student_widgets.dart';
 import '../practice/reading_practice_request.dart';
@@ -55,13 +56,13 @@ class StudentVoiceReadingListPage extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                const Expanded(
+                Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       StudentSectionLabel(
                         'Tersedia untukmu',
-                        color: AppTokens.primary,
+                        color: ThemePalette.of(context).primary,
                       ),
                       SizedBox(height: 4),
                       Text(
@@ -76,8 +77,8 @@ class StudentVoiceReadingListPage extends StatelessWidget {
                 ),
                 Text(
                   '${entries.length} materi',
-                  style: const TextStyle(
-                    color: AppTokens.mutedText,
+                  style: TextStyle(
+                    color: ThemePalette.of(context).mutedText,
                     fontSize: 12,
                   ),
                 ),
@@ -134,15 +135,20 @@ class _ReadingHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    decoration: const BoxDecoration(
-      color: Color(0xFF176F63),
+    decoration: BoxDecoration(
+      color: ThemePalette.of(context).fillTone(0xFF176F63),
       borderRadius: BorderRadius.only(
         topLeft: Radius.circular(14),
         topRight: Radius.circular(54),
         bottomLeft: Radius.circular(14),
         bottomRight: Radius.circular(14),
       ),
-      boxShadow: [BoxShadow(color: Color(0xFFF1B83B), offset: Offset(6, 6))],
+      boxShadow: [
+        BoxShadow(
+          color: ThemePalette.of(context).tone(0xFFF1B83B),
+          offset: Offset(6, 6),
+        ),
+      ],
     ),
     padding: EdgeInsets.fromLTRB(
       desktop ? 34 : 22,
@@ -157,17 +163,17 @@ class _ReadingHero extends StatelessWidget {
           : CrossAxisAlignment.start,
       children: [
         if (desktop)
-          Expanded(child: _heroText(desktop))
+          Expanded(child: _heroText(context, desktop))
         else
-          _heroText(desktop),
+          _heroText(context, desktop),
         if (desktop) const SizedBox(width: 28) else const SizedBox(height: 20),
         Align(
           alignment: desktop ? Alignment.center : Alignment.centerRight,
           child: Container(
             width: 104,
             height: 122,
-            decoration: const BoxDecoration(
-              color: Color(0xFFFFFEFA),
+            decoration: BoxDecoration(
+              color: ThemePalette.of(context).fillTone(0xFFFFFEFA),
               borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(56),
                 topRight: Radius.circular(56),
@@ -175,9 +181,9 @@ class _ReadingHero extends StatelessWidget {
                 bottomRight: Radius.circular(24),
               ),
             ),
-            child: const Icon(
+            child: Icon(
               Icons.mic_none_rounded,
-              color: Color(0xFF176F63),
+              color: ThemePalette.of(context).tone(0xFF176F63),
               size: 38,
             ),
           ),
@@ -186,13 +192,13 @@ class _ReadingHero extends StatelessWidget {
     ),
   );
 
-  Widget _heroText(bool desktop) => Column(
+  Widget _heroText(BuildContext context, bool desktop) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      const Text(
+      Text(
         'LATIHAN MEMBACA NYARING',
         style: TextStyle(
-          color: Color(0xFFFFF0B8),
+          color: ThemePalette.of(context).tone(0xFFFFF0B8),
           fontSize: 11,
           fontWeight: FontWeight.w800,
           letterSpacing: 1.2,
@@ -202,7 +208,7 @@ class _ReadingHero extends StatelessWidget {
       Text(
         'Suaramu membuat cerita hidup.',
         style: TextStyle(
-          color: Colors.white,
+          color: ThemePalette.of(context).tone(0xFFFFFFFF),
           fontSize: desktop ? 38 : 30,
           height: 1.12,
           fontWeight: FontWeight.w600,
@@ -210,15 +216,19 @@ class _ReadingHero extends StatelessWidget {
         ),
       ),
       const SizedBox(height: 10),
-      const Text(
+      Text(
         'Pilih bacaan dari Gurumu, lalu rekam dengan suara yang jelas dan nyaman.',
-        style: TextStyle(color: Color(0xFFE1F0EB), fontSize: 14, height: 1.45),
+        style: TextStyle(
+          color: ThemePalette.of(context).tone(0xFFE1F0EB),
+          fontSize: 14,
+          height: 1.45,
+        ),
       ),
       const SizedBox(height: 12),
       Text(
         '$count materi tersedia',
-        style: const TextStyle(
-          color: Color(0xFFFFF0B8),
+        style: TextStyle(
+          color: ThemePalette.of(context).tone(0xFFFFF0B8),
           fontSize: 12,
           fontWeight: FontWeight.w700,
         ),
@@ -245,9 +255,9 @@ class _ReadingMaterialTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Material(
-    color: const Color(0xFFF0F7F2),
+    color: ThemePalette.of(context).fillTone(0xFFF0F7F2),
     shape: RoundedRectangleBorder(
-      side: const BorderSide(color: Color(0xFFB8D3C8)),
+      side: BorderSide(color: ThemePalette.of(context).strokeTone(0xFFB8D3C8)),
       borderRadius: const BorderRadius.only(
         topLeft: Radius.circular(22),
         topRight: Radius.circular(22),
@@ -268,8 +278,8 @@ class _ReadingMaterialTile extends StatelessWidget {
                 Container(
                   width: 54,
                   height: 54,
-                  decoration: const BoxDecoration(
-                    color: Color(0xFFDCEEE5),
+                  decoration: BoxDecoration(
+                    color: ThemePalette.of(context).fillTone(0xFFDCEEE5),
                     borderRadius: BorderRadius.only(
                       topLeft: Radius.circular(28),
                       topRight: Radius.circular(28),
@@ -277,9 +287,9 @@ class _ReadingMaterialTile extends StatelessWidget {
                       bottomLeft: Radius.circular(8),
                     ),
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.menu_book_rounded,
-                    color: Color(0xFF176F63),
+                    color: ThemePalette.of(context).tone(0xFF176F63),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -288,10 +298,10 @@ class _ReadingMaterialTile extends StatelessWidget {
                     title,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.w700,
-                      color: AppTokens.text,
+                      color: ThemePalette.of(context).text,
                     ),
                   ),
                 ),
@@ -302,11 +312,11 @@ class _ReadingMaterialTile extends StatelessWidget {
               target,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 15,
                 height: 1.35,
                 fontWeight: FontWeight.w600,
-                color: Color(0xFF173B40),
+                color: ThemePalette.of(context).tone(0xFF173B40),
               ),
             ),
             const Spacer(),
@@ -317,16 +327,16 @@ class _ReadingMaterialTile extends StatelessWidget {
                     '$aspect · Tingkat $level · $questionCount bacaan',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11,
-                      color: AppTokens.mutedText,
+                      color: ThemePalette.of(context).mutedText,
                     ),
                   ),
                 ),
                 const SizedBox(width: 8),
-                const Icon(
+                Icon(
                   Icons.arrow_forward_rounded,
-                  color: Color(0xFF176F63),
+                  color: ThemePalette.of(context).tone(0xFF176F63),
                   size: 21,
                 ),
               ],

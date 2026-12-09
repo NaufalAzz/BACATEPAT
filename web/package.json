@@ -7,7 +7,7 @@
     "dev": "node tool/server.mjs",
     "build": "node tool/build.mjs",
     "preview": "node tool/server.mjs --release",
-    "test": "node --test test/core.test.mjs test/narration.test.mjs",
+    "test": "node --test test/core.test.mjs test/narration.test.mjs test/theme.test.mjs",
     "lint": "node tool/check.mjs"
   },
   "engines": { "node": ">=20" }

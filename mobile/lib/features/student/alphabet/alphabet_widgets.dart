@@ -1,8 +1,8 @@
+import '../../../core/theme/theme_palette.dart';
+
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-
-import '../../../core/theme/app_tokens.dart';
 
 abstract final class AlphabetColors {
   static const pastels = [
@@ -122,27 +122,29 @@ class _AlphabetButtonState extends State<AlphabetButton> {
                 ),
                 backgroundColor: WidgetStateProperty.resolveWith(
                   (states) => states.contains(WidgetState.disabled)
-                      ? const Color(0xFFFCFBF4)
+                      ? ThemePalette.of(context).fillTone(0xFFFCFBF4)
                       : widget.selected
-                      ? AppTokens.primary
-                      : widget.color,
+                      ? ThemePalette.of(context)
+                            .fill(ThemePalette.of(context).primary)
+                      : ThemePalette.of(context).fill(widget.color),
                 ),
                 foregroundColor: WidgetStateProperty.resolveWith(
                   (states) => states.contains(WidgetState.disabled)
-                      ? const Color(0xFF9AAEAA)
+                      ? ThemePalette.of(context).tone(0xFF9AAEAA)
                       : widget.selected
-                      ? Colors.white
-                      : AppTokens.text,
+                      ? ThemePalette.of(context).tone(0xFFFFFFFF)
+                      : ThemePalette.of(context).text,
                 ),
                 side: WidgetStateProperty.resolveWith(
                   (states) => BorderSide(
                     color: states.contains(WidgetState.disabled)
-                        ? const Color(0xFFE8ECE7)
+                        ? ThemePalette.of(context).tone(0xFFE8ECE7)
                         : states.contains(WidgetState.focused)
-                        ? AppTokens.text
+                        ? ThemePalette.of(context).text
                         : widget.selected
-                        ? AppTokens.primary
-                        : AlphabetColors.border,
+                        ? ThemePalette.of(context).primary
+                        : ThemePalette.of(context)
+                              .resolve(AlphabetColors.border),
                     width: states.contains(WidgetState.focused)
                         ? 4
                         : widget.selected
@@ -152,9 +154,9 @@ class _AlphabetButtonState extends State<AlphabetButton> {
                 ),
                 overlayColor: WidgetStateProperty.resolveWith(
                   (states) => states.contains(WidgetState.pressed)
-                      ? AppTokens.accent.withValues(alpha: .25)
+                      ? ThemePalette.of(context).accent.withValues(alpha: .25)
                       : states.contains(WidgetState.hovered)
-                      ? AppTokens.primary.withValues(alpha: .08)
+                      ? ThemePalette.of(context).primary.withValues(alpha: .08)
                       : null,
                 ),
               ),
@@ -253,7 +255,8 @@ class _AlphabetAudioWaveState extends State<AlphabetAudioWave>
                                 : 1 - _animation.value)
                   : 4,
               decoration: BoxDecoration(
-                color: AppTokens.primary,
+                color: ThemePalette.of(context)
+                    .fill(ThemePalette.of(context).primary),
                 borderRadius: BorderRadius.circular(2),
               ),
             ),

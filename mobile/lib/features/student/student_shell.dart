@@ -1,10 +1,12 @@
+import '../../core/components/theme_toggle.dart';
+import '../../core/theme/theme_palette.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../app/navigation_plan.dart';
 import '../../core/components/reference_design.dart';
 import '../../core/components/audio_settings_button.dart';
 import '../../core/components/reference_navigation.dart';
-import '../../core/theme/app_tokens.dart';
 import 'student_demo_store.dart';
 import 'student_feature_page.dart';
 
@@ -34,13 +36,15 @@ class StudentShell extends StatelessWidget {
               : original,
         ),
         child: Scaffold(
-          backgroundColor: AppTokens.background,
+          backgroundColor: ThemePalette.of(context)
+              .fill(ThemePalette.of(context).background),
           appBar: ['S6', 'S11'].contains(id)
               ? null
               : AppBar(
                   toolbarHeight: 88,
                   titleSpacing: 22,
-                  backgroundColor: AppTokens.background,
+                  backgroundColor: ThemePalette.of(context)
+                      .fill(ThemePalette.of(context).background),
                   surfaceTintColor: Colors.transparent,
                   scrolledUnderElevation: 0,
                   automaticallyImplyLeading: !primary,
@@ -48,7 +52,10 @@ class StudentShell extends StatelessWidget {
                       ? ReferenceBrand(
                           size: 44,
                           section: switch (id) {
-                            'S4' => 'Latihanku',
+                            'S4' =>
+                              MediaQuery.sizeOf(context).width < 430
+                                  ? null
+                                  : 'Latihanku',
                             'S9' => 'Kemajuanku',
                             'S10' => 'Profil',
                             _ => null,
@@ -66,11 +73,13 @@ class StudentShell extends StatelessWidget {
                   actions: [
                     if (['S3', 'S4', 'S5', 'S7', 'S12'].contains(id))
                       const AudioSettingsButton(),
+                    const ThemeToggle(),
                     Padding(
                       padding: const EdgeInsets.only(right: 22),
                       child: CircleAvatar(
                         radius: 25,
-                        backgroundColor: const Color(0xFFFFF0B9),
+                        backgroundColor: ThemePalette.of(context)
+                            .fillTone(0xFFFFF0B9),
                         child: Text(
                           StudentDemoStore.instance.studentName.isEmpty
                               ? 'A'
@@ -79,10 +88,10 @@ class StudentShell extends StatelessWidget {
                                     .studentName
                                     .characters
                                     .first,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontWeight: FontWeight.w800,
                             fontSize: 20,
-                            color: AppTokens.text,
+                            color: ThemePalette.of(context).text,
                           ),
                         ),
                       ),

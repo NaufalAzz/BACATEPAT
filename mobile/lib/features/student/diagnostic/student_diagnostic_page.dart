@@ -1,3 +1,4 @@
+import '../../../core/theme/theme_palette.dart';
 import '../../../core/api/learning_session.dart';
 import '../../../core/api/bacatepat_api.dart';
 import '../../../core/components/api_action.dart';
@@ -219,10 +220,10 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
         children: [
           Text(
             _diagnostic!.title,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 11.5,
               fontWeight: FontWeight.w600,
-              color: AppTokens.mutedText,
+              color: ThemePalette.of(context).mutedText,
             ),
           ),
           const SizedBox(height: AppTokens.space8),
@@ -231,14 +232,17 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
               Expanded(
                 child: Text(
                   'Soal ${_index + 1} dari ${_items.length}',
-                  style: const TextStyle(fontSize: 13, color: AppTokens.text),
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: ThemePalette.of(context).text,
+                  ),
                 ),
               ),
               Text(
                 aspectLabel(item.aspect),
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13,
-                  color: AppTokens.secondary,
+                  color: ThemePalette.of(context).secondary,
                 ),
               ),
             ],
@@ -249,8 +253,8 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
             child: LinearProgressIndicator(
               value: (_index + 1) / _items.length,
               minHeight: 4,
-              color: AppTokens.secondary,
-              backgroundColor: const Color(0xFFE4EAEA),
+              color: ThemePalette.of(context).secondary,
+              backgroundColor: ThemePalette.of(context).fillTone(0xFFE4EAEA),
             ),
           ),
           const SizedBox(height: AppTokens.space16),
@@ -277,9 +281,9 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
                 Text(
                   item.prompt,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
-                    color: AppTokens.mutedText,
+                    color: ThemePalette.of(context).mutedText,
                   ),
                 ),
                 if (item.picture.isNotEmpty) ...[
@@ -334,9 +338,9 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
                   ? item.correctFeedback
                   : item.hint,
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 13,
-                color: AppTokens.mutedText,
+                color: ThemePalette.of(context).mutedText,
                 height: 1.45,
               ),
             ),
@@ -346,9 +350,13 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
             key: const ValueKey('diagnostic-next'),
             onPressed: answered ? _next : () => _showSelectHint(context),
             style: FilledButton.styleFrom(
+              foregroundColor: ThemePalette.of(context).dark
+                  ? ThemePalette.of(context).background
+                  : null,
               backgroundColor: answered
-                  ? AppTokens.primary
-                  : const Color(0xFF9AC7BC),
+                  ? ThemePalette.of(context)
+                        .actionFill(ThemePalette.of(context).primary)
+                  : ThemePalette.of(context).actionFillTone(0xFF9AC7BC),
               minimumSize: const Size.fromHeight(AppTokens.studentButtonHeight),
             ),
             child: Text(
@@ -360,9 +368,12 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
               child: TextButton(
                 key: const ValueKey('diagnostic-back'),
                 onPressed: _previous,
-                child: const Text(
+                child: Text(
                   'Sebelumnya',
-                  style: TextStyle(fontSize: 12, color: AppTokens.secondary),
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: ThemePalette.of(context).secondary,
+                  ),
                 ),
               ),
             ),
@@ -475,14 +486,15 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
           child: Container(
             width: 88,
             height: 88,
-            decoration: const BoxDecoration(
-              color: AppTokens.mint,
+            decoration: BoxDecoration(
+              color: ThemePalette.of(context)
+                  .fill(ThemePalette.of(context).mint),
               shape: BoxShape.circle,
             ),
-            child: const Icon(
+            child: Icon(
               Icons.check_rounded,
               size: 40,
-              color: AppTokens.primary,
+              color: ThemePalette.of(context).primary,
             ),
           ),
         ),
@@ -497,24 +509,24 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
           ),
         ),
         const SizedBox(height: AppTokens.space12),
-        const Text(
+        Text(
           'Jawabanmu sudah terkirim!',
           textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: 24,
             height: 1.25,
             fontWeight: FontWeight.w600,
-            color: AppTokens.text,
+            color: ThemePalette.of(context).text,
           ),
         ),
         const SizedBox(height: AppTokens.space8),
-        const Text(
+        Text(
           'Guru dapat melihat rincian hasilmu.\nKerjakan latihan berikutnya, ya.',
           textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: 13,
             height: 1.5,
-            color: AppTokens.mutedText,
+            color: ThemePalette.of(context).mutedText,
           ),
         ),
         const SizedBox(height: AppTokens.space24),
@@ -524,23 +536,23 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
             children: [
               _SummaryRow(
                 icon: Icons.check_box_outlined,
-                tint: AppTokens.primary,
+                tint: ThemePalette.of(context).primary,
                 title:
                     '${LearningSession.enabled ? _items.where((q) => q.type == "Pilihan ganda").length : _attempt!.answers.length} soal objektif',
                 subtitle: 'Sudah dinilai otomatis',
                 badge: 'Selesai',
-                badgeColor: AppTokens.mint,
-                badgeTextColor: AppTokens.primary,
+                badgeColor: ThemePalette.of(context).mint,
+                badgeTextColor: ThemePalette.of(context).primary,
               ),
-              const Divider(height: 1, color: AppTokens.outline),
-              const _SummaryRow(
+              Divider(height: 1, color: ThemePalette.of(context).outline),
+              _SummaryRow(
                 icon: Icons.mic_none_rounded,
-                tint: AppTokens.warning,
+                tint: ThemePalette.of(context).warning,
                 title: 'Nilai per aspek',
                 subtitle: 'Tersimpan di kemajuanku',
                 badge: 'Lihat',
-                badgeColor: AppTokens.sunshine,
-                badgeTextColor: AppTokens.warning,
+                badgeColor: ThemePalette.of(context).sunshine,
+                badgeTextColor: ThemePalette.of(context).warning,
               ),
             ],
           ),
@@ -549,16 +561,19 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
         Container(
           padding: const EdgeInsets.all(AppTokens.space14),
           decoration: BoxDecoration(
-            color: AppTokens.sunshine,
+            color: ThemePalette.of(context)
+                .fill(ThemePalette.of(context).sunshine),
             borderRadius: BorderRadius.circular(AppTokens.radiusLarge),
-            border: Border.all(color: const Color(0xFFEBD78D)),
+            border: Border.all(
+              color: ThemePalette.of(context).strokeTone(0xFFEBD78D),
+            ),
           ),
-          child: const Row(
+          child: Row(
             children: [
               Icon(
                 Icons.lock_outline_rounded,
                 size: 18,
-                color: AppTokens.warning,
+                color: ThemePalette.of(context).warning,
               ),
               SizedBox(width: AppTokens.space10),
               Expanded(
@@ -567,7 +582,7 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
                   style: TextStyle(
                     fontSize: 12.5,
                     height: 1.4,
-                    color: AppTokens.warning,
+                    color: ThemePalette.of(context).warning,
                   ),
                 ),
               ),
@@ -606,11 +621,11 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
           child: TextButton(
             onPressed: () =>
                 Navigator.pushReplacementNamed(context, '/siswa/latihan'),
-            child: const Text(
+            child: Text(
               'Lihat latihan untukku',
               style: TextStyle(
                 fontSize: 12,
-                color: AppTokens.secondary,
+                color: ThemePalette.of(context).secondary,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -634,17 +649,17 @@ class _SummaryBadge extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
     decoration: BoxDecoration(
-      color: AppTokens.sunshine,
+      color: ThemePalette.of(context).fill(ThemePalette.of(context).sunshine),
       borderRadius: BorderRadius.circular(AppTokens.radiusRound),
-      border: Border.all(color: const Color(0xFFEBD78D)),
+      border: Border.all(color: ThemePalette.of(context).strokeTone(0xFFEBD78D)),
     ),
     child: Text(
       label.toUpperCase(),
-      style: const TextStyle(
+      style: TextStyle(
         fontSize: 9,
         letterSpacing: 0.8,
         fontWeight: FontWeight.w900,
-        color: AppTokens.warning,
+        color: ThemePalette.of(context).warning,
       ),
     ),
   );
@@ -690,17 +705,17 @@ class _SummaryRow extends StatelessWidget {
             children: [
               Text(
                 title,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13.5,
                   fontWeight: FontWeight.w700,
-                  color: AppTokens.text,
+                  color: ThemePalette.of(context).text,
                 ),
               ),
               Text(
                 subtitle,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 11.5,
-                  color: AppTokens.mutedText,
+                  color: ThemePalette.of(context).mutedText,
                 ),
               ),
             ],

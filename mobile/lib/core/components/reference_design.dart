@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import '../../core/theme/theme_palette.dart';
 
-import '../theme/app_tokens.dart';
+import 'package:flutter/material.dart';
 
 abstract final class ReferenceDesign {
   static const teacher = Color(0xFF315F8F);
@@ -58,15 +58,21 @@ class ReferenceBrand extends StatelessWidget {
     children: [
       Flexible(
         flex: 3,
-        child: Image.asset(
-          'assets/images/reference/brand-${teacher ? 'teacher' : 'student'}.png',
-          width: size * 174 / 44,
-          height: size * 49 / 44,
-          fit: BoxFit.contain,
-          alignment: Alignment.centerLeft,
-          scale: 2,
-          filterQuality: FilterQuality.high,
-          semanticLabel: 'BACATEPAT',
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: ThemePalette.of(context).brandBackdrop,
+            borderRadius: BorderRadius.circular(6),
+          ),
+          child: Image.asset(
+            'assets/images/reference/brand-${teacher ? 'teacher' : 'student'}${ThemePalette.of(context).dark ? '-dark' : ''}.png',
+            width: size * 174 / 44,
+            height: size * 49 / 44,
+            fit: BoxFit.contain,
+            alignment: Alignment.centerLeft,
+            scale: 2,
+            filterQuality: FilterQuality.high,
+            semanticLabel: 'BACATEPAT',
+          ),
         ),
       ),
       if (section != null && section!.isNotEmpty) ...[
@@ -74,7 +80,7 @@ class ReferenceBrand extends StatelessWidget {
           height: 28,
           width: 1,
           margin: const EdgeInsets.symmetric(horizontal: 12),
-          color: AppTokens.outline,
+          color: ThemePalette.of(context).outline,
         ),
         Flexible(
           flex: section!.length >= 10 ? 2 : 1,
@@ -113,7 +119,11 @@ class ReferenceEyebrow extends StatelessWidget {
       fontSize: fontSize,
       fontWeight: FontWeight.w800,
       letterSpacing: 1.3,
-      color: color ?? (teacher ? ReferenceDesign.teacher : AppTokens.primary),
+      color:
+          color ??
+          (teacher
+              ? ThemePalette.of(context).resolve(ReferenceDesign.teacher)
+              : ThemePalette.of(context).primary),
     ),
   );
 }
@@ -122,17 +132,19 @@ class ReferencePanel extends StatelessWidget {
   const ReferencePanel({
     required this.child,
     this.padding = const EdgeInsets.all(20),
-    this.color = AppTokens.surface,
+    this.color,
     super.key,
   });
   final Widget child;
   final EdgeInsetsGeometry padding;
-  final Color color;
+  final Color? color;
   @override
   Widget build(BuildContext context) => Material(
-    color: color,
-    shape: const RoundedRectangleBorder(
-      side: BorderSide(color: AppTokens.outline),
+    color: color == null
+        ? ThemePalette.of(context).fill(ThemePalette.of(context).surface)
+        : ThemePalette.of(context).fill(color!),
+    shape: RoundedRectangleBorder(
+      side: BorderSide(color: ThemePalette.of(context).outline),
       borderRadius: ReferenceDesign.panelRadius,
     ),
     child: Padding(padding: padding, child: child),
@@ -151,7 +163,7 @@ class ReferenceFieldLabel extends StatelessWidget {
       style: TextStyle(
         fontSize: compact ? 13.5 : 16,
         fontWeight: compact ? FontWeight.w700 : FontWeight.w800,
-        color: AppTokens.text,
+        color: ThemePalette.of(context).text,
       ),
     ),
   );
@@ -175,18 +187,23 @@ class ReferenceAction extends StatelessWidget {
   final Color? backgroundColor;
   @override
   Widget build(BuildContext context) {
-    final color = teacher ? ReferenceDesign.teacher : AppTokens.primary;
+    final color = teacher
+        ? ThemePalette.of(context).resolve(ReferenceDesign.teacher)
+        : ThemePalette.of(context).primary;
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12),
-        boxShadow: secondary
+        boxShadow: secondary || ThemePalette.of(context).dark
             ? null
             : [
                 BoxShadow(
-                  color: teacher
-                      ? ReferenceDesign.teacherDeep
-                      : AppTokens.primaryDark,
+                  color: ThemePalette.of(context).shadow(
+                    teacher
+                        ? ThemePalette.of(context)
+                              .resolve(ReferenceDesign.teacherDeep)
+                        : ThemePalette.of(context).primaryDark,
+                  ),
                   offset: const Offset(0, 4),
                 ),
               ],
@@ -196,8 +213,17 @@ class ReferenceAction extends StatelessWidget {
         style: FilledButton.styleFrom(
           minimumSize: Size(48, minimumHeight),
           backgroundColor:
-              backgroundColor ?? (secondary ? AppTokens.background : color),
-          foregroundColor: secondary ? color : Colors.white,
+              !secondary &&
+                  backgroundColor == null &&
+                  ThemePalette.of(context).dark
+              ? ThemePalette.of(context).primaryFill
+              : ThemePalette.of(context).fill(
+                  backgroundColor ??
+                      (secondary ? ThemePalette.of(context).background : color),
+                ),
+          foregroundColor: secondary
+              ? color
+              : ThemePalette.of(context).onPrimaryAction,
           side: secondary ? BorderSide(color: color) : null,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
@@ -241,9 +267,17 @@ class ReferenceFilter extends StatelessWidget {
       onPressed: onTap,
       style: OutlinedButton.styleFrom(
         minimumSize: const Size(44, 44),
-        backgroundColor: selected ? AppTokens.text : Colors.white,
-        foregroundColor: selected ? Colors.white : AppTokens.text,
-        side: BorderSide(color: selected ? AppTokens.text : AppTokens.outline),
+        backgroundColor: selected
+            ? ThemePalette.of(context).fill(ThemePalette.of(context).text)
+            : ThemePalette.of(context).fillTone(0xFFFFFFFF),
+        foregroundColor: selected
+            ? ThemePalette.of(context).tone(0xFFFFFFFF)
+            : ThemePalette.of(context).text,
+        side: BorderSide(
+          color: selected
+              ? ThemePalette.of(context).text
+              : ThemePalette.of(context).outline,
+        ),
         padding: const EdgeInsets.symmetric(horizontal: 15),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(7)),
       ),

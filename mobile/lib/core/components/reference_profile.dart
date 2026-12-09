@@ -1,6 +1,7 @@
+import '../../core/theme/theme_palette.dart';
+
 import 'package:flutter/material.dart';
 
-import '../theme/app_tokens.dart';
 import 'reference_design.dart';
 
 class ReferenceProfile extends StatelessWidget {
@@ -32,13 +33,13 @@ class ReferenceProfile extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(20, 30, 20, 32),
       children: [
         if (teacher) ...[
-          const Text(
+          Text(
             'PROFIL & PENGATURAN',
             style: TextStyle(
               fontSize: 10.5,
               letterSpacing: 1.1,
               fontWeight: FontWeight.w800,
-              color: ReferenceDesign.teacher,
+              color: ThemePalette.of(context).resolve(ReferenceDesign.teacher),
             ),
           ),
           const SizedBox(height: 6),
@@ -54,7 +55,7 @@ class ReferenceProfile extends StatelessWidget {
               : EdgeInsets.zero,
           decoration: teacher
               ? BoxDecoration(
-                  color: const Color(0xFFEAF1ED),
+                  color: ThemePalette.of(context).fillTone(0xFFEAF1ED),
                   borderRadius: ReferenceDesign.tileRadius,
                 )
               : null,
@@ -66,8 +67,8 @@ class ReferenceProfile extends StatelessWidget {
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: teacher
-                      ? const Color(0xFFFDE8D3)
-                      : const Color(0xFFFFF0B9),
+                      ? ThemePalette.of(context).fillTone(0xFFFDE8D3)
+                      : ThemePalette.of(context).fillTone(0xFFFFF0B9),
                   borderRadius: const BorderRadius.only(
                     topLeft: Radius.circular(38),
                     topRight: Radius.circular(38),
@@ -97,17 +98,14 @@ class ReferenceProfile extends StatelessWidget {
                     const SizedBox(height: 6),
                     Text(
                       name,
-                      style: const TextStyle(
-                        fontSize: 26,
-                        letterSpacing: -1.2,
-                      ),
+                      style: const TextStyle(fontSize: 26, letterSpacing: -1.2),
                     ),
                     const SizedBox(height: 5),
                     Text(
                       username,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
-                        color: AppTokens.mutedText,
+                        color: ThemePalette.of(context).mutedText,
                       ),
                     ),
                   ],
@@ -131,10 +129,10 @@ class ReferenceProfile extends StatelessWidget {
                 contentPadding: EdgeInsets.zero,
                 value: largerText,
                 onChanged: onLargerText,
-                secondary: const Icon(
+                secondary: Icon(
                   Icons.menu_book_outlined,
                   size: 22,
-                  color: AppTokens.text,
+                  color: ThemePalette.of(context).text,
                 ),
                 title: const Text(
                   'Teks lebih besar',
@@ -144,9 +142,9 @@ class ReferenceProfile extends StatelessWidget {
                   teacher
                       ? 'Perbesar teks pembelajaran'
                       : 'Perbesar teks pendek',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
-                    color: AppTokens.mutedText,
+                    color: ThemePalette.of(context).mutedText,
                   ),
                 ),
               ),
@@ -155,18 +153,21 @@ class ReferenceProfile extends StatelessWidget {
                 contentPadding: EdgeInsets.zero,
                 value: ReadingPreferences.instance.reducedMotion,
                 onChanged: ReadingPreferences.instance.setReducedMotion,
-                secondary: const Icon(
+                secondary: Icon(
                   Icons.motion_photos_off_outlined,
                   size: 22,
-                  color: AppTokens.text,
+                  color: ThemePalette.of(context).text,
                 ),
                 title: const Text(
                   'Kurangi gerakan',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                 ),
-                subtitle: const Text(
+                subtitle: Text(
                   'Batasi animasi antarlayar',
-                  style: TextStyle(fontSize: 12, color: AppTokens.mutedText),
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: ThemePalette.of(context).mutedText,
+                  ),
                 ),
               ),
               if (onRetention != null) ...[
@@ -174,10 +175,10 @@ class ReferenceProfile extends StatelessWidget {
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   onTap: onRetention,
-                  leading: const Icon(
+                  leading: Icon(
                     Icons.schedule_rounded,
                     size: 22,
-                    color: AppTokens.text,
+                    color: ThemePalette.of(context).text,
                   ),
                   title: const Text(
                     'Retensi rekaman',
@@ -185,15 +186,16 @@ class ReferenceProfile extends StatelessWidget {
                   ),
                   subtitle: Text(
                     'Hapus otomatis setelah $retentionDays hari',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
-                      color: AppTokens.mutedText,
+                      color: ThemePalette.of(context).mutedText,
                     ),
                   ),
                   trailing: Text(
                     '$retentionDays hari  →',
-                    style: const TextStyle(
-                      color: ReferenceDesign.teacher,
+                    style: TextStyle(
+                      color: ThemePalette.of(context)
+                          .resolve(ReferenceDesign.teacher),
                       fontSize: 12,
                     ),
                   ),
@@ -224,9 +226,12 @@ class ReferenceProfile extends StatelessWidget {
                   'Ganti kata sandi',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                 ),
-                subtitle: const Text(
+                subtitle: Text(
                   'Perbarui keamanan akun',
-                  style: TextStyle(fontSize: 12, color: AppTokens.mutedText),
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: ThemePalette.of(context).mutedText,
+                  ),
                 ),
                 trailing: Image.asset(
                   'assets/images/reference/arrow-right.png',
@@ -246,32 +251,38 @@ class ReferenceProfile extends StatelessWidget {
                   height: 24,
                   excludeFromSemantics: true,
                 ),
-                title: const Text(
+                title: Text(
                   'Keluar',
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
-                    color: AppTokens.coralDark,
+                    color: ThemePalette.of(context).coralDark,
                   ),
                 ),
-                subtitle: const Text(
+                subtitle: Text(
                   'Kembali ke halaman masuk',
-                  style: TextStyle(fontSize: 12, color: AppTokens.mutedText),
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: ThemePalette.of(context).mutedText,
+                  ),
                 ),
-                trailing: const Icon(
+                trailing: Icon(
                   Icons.arrow_forward,
                   size: 20,
-                  color: AppTokens.coralDark,
+                  color: ThemePalette.of(context).coralDark,
                 ),
               ),
             ],
           ),
         ),
         const SizedBox(height: 20),
-        const Text(
+        Text(
           'BACATEPAT · Versi prototipe 3.0',
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 10, color: AppTokens.mutedText),
+          style: TextStyle(
+            fontSize: 10,
+            color: ThemePalette.of(context).mutedText,
+          ),
         ),
         const SizedBox(height: 24),
         ExpansionTile(

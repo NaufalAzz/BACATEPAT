@@ -1,3 +1,5 @@
+import '../../core/theme/theme_palette.dart';
+
 import 'dart:async';
 import 'dart:typed_data';
 
@@ -280,9 +282,10 @@ class _LearningNarrationButtonState extends State<LearningNarrationButton>
             : () => _toggle(replay: _state == 'replay'),
         style: IconButton.styleFrom(
           minimumSize: const Size(48, 48),
-          backgroundColor: AppTokens.sky,
-          foregroundColor: AppTokens.secondary,
-          side: const BorderSide(color: AppTokens.outline),
+          backgroundColor: ThemePalette.of(context)
+              .fill(ThemePalette.of(context).sky),
+          foregroundColor: ThemePalette.of(context).secondary,
+          side: BorderSide(color: ThemePalette.of(context).outline),
         ),
         icon: _state == 'loading'
             ? const SizedBox(
@@ -301,7 +304,9 @@ class _LearningNarrationButtonState extends State<LearningNarrationButton>
       mainAxisSize: MainAxisSize.min,
       children: [
         Material(
-          color: widget.prominent ? AppTokens.primary : AppTokens.sky,
+          color: widget.prominent
+              ? ThemePalette.of(context).fill(ThemePalette.of(context).primary)
+              : ThemePalette.of(context).fill(ThemePalette.of(context).sky),
           clipBehavior: Clip.antiAlias,
           borderRadius: widget.wide
               ? const BorderRadius.only(
@@ -356,15 +361,15 @@ class _LearningNarrationButtonState extends State<LearningNarrationButton>
                       Container(
                         width: 54,
                         height: 54,
-                        decoration: const BoxDecoration(
-                          color: Colors.white,
+                        decoration: BoxDecoration(
+                          color: ThemePalette.of(context).fillTone(0xFFFFFFFF),
                           shape: BoxShape.circle,
                         ),
                         child: Icon(
                           _state == 'playing'
                               ? Icons.pause_rounded
                               : Icons.volume_up_outlined,
-                          color: AppTokens.primary,
+                          color: ThemePalette.of(context).primary,
                           size: 26,
                         ),
                       )
@@ -374,8 +379,8 @@ class _LearningNarrationButtonState extends State<LearningNarrationButton>
                             ? Icons.pause
                             : Icons.volume_up_outlined,
                         color: widget.prominent
-                            ? Colors.white
-                            : AppTokens.secondary,
+                            ? ThemePalette.of(context).tone(0xFFFFFFFF)
+                            : ThemePalette.of(context).secondary,
                       ),
                     SizedBox(
                       width: widget.prominent && !widget.wide ? 0 : 12,
@@ -387,10 +392,11 @@ class _LearningNarrationButtonState extends State<LearningNarrationButton>
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Text(
+                            Text(
                               'DENGARKAN',
                               style: TextStyle(
-                                color: Color(0xFFD5EEE6),
+                                color: ThemePalette.of(context)
+                                    .tone(0xFFD5EEE6),
                                 fontSize: 9,
                                 fontWeight: FontWeight.w700,
                                 letterSpacing: 1,
@@ -399,8 +405,9 @@ class _LearningNarrationButtonState extends State<LearningNarrationButton>
                             const SizedBox(height: 5),
                             Text(
                               label,
-                              style: const TextStyle(
-                                color: Colors.white,
+                              style: TextStyle(
+                                color: ThemePalette.of(context)
+                                    .tone(0xFFFFFFFF),
                                 fontSize: 17,
                                 fontWeight: FontWeight.w700,
                               ),
@@ -414,8 +421,9 @@ class _LearningNarrationButtonState extends State<LearningNarrationButton>
                                   : _state == 'paused'
                                   ? 'Audio dijeda'
                                   : 'Tekan untuk mendengarkan',
-                              style: const TextStyle(
-                                color: Color(0xFFD5EEE6),
+                              style: TextStyle(
+                                color: ThemePalette.of(context)
+                                    .tone(0xFFD5EEE6),
                                 fontSize: 12,
                               ),
                             ),
@@ -431,8 +439,8 @@ class _LearningNarrationButtonState extends State<LearningNarrationButton>
                               : TextAlign.start,
                           style: TextStyle(
                             color: widget.prominent
-                                ? Colors.white
-                                : AppTokens.text,
+                                ? ThemePalette.of(context).tone(0xFFFFFFFF)
+                                : ThemePalette.of(context).text,
                             fontWeight: FontWeight.w700,
                           ),
                         ),

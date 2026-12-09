@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import '../../core/theme/theme_palette.dart';
 
-import '../../core/theme/app_tokens.dart';
+import 'package:flutter/material.dart';
 
 class MasteryPoint {
   const MasteryPoint({required this.recordedAt, required this.score});
@@ -25,16 +25,20 @@ class MasteryHistoryChart extends StatelessWidget {
     width: double.infinity,
     child: CustomPaint(
       key: chartKey,
-      painter: _MasteryHistoryPainter(points: points),
+      painter: _MasteryHistoryPainter(
+        points: points,
+        palette: ThemePalette.of(context),
+      ),
     ),
   );
 }
 
 class _MasteryHistoryPainter extends CustomPainter {
-  const _MasteryHistoryPainter({required this.points});
+  const _MasteryHistoryPainter({required this.points, required this.palette});
 
   final List<MasteryPoint> points;
 
+  final ThemePalette palette;
   @override
   void paint(Canvas canvas, Size size) {
     const left = 30.0;
@@ -44,7 +48,7 @@ class _MasteryHistoryPainter extends CustomPainter {
     final plotHeight = size.height - top - bottom;
     final plotWidth = size.width - left - right;
     final gridPaint = Paint()
-      ..color = AppTokens.outline
+      ..color = palette.outline
       ..strokeWidth = 1;
     for (var tick = 0; tick <= 4; tick++) {
       final y = top + plotHeight * tick / 4;
@@ -77,7 +81,7 @@ class _MasteryHistoryPainter extends CustomPainter {
     }
 
     final linePaint = Paint()
-      ..color = AppTokens.primary
+      ..color = palette.primary
       ..strokeWidth = 2.5
       ..strokeCap = StrokeCap.round
       ..style = PaintingStyle.stroke;
@@ -88,10 +92,10 @@ class _MasteryHistoryPainter extends CustomPainter {
       }
       canvas.drawPath(path, linePaint);
     }
-    final pointPaint = Paint()..color = AppTokens.primary;
+    final pointPaint = Paint()..color = palette.primary;
     for (final point in positions) {
       canvas.drawCircle(point, 4, pointPaint);
-      canvas.drawCircle(point, 2, Paint()..color = Colors.white);
+      canvas.drawCircle(point, 2, Paint()..color = palette.tone(0xFFFFFFFF));
     }
 
     _drawLabel(canvas, _formatDate(firstTime), Offset(left, size.height - 15));
@@ -117,7 +121,7 @@ class _MasteryHistoryPainter extends CustomPainter {
   TextPainter _labelPainter(String text) => TextPainter(
     text: TextSpan(
       text: text,
-      style: const TextStyle(fontSize: 9, color: AppTokens.mutedText),
+      style: TextStyle(fontSize: 9, color: palette.mutedText),
     ),
     textDirection: TextDirection.ltr,
     maxLines: 1,
@@ -129,6 +133,8 @@ class _MasteryHistoryPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _MasteryHistoryPainter oldDelegate) =>
+      oldDelegate.palette.surface != palette.surface ||
+      oldDelegate.palette.primary != palette.primary ||
       points.length != oldDelegate.points.length ||
       points.indexed.any(
         (entry) =>

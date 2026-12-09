@@ -1,9 +1,11 @@
+import '../core/components/theme_toggle.dart';
+import '../core/theme/theme_palette.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 
 import '../core/components/reference_design.dart';
-import '../core/theme/app_tokens.dart';
 
 class RoleSelectionPage extends StatefulWidget {
   const RoleSelectionPage({
@@ -55,7 +57,8 @@ class _RoleSelectionPageState extends State<RoleSelectionPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: AppTokens.background,
+    backgroundColor: ThemePalette.of(context)
+        .fill(ThemePalette.of(context).background),
     body: Stack(
       fit: StackFit.expand,
       children: [
@@ -66,9 +69,9 @@ class _RoleSelectionPageState extends State<RoleSelectionPage> {
             child: Container(
               width: 180,
               height: 180,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Color(0xFFFFF2BF),
+                color: ThemePalette.of(context).fillTone(0xFFFFF2BF),
               ),
             ),
           ),
@@ -106,13 +109,13 @@ class _RoleSelectionPageState extends State<RoleSelectionPage> {
                           ),
                         ),
                         const SizedBox(height: 28),
-                        const Text(
+                        Text(
                           'Belajar membaca, setahap demi setahap',
                           style: TextStyle(
                             fontSize: 12,
                             letterSpacing: 1.6,
                             fontWeight: FontWeight.w700,
-                            color: AppTokens.primary,
+                            color: ThemePalette.of(context).primary,
                           ),
                         ),
                         const SizedBox(height: 12),
@@ -126,12 +129,12 @@ class _RoleSelectionPageState extends State<RoleSelectionPage> {
                           ),
                         ),
                         const SizedBox(height: 16),
-                        const Text(
+                        Text(
                           'BACATEPAT menemani setiap kemajuan membaca dengan cara yang hangat dan terarah.',
                           style: TextStyle(
                             fontSize: 16,
                             height: 1.5,
-                            color: AppTokens.mutedText,
+                            color: ThemePalette.of(context).mutedText,
                           ),
                         ),
                         const Spacer(),
@@ -148,11 +151,11 @@ class _RoleSelectionPageState extends State<RoleSelectionPage> {
                           onPressed: () => _open(true),
                         ),
                         const SizedBox(height: 14),
-                        const Text(
+                        Text(
                           'Akses demo interaktif · Data hanya contoh',
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            color: AppTokens.mutedText,
+                            color: ThemePalette.of(context).mutedText,
                             fontSize: 11,
                           ),
                         ),
@@ -163,6 +166,11 @@ class _RoleSelectionPageState extends State<RoleSelectionPage> {
               ),
             ),
           ),
+        ),
+        const Positioned(
+          top: 16,
+          right: 18,
+          child: SafeArea(child: ThemeToggle()),
         ),
       ],
     ),

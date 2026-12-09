@@ -1,10 +1,13 @@
+import '../../core/theme/theme_preferences.dart';
+import '../../core/components/theme_toggle.dart';
+import '../../core/theme/theme_palette.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../app/app_session.dart';
 import '../../core/api/learning_session.dart';
 import '../../core/api/bacatepat_api.dart';
 import '../../app/navigation_plan.dart';
-import '../../core/theme/app_tokens.dart';
 import '../../core/components/reference_design.dart';
 import '../teacher/teacher_demo_store.dart';
 
@@ -83,6 +86,7 @@ class _LoginPageState extends State<LoginPage> {
 
   void _selectRole(bool teacher) {
     if (_isTeacher == teacher) return;
+    ThemePreferences.instance.setTeacher(teacher);
     setState(() => _isTeacher = teacher);
   }
 
@@ -102,8 +106,8 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: _isTeacher
-        ? ReferenceDesign.teacherCanvas
-        : AppTokens.background,
+        ? ThemePalette.of(context).fill(ReferenceDesign.teacherCanvas)
+        : ThemePalette.of(context).fill(ThemePalette.of(context).background),
     body: SafeArea(
       child: LayoutBuilder(
         builder: (context, constraints) {
@@ -115,21 +119,29 @@ class _LoginPageState extends State<LoginPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: TextButton.icon(
-                      onPressed: () => Navigator.pushNamedAndRemoveUntil(
-                        context,
-                        '/welcome',
-                        (_) => false,
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: TextButton.icon(
+                            onPressed: () => Navigator.pushNamedAndRemoveUntil(
+                              context,
+                              '/welcome',
+                              (_) => false,
+                            ),
+                            icon: const Icon(Icons.chevron_left, size: 22),
+                            label: const Text('Pilih peran lain'),
+                            style: TextButton.styleFrom(
+                              foregroundColor: ThemePalette.of(context)
+                                  .mutedText,
+                              padding: EdgeInsets.zero,
+                            ),
+                          ),
+                        ),
                       ),
-                      icon: const Icon(Icons.chevron_left, size: 22),
-                      label: const Text('Pilih peran lain'),
-                      style: TextButton.styleFrom(
-                        foregroundColor: AppTokens.mutedText,
-                        padding: EdgeInsets.zero,
-                      ),
-                    ),
+                      const ThemeToggle(),
+                    ],
                   ),
                   const SizedBox(height: 48),
                   Align(
@@ -161,13 +173,17 @@ class _LoginPageState extends State<LoginPage> {
       Container(
         padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 8),
         decoration: BoxDecoration(
-          color: _isTeacher ? const Color(0xFFDCE9F4) : AppTokens.mint,
+          color: _isTeacher
+              ? ThemePalette.of(context).fillTone(0xFFDCE9F4)
+              : ThemePalette.of(context).fill(ThemePalette.of(context).mint),
           borderRadius: BorderRadius.circular(4),
         ),
         child: Text(
           _isTeacher ? 'RUANG GURU' : 'RUANG SISWA',
           style: TextStyle(
-            color: _isTeacher ? ReferenceDesign.teacher : AppTokens.primary,
+            color: _isTeacher
+                ? ThemePalette.of(context).resolve(ReferenceDesign.teacher)
+                : ThemePalette.of(context).primary,
             fontSize: 9,
             letterSpacing: 1.1,
             fontWeight: FontWeight.w800,
@@ -185,7 +201,9 @@ class _LoginPageState extends State<LoginPage> {
         Text(
           _isTeacher ? 'Selamat datang kembali' : 'Selamat datang kembali',
           style: TextStyle(
-            color: _isTeacher ? ReferenceDesign.teacher : AppTokens.primary,
+            color: _isTeacher
+                ? ThemePalette.of(context).resolve(ReferenceDesign.teacher)
+                : ThemePalette.of(context).primary,
             fontSize: 11,
             letterSpacing: 1.15,
             fontWeight: FontWeight.w700,
@@ -196,8 +214,8 @@ class _LoginPageState extends State<LoginPage> {
           _isTeacher
               ? 'Mari dampingi langkah mereka.'
               : 'Siap membaca hari ini?',
-          style: const TextStyle(
-            color: AppTokens.text,
+          style: TextStyle(
+            color: ThemePalette.of(context).text,
             fontSize: 36,
             letterSpacing: -1.8,
             height: 1.12,
@@ -209,8 +227,8 @@ class _LoginPageState extends State<LoginPage> {
           _isTeacher
               ? 'Masuk untuk melihat perkembangan kelas.'
               : 'Masukkan nama pengguna dari Gurumu.',
-          style: const TextStyle(
-            color: AppTokens.mutedText,
+          style: TextStyle(
+            color: ThemePalette.of(context).mutedText,
             fontSize: 16,
             height: 1.45,
           ),
@@ -271,8 +289,8 @@ class _LoginPageState extends State<LoginPage> {
             boxShadow: [
               BoxShadow(
                 color: _isTeacher
-                    ? const Color(0xFF22476E)
-                    : AppTokens.primaryDark,
+                    ? ThemePalette.of(context).tone(0xFF22476E)
+                    : ThemePalette.of(context).primaryDark,
                 offset: const Offset(0, 4),
               ),
             ],
@@ -283,9 +301,11 @@ class _LoginPageState extends State<LoginPage> {
             onPressed: _enterPreview,
             style: FilledButton.styleFrom(
               backgroundColor: _isTeacher
-                  ? AppTokens.secondary
-                  : AppTokens.primary,
-              foregroundColor: Colors.white,
+                  ? ThemePalette.of(context)
+                        .actionFill(ThemePalette.of(context).secondary)
+                  : ThemePalette.of(context)
+                        .actionFill(ThemePalette.of(context).primary),
+              foregroundColor: ThemePalette.of(context).onPrimaryAction,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(9),
               ),
@@ -328,7 +348,9 @@ class _LoginPageState extends State<LoginPage> {
                 ? 'Gunakan akun dari pengelola'
                 : 'Gunakan akun demo',
             style: TextStyle(
-              color: _isTeacher ? ReferenceDesign.teacher : AppTokens.primary,
+              color: _isTeacher
+                  ? ThemePalette.of(context).resolve(ReferenceDesign.teacher)
+                  : ThemePalette.of(context).primary,
               decoration: TextDecoration.underline,
               fontWeight: FontWeight.w800,
             ),
@@ -343,7 +365,7 @@ class _LoginPageState extends State<LoginPage> {
             TextButton(
               onPressed: _showInvalidLogin,
               style: TextButton.styleFrom(
-                foregroundColor: AppTokens.secondary,
+                foregroundColor: ThemePalette.of(context).secondary,
                 padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 2),
                 minimumSize: const Size(30, 28),
                 textStyle: const TextStyle(
@@ -357,7 +379,7 @@ class _LoginPageState extends State<LoginPage> {
             TextButton(
               onPressed: _simulateExpiredSession,
               style: TextButton.styleFrom(
-                foregroundColor: AppTokens.secondary,
+                foregroundColor: ThemePalette.of(context).secondary,
                 padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 2),
                 minimumSize: const Size(30, 28),
                 textStyle: const TextStyle(
@@ -371,7 +393,7 @@ class _LoginPageState extends State<LoginPage> {
           ],
         ),
         const SizedBox(height: 12),
-        const Divider(height: 1, color: Color(0xFFDDE5E2)),
+        Divider(height: 1, color: ThemePalette.of(context).tone(0xFFDDE5E2)),
         const SizedBox(height: 10),
         Row(
           children: [
@@ -380,8 +402,8 @@ class _LoginPageState extends State<LoginPage> {
                 _isTeacher
                     ? 'Ingin melihat aplikasi Siswa?'
                     : 'Ingin melihat ruang Guru?',
-                style: const TextStyle(
-                  color: AppTokens.mutedText,
+                style: TextStyle(
+                  color: ThemePalette.of(context).mutedText,
                   fontSize: 11,
                 ),
               ),
@@ -397,8 +419,8 @@ class _LoginPageState extends State<LoginPage> {
                 ),
                 child: Text(
                   _isTeacher ? 'Buka demo Siswa  ›' : 'Buka demo Guru  ›',
-                  style: const TextStyle(
-                    color: AppTokens.secondary,
+                  style: TextStyle(
+                    color: ThemePalette.of(context).secondary,
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
                   ),
@@ -418,8 +440,8 @@ class _LoginLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Text(
     label,
-    style: const TextStyle(
-      color: AppTokens.text,
+    style: TextStyle(
+      color: ThemePalette.of(context).text,
       fontSize: 16,
       fontWeight: FontWeight.w700,
     ),

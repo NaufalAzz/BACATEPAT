@@ -1,10 +1,11 @@
+import '../../core/theme/theme_palette.dart';
+
 import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
 import '../audio/audio_preferences.dart';
-import '../theme/app_tokens.dart';
 
 const audioSettingsRoute = 'bacatepat.audio-settings';
 const _curve = BorderRadius.only(
@@ -31,7 +32,8 @@ class AudioSettingsButton extends StatelessWidget {
         isScrollControlled: true,
         useSafeArea: true,
         backgroundColor: Colors.transparent,
-        barrierColor: AppTokens.primaryDark.withValues(alpha: .10),
+        barrierColor: ThemePalette.of(context).primaryDark
+            .withValues(alpha: .10),
         sheetAnimationStyle: reduced
             ? AnimationStyle.noAnimation
             : const AnimationStyle(
@@ -47,7 +49,8 @@ class AudioSettingsButton extends StatelessWidget {
         routeSettings: const RouteSettings(name: audioSettingsRoute),
         barrierDismissible: true,
         barrierLabel: 'Tutup pengaturan suara',
-        barrierColor: AppTokens.primaryDark.withValues(alpha: .10),
+        barrierColor: ThemePalette.of(context).primaryDark
+            .withValues(alpha: .10),
         transitionDuration: reduced
             ? Duration.zero
             : const Duration(milliseconds: 160),
@@ -100,12 +103,12 @@ class AudioSettingsButton extends StatelessWidget {
     child: TextButton(
       onPressed: () => _open(context),
       style: TextButton.styleFrom(
-        foregroundColor: AppTokens.primaryDark,
-        backgroundColor: const Color(0xFFF3F5EB),
+        foregroundColor: ThemePalette.of(context).primaryDark,
+        backgroundColor: ThemePalette.of(context).fillTone(0xFFF3F5EB),
         minimumSize: const Size(44, 44),
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         padding: const EdgeInsets.symmetric(horizontal: 11),
-        side: const BorderSide(color: Color(0xFFC5D9CF)),
+        side: BorderSide(color: ThemePalette.of(context).strokeTone(0xFFC5D9CF)),
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.only(
             topLeft: Radius.circular(18),
@@ -145,9 +148,9 @@ class _AudioSettingsPanel extends StatelessWidget {
       final percent = (preferences.effectiveVolume * 100).round();
       final reduced = MediaQuery.disableAnimationsOf(context);
       return Material(
-        color: AppTokens.surface,
+        color: ThemePalette.of(context).fill(ThemePalette.of(context).surface),
         shape: RoundedRectangleBorder(
-          side: const BorderSide(color: Color(0xFFC5D9CF)),
+          side: BorderSide(color: ThemePalette.of(context).strokeTone(0xFFC5D9CF)),
           borderRadius: sheet
               ? const BorderRadius.only(
                   topLeft: Radius.circular(32),
@@ -162,7 +165,7 @@ class _AudioSettingsPanel extends StatelessWidget {
             padding: EdgeInsets.fromLTRB(22, sheet ? 12 : 24, 22, 22),
             child: DefaultTextStyle(
               style: Theme.of(context).textTheme.bodyMedium!
-                  .copyWith(color: AppTokens.text),
+                  .copyWith(color: ThemePalette.of(context).text),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -173,7 +176,7 @@ class _AudioSettingsPanel extends StatelessWidget {
                         width: 36,
                         height: 4,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFBCCFC4),
+                          color: ThemePalette.of(context).fillTone(0xFFBCCFC4),
                           borderRadius: BorderRadius.circular(8),
                         ),
                       ),
@@ -182,7 +185,7 @@ class _AudioSettingsPanel extends StatelessWidget {
                   ],
                   Row(
                     children: [
-                      const Expanded(
+                      Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -192,7 +195,7 @@ class _AudioSettingsPanel extends StatelessWidget {
                                 fontSize: 9,
                                 letterSpacing: 1.6,
                                 fontWeight: FontWeight.w700,
-                                color: AppTokens.mutedText,
+                                color: ThemePalette.of(context).mutedText,
                               ),
                             ),
                             SizedBox(height: 6),
@@ -203,7 +206,7 @@ class _AudioSettingsPanel extends StatelessWidget {
                                 height: 1.2,
                                 letterSpacing: -.7,
                                 fontWeight: FontWeight.w700,
-                                color: AppTokens.primaryDark,
+                                color: ThemePalette.of(context).primaryDark,
                               ),
                             ),
                           ],
@@ -214,20 +217,23 @@ class _AudioSettingsPanel extends StatelessWidget {
                         onPressed: () => Navigator.pop(context),
                         icon: const Icon(Icons.close_rounded, size: 21),
                         style: IconButton.styleFrom(
-                          backgroundColor: AppTokens.background,
+                          backgroundColor: ThemePalette.of(context)
+                              .fill(ThemePalette.of(context).background),
                           minimumSize: const Size(44, 44),
-                          side: const BorderSide(color: AppTokens.outline),
+                          side: BorderSide(
+                            color: ThemePalette.of(context).outline,
+                          ),
                         ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 12),
-                  const Text(
+                  Text(
                     'Pilih suara yang nyaman untukmu.',
                     style: TextStyle(
                       fontSize: 13,
                       height: 1.5,
-                      color: AppTokens.mutedText,
+                      color: ThemePalette.of(context).mutedText,
                     ),
                   ),
                   const SizedBox(height: 24),
@@ -243,10 +249,10 @@ class _AudioSettingsPanel extends StatelessWidget {
                       ),
                       Text(
                         '$percent%',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 17,
                           fontWeight: FontWeight.w700,
-                          color: AppTokens.primaryDark,
+                          color: ThemePalette.of(context).primaryDark,
                         ),
                       ),
                     ],
@@ -265,8 +271,9 @@ class _AudioSettingsPanel extends StatelessWidget {
                               : Icons.volume_down_outlined,
                         ),
                         style: IconButton.styleFrom(
-                          foregroundColor: AppTokens.primaryDark,
-                          backgroundColor: const Color(0xFFE8F0E4),
+                          foregroundColor: ThemePalette.of(context).primaryDark,
+                          backgroundColor: ThemePalette.of(context)
+                              .fillTone(0xFFE8F0E4),
                           minimumSize: const Size(44, 44),
                           shape: const RoundedRectangleBorder(
                             borderRadius: BorderRadius.only(
@@ -282,10 +289,11 @@ class _AudioSettingsPanel extends StatelessWidget {
                         child: SliderTheme(
                           data: SliderTheme.of(context).copyWith(
                             trackHeight: 6,
-                            activeTrackColor: AppTokens.primary,
-                            inactiveTrackColor: AppTokens.outline,
-                            thumbColor: AppTokens.primary,
-                            overlayColor: AppTokens.mint,
+                            activeTrackColor: ThemePalette.of(context).primary,
+                            inactiveTrackColor: ThemePalette.of(context)
+                                .outline,
+                            thumbColor: ThemePalette.of(context).primary,
+                            overlayColor: ThemePalette.of(context).mint,
                             thumbShape: const RoundSliderThumbShape(
                               enabledThumbRadius: 10,
                               elevation: 0,
@@ -305,9 +313,9 @@ class _AudioSettingsPanel extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const Icon(
+                      Icon(
                         Icons.volume_up_outlined,
-                        color: AppTokens.mutedText,
+                        color: ThemePalette.of(context).mutedText,
                         size: 20,
                       ),
                     ],
@@ -316,14 +324,14 @@ class _AudioSettingsPanel extends StatelessWidget {
                     padding: const EdgeInsets.only(left: 54),
                     child: Text(
                       percent == 0 ? 'Suara dimatikan' : 'Suara aktif',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11,
-                        color: AppTokens.mutedText,
+                        color: ThemePalette.of(context).mutedText,
                       ),
                     ),
                   ),
                   const SizedBox(height: 24),
-                  const Divider(height: 1, color: AppTokens.outline),
+                  Divider(height: 1, color: ThemePalette.of(context).outline),
                   const SizedBox(height: 20),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -341,9 +349,9 @@ class _AudioSettingsPanel extends StatelessWidget {
                         labels[AudioPreferences.speeds.indexOf(
                           preferences.speed,
                         )],
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 11,
-                          color: AppTokens.mutedText,
+                          color: ThemePalette.of(context).mutedText,
                         ),
                       ),
                     ],
@@ -384,7 +392,9 @@ class _AudioSettingsPanel extends StatelessWidget {
                                   ),
                                   decoration: BoxDecoration(
                                     color: selected
-                                        ? AppTokens.mint
+                                        ? ThemePalette.of(
+                                            context,
+                                          ).fill(ThemePalette.of(context).mint)
                                         : Colors.transparent,
                                     borderRadius: const BorderRadius.only(
                                       topLeft: Radius.circular(17),
@@ -395,7 +405,7 @@ class _AudioSettingsPanel extends StatelessWidget {
                                     border: Border(
                                       bottom: BorderSide(
                                         color: selected
-                                            ? AppTokens.primary
+                                            ? ThemePalette.of(context).primary
                                             : Colors.transparent,
                                         width: 3,
                                       ),
@@ -405,10 +415,11 @@ class _AudioSettingsPanel extends StatelessWidget {
                                     children: [
                                       Text(
                                         '${value.toString().replaceAll('.0', '')}\u00d7',
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           fontSize: 17,
                                           fontWeight: FontWeight.w700,
-                                          color: AppTokens.primaryDark,
+                                          color: ThemePalette.of(context)
+                                              .primaryDark,
                                         ),
                                       ),
                                       const SizedBox(height: 6),
@@ -419,10 +430,11 @@ class _AudioSettingsPanel extends StatelessWidget {
                                         child: Text(
                                           labels[i],
                                           textAlign: TextAlign.center,
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             fontSize: 11,
                                             height: 1.3,
-                                            color: AppTokens.mutedText,
+                                            color: ThemePalette.of(context)
+                                                .mutedText,
                                           ),
                                         ),
                                       ),
@@ -431,7 +443,8 @@ class _AudioSettingsPanel extends StatelessWidget {
                                         Icons.check_rounded,
                                         size: 12,
                                         color: selected
-                                            ? AppTokens.primaryDark
+                                            ? ThemePalette.of(context)
+                                                  .primaryDark
                                             : Colors.transparent,
                                       ),
                                     ],
@@ -445,7 +458,7 @@ class _AudioSettingsPanel extends StatelessWidget {
                     }),
                   ),
                   const SizedBox(height: 22),
-                  const Divider(height: 1, color: AppTokens.outline),
+                  Divider(height: 1, color: ThemePalette.of(context).outline),
                   const SizedBox(height: 8),
                   TextButton.icon(
                     onPressed: preferences.reset,
@@ -458,15 +471,18 @@ class _AudioSettingsPanel extends StatelessWidget {
                       ),
                     ),
                     style: TextButton.styleFrom(
-                      foregroundColor: AppTokens.primaryDark,
+                      foregroundColor: ThemePalette.of(context).primaryDark,
                       minimumSize: const Size(44, 44),
                     ),
                   ),
                   const SizedBox(height: 4),
-                  const Text(
+                  Text(
                     'Rekamanmu tetap memakai suara asli.',
                     textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 10, color: AppTokens.mutedText),
+                    style: TextStyle(
+                      fontSize: 10,
+                      color: ThemePalette.of(context).mutedText,
+                    ),
                   ),
                   if (preferences.error.isNotEmpty)
                     Padding(
@@ -474,9 +490,9 @@ class _AudioSettingsPanel extends StatelessWidget {
                       child: Text(
                         preferences.error,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 11,
-                          color: AppTokens.error,
+                          color: ThemePalette.of(context).error,
                         ),
                       ),
                     ),

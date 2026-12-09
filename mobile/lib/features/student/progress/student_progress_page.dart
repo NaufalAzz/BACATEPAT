@@ -1,3 +1,5 @@
+import '../../../core/theme/theme_palette.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_tokens.dart';
@@ -130,9 +132,12 @@ class _StudentProgressPageState extends State<StudentProgressPage> {
                 ),
               ),
               const SizedBox(height: 10),
-              const Text(
+              Text(
                 'Lihat hasil belajarmu, satu langkah setiap hari.',
-                style: TextStyle(color: AppTokens.mutedText, height: 1.5),
+                style: TextStyle(
+                  color: ThemePalette.of(context).mutedText,
+                  height: 1.5,
+                ),
               ),
               const SizedBox(height: 24),
               LayoutBuilder(
@@ -217,7 +222,7 @@ class _StreakBanner extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.all(AppTokens.space20),
     decoration: BoxDecoration(
-      color: const Color(0xFFFFF0BD),
+      color: ThemePalette.of(context).fillTone(0xFFFFF0BD),
       borderRadius: ReferenceDesign.panelRadius,
     ),
     child: Row(
@@ -237,11 +242,11 @@ class _StreakBanner extends StatelessWidget {
               ),
               Text(
                 '$streak',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 56,
                   height: 1.1,
                   fontWeight: FontWeight.w800,
-                  color: AppTokens.warning,
+                  color: ThemePalette.of(context).warning,
                 ),
               ),
               SizedBox(
@@ -254,29 +259,33 @@ class _StreakBanner extends StatelessWidget {
             ],
           ),
         ),
-        Container(height: 116, width: 1, color: AppTokens.accent),
+        Container(
+          height: 116,
+          width: 1,
+          color: ThemePalette.of(context).fill(ThemePalette.of(context).accent),
+        ),
         const SizedBox(width: AppTokens.space16),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(
+              SizedBox(
                 width: 160,
                 child: Text(
                   'Terus bertumbuh!',
                   style: TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.w700,
-                    color: AppTokens.text,
+                    color: ThemePalette.of(context).text,
                   ),
                 ),
               ),
               const SizedBox(height: 2),
               Text(
                 'Kamu sudah membaca $total kali.',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 14,
-                  color: AppTokens.mutedText,
+                  color: ThemePalette.of(context).mutedText,
                 ),
               ),
             ],
@@ -323,9 +332,12 @@ class _DiagnosticScoresPanel extends StatelessWidget {
         const StudentSectionLabel('Hasil tes diagnostik'),
         const SizedBox(height: AppTokens.space8),
         if (scores.isEmpty)
-          const Text(
+          Text(
             'Belum ada hasil diagnostik. Selesaikan tes membaca bersama Gurumu.',
-            style: TextStyle(fontSize: 12.5, color: AppTokens.mutedText),
+            style: TextStyle(
+              fontSize: 12.5,
+              color: ThemePalette.of(context).mutedText,
+            ),
           )
         else
           for (final aspect in aspects)
@@ -337,7 +349,10 @@ class _DiagnosticScoresPanel extends StatelessWidget {
         const SizedBox(height: AppTokens.space8),
         Text(
           '${_progressAspectLabel(selectedAspect)}: ${scores.containsKey(selectedAspect) ? '${scores[selectedAspect]}%' : 'Belum ada hasil'}',
-          style: const TextStyle(fontSize: 11.5, color: AppTokens.mutedText),
+          style: TextStyle(
+            fontSize: 11.5,
+            color: ThemePalette.of(context).mutedText,
+          ),
         ),
       ],
     ),
@@ -357,9 +372,12 @@ class _HistoryPanel extends StatelessWidget {
         const StudentSectionLabel('Riwayat penguasaan'),
         const SizedBox(height: AppTokens.space8),
         if (records.isEmpty)
-          const Text(
+          Text(
             'Belum ada perubahan penguasaan untuk aspek ini.',
-            style: TextStyle(fontSize: 12.5, color: AppTokens.mutedText),
+            style: TextStyle(
+              fontSize: 12.5,
+              color: ThemePalette.of(context).mutedText,
+            ),
           )
         else
           for (final record in records.take(6))
@@ -373,17 +391,17 @@ class _HistoryPanel extends StatelessWidget {
                       children: [
                         Text(
                           '${record.score}% · ${_statusLabel(record.status)}',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
-                            color: AppTokens.text,
+                            color: ThemePalette.of(context).text,
                           ),
                         ),
                         Text(
                           '${record.source == 'diagnostik' ? 'Tes diagnostik' : 'Latihan'} · ${_shortDate(record.recordedAt)}',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 11.5,
-                            color: AppTokens.mutedText,
+                            color: ThemePalette.of(context).mutedText,
                           ),
                         ),
                       ],
@@ -391,9 +409,9 @@ class _HistoryPanel extends StatelessWidget {
                   ),
                   Text(
                     'Tingkat ${record.level}',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11.5,
-                      color: AppTokens.mutedText,
+                      color: ThemePalette.of(context).mutedText,
                     ),
                   ),
                 ],
@@ -420,7 +438,8 @@ class _ProgressHistoryPanel extends StatelessWidget {
         .where((row) => row.score >= 0 && row.score <= 100)
         .toList();
     final latest = valid.lastOrNull;
-    final color = studentAspectColors[aspect]!;
+    final color = ThemePalette.of(context)
+        .resolve(studentAspectColors[aspect]!);
     return StudentPanel(
       padding: const EdgeInsets.all(20),
       child: Column(
@@ -448,7 +467,7 @@ class _ProgressHistoryPanel extends StatelessWidget {
                             minimumSize: const Size(0, 44),
                             foregroundColor: aspect == code
                                 ? color
-                                : AppTokens.mutedText,
+                                : ThemePalette.of(context).mutedText,
                             backgroundColor: aspect == code
                                 ? color.withValues(alpha: .09)
                                 : Colors.transparent,
@@ -478,7 +497,7 @@ class _ProgressHistoryPanel extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 18),
-          const Divider(height: 1, color: AppTokens.outline),
+          Divider(height: 1, color: ThemePalette.of(context).outline),
           const SizedBox(height: 20),
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -517,9 +536,9 @@ class _ProgressHistoryPanel extends StatelessWidget {
                   ),
                   Text(
                     latest == null ? 'belum ada nilai' : 'hasil terakhir',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11,
-                      color: AppTokens.mutedText,
+                      color: ThemePalette.of(context).mutedText,
                     ),
                   ),
                 ],
@@ -538,9 +557,9 @@ class _ProgressHistoryPanel extends StatelessWidget {
               Expanded(
                 child: Text(
                   'Nilai ${_progressAspectLabel(aspect)} · skala 0–100%',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
-                    color: AppTokens.mutedText,
+                    color: ThemePalette.of(context).mutedText,
                   ),
                 ),
               ),
@@ -587,7 +606,8 @@ class _LatestScoresPanel extends StatelessWidget {
             builder: (context) {
               final row = mastery[entry.$2];
               final valid = row != null && row.score >= 0 && row.score <= 100;
-              final color = studentAspectColors[entry.$2]!;
+              final color = ThemePalette.of(context)
+                  .resolve(studentAspectColors[entry.$2]!);
               return Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -639,9 +659,8 @@ class _LatestScoresPanel extends StatelessWidget {
                             child: LinearProgressIndicator(
                               value: valid ? row.score / 100 : 0,
                               color: color,
-                              backgroundColor: AppTokens.outline.withValues(
-                                alpha: .5,
-                              ),
+                              backgroundColor: ThemePalette.of(context).outline
+                                  .withValues(alpha: .5),
                               minHeight: 6,
                             ),
                           ),
@@ -651,9 +670,9 @@ class _LatestScoresPanel extends StatelessWidget {
                           valid
                               ? studentChartDate(row.recordedAt)
                               : 'Belum ada hasil',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 11,
-                            color: AppTokens.mutedText,
+                            color: ThemePalette.of(context).mutedText,
                           ),
                         ),
                       ],
@@ -665,12 +684,12 @@ class _LatestScoresPanel extends StatelessWidget {
           ),
         ],
         const SizedBox(height: 20),
-        const Text(
+        Text(
           'Nilai 0% tetap hasil belajar. Tanda — berarti nilai belum tersedia.',
           style: TextStyle(
             fontSize: 12,
             height: 1.6,
-            color: AppTokens.mutedText,
+            color: ThemePalette.of(context).mutedText,
           ),
         ),
       ],
@@ -725,8 +744,9 @@ class _ActivityHistoryPanelState extends State<_ActivityHistoryPanel> {
       children: [
         Container(
           padding: const EdgeInsets.fromLTRB(22, 23, 22, 25),
-          decoration: const BoxDecoration(
-            color: AppTokens.primary,
+          decoration: BoxDecoration(
+            color: ThemePalette.of(context)
+                .fill(ThemePalette.of(context).primary),
             borderRadius: BorderRadius.only(
               bottomLeft: Radius.circular(36),
               bottomRight: Radius.circular(8),
@@ -738,16 +758,16 @@ class _ActivityHistoryPanelState extends State<_ActivityHistoryPanel> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const ReferenceEyebrow(
+                    ReferenceEyebrow(
                       'Jurnal belajar',
-                      color: AppTokens.accent,
+                      color: ThemePalette.of(context).accent,
                       fontSize: 10,
                     ),
                     const SizedBox(height: 5),
-                    const Text(
+                    Text(
                       'Perjalanan Belajarku',
                       style: TextStyle(
-                        color: Colors.white,
+                        color: ThemePalette.of(context).tone(0xFFFFFFFF),
                         fontSize: 27,
                         height: 1.12,
                         fontWeight: FontWeight.w500,
@@ -757,7 +777,9 @@ class _ActivityHistoryPanelState extends State<_ActivityHistoryPanel> {
                     Text(
                       'Lihat kembali latihan dan perkembangan membacamu.',
                       style: TextStyle(
-                        color: Colors.white.withValues(alpha: .88),
+                        color: ThemePalette.of(context)
+                            .tone(0xFFFFFFFF)
+                            .withValues(alpha: .88),
                         fontSize: 12,
                         height: 1.4,
                       ),
@@ -770,18 +792,22 @@ class _ActivityHistoryPanelState extends State<_ActivityHistoryPanel> {
                 width: 86,
                 height: 102,
                 decoration: BoxDecoration(
-                  color: AppTokens.surface,
+                  color: ThemePalette.of(context)
+                      .fill(ThemePalette.of(context).surface),
                   borderRadius: const BorderRadius.only(
                     topLeft: Radius.circular(38),
                     topRight: Radius.circular(38),
                     bottomRight: Radius.circular(8),
                   ),
-                  border: Border.all(color: AppTokens.mint, width: 2),
+                  border: Border.all(
+                    color: ThemePalette.of(context).mint,
+                    width: 2,
+                  ),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.menu_book_outlined,
                   size: 34,
-                  color: AppTokens.primary,
+                  color: ThemePalette.of(context).primary,
                 ),
               ),
             ],
@@ -823,7 +849,7 @@ class _ActivityHistoryPanelState extends State<_ActivityHistoryPanel> {
           for (final item in visible)
             Material(
               color: selected?.key == item.key
-                  ? const Color(0xFFEDF7F1)
+                  ? ThemePalette.of(context).fillTone(0xFFEDF7F1)
                   : Colors.transparent,
               borderRadius: const BorderRadius.only(
                 topRight: Radius.circular(22),
@@ -847,13 +873,20 @@ class _ActivityHistoryPanelState extends State<_ActivityHistoryPanel> {
                         height: 40,
                         decoration: BoxDecoration(
                           color: item.kind == 'Baca dengan Suara'
-                              ? AppTokens.coral
+                              ? ThemePalette.of(context)
+                                    .fill(ThemePalette.of(context).coral)
                               : item.kind == 'Tes Diagnostik'
-                              ? AppTokens.secondary
-                              : AppTokens.primary,
+                              ? ThemePalette.of(context)
+                                    .fill(ThemePalette.of(context).secondary)
+                              : ThemePalette.of(context)
+                                    .fill(ThemePalette.of(context).primary),
                           shape: BoxShape.circle,
                         ),
-                        child: Icon(item.icon, color: Colors.white, size: 19),
+                        child: Icon(
+                          item.icon,
+                          color: ThemePalette.of(context).tone(0xFFFFFFFF),
+                          size: 19,
+                        ),
                       ),
                       const SizedBox(width: 11),
                       Expanded(
@@ -862,10 +895,10 @@ class _ActivityHistoryPanelState extends State<_ActivityHistoryPanel> {
                           children: [
                             Text(
                               '${item.kind} · ${item.date == null ? item.status : _shortDate(item.date!)}',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 9,
                                 fontWeight: FontWeight.w800,
-                                color: AppTokens.primary,
+                                color: ThemePalette.of(context).primary,
                               ),
                             ),
                             const SizedBox(height: 4),
@@ -873,27 +906,27 @@ class _ActivityHistoryPanelState extends State<_ActivityHistoryPanel> {
                               item.title,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w700,
-                                color: AppTokens.text,
+                                color: ThemePalette.of(context).text,
                               ),
                             ),
                             Text(
                               item.score == null
                                   ? item.status
                                   : '${_progressAspectLabel(item.aspect)} · Skor ${item.score}',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 11,
-                                color: AppTokens.mutedText,
+                                color: ThemePalette.of(context).mutedText,
                               ),
                             ),
                           ],
                         ),
                       ),
-                      const Icon(
+                      Icon(
                         Icons.chevron_right,
-                        color: AppTokens.mutedText,
+                        color: ThemePalette.of(context).mutedText,
                       ),
                     ],
                   ),
@@ -910,17 +943,18 @@ class _ActivityHistoryPanelState extends State<_ActivityHistoryPanel> {
                   Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(AppTokens.space16),
-                    decoration: const BoxDecoration(
-                      color: AppTokens.mint,
+                    decoration: BoxDecoration(
+                      color: ThemePalette.of(context)
+                          .fill(ThemePalette.of(context).mint),
                       borderRadius: BorderRadius.only(
                         topRight: Radius.circular(27),
                       ),
                     ),
                     child: Row(
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.auto_stories_outlined,
-                          color: AppTokens.primary,
+                          color: ThemePalette.of(context).primary,
                         ),
                         const SizedBox(width: 10),
                         Expanded(
@@ -933,10 +967,10 @@ class _ActivityHistoryPanelState extends State<_ActivityHistoryPanel> {
                               ),
                               Text(
                                 selected.kind,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w800,
-                                  color: AppTokens.text,
+                                  color: ThemePalette.of(context).text,
                                 ),
                               ),
                             ],
@@ -945,10 +979,10 @@ class _ActivityHistoryPanelState extends State<_ActivityHistoryPanel> {
                         if (selected.score != null)
                           Text(
                             '${selected.score}',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 20,
                               fontWeight: FontWeight.w800,
-                              color: AppTokens.primary,
+                              color: ThemePalette.of(context).primary,
                             ),
                           ),
                       ],
@@ -963,19 +997,19 @@ class _ActivityHistoryPanelState extends State<_ActivityHistoryPanel> {
                         const SizedBox(height: 5),
                         Text(
                           selected.title,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 19,
                             height: 1.25,
                             fontWeight: FontWeight.w700,
-                            color: AppTokens.text,
+                            color: ThemePalette.of(context).text,
                           ),
                         ),
                         const SizedBox(height: 7),
                         Text(
                           '${selected.date == null ? selected.status : _shortDate(selected.date!)} · ${selected.score == null ? 'Nilai belum tersedia' : 'Skor ${selected.score}'}',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 12,
-                            color: AppTokens.mutedText,
+                            color: ThemePalette.of(context).mutedText,
                           ),
                         ),
                       ],

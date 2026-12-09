@@ -1,5 +1,5 @@
 export const escape = v => String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-export const img=(name,cls='icon',alt='')=>`<img class="${cls}" src="/assets/images/reference/${name}.png" alt="${escape(alt)}">`;
+export const img=(name,cls='icon',alt='')=>name==='brand-student'||name==='brand-teacher'?`<span class="brand-picture ${cls}"><img class="brand-light" src="/assets/images/reference/${name}.png" alt="${escape(alt)}"><img class="brand-dark" src="/assets/images/reference/${name}-dark.png" alt="${escape(alt)}"></span>`:`<img class="${cls}" src="/assets/images/reference/${name}.png" alt="${escape(alt)}">`;
 export const arrow='<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>';
 export const speaker='<svg class="speaker" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4Z"/><path d="M15 8a6 6 0 0 1 0 8M18 4a11 11 0 0 1 0 16"/></svg>';
 export const link=(route,label,cls='btn')=>`<a class="${cls}" href="#${escape(route)}">${label}</a>`;

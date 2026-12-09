@@ -1,3 +1,5 @@
+import '../../../core/theme/theme_palette.dart';
+
 import 'package:audioplayers/audioplayers.dart';
 
 import '../../../core/api/learning_session.dart';
@@ -176,7 +178,9 @@ class _AudioReviewPageState extends State<AudioReviewPage>
             fontSize: 10,
             letterSpacing: 1.2,
             fontWeight: FontWeight.w800,
-            color: ReferenceDesign.teacherBody.withValues(alpha: .7),
+            color: ThemePalette.of(context)
+                .resolve(ReferenceDesign.teacherBody)
+                .withValues(alpha: .7),
           ),
         ),
         const SizedBox(height: 10),
@@ -199,9 +203,12 @@ class _AudioReviewPageState extends State<AudioReviewPage>
   }
 
   Widget _queueTabs(int waiting, int done) => Container(
-    decoration: const BoxDecoration(
+    decoration: BoxDecoration(
       border: Border(
-        bottom: BorderSide(color: ReferenceDesign.teacherHairline),
+        bottom: BorderSide(
+          color: ThemePalette.of(context)
+              .stroke(ReferenceDesign.teacherHairline),
+        ),
       ),
     ),
     child: SingleChildScrollView(
@@ -227,7 +234,9 @@ class _AudioReviewPageState extends State<AudioReviewPage>
       decoration: BoxDecoration(
         border: Border(
           bottom: BorderSide(
-            color: _tab == index ? ReferenceDesign.teacher : Colors.transparent,
+            color: _tab == index
+                ? ThemePalette.of(context).resolve(ReferenceDesign.teacher)
+                : Colors.transparent,
             width: 2.5,
           ),
         ),
@@ -241,8 +250,9 @@ class _AudioReviewPageState extends State<AudioReviewPage>
               fontSize: 14.5,
               fontWeight: FontWeight.w700,
               color: _tab == index
-                  ? ReferenceDesign.teacher
-                  : ReferenceDesign.teacherBody,
+                  ? ThemePalette.of(context).resolve(ReferenceDesign.teacher)
+                  : ThemePalette.of(context)
+                        .resolve(ReferenceDesign.teacherBody),
             ),
           ),
           if (count > 0) ...[
@@ -250,15 +260,16 @@ class _AudioReviewPageState extends State<AudioReviewPage>
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
               decoration: BoxDecoration(
-                color: const Color(0xFFF4C89A),
+                color: ThemePalette.of(context).fillTone(0xFFF4C89A),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
                 '$count',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 10.5,
                   fontWeight: FontWeight.w800,
-                  color: ReferenceDesign.teacherDeep,
+                  color: ThemePalette.of(context)
+                      .resolve(ReferenceDesign.teacherDeep),
                 ),
               ),
             ),
@@ -275,7 +286,7 @@ class _AudioReviewPageState extends State<AudioReviewPage>
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Material(
-        color: AppTokens.surface,
+        color: ThemePalette.of(context).fill(ThemePalette.of(context).surface),
         borderRadius: ReferenceDesign.tileRadius,
         child: InkWell(
           key: ValueKey('recording-${recording.id}'),
@@ -306,15 +317,17 @@ class _AudioReviewPageState extends State<AudioReviewPage>
                           height: 42,
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
-                            color: ReferenceDesign.teacherTile,
+                            color: ThemePalette.of(context)
+                                .fill(ReferenceDesign.teacherTile),
                             borderRadius: BorderRadius.circular(21),
                           ),
                           child: Text(
                             _initials(name),
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w800,
-                              color: ReferenceDesign.teacherDeep,
+                              color: ThemePalette.of(context)
+                                  .resolve(ReferenceDesign.teacherDeep),
                             ),
                           ),
                         ),
@@ -325,8 +338,9 @@ class _AudioReviewPageState extends State<AudioReviewPage>
                             child: Container(
                               width: 8,
                               height: 8,
-                              decoration: const BoxDecoration(
-                                color: ReferenceDesign.orange,
+                              decoration: BoxDecoration(
+                                color: ThemePalette.of(context)
+                                    .fill(ReferenceDesign.orange),
                                 shape: BoxShape.circle,
                               ),
                             ),
@@ -340,29 +354,31 @@ class _AudioReviewPageState extends State<AudioReviewPage>
                         children: [
                           Text(
                             '${store.className(student?.classId ?? 0)} · ${aspectLabel(recording.aspect).toUpperCase()}',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 9.5,
                               letterSpacing: 1,
                               fontWeight: FontWeight.w800,
-                              color: ReferenceDesign.teacherBody,
+                              color: ThemePalette.of(context)
+                                  .resolve(ReferenceDesign.teacherBody),
                             ),
                           ),
                           const SizedBox(height: 3),
                           Text(
                             name,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 17,
                               fontWeight: FontWeight.w700,
-                              color: AppTokens.text,
+                              color: ThemePalette.of(context).text,
                             ),
                           ),
                         ],
                       ),
                     ),
-                    const Icon(
+                    Icon(
                       Icons.arrow_forward_rounded,
                       size: 18,
-                      color: ReferenceDesign.teacherBody,
+                      color: ThemePalette.of(context)
+                          .resolve(ReferenceDesign.teacherBody),
                     ),
                   ],
                 ),
@@ -371,25 +387,28 @@ class _AudioReviewPageState extends State<AudioReviewPage>
                   'Target: “${recording.targetText}”',
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
-                    color: ReferenceDesign.teacherBody,
+                    color: ThemePalette.of(context)
+                        .resolve(ReferenceDesign.teacherBody),
                   ),
                 ),
                 const SizedBox(height: 10),
                 Row(
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.mic_none_rounded,
                       size: 16,
-                      color: ReferenceDesign.teacherBody,
+                      color: ThemePalette.of(context)
+                          .resolve(ReferenceDesign.teacherBody),
                     ),
                     const SizedBox(width: 6),
                     Text(
                       _mmss(recording.durationSeconds),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12.5,
-                        color: ReferenceDesign.teacherBody,
+                        color: ThemePalette.of(context)
+                            .resolve(ReferenceDesign.teacherBody),
                       ),
                     ),
                   ],
@@ -401,8 +420,10 @@ class _AudioReviewPageState extends State<AudioReviewPage>
                     fontSize: 11.5,
                     fontWeight: FontWeight.w700,
                     color: pending
-                        ? ReferenceDesign.teacher
-                        : ReferenceDesign.teacherBody,
+                        ? ThemePalette.of(context)
+                              .resolve(ReferenceDesign.teacher)
+                        : ThemePalette.of(context)
+                              .resolve(ReferenceDesign.teacherBody),
                   ),
                 ),
               ],
@@ -424,9 +445,13 @@ class _AudioReviewPageState extends State<AudioReviewPage>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Material(
-          color: AppTokens.surface,
-          shape: const CircleBorder(
-            side: BorderSide(color: ReferenceDesign.teacherHairline),
+          color: ThemePalette.of(context)
+              .fill(ThemePalette.of(context).surface),
+          shape: CircleBorder(
+            side: BorderSide(
+              color: ThemePalette.of(context)
+                  .stroke(ReferenceDesign.teacherHairline),
+            ),
           ),
           child: InkWell(
             customBorder: const CircleBorder(),
@@ -434,13 +459,14 @@ class _AudioReviewPageState extends State<AudioReviewPage>
               _stopAudio();
               setState(() => _detail = false);
             },
-            child: const SizedBox(
+            child: SizedBox(
               width: 38,
               height: 38,
               child: Icon(
                 Icons.arrow_back_rounded,
                 size: 19,
-                color: ReferenceDesign.teacherDeep,
+                color: ThemePalette.of(context)
+                    .resolve(ReferenceDesign.teacherDeep),
               ),
             ),
           ),
@@ -453,29 +479,31 @@ class _AudioReviewPageState extends State<AudioReviewPage>
               Text(
                 '${pending ? 'Menunggu penilaian' : 'Evaluasi selesai'} · Kelas ${store.className(student?.classId ?? 0)}'
                     .toUpperCase(),
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 10.5,
                   letterSpacing: 1.1,
                   fontWeight: FontWeight.w800,
-                  color: ReferenceDesign.teacher,
+                  color: ThemePalette.of(context)
+                      .resolve(ReferenceDesign.teacher),
                 ),
               ),
               const SizedBox(height: 6),
               Text(
                 student?.name ?? 'Siswa',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 28,
                   letterSpacing: -1,
                   height: 1.15,
-                  color: AppTokens.text,
+                  color: ThemePalette.of(context).text,
                 ),
               ),
               const SizedBox(height: 6),
               Text(
                 'Latihan ${aspectLabel(recording.aspect).toLowerCase()} · ${_mmss(recording.durationSeconds)}',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13,
-                  color: ReferenceDesign.teacherBody,
+                  color: ThemePalette.of(context)
+                      .resolve(ReferenceDesign.teacherBody),
                 ),
               ),
             ],
@@ -496,30 +524,30 @@ class _AudioReviewPageState extends State<AudioReviewPage>
         Container(
           width: double.infinity,
           padding: const EdgeInsets.fromLTRB(22, 22, 22, 24),
-          decoration: const BoxDecoration(
-            color: ReferenceDesign.teacher,
+          decoration: BoxDecoration(
+            color: ThemePalette.of(context).fill(ReferenceDesign.teacher),
             borderRadius: ReferenceDesign.tileRadius,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
+              Text(
                 'TARGET BACAAN',
                 style: TextStyle(
                   fontSize: 10.5,
                   letterSpacing: 1.4,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFFF4C89A),
+                  color: ThemePalette.of(context).tone(0xFFF4C89A),
                 ),
               ),
               const SizedBox(height: 22),
               Text(
                 recording.targetText,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 42,
                   height: 1.15,
                   fontWeight: FontWeight.w600,
-                  color: Colors.white,
+                  color: ThemePalette.of(context).tone(0xFFFFFFFF),
                 ),
               ),
               const SizedBox(height: 22),
@@ -527,7 +555,9 @@ class _AudioReviewPageState extends State<AudioReviewPage>
                 aspectLabel(recording.aspect),
                 style: TextStyle(
                   fontSize: 12.5,
-                  color: Colors.white.withValues(alpha: .78),
+                  color: ThemePalette.of(context)
+                      .tone(0xFFFFFFFF)
+                      .withValues(alpha: .78),
                 ),
               ),
             ],
@@ -537,7 +567,7 @@ class _AudioReviewPageState extends State<AudioReviewPage>
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
           decoration: BoxDecoration(
-            color: ReferenceDesign.teacherTint,
+            color: ThemePalette.of(context).fill(ReferenceDesign.teacherTint),
             borderRadius: BorderRadius.circular(14),
           ),
           child: Row(
@@ -550,7 +580,8 @@ class _AudioReviewPageState extends State<AudioReviewPage>
                   _playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
                 ),
                 style: IconButton.styleFrom(
-                  backgroundColor: ReferenceDesign.teacher,
+                  backgroundColor: ThemePalette.of(context)
+                      .fill(ReferenceDesign.teacher),
                   fixedSize: const Size(42, 42),
                 ),
               ),
@@ -561,7 +592,10 @@ class _AudioReviewPageState extends State<AudioReviewPage>
                     SizedBox(
                       height: 32,
                       child: CustomPaint(
-                        painter: _RecordingWavePainter(_playing ? _elapsed : 0),
+                        painter: _RecordingWavePainter(
+                          _playing ? _elapsed : 0,
+                          ThemePalette.of(context),
+                        ),
                         size: Size.infinite,
                       ),
                     ),
@@ -570,17 +604,19 @@ class _AudioReviewPageState extends State<AudioReviewPage>
                       children: [
                         Text(
                           _mmss(_elapsed),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 10,
-                            color: ReferenceDesign.teacherBody,
+                            color: ThemePalette.of(context)
+                                .resolve(ReferenceDesign.teacherBody),
                           ),
                         ),
                         const Spacer(),
                         Text(
                           _mmss(recording.durationSeconds),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 10,
-                            color: ReferenceDesign.teacherBody,
+                            color: ThemePalette.of(context)
+                                .resolve(ReferenceDesign.teacherBody),
                           ),
                         ),
                       ],
@@ -594,21 +630,25 @@ class _AudioReviewPageState extends State<AudioReviewPage>
         const SizedBox(height: 16),
         Container(
           padding: const EdgeInsets.only(left: 14),
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             border: Border(
-              left: BorderSide(color: ReferenceDesign.orange, width: 3),
+              left: BorderSide(
+                color: ThemePalette.of(context).stroke(ReferenceDesign.orange),
+                width: 3,
+              ),
             ),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
+              Text(
                 'CATATAN PRIVASI',
                 style: TextStyle(
                   fontSize: 10,
                   letterSpacing: 1.2,
                   fontWeight: FontWeight.w800,
-                  color: ReferenceDesign.teacherBody,
+                  color: ThemePalette.of(context)
+                      .resolve(ReferenceDesign.teacherBody),
                 ),
               ),
               const SizedBox(height: 5),
@@ -616,10 +656,11 @@ class _AudioReviewPageState extends State<AudioReviewPage>
                 LearningSession.enabled
                     ? 'Rekaman privat siswa. Putar untuk menilai.'
                     : 'Rekaman demo. Berkas tidak tersedia.',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13.5,
                   height: 1.5,
-                  color: ReferenceDesign.teacherBody,
+                  color: ThemePalette.of(context)
+                      .resolve(ReferenceDesign.teacherBody),
                 ),
               ),
             ],
@@ -790,20 +831,22 @@ class _AudioReviewPageState extends State<AudioReviewPage>
       key: _formKey,
       child: Container(
         padding: const EdgeInsets.fromLTRB(18, 20, 18, 18),
-        decoration: const BoxDecoration(
-          color: AppTokens.surface,
+        decoration: BoxDecoration(
+          color: ThemePalette.of(context)
+              .fill(ThemePalette.of(context).surface),
           borderRadius: ReferenceDesign.panelRadius,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
+            Text(
               'PENILAIAN RESMI GURU',
               style: TextStyle(
                 fontSize: 10.5,
                 letterSpacing: 1.2,
                 fontWeight: FontWeight.w800,
-                color: ReferenceDesign.teacher,
+                color: ThemePalette.of(context)
+                    .resolve(ReferenceDesign.teacher),
               ),
             ),
             const SizedBox(height: 8),
@@ -811,10 +854,10 @@ class _AudioReviewPageState extends State<AudioReviewPage>
               recording.evaluationId == null
                   ? 'Nilai bacaan $first'
                   : 'Hasil evaluasi',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 24,
                 letterSpacing: -.8,
-                color: AppTokens.text,
+                color: ThemePalette.of(context).text,
               ),
             ),
             const SizedBox(height: 16),
@@ -826,12 +869,13 @@ class _AudioReviewPageState extends State<AudioReviewPage>
               width: double.infinity,
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
               decoration: BoxDecoration(
-                color: ReferenceDesign.teacherTint,
+                color: ThemePalette.of(context)
+                    .fill(ReferenceDesign.teacherTint),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Row(
                 children: [
-                  const Expanded(
+                  Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -847,7 +891,8 @@ class _AudioReviewPageState extends State<AudioReviewPage>
                           'Rata-rata ketepatan dan kelancaran',
                           style: TextStyle(
                             fontSize: 11.5,
-                            color: ReferenceDesign.teacherBody,
+                            color: ThemePalette.of(context)
+                                .resolve(ReferenceDesign.teacherBody),
                           ),
                         ),
                       ],
@@ -855,10 +900,11 @@ class _AudioReviewPageState extends State<AudioReviewPage>
                   ),
                   Text(
                     official?.toString() ?? '–',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 30,
                       fontWeight: FontWeight.w800,
-                      color: ReferenceDesign.teacher,
+                      color: ThemePalette.of(context)
+                          .resolve(ReferenceDesign.teacher),
                     ),
                   ),
                 ],
@@ -928,7 +974,10 @@ class _AudioReviewPageState extends State<AudioReviewPage>
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 8),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: ReferenceDesign.teacherHairline),
+        border: Border.all(
+          color: ThemePalette.of(context)
+              .stroke(ReferenceDesign.teacherHairline),
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -946,10 +995,11 @@ class _AudioReviewPageState extends State<AudioReviewPage>
               ),
               Text(
                 controller.text.isEmpty ? '–' : '$score',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.w800,
-                  color: ReferenceDesign.teacherDeep,
+                  color: ThemePalette.of(context)
+                      .resolve(ReferenceDesign.teacherDeep),
                 ),
               ),
             ],
@@ -964,7 +1014,8 @@ class _AudioReviewPageState extends State<AudioReviewPage>
             min: 0,
             max: 100,
             divisions: 100,
-            activeColor: ReferenceDesign.teacher,
+            activeColor: ThemePalette.of(context)
+                .resolve(ReferenceDesign.teacher),
             onChanged: (value) =>
                 setState(() => controller.text = '${value.round()}'),
           ),
@@ -974,7 +1025,9 @@ class _AudioReviewPageState extends State<AudioReviewPage>
                 '0 — perlu bantuan',
                 style: TextStyle(
                   fontSize: 9.5,
-                  color: ReferenceDesign.teacherBody.withValues(alpha: .75),
+                  color: ThemePalette.of(context)
+                      .resolve(ReferenceDesign.teacherBody)
+                      .withValues(alpha: .75),
                 ),
               ),
               const Spacer(),
@@ -982,7 +1035,9 @@ class _AudioReviewPageState extends State<AudioReviewPage>
                 '100 — lancar',
                 style: TextStyle(
                   fontSize: 9.5,
-                  color: ReferenceDesign.teacherBody.withValues(alpha: .75),
+                  color: ThemePalette.of(context)
+                      .resolve(ReferenceDesign.teacherBody)
+                      .withValues(alpha: .75),
                 ),
               ),
             ],
@@ -1118,12 +1173,13 @@ String _initials(String name) => name
     .join();
 
 class _RecordingWavePainter extends CustomPainter {
-  const _RecordingWavePainter(this.position);
+  const _RecordingWavePainter(this.position, this.palette);
   final int position;
+  final ThemePalette palette;
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = ReferenceDesign.teacher.withValues(alpha: .8)
+      ..color = palette.resolve(ReferenceDesign.teacher).withValues(alpha: .8)
       ..strokeWidth = 3.5
       ..strokeCap = StrokeCap.round;
     for (var i = 0; i < 32; i++) {
@@ -1139,5 +1195,7 @@ class _RecordingWavePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_RecordingWavePainter oldDelegate) =>
+      oldDelegate.palette.dark != palette.dark ||
+      oldDelegate.palette.teacher != palette.teacher ||
       oldDelegate.position != position;
 }

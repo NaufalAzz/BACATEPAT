@@ -1,3 +1,5 @@
+import '../../core/theme/theme_palette.dart';
+
 import 'package:flutter/material.dart';
 
 import '../theme/app_tokens.dart';
@@ -24,8 +26,10 @@ class BacaButton extends StatelessWidget {
         icon: Icon(icon ?? Icons.arrow_forward_rounded, size: 22),
         label: Text(label),
         style: ElevatedButton.styleFrom(
-          backgroundColor: Theme.of(context).colorScheme.primary,
-          foregroundColor: Colors.white,
+          backgroundColor: ThemePalette.of(context).dark
+              ? ThemePalette.of(context).primaryFill
+              : Theme.of(context).colorScheme.primary,
+          foregroundColor: ThemePalette.of(context).onPrimaryAction,
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),

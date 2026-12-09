@@ -39,7 +39,7 @@ class _PicturePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     canvas.scale(size.width / 90, size.height / 90);
-    final paint = Paint()..color = const Color(0xFF197468);
+    final paint = Paint()..color =  Color(0xFF197468);
     if (picture == '👕') {
       canvas.drawPath(
         Path()
@@ -70,7 +70,7 @@ class _PicturePainter extends CustomPainter {
         const Offset(4, 40),
         const Offset(85, 40),
         Paint()
-          ..color = const Color(0xFF193E44)
+          ..color =  Color(0xFF193E44)
           ..strokeWidth = 5,
       );
       for (final x in [30.0, 46.0, 62.0]) {
@@ -79,7 +79,7 @@ class _PicturePainter extends CustomPainter {
             ..moveTo(x, 30)
             ..quadraticBezierTo(x - 9, 20, x, 10),
           Paint()
-            ..color = const Color(0xFF688085)
+            ..color =  Color(0xFF688085)
             ..style = PaintingStyle.stroke
             ..strokeWidth = 3,
         );
@@ -88,7 +88,7 @@ class _PicturePainter extends CustomPainter {
       canvas.drawCircle(
         const Offset(45, 45),
         34,
-        Paint()..color = const Color(0xFFF4B934),
+        Paint()..color =  Color(0xFFF4B934),
       );
       canvas.drawPath(
         Path()
@@ -104,7 +104,7 @@ class _PicturePainter extends CustomPainter {
         const Offset(45, 45),
         34,
         Paint()
-          ..color = const Color(0xFF193E44)
+          ..color =  Color(0xFF193E44)
           ..style = PaintingStyle.stroke
           ..strokeWidth = 2,
       );

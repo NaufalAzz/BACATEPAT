@@ -1,3 +1,5 @@
+import '../../core/theme/theme_palette.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../app/navigation_plan.dart';
@@ -75,7 +77,7 @@ class RouteMessagePage extends StatelessWidget {
                 Text(
                   screen?.id ?? 'Pratinjau',
                   style: Theme.of(context).textTheme.labelLarge
-                      ?.copyWith(color: AppTokens.primary),
+                      ?.copyWith(color: ThemePalette.of(context).primary),
                 ),
                 const SizedBox(height: AppTokens.space16),
                 BacaCard(
@@ -87,7 +89,7 @@ class RouteMessagePage extends StatelessWidget {
                             ? Icons.auto_stories_rounded
                             : Icons.dashboard_customize_outlined,
                         size: 40,
-                        color: AppTokens.primary,
+                        color: ThemePalette.of(context).primary,
                       ),
                       const SizedBox(height: AppTokens.space16),
                       Text(

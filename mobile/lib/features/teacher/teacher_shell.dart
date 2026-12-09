@@ -1,9 +1,11 @@
+import '../../core/components/theme_toggle.dart';
+import '../../core/theme/theme_palette.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../app/navigation_plan.dart';
 import '../../core/components/reference_design.dart';
 import '../../core/components/reference_navigation.dart';
-import '../../core/theme/app_tokens.dart';
 import 'teacher_demo_store.dart';
 import 'teacher_feature_page.dart';
 
@@ -43,7 +45,8 @@ class TeacherShell extends StatelessWidget {
   PreferredSizeWidget _header(BuildContext context, [String? section]) =>
       AppBar(
         toolbarHeight: 88,
-        backgroundColor: ReferenceDesign.teacherBar,
+        backgroundColor: ThemePalette.of(context)
+            .fill(ReferenceDesign.teacherBar),
         surfaceTintColor: Colors.transparent,
         scrolledUnderElevation: 0,
         automaticallyImplyLeading: false,
@@ -60,6 +63,7 @@ class TeacherShell extends StatelessWidget {
               ),
               icon: const Icon(Icons.edit_outlined, size: 20),
             ),
+          const ThemeToggle(),
           Padding(
             padding: const EdgeInsets.only(right: 22),
             child: Tooltip(
@@ -69,12 +73,14 @@ class TeacherShell extends StatelessWidget {
                 customBorder: const CircleBorder(),
                 child: CircleAvatar(
                   radius: 25,
-                  backgroundColor: const Color(0xFFF8DFC5),
+                  backgroundColor: ThemePalette.of(context)
+                      .fillTone(0xFFF8DFC5),
                   child: Text(
                     TeacherDemoStore.instance.teacherName.characters.first,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontWeight: FontWeight.w800,
-                      color: ReferenceDesign.teacherDeep,
+                      color: ThemePalette.of(context)
+                          .resolve(ReferenceDesign.teacherDeep),
                     ),
                   ),
                 ),
@@ -106,27 +112,31 @@ class TeacherShell extends StatelessWidget {
     final selected = _ids.indexOf(screen.parentId ?? screen.id);
     return Theme(
       data: Theme.of(context).copyWith(
-        colorScheme: Theme.of(context).colorScheme
-            .copyWith(primary: ReferenceDesign.teacher),
-        scaffoldBackgroundColor: ReferenceDesign.teacherCanvas,
+        colorScheme: Theme.of(context).colorScheme.copyWith(
+          primary: ThemePalette.of(context).resolve(ReferenceDesign.teacher),
+        ),
+        scaffoldBackgroundColor: ThemePalette.of(context)
+            .fill(ReferenceDesign.teacherCanvas),
         textButtonTheme: TextButtonThemeData(
           style: Theme.of(context).textButtonTheme.style?.copyWith(
-            foregroundColor: const WidgetStatePropertyAll(
-              ReferenceDesign.teacher,
+            foregroundColor: WidgetStatePropertyAll(
+              ThemePalette.of(context).resolve(ReferenceDesign.teacher),
             ),
           ),
         ),
         outlinedButtonTheme: OutlinedButtonThemeData(
           style: Theme.of(context).outlinedButtonTheme.style?.copyWith(
-            foregroundColor: const WidgetStatePropertyAll(
-              ReferenceDesign.teacher,
+            foregroundColor: WidgetStatePropertyAll(
+              ThemePalette.of(context).resolve(ReferenceDesign.teacher),
             ),
           ),
         ),
         filledButtonTheme: FilledButtonThemeData(
           style: FilledButton.styleFrom(
-            backgroundColor: ReferenceDesign.teacher,
-            foregroundColor: Colors.white,
+            backgroundColor: ThemePalette.of(context).dark
+                ? ThemePalette.of(context).primaryFill
+                : ReferenceDesign.teacher,
+            foregroundColor: ThemePalette.of(context).onPrimaryAction,
             minimumSize: const Size(48, 46),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(8),
@@ -150,7 +160,8 @@ class TeacherShell extends StatelessWidget {
               ? AppBar(
                   toolbarHeight: 88,
                   leadingWidth: 68,
-                  backgroundColor: ReferenceDesign.teacherBar,
+                  backgroundColor: ThemePalette.of(context)
+                      .fill(ReferenceDesign.teacherBar),
                   scrolledUnderElevation: 0,
                   leading: Padding(
                     padding: const EdgeInsets.only(left: 20),
@@ -162,8 +173,12 @@ class TeacherShell extends StatelessWidget {
                           onPressed: () => _back(context),
                           icon: const Icon(Icons.chevron_left),
                           style: IconButton.styleFrom(
-                            backgroundColor: Colors.white,
-                            side: const BorderSide(color: ReferenceDesign.teacherHairline),
+                            backgroundColor: ThemePalette.of(context)
+                                .fillTone(0xFFFFFFFF),
+                            side: BorderSide(
+                              color: ThemePalette.of(context)
+                                  .stroke(ReferenceDesign.teacherHairline),
+                            ),
                           ),
                         ),
                       ),
@@ -182,6 +197,7 @@ class TeacherShell extends StatelessWidget {
                         ),
                   centerTitle: true,
                   actions: [
+                    const ThemeToggle(),
                     if (screen.id != 'G13')
                       TextButton(
                         onPressed: () => _back(context),
@@ -247,12 +263,13 @@ class TeacherShell extends StatelessWidget {
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
-    backgroundColor: ReferenceDesign.teacherBar,
+    backgroundColor: ThemePalette.of(context).fill(ReferenceDesign.teacherBar),
     shape: const RoundedRectangleBorder(),
     builder: (sheet) => SizedBox(
       height: MediaQuery.sizeOf(context).height,
       child: Scaffold(
-        backgroundColor: ReferenceDesign.teacherBar,
+        backgroundColor: ThemePalette.of(context)
+            .fill(ReferenceDesign.teacherBar),
         appBar: _header(sheet, 'Lainnya'),
         bottomNavigationBar: _navigation(sheet, 4, sheet: true),
         body: ListView(
@@ -298,8 +315,11 @@ class TeacherShell extends StatelessWidget {
               ),
             ])
               ListTile(
-                shape: const Border(
-                  bottom: BorderSide(color: ReferenceDesign.teacherHairline),
+                shape: Border(
+                  bottom: BorderSide(
+                    color: ThemePalette.of(context)
+                        .stroke(ReferenceDesign.teacherHairline),
+                  ),
                 ),
                 minTileHeight: 78,
                 contentPadding: EdgeInsets.zero,
@@ -321,9 +341,10 @@ class TeacherShell extends StatelessWidget {
                   item.$1 == 'G13'
                       ? '${TeacherDemoStore.instance.pendingRecordingCount} rekaman menunggu'
                       : item.$3,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
-                    color: ReferenceDesign.teacherBody,
+                    color: ThemePalette.of(context)
+                        .resolve(ReferenceDesign.teacherBody),
                   ),
                 ),
                 trailing: Row(
@@ -336,14 +357,15 @@ class TeacherShell extends StatelessWidget {
                         width: 22,
                         height: 22,
                         alignment: Alignment.center,
-                        decoration: const BoxDecoration(
-                          color: AppTokens.error,
+                        decoration: BoxDecoration(
+                          color: ThemePalette.of(context)
+                              .fill(ThemePalette.of(context).error),
                           shape: BoxShape.circle,
                         ),
                         child: Text(
                           '${TeacherDemoStore.instance.pendingRecordingCount}',
-                          style: const TextStyle(
-                            color: Colors.white,
+                          style: TextStyle(
+                            color: ThemePalette.of(context).tone(0xFFFFFFFF),
                             fontSize: 11,
                             fontWeight: FontWeight.w800,
                           ),

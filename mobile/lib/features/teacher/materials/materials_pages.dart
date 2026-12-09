@@ -1,3 +1,4 @@
+import '../../../core/theme/theme_palette.dart';
 import '../../student/learning_narration_button.dart';
 import '../../../core/api/learning_session.dart';
 import '../../../core/api/admin_api.dart';
@@ -125,9 +126,13 @@ class _MaterialsPageState extends State<MaterialsPage> {
           style: TextStyle(fontSize: 30, height: 1.2, letterSpacing: -1.1),
         ),
         const SizedBox(height: 7),
-        const Text(
+        Text(
           'Materi terarah untuk empat aspek membaca',
-          style: TextStyle(fontSize: 13, color: ReferenceDesign.teacherBody),
+          style: TextStyle(
+            fontSize: 13,
+            color: ThemePalette.of(context)
+                .resolve(ReferenceDesign.teacherBody),
+          ),
         ),
         const SizedBox(height: 16),
         Row(
@@ -140,8 +145,12 @@ class _MaterialsPageState extends State<MaterialsPage> {
                 label: const Text('Buat dengan AI'),
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size(0, 48),
-                  foregroundColor: ReferenceDesign.teacher,
-                  side: const BorderSide(color: ReferenceDesign.teacher),
+                  foregroundColor: ThemePalette.of(context)
+                      .resolve(ReferenceDesign.teacher),
+                  side: BorderSide(
+                    color: ThemePalette.of(context)
+                        .stroke(ReferenceDesign.teacher),
+                  ),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
@@ -160,8 +169,12 @@ class _MaterialsPageState extends State<MaterialsPage> {
                 icon: const Icon(Icons.add_rounded, size: 18),
                 label: const Text('Materi baru'),
                 style: FilledButton.styleFrom(
+                  foregroundColor: ThemePalette.of(context).dark
+                      ? ThemePalette.of(context).background
+                      : null,
                   minimumSize: const Size(0, 48),
-                  backgroundColor: ReferenceDesign.teacher,
+                  backgroundColor: ThemePalette.of(context)
+                      .actionFill(ReferenceDesign.teacher),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
@@ -206,7 +219,8 @@ class _MaterialsPageState extends State<MaterialsPage> {
                         border: Border(
                           bottom: BorderSide(
                             color: _aspect == option.$1
-                                ? ReferenceDesign.teacher
+                                ? ThemePalette.of(context)
+                                      .resolve(ReferenceDesign.teacher)
                                 : Colors.transparent,
                             width: 2.5,
                           ),
@@ -217,8 +231,10 @@ class _MaterialsPageState extends State<MaterialsPage> {
                         style: TextStyle(
                           fontSize: 13.5,
                           color: _aspect == option.$1
-                              ? ReferenceDesign.teacher
-                              : ReferenceDesign.teacherBody,
+                              ? ThemePalette.of(context)
+                                    .resolve(ReferenceDesign.teacher)
+                              : ThemePalette.of(context)
+                                    .resolve(ReferenceDesign.teacherBody),
                           fontWeight: _aspect == option.$1
                               ? FontWeight.w700
                               : FontWeight.w400,
@@ -239,8 +255,12 @@ class _MaterialsPageState extends State<MaterialsPage> {
         else
           Container(
             decoration: BoxDecoration(
-              color: AppTokens.surface,
-              border: Border.all(color: ReferenceDesign.teacherHairline),
+              color: ThemePalette.of(context)
+                  .fill(ThemePalette.of(context).surface),
+              border: Border.all(
+                color: ThemePalette.of(context)
+                    .stroke(ReferenceDesign.teacherHairline),
+              ),
               borderRadius: BorderRadius.circular(12),
             ),
             clipBehavior: Clip.antiAlias,
@@ -263,15 +283,17 @@ class _MaterialsPageState extends State<MaterialsPage> {
                         ? 'ka'
                         : 'ba',
                     tint: item.aspect == 'huruf'
-                        ? AppTokens.sunshine
-                        : ReferenceDesign.teacherTile,
+                        ? ThemePalette.of(context).sunshine
+                        : ThemePalette.of(context)
+                              .resolve(ReferenceDesign.teacherTile),
                     onTap: () => _showMaterial(item),
                     trailing: PopupMenuButton<String>(
                       tooltip: 'Aksi materi',
-                      icon: const Icon(
+                      icon: Icon(
                         Icons.arrow_forward,
                         size: 19,
-                        color: ReferenceDesign.teacher,
+                        color: ThemePalette.of(context)
+                            .resolve(ReferenceDesign.teacher),
                       ),
                       onSelected: (value) {
                         if (value == 'edit') {
@@ -333,8 +355,12 @@ class _MaterialsPageState extends State<MaterialsPage> {
             else
               Container(
                 decoration: BoxDecoration(
-                  color: AppTokens.surface,
-                  border: Border.all(color: ReferenceDesign.teacherHairline),
+                  color: ThemePalette.of(context)
+                      .fill(ThemePalette.of(context).surface),
+                  border: Border.all(
+                    color: ThemePalette.of(context)
+                        .stroke(ReferenceDesign.teacherHairline),
+                  ),
                   borderRadius: BorderRadius.circular(AppTokens.radiusXLarge),
                 ),
                 clipBehavior: Clip.antiAlias,
@@ -413,7 +439,8 @@ class _FilterBar extends StatelessWidget {
               decoration: InputDecoration(
                 labelText: 'Aspek membaca',
                 filled: true,
-                fillColor: AppTokens.surface,
+                fillColor: ThemePalette.of(context)
+                    .fill(ThemePalette.of(context).surface),
               ),
               items:
                   [
@@ -439,7 +466,8 @@ class _FilterBar extends StatelessWidget {
               decoration: InputDecoration(
                 labelText: 'Tingkat',
                 filled: true,
-                fillColor: AppTokens.surface,
+                fillColor: ThemePalette.of(context)
+                    .fill(ThemePalette.of(context).surface),
               ),
               items: [
                 const DropdownMenuItem<int?>(
@@ -460,7 +488,8 @@ class _FilterBar extends StatelessWidget {
               decoration: InputDecoration(
                 labelText: 'Status',
                 filled: true,
-                fillColor: AppTokens.surface,
+                fillColor: ThemePalette.of(context)
+                    .fill(ThemePalette.of(context).surface),
               ),
               items: ['Semua status', 'aktif', 'draf', 'arsip']
                   .map(
@@ -492,7 +521,7 @@ class _MaterialTableHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    color: ReferenceDesign.teacherTint,
+    color: ThemePalette.of(context).fill(ReferenceDesign.teacherTint),
     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
     child: Row(
       children: [
@@ -549,7 +578,7 @@ class _MaterialCard extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: AppTokens.text,
+                        color: ThemePalette.of(context).text,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -611,7 +640,12 @@ class _MaterialCard extends StatelessWidget {
           ),
         ),
       ),
-      if (showDivider) const Divider(height: 1, color: ReferenceDesign.teacherHairline),
+      if (showDivider)
+        Divider(
+          height: 1,
+          color: ThemePalette.of(context)
+              .resolve(ReferenceDesign.teacherHairline),
+        ),
     ],
   );
 }
@@ -646,8 +680,10 @@ class _MaterialSteps extends StatelessWidget {
                   fontSize: 14,
                   fontWeight: index == 0 ? FontWeight.w700 : FontWeight.w500,
                   color: index == 0
-                      ? ReferenceDesign.teacherDeep
-                      : ReferenceDesign.teacherBody,
+                      ? ThemePalette.of(context)
+                            .resolve(ReferenceDesign.teacherDeep)
+                      : ThemePalette.of(context)
+                            .resolve(ReferenceDesign.teacherBody),
                 ),
               ),
             ],
@@ -655,7 +691,10 @@ class _MaterialSteps extends StatelessWidget {
         ),
       ),
       const SizedBox(height: 10),
-      Container(height: 1, color: ReferenceDesign.teacherHairline),
+      Container(
+        height: 1,
+        color: ThemePalette.of(context).fill(ReferenceDesign.teacherHairline),
+      ),
     ],
   );
 }
@@ -707,7 +746,8 @@ class _MaterialFormPageState extends State<MaterialFormPage> {
           TeacherPageHeading(
             section: 'Ruang penyusunan materi',
             title: _material == null ? 'Materi baru' : 'Ubah materi',
-            subtitle: 'Susun isi, dengarkan audio, lalu periksa tampilan siswa.',
+            subtitle:
+                'Susun isi, dengarkan audio, lalu periksa tampilan siswa.',
             titleSize: 26,
             onBack: () => Navigator.maybePop(context),
           ),
@@ -722,9 +762,11 @@ class _MaterialFormPageState extends State<MaterialFormPage> {
                     onPressed: _save,
                     style: OutlinedButton.styleFrom(
                       minimumSize: const Size(0, 46),
-                      foregroundColor: ReferenceDesign.teacherDeep,
-                      side: const BorderSide(
-                        color: ReferenceDesign.teacherHairline,
+                      foregroundColor: ThemePalette.of(context)
+                          .resolve(ReferenceDesign.teacherDeep),
+                      side: BorderSide(
+                        color: ThemePalette.of(context)
+                            .stroke(ReferenceDesign.teacherHairline),
                       ),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),
@@ -748,11 +790,18 @@ class _MaterialFormPageState extends State<MaterialFormPage> {
                       'Simpan & pratinjau',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                     style: FilledButton.styleFrom(
+                      foregroundColor: ThemePalette.of(context).dark
+                          ? ThemePalette.of(context).background
+                          : null,
                       minimumSize: const Size(0, 46),
-                      backgroundColor: ReferenceDesign.teacher,
+                      backgroundColor: ThemePalette.of(context)
+                          .actionFill(ReferenceDesign.teacher),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),
                       ),
@@ -778,7 +827,10 @@ class _MaterialFormPageState extends State<MaterialFormPage> {
                 initialValue: _aspect,
                 items: const [
                   DropdownMenuItem(value: 'huruf', child: Text('Huruf')),
-                  DropdownMenuItem(value: 'suku_kata', child: Text('Suku kata')),
+                  DropdownMenuItem(
+                    value: 'suku_kata',
+                    child: Text('Suku kata'),
+                  ),
                   DropdownMenuItem(value: 'kata', child: Text('Kata')),
                   DropdownMenuItem(
                     value: 'kalimat',
@@ -810,12 +862,13 @@ class _MaterialFormPageState extends State<MaterialFormPage> {
                     ? 'Konten materi perlu diisi.'
                     : null,
               ),
-              const Text(
+              Text(
                 'Gunakan bahasa sederhana dan contoh yang dekat dengan siswa.',
                 style: TextStyle(
                   fontSize: 11.5,
                   height: 1.45,
-                  color: ReferenceDesign.teacherBody,
+                  color: ThemePalette.of(context)
+                      .resolve(ReferenceDesign.teacherBody),
                 ),
               ),
             ],
@@ -837,17 +890,15 @@ class _MaterialFormPageState extends State<MaterialFormPage> {
           children: [
             Text(
               _title.text.trim(),
-              style: const TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.w600,
-              ),
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 4),
             Text(
               '${aspectLabel(_aspect)} · Tingkat $_level',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12.5,
-                color: ReferenceDesign.teacherBody,
+                color: ThemePalette.of(context)
+                    .resolve(ReferenceDesign.teacherBody),
               ),
             ),
             const SizedBox(height: 14),
@@ -856,7 +907,8 @@ class _MaterialFormPageState extends State<MaterialFormPage> {
               constraints: const BoxConstraints(maxHeight: 220),
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: ReferenceDesign.teacherTint,
+                color: ThemePalette.of(context)
+                    .fill(ReferenceDesign.teacherTint),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: SingleChildScrollView(
@@ -994,12 +1046,12 @@ class _MaterialGeneratorPageState extends State<MaterialGeneratorPage> {
           ),
           const SizedBox(height: AppTokens.space20),
           TeacherPanel(
-            color: AppTokens.sky,
+            color: ThemePalette.of(context).sky,
             child: Row(
               children: [
                 Icon(
                   Icons.info_outline_rounded,
-                  color: AppTokens.secondary,
+                  color: ThemePalette.of(context).secondary,
                   size: 22,
                 ),
                 const SizedBox(width: AppTokens.space12),
@@ -1007,7 +1059,7 @@ class _MaterialGeneratorPageState extends State<MaterialGeneratorPage> {
                   child: Text(
                     'AI dapat salah. Tinjau dan ubah setiap draf sebelum menyetujuinya.',
                     style: Theme.of(context).textTheme.bodyMedium
-                        ?.copyWith(color: AppTokens.text),
+                        ?.copyWith(color: ThemePalette.of(context).text),
                   ),
                 ),
               ],
@@ -1101,7 +1153,9 @@ class _DraftCard extends StatelessWidget {
                         vertical: AppTokens.space4,
                       ),
                       decoration: BoxDecoration(
-                        color: AppTokens.accent.withValues(alpha: 0.15),
+                        color: ThemePalette.of(context)
+                            .fill(ThemePalette.of(context).accent)
+                            .withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(
                           AppTokens.radiusRound,
                         ),
@@ -1109,7 +1163,7 @@ class _DraftCard extends StatelessWidget {
                       child: Text(
                         'Draf dari AI',
                         style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: AppTokens.accent,
+                          color: ThemePalette.of(context).accent,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
@@ -1137,8 +1191,9 @@ class _DraftCard extends StatelessWidget {
                   icon: const Icon(Icons.check_rounded),
                   label: const Text('Setujui'),
                   style: FilledButton.styleFrom(
-                    backgroundColor: AppTokens.success,
-                    foregroundColor: Colors.white,
+                    backgroundColor: ThemePalette.of(context)
+                        .actionFill(ThemePalette.of(context).success),
+                    foregroundColor: ThemePalette.of(context).onPrimaryAction,
                     padding: const EdgeInsets.symmetric(
                       vertical: AppTokens.space14,
                     ),
@@ -1155,7 +1210,7 @@ class _DraftCard extends StatelessWidget {
                   icon: const Icon(Icons.close_rounded),
                   label: const Text('Tolak'),
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: AppTokens.error,
+                    foregroundColor: ThemePalette.of(context).error,
                     padding: const EdgeInsets.symmetric(
                       vertical: AppTokens.space14,
                     ),

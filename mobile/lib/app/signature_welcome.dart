@@ -1,3 +1,5 @@
+import '../core/theme/theme_palette.dart';
+
 import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
@@ -167,6 +169,7 @@ class _SignatureWelcomeState extends State<SignatureWelcome>
                           _target,
                           _quiet,
                           MediaQuery.paddingOf(context),
+                          ThemePalette.of(context),
                         ),
                       ),
                     ),
@@ -183,18 +186,7 @@ class _SignatureWelcomeState extends State<SignatureWelcome>
                           const SingleActivator(LogicalKeyboardKey.escape):
                               _finish,
                         },
-                        child: OutlinedButton(
-                          key: const ValueKey('signature-skip'),
-                          autofocus: true,
-                          style: OutlinedButton.styleFrom(
-                            minimumSize: const Size(108, 48),
-                            backgroundColor: AppTokens.background,
-                            foregroundColor: AppTokens.primaryDark,
-                            side: const BorderSide(color: AppTokens.primary),
-                          ),
-                          onPressed: _finish,
-                          child: const Text('Lewati →'),
-                        ),
+                        child: _WelcomeSkipButton(onPressed: _finish),
                       ),
                     ),
                   ),
@@ -205,6 +197,78 @@ class _SignatureWelcomeState extends State<SignatureWelcome>
         ),
     ],
   );
+}
+
+class _WelcomeSkipButton extends StatefulWidget {
+  const _WelcomeSkipButton({required this.onPressed});
+  final VoidCallback onPressed;
+  @override
+  State<_WelcomeSkipButton> createState() => _WelcomeSkipButtonState();
+}
+
+class _WelcomeSkipButtonState extends State<_WelcomeSkipButton> {
+  final _states = WidgetStatesController();
+  @override
+  void dispose() {
+    _states.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = ThemePalette.of(context);
+    final duration = MediaQuery.disableAnimationsOf(context)
+        ? Duration.zero
+        : const Duration(milliseconds: 160);
+    return ValueListenableBuilder<Set<WidgetState>>(
+      valueListenable: _states,
+      builder: (context, states, _) {
+        final focus = states.contains(WidgetState.focused);
+        final hover = states.contains(WidgetState.hovered);
+        final pressed = states.contains(WidgetState.pressed);
+        return AnimatedScale(
+          scale: pressed ? .97 : 1,
+          duration: duration,
+          child: OutlinedButton(
+            key: const ValueKey('signature-skip'),
+            statesController: _states,
+            autofocus: true,
+            onPressed: widget.onPressed,
+            style: OutlinedButton.styleFrom(
+              minimumSize: const Size(108, 48),
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 11),
+              shape: const StadiumBorder(),
+              backgroundColor: hover ? palette.mint : palette.surface,
+              foregroundColor: palette.primary,
+              side: BorderSide(
+                color: focus || hover ? palette.primary : palette.outline,
+                width: focus ? 2 : 1,
+              ),
+              overlayColor: palette.primary.withValues(alpha: .08),
+              animationDuration: duration,
+              textStyle: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Text('Lewati'),
+                const SizedBox(width: 10),
+                AnimatedSlide(
+                  offset: hover || focus ? const Offset(.11, 0) : Offset.zero,
+                  duration: duration,
+                  curve: Curves.easeOut,
+                  child: const Icon(Icons.arrow_forward_rounded, size: 18),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
 }
 
 double _mix(double a, double b, double t) => a + (b - a) * t;
@@ -219,7 +283,15 @@ double _bezier(double a, double b, double c, double d, double t) {
 }
 
 class _JourneyPainter extends CustomPainter {
-  _JourneyPainter(this.t, this.logo, this.target, this.quiet, this.safeArea);
+  _JourneyPainter(
+    this.t,
+    this.logo,
+    this.target,
+    this.quiet,
+    this.safeArea,
+    this.palette,
+  );
+  final ThemePalette palette;
   final double t;
   final ui.Image? logo;
   final Rect? target;
@@ -268,10 +340,10 @@ class _JourneyPainter extends CustomPainter {
       }
       canvas.drawPath(
         Path.combine(PathOperation.difference, background, windows),
-        Paint()..color = AppTokens.background,
+        Paint()..color = palette.background,
       );
     } else {
-      canvas.drawPath(background, Paint()..color = AppTokens.background);
+      canvas.drawPath(background, Paint()..color = palette.background);
     }
     if (quiet) {
       _image(
@@ -341,11 +413,11 @@ class _JourneyPainter extends CustomPainter {
         final text = TextPainter(
           text: TextSpan(
             text: 'baca'[i],
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: 'Arimo',
               fontSize: fontSize,
               fontWeight: FontWeight.w700,
-              color: AppTokens.primaryDark,
+              color: palette.primaryDark,
             ),
           ),
           textDirection: TextDirection.ltr,
@@ -384,7 +456,7 @@ class _JourneyPainter extends CustomPainter {
           ..close();
         final color = Color.lerp(
           AppTokens.primary,
-          AppTokens.background,
+          palette.background,
           _phase(t, .44, .56),
         )!;
         canvas.drawPath(
@@ -416,7 +488,7 @@ class _JourneyPainter extends CustomPainter {
           style: TextStyle(
             fontFamily: 'Arimo',
             fontSize: 18,
-            color: AppTokens.primaryDark.withValues(alpha: caption),
+            color: palette.primaryDark.withValues(alpha: caption),
           ),
         ),
         textDirection: TextDirection.ltr,

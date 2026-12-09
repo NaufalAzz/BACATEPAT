@@ -1,3 +1,4 @@
+import '../../../core/theme/theme_palette.dart';
 import '../../../core/api/learning_session.dart';
 import '../../../core/api/bacatepat_api.dart';
 import '../../../core/components/api_action.dart';
@@ -67,26 +68,33 @@ class _ReportsPageState extends State<ReportsPage> {
         ),
         Container(
           padding: const EdgeInsets.fromLTRB(18, 20, 18, 20),
-          decoration: const BoxDecoration(
-            color: AppTokens.surface,
+          decoration: BoxDecoration(
+            color: ThemePalette.of(context)
+                .fill(ThemePalette.of(context).surface),
             borderRadius: ReferenceDesign.panelRadius,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _fieldLabel('Jenis laporan'),
+              _fieldLabel(context, 'Jenis laporan'),
               DropdownButtonFormField<String>(
                 isExpanded: true,
                 initialValue: _type,
                 decoration: const InputDecoration(isDense: true),
                 items: const [
-                  DropdownMenuItem(value: 'Siswa', child: Text('Laporan siswa')),
-                  DropdownMenuItem(value: 'Kelas', child: Text('Laporan kelas')),
+                  DropdownMenuItem(
+                    value: 'Siswa',
+                    child: Text('Laporan siswa'),
+                  ),
+                  DropdownMenuItem(
+                    value: 'Kelas',
+                    child: Text('Laporan kelas'),
+                  ),
                 ],
                 onChanged: (value) => setState(() => _type = value ?? _type),
               ),
               const SizedBox(height: 18),
-              _fieldLabel(_type == 'Siswa' ? 'Siswa' : 'Kelas'),
+              _fieldLabel(context, _type == 'Siswa' ? 'Siswa' : 'Kelas'),
               if (_type == 'Siswa')
                 DropdownButtonFormField<int>(
                   isExpanded: true,
@@ -115,7 +123,7 @@ class _ReportsPageState extends State<ReportsPage> {
                   onChanged: (value) => setState(() => _classId = value),
                 ),
               const SizedBox(height: 18),
-              _fieldLabel('Periode laporan'),
+              _fieldLabel(context, 'Periode laporan'),
               InkWell(
                 key: const ValueKey('report-period'),
                 borderRadius: BorderRadius.circular(10),
@@ -127,7 +135,10 @@ class _ReportsPageState extends State<ReportsPage> {
                   ),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: ReferenceDesign.teacherHairline),
+                    border: Border.all(
+                      color: ThemePalette.of(context)
+                          .stroke(ReferenceDesign.teacherHairline),
+                    ),
                   ),
                   child: Row(
                     children: [
@@ -137,17 +148,22 @@ class _ReportsPageState extends State<ReportsPage> {
                           style: const TextStyle(fontSize: 14),
                         ),
                       ),
-                      const Icon(
+                      Icon(
                         Icons.calendar_today_outlined,
                         size: 18,
-                        color: ReferenceDesign.teacherBody,
+                        color: ThemePalette.of(context)
+                            .resolve(ReferenceDesign.teacherBody),
                       ),
                     ],
                   ),
                 ),
               ),
               const SizedBox(height: 20),
-              const Divider(height: 1, color: ReferenceDesign.teacherHairline),
+              Divider(
+                height: 1,
+                color: ThemePalette.of(context)
+                    .resolve(ReferenceDesign.teacherHairline),
+              ),
               const SizedBox(height: 16),
               Text(
                 'LAPORAN MENCAKUP',
@@ -155,7 +171,9 @@ class _ReportsPageState extends State<ReportsPage> {
                   fontSize: 9.5,
                   letterSpacing: 1.2,
                   fontWeight: FontWeight.w800,
-                  color: ReferenceDesign.teacherBody.withValues(alpha: .75),
+                  color: ThemePalette.of(context)
+                      .resolve(ReferenceDesign.teacherBody)
+                      .withValues(alpha: .75),
                 ),
               ),
               const SizedBox(height: 10),
@@ -169,10 +187,11 @@ class _ReportsPageState extends State<ReportsPage> {
                   padding: const EdgeInsets.only(bottom: 10),
                   child: Row(
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.check_rounded,
                         size: 17,
-                        color: ReferenceDesign.teacher,
+                        color: ThemePalette.of(context)
+                            .resolve(ReferenceDesign.teacher),
                       ),
                       const SizedBox(width: 10),
                       Expanded(
@@ -185,7 +204,11 @@ class _ReportsPageState extends State<ReportsPage> {
                   ),
                 ),
               const SizedBox(height: 10),
-              const Divider(height: 1, color: ReferenceDesign.teacherHairline),
+              Divider(
+                height: 1,
+                color: ThemePalette.of(context)
+                    .resolve(ReferenceDesign.teacherHairline),
+              ),
               const SizedBox(height: 18),
               SizedBox(
                 width: double.infinity,
@@ -207,12 +230,13 @@ class _ReportsPageState extends State<ReportsPage> {
           ),
         ),
         const SizedBox(height: 14),
-        const Text(
+        Text(
           'Ekspor PDF memuat data pembelajaran yang tersimpan di server sesuai periode terpilih.',
           style: TextStyle(
             fontSize: 12,
             height: 1.5,
-            color: ReferenceDesign.teacherBody,
+            color: ThemePalette.of(context)
+                .resolve(ReferenceDesign.teacherBody),
           ),
         ),
       ],
@@ -401,14 +425,14 @@ String _reportStatus(String status) => switch (status) {
   _ => 'Belum dikuasai',
 };
 
-Widget _fieldLabel(String text) => Padding(
+Widget _fieldLabel(BuildContext context, String text) => Padding(
   padding: const EdgeInsets.only(bottom: 7),
   child: Text(
     text,
-    style: const TextStyle(
+    style: TextStyle(
       fontSize: 12.5,
       fontWeight: FontWeight.w700,
-      color: ReferenceDesign.teacherDeep,
+      color: ThemePalette.of(context).resolve(ReferenceDesign.teacherDeep),
     ),
   ),
 );
@@ -435,7 +459,12 @@ class _ReportLine extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Icon(icon, size: 20, color: ReferenceDesign.teacher),
+                  Icon(
+                    icon,
+                    size: 20,
+                    color: ThemePalette.of(context)
+                        .resolve(ReferenceDesign.teacher),
+                  ),
                   const SizedBox(width: AppTokens.space8),
                   Expanded(child: Text(label)),
                 ],
@@ -449,7 +478,11 @@ class _ReportLine extends StatelessWidget {
         }
         return Row(
           children: [
-            Icon(icon, size: 20, color: ReferenceDesign.teacher),
+            Icon(
+              icon,
+              size: 20,
+              color: ThemePalette.of(context).resolve(ReferenceDesign.teacher),
+            ),
             const SizedBox(width: AppTokens.space8),
             SizedBox(width: 120, child: Text(label)),
             Expanded(child: Text(value)),

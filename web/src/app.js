@@ -1,3 +1,4 @@
+import {installThemeControl} from './theme.js';
 import {installAudioSettings,closeAudioSettings,audioSettingsButton} from './audio-settings.js';
 import {Api} from './api.js';
 import {LocalAudio,Microphone} from './audio.js';
@@ -12,6 +13,7 @@ const audio=new LocalAudio(),mic=new Microphone(audio);
 const state={user:null,data:null,route:'/',audio,mic,api,epoch:0};
 for(const pref of ['large-text','reduced-motion'])if(sessionStorage.getItem(`bacatepat.${pref}`)==='true')document.body.classList.add(pref);
 installAudioSettings();
+installThemeControl(app);
 let activeRequest;
 export const routes=['/','/login/siswa','/login/guru','/siswa/beranda','/siswa/latihan','/siswa/baca-suara','/siswa/huruf','/siswa/materi/:id','/siswa/kerjakan','/siswa/diagnostik','/siswa/kemajuan','/siswa/riwayat','/siswa/evaluasi','/siswa/profil','/guru/ringkasan','/guru/siswa','/guru/siswa/:id','/guru/kelas','/guru/kelas/:id','/guru/materi','/guru/materi/:id','/guru/soal','/guru/soal/:id','/guru/diagnostik','/guru/diagnostik/:id','/guru/rekaman','/guru/perkembangan','/guru/laporan','/guru/pendampingan','/guru/lainnya','/guru/profil','/guru/formulir/:jenis'];
 function notice(message){const n=document.querySelector('#notice');n.textContent=message;clearTimeout(notice.timer);notice.timer=setTimeout(()=>n.textContent='',5000);}

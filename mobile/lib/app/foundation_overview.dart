@@ -1,3 +1,5 @@
+import '../core/theme/theme_palette.dart';
+
 import 'package:flutter/material.dart';
 
 import '../core/components/baca_button.dart';
@@ -19,9 +21,9 @@ class FoundationOverview extends StatelessWidget {
               padding: const EdgeInsets.all(AppTokens.space24),
               shrinkWrap: true,
               children: [
-                const Icon(
+                Icon(
                   Icons.menu_book_rounded,
-                  color: AppTokens.primary,
+                  color: ThemePalette.of(context).primary,
                   size: 56,
                 ),
                 const SizedBox(height: AppTokens.space16),
