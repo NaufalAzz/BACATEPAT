@@ -4,6 +4,7 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -151,124 +152,49 @@ class _SignatureWelcomeState extends State<SignatureWelcome>
       if (!_finished)
         AnimatedBuilder(
           animation: _motion,
-          builder: (context, _) => Semantics(
-            label: 'Selamat datang di BACATEPAT. Setiap huruf, sebuah awal.',
-            scopesRoute: true,
-            explicitChildNodes: true,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                Positioned.fill(
-                  child: ExcludeSemantics(
-                    child: RepaintBoundary(
-                      child: CustomPaint(
-                        key: const ValueKey('signature-welcome'),
-                        painter: _JourneyPainter(
-                          _motion.value,
-                          _logo,
-                          _target,
-                          _quiet,
-                          MediaQuery.paddingOf(context),
-                          ThemePalette.of(context),
+          builder: (context, _) => Focus(
+            autofocus: true,
+            onKeyEvent: (_, event) {
+              if (kIsWeb &&
+                  event is KeyDownEvent &&
+                  (event.logicalKey == LogicalKeyboardKey.space ||
+                      event.logicalKey == LogicalKeyboardKey.enter)) {
+                _finish();
+                return KeyEventResult.handled;
+              }
+              return KeyEventResult.ignored;
+            },
+            child: Semantics(
+              label: 'Selamat datang di BACATEPAT. Setiap huruf, sebuah awal.',
+              scopesRoute: true,
+              explicitChildNodes: true,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Positioned.fill(
+                    child: ExcludeSemantics(
+                      child: RepaintBoundary(
+                        child: CustomPaint(
+                          key: const ValueKey('signature-welcome'),
+                          painter: _JourneyPainter(
+                            _motion.value,
+                            _logo,
+                            _target,
+                            _quiet,
+                            MediaQuery.paddingOf(context),
+                            ThemePalette.of(context),
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
-                SafeArea(
-                  minimum: const EdgeInsets.all(24),
-                  child: Align(
-                    alignment: Alignment.bottomRight,
-                    child: Material(
-                      color: Colors.transparent,
-                      child: CallbackShortcuts(
-                        bindings: {
-                          const SingleActivator(LogicalKeyboardKey.escape):
-                              _finish,
-                        },
-                        child: _WelcomeSkipButton(onPressed: _finish),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
     ],
   );
-}
-
-class _WelcomeSkipButton extends StatefulWidget {
-  const _WelcomeSkipButton({required this.onPressed});
-  final VoidCallback onPressed;
-  @override
-  State<_WelcomeSkipButton> createState() => _WelcomeSkipButtonState();
-}
-
-class _WelcomeSkipButtonState extends State<_WelcomeSkipButton> {
-  final _states = WidgetStatesController();
-  @override
-  void dispose() {
-    _states.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = ThemePalette.of(context);
-    final duration = MediaQuery.disableAnimationsOf(context)
-        ? Duration.zero
-        : const Duration(milliseconds: 160);
-    return ValueListenableBuilder<Set<WidgetState>>(
-      valueListenable: _states,
-      builder: (context, states, _) {
-        final focus = states.contains(WidgetState.focused);
-        final hover = states.contains(WidgetState.hovered);
-        final pressed = states.contains(WidgetState.pressed);
-        return AnimatedScale(
-          scale: pressed ? .97 : 1,
-          duration: duration,
-          child: OutlinedButton(
-            key: const ValueKey('signature-skip'),
-            statesController: _states,
-            autofocus: true,
-            onPressed: widget.onPressed,
-            style: OutlinedButton.styleFrom(
-              minimumSize: const Size(108, 48),
-              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 11),
-              shape: const StadiumBorder(),
-              backgroundColor: hover ? palette.mint : palette.surface,
-              foregroundColor: palette.primary,
-              side: BorderSide(
-                color: focus || hover ? palette.primary : palette.outline,
-                width: focus ? 2 : 1,
-              ),
-              overlayColor: palette.primary.withValues(alpha: .08),
-              animationDuration: duration,
-              textStyle: const TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Text('Lewati'),
-                const SizedBox(width: 10),
-                AnimatedSlide(
-                  offset: hover || focus ? const Offset(.11, 0) : Offset.zero,
-                  duration: duration,
-                  curve: Curves.easeOut,
-                  child: const Icon(Icons.arrow_forward_rounded, size: 18),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
 }
 
 double _mix(double a, double b, double t) => a + (b - a) * t;

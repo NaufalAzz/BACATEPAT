@@ -94,7 +94,9 @@ export function showSignature({app,token}) {
   const overlay=document.createElement('section');overlay.className=`signature${quiet?' signature-quiet':''}`;
   overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');
   overlay.setAttribute('aria-label','Selamat datang di BACATEPAT. Setiap huruf, sebuah awal.');
-  overlay.innerHTML='<canvas aria-hidden="true"></canvas><button class="signature-skip" type="button">Lewati <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>';
+  overlay.tabIndex=-1;
+  overlay.setAttribute('aria-keyshortcuts','Space Enter');
+  overlay.innerHTML='<canvas aria-hidden="true"></canvas>';
   const canvas=overlay.querySelector('canvas'),ctx=canvas.getContext('2d');if(!ctx)return ()=>{};
   const previousFocus=document.activeElement,navSkip=document.querySelector('.skip');
   const previousInert=app.inert,previousSkipInert=navSkip?.inert,visibility=destination.style.visibility;
@@ -123,14 +125,13 @@ export function showSignature({app,token}) {
     if(t>=1){finish();return;}frame=requestAnimationFrame(tick);
   };
   overlay.addEventListener('keydown',event=>{
-    if(event.key==='Escape'){event.preventDefault();finish();}
-    if(event.key==='Tab'){event.preventDefault();overlay.querySelector('button').focus();}
+    if(!event.isComposing&&(event.key===' '||event.key==='Enter')){event.preventDefault();finish();}
+    if(event.key==='Tab'){event.preventDefault();overlay.focus({preventScroll:true});}
   });
-  overlay.querySelector('button').onclick=finish;
   document.addEventListener('visibilitychange',onHidden);
   window.addEventListener('hashchange',finish);window.addEventListener('pagehide',finish);
   window.addEventListener('resize',resize);reduced.addEventListener('change',finish);
-  overlay.querySelector('button').focus({preventScroll:true});resize();ctx.fillStyle=getComputedStyle(document.documentElement).backgroundColor;ctx.fillRect(0,0,width,height);
+  overlay.focus({preventScroll:true});resize();ctx.fillStyle=getComputedStyle(document.documentElement).backgroundColor;ctx.fillRect(0,0,width,height);
   logo.onload=()=>{if(!finished)resize();};
   logo.onerror=finish;logo.src=destination.currentSrc||destination.src||destination.querySelector(document.documentElement.dataset.theme==='dark'?'.brand-dark':'.brand-light')?.src;
   frame=requestAnimationFrame(tick);

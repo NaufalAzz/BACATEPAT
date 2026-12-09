@@ -51,15 +51,17 @@ class StudentShell extends StatelessWidget {
                   title: primary
                       ? ReferenceBrand(
                           size: 44,
-                          section: switch (id) {
-                            'S4' =>
-                              MediaQuery.sizeOf(context).width < 430
-                                  ? null
-                                  : 'Latihanku',
-                            'S9' => 'Kemajuanku',
-                            'S10' => 'Profil',
-                            _ => null,
-                          },
+                          section: MediaQuery.sizeOf(context).width < 430
+                              ? null
+                              : switch (id) {
+                                  'S4' =>
+                                    MediaQuery.sizeOf(context).width < 430
+                                        ? null
+                                        : 'Latihanku',
+                                  'S9' => 'Kemajuanku',
+                                  'S10' => 'Profil',
+                                  _ => null,
+                                },
                         )
                       : Text(switch (id) {
                           'S3' => 'Tes membaca',
@@ -71,7 +73,7 @@ class StudentShell extends StatelessWidget {
                         }, style: const TextStyle(fontSize: 13)),
                   centerTitle: !primary,
                   actions: [
-                    if (['S3', 'S4', 'S5', 'S7', 'S12'].contains(id))
+                    if (['S3', 'S4', 'S5', 'S7', 'S12', 'S13'].contains(id))
                       const AudioSettingsButton(),
                     const ThemeToggle(),
                     Padding(

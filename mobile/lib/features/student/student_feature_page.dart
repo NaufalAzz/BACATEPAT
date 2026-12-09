@@ -1,3 +1,4 @@
+import '../library/material_library_page.dart';
 // Fresh page widgets rebuild existing elements when the account cache notifies.
 // ignore_for_file: prefer_const_constructors
 
@@ -37,6 +38,7 @@ class StudentFeatureBody extends StatelessWidget {
         if (AppSession.role != AppRole.student) return const SizedBox.shrink();
         return switch (screen.id) {
           'S2' => StudentDashboardPage(),
+          'S13' => const MaterialLibraryPage(),
           'S3' => StudentDiagnosticPage(),
           'S4' => StudentPracticeListPage(),
           'S11' => AlphabetPage(),

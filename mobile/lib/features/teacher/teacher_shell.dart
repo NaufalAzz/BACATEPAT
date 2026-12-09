@@ -51,7 +51,11 @@ class TeacherShell extends StatelessWidget {
         scrolledUnderElevation: 0,
         automaticallyImplyLeading: false,
         titleSpacing: 22,
-        title: ReferenceBrand(teacher: true, size: 44, section: section),
+        title: ReferenceBrand(
+          teacher: true,
+          size: 44,
+          section: MediaQuery.sizeOf(context).width < 430 ? null : section,
+        ),
         actions: [
           if (screen.id == 'G14')
             IconButton(
@@ -373,11 +377,10 @@ class TeacherShell extends StatelessWidget {
                       ),
                       const SizedBox(width: 12),
                     ],
-                    Image.asset(
-                      'assets/images/reference/arrow-right.png',
-                      width: 22,
-                      height: 22,
-                      excludeFromSemantics: true,
+                    Icon(
+                      Icons.arrow_forward_rounded,
+                      size: 22,
+                      color: ThemePalette.of(context).primary,
                     ),
                   ],
                 ),

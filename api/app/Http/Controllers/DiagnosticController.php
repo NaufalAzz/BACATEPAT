@@ -54,7 +54,7 @@ class DiagnosticController
 
     public function answer(Request $request, int $id)
     {
-        $data = $request->validate(['soal_id' => 'required|integer', 'jawaban' => 'required|string|max:500']);
+        $data = $request->validate(['soal_id' => 'required|integer', 'jawaban' => 'required|string|max:10000']);
 
         return DB::transaction(function () use ($request, $data, $id) {
             abort_unless($this->attempt($request, $id)->status === 'in_progress', 409);

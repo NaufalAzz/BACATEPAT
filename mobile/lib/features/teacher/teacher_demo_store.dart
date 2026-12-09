@@ -624,9 +624,7 @@ final class TeacherDemoStore extends ChangeNotifier {
             picture: r['stimulus_text'] ?? '',
             aspect: r['aspect_code'],
             level: r['level'],
-            type: r['question_type'] == 'multiple_choice'
-                ? 'Pilihan ganda'
-                : 'Baca lisan',
+            type: const {'multiple_choice':'Pilihan ganda','oral_reading':'Baca lisan','short_answer':'Jawaban singkat','essay':'Esai','audio_comprehension':'Pemahaman audio','word_arrangement':'Susun kata','matching':'Menjodohkan','true_false':'Benar atau salah'}[r['question_type']] ?? 'Jenis belum dikenal',
             choices: [for (final o in r['options']) o['option_text']],
             correctAnswerIndex: (r['options'] as List).indexed
                 .where((o) => o.$2['is_correct'] == 1)

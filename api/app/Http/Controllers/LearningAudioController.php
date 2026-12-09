@@ -34,9 +34,9 @@ class LearningAudioController
                     ->where('s.user_id', $user->id)->where('s.status', 'aktif')->where('c.status', 'aktif')->value('c.teacher_id');
                 abort_unless($teacher, 403);
                 $query->where('teacher_id', $teacher);
-                if ($kind === 'material') $query->where('status', 'active');
+                if ($kind === 'material') $query = app(\App\Services\MaterialLibrary::class)->accessible(DB::table('students')->where('user_id',$user->id)->value('id')); 
                 else $query->where('review_status', 'approved')->whereIn('usage_scope', ['practice', 'both'])
-                    ->whereIn('material_id', DB::table('materials')->where('teacher_id', $teacher)->where('status', 'active')->select('id'));
+                    ->whereIn('material_id', app(\App\Services\MaterialLibrary::class)->accessible(DB::table('students')->where('user_id',$user->id)->value('id'))->select('id'));
             }
             $row = $query->where('id', $id)->firstOrFail();
             abort_unless($kind === 'material' ? $part === 'content' : in_array($part, ['instruction', 'question']), 404);

@@ -25,7 +25,7 @@ class LearningDataController
             $owner = $teacher ? $user : DB::table('users')->find($classes->first()->teacher_id);
             $scoped = fn ($table) => DB::table($table)->whereIn('student_id', $students->pluck('id'))
                 ->when($teacher, fn ($q) => $q->whereIn($table.'.class_id', $classes->pluck('id')));
-            $materials = DB::table('materials')->where('teacher_id', $owner->id)->when(! $teacher, fn ($q) => $q->where('status', 'active'))
+            $materials = ($teacher ? DB::table('materials')->where('teacher_id', $owner->id) : app(\App\Services\MaterialLibrary::class)->accessible($students->first()->id))
                 ->get(['id', 'aspect_code', 'level', 'title', 'content', 'status', 'ai_generated']);
             $questions = DB::table('questions')->where('teacher_id', $owner->id)
                 ->when(! $teacher, fn ($q) => $q->whereIn('material_id', $materials->pluck('id'))->where('review_status', 'approved')->whereIn('usage_scope', ['practice', 'both']))

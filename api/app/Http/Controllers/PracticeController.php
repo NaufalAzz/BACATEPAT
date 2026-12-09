@@ -18,7 +18,7 @@ class PracticeController
     {
         $student = $this->student($request);
         $teacher = DB::table('classes')->where('id', $student->current_class_id)->value('teacher_id');
-        $materials = DB::table('materials as m')->where('m.teacher_id', $teacher)->where('m.status', 'active')
+        $materials = DB::table('materials as m')->whereIn('m.id', app(\App\Services\MaterialLibrary::class)->accessible($student->id)->select('id'))
             ->whereExists(function ($q) {
                 $q->selectRaw('1')->from('questions as q')->whereColumn('q.material_id', 'm.id')->whereColumn('q.aspect_code', 'm.aspect_code')
                     ->whereColumn('q.level', 'm.level')->where('q.review_status', 'approved')->whereIn('q.usage_scope', ['practice', 'both']);
@@ -38,7 +38,7 @@ class PracticeController
         return DB::transaction(function () use ($request, $data, $oralReadingOnly) {
             $student = $this->student($request);
             $teacher = DB::table('classes')->where('id', $student->current_class_id)->value('teacher_id');
-            $material = DB::table('materials')->where('id', $data['materi_id'])->where('teacher_id', $teacher)->where('status', 'active')->firstOrFail();
+            $material = app(\App\Services\MaterialLibrary::class)->accessible($student->id)->where('id', $data['materi_id'])->firstOrFail();
             $attempts = DB::table('practice_attempts')->where('student_id', $student->id)->where('material_id', $material->id);
             $runningQuery = (clone $attempts)->where('class_id', $student->current_class_id)->where('status', 'in_progress');
             if ($oralReadingOnly) {
@@ -91,7 +91,7 @@ class PracticeController
 
     public function answer(Request $request, int $id)
     {
-        $data = $request->validate(['soal_id' => 'required|integer', 'jawaban' => 'required|string|max:500']);
+        $data = $request->validate(['soal_id' => 'required|integer', 'jawaban' => 'required|string|max:10000']);
 
         return DB::transaction(function () use ($request, $id, $data) {
             $attempt = DB::table('practice_attempts')->where('student_id', $this->student($request)->id)->where('id', $id)->lockForUpdate()->firstOrFail();

@@ -14,7 +14,7 @@ const server=http.createServer(async(req,res)=>{
   res.setHeader('X-Content-Type-Options','nosniff');
   res.setHeader('Referrer-Policy','same-origin');
   res.setHeader('Permissions-Policy','microphone=(self), camera=(), geolocation=()');
-  res.setHeader('Content-Security-Policy',`default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' ${/^https:\/\//.test(cfg.apiBase)?new URL(cfg.apiBase).origin:''}; media-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'`);
+  res.setHeader('Content-Security-Policy',`default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' ${/^https:\/\//.test(cfg.apiBase)?new URL(cfg.apiBase).origin:''}; media-src 'self' blob: https:; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'`);
   if(req.url.startsWith('/api/v1/')) {
     const client=upstream.protocol==='https:'?https:http;
     const proxy=client.request(new URL(req.url,upstream),{method:req.method,headers:{...req.headers,host:upstream.host,origin:upstream.origin}},r=>{res.writeHead(r.statusCode,r.headers);r.pipe(res);});

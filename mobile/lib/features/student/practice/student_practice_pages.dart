@@ -54,6 +54,7 @@ class _StudentPracticeListPageState extends State<StudentPracticeListPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              OutlinedButton.icon(onPressed: () => Navigator.pushNamed(context, '/siswa/bacaan'), icon: const Icon(Icons.menu_book_rounded), label: const Text('Materi Belajar')),
               StudentSectionLabel(
                 'Ayo membaca',
                 color: ThemePalette.of(context).primary,

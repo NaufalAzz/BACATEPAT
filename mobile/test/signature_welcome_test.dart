@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/app/signature_welcome.dart';
 import 'package:mobile/app/app_router.dart';
@@ -23,25 +24,34 @@ void main() {
     t,
   ) async {
     await t.pumpWidget(host());
-    expect(find.byKey(const ValueKey('signature-skip')), findsOneWidget);
+    expect(find.byKey(const ValueKey('signature-welcome')), findsOneWidget);
+    expect(find.text('Lewati'), findsNothing);
     await t.pump(const Duration(milliseconds: 4801));
     await t.pump();
     expect(find.text('Tujuan existing'), findsOneWidget);
     await t.pumpWidget(const SizedBox());
     await t.pumpWidget(host());
-    expect(find.byKey(const ValueKey('signature-skip')), findsNothing);
+    expect(find.byKey(const ValueKey('signature-welcome')), findsNothing);
     expect(t.takeException(), isNull);
   });
 
-  testWidgets('skip immediately reveals destination and disposes ticker', (
-    t,
-  ) async {
+  testWidgets('native welcome cannot be skipped by tap or keyboard', (t) async {
     await t.pumpWidget(host());
-    await t.tap(find.byKey(const ValueKey('signature-skip')));
+    expect(find.byType(OutlinedButton), findsNothing);
+    await t.tap(find.byKey(const ValueKey('signature-welcome')));
+    for (final key in [
+      LogicalKeyboardKey.space,
+      LogicalKeyboardKey.enter,
+      LogicalKeyboardKey.escape,
+    ]) {
+      await t.sendKeyEvent(key);
+      await t.pump();
+      expect(find.byKey(const ValueKey('signature-welcome')), findsOneWidget);
+    }
+    await t.pump(const Duration(milliseconds: 4801));
     await t.pump();
+    expect(find.byKey(const ValueKey('signature-welcome')), findsNothing);
     expect(find.text('Tujuan existing'), findsOneWidget);
-    await t.pumpWidget(const SizedBox());
-    await t.pump(const Duration(seconds: 6));
     expect(t.takeException(), isNull);
   });
 

@@ -233,11 +233,10 @@ class ReferenceProfile extends StatelessWidget {
                     color: ThemePalette.of(context).mutedText,
                   ),
                 ),
-                trailing: Image.asset(
-                  'assets/images/reference/arrow-right.png',
-                  width: 22,
-                  height: 22,
-                  excludeFromSemantics: true,
+                trailing: Icon(
+                  Icons.arrow_forward_rounded,
+                  size: 22,
+                  color: ThemePalette.of(context).primary,
                 ),
               ),
               const Divider(height: 1),

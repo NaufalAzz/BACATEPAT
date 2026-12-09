@@ -286,14 +286,16 @@ class _LoginPageState extends State<LoginPage> {
         Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(14),
-            boxShadow: [
-              BoxShadow(
-                color: _isTeacher
-                    ? ThemePalette.of(context).tone(0xFF22476E)
-                    : ThemePalette.of(context).primaryDark,
-                offset: const Offset(0, 4),
-              ),
-            ],
+            boxShadow: ThemePalette.of(context).dark
+                ? const []
+                : [
+                    BoxShadow(
+                      color: _isTeacher
+                          ? ThemePalette.of(context).tone(0xFF22476E)
+                          : ThemePalette.of(context).primaryDark,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
           ),
           constraints: const BoxConstraints(minHeight: 56),
           child: FilledButton(

@@ -84,14 +84,13 @@ class ReferenceBrand extends StatelessWidget {
         ),
         Flexible(
           flex: section!.length >= 10 ? 2 : 1,
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
-            child: Text(
-              section!,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w400),
+          child: Text(
+            section!,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: MediaQuery.sizeOf(context).width < 430 ? 14 : 18,
+              fontWeight: FontWeight.w400,
             ),
           ),
         ),

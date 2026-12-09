@@ -22,6 +22,7 @@ Route::post('auth/login', [AuthController::class, 'login'])->middleware('throttl
 Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
     Route::get('learning-audio/{kind}/{id}/{part}', [\App\Http\Controllers\LearningAudioController::class, 'show'])
         ->whereIn('kind', ['material', 'question', 'practice', 'diagnostic'])->whereIn('part', ['content', 'instruction', 'question']);
+    Route::get('lampiran/{asset}', [\App\Http\Controllers\MaterialLibraryController::class, 'attachment'])->whereUuid('asset');
     Route::get('auth/learning-data', \App\Http\Controllers\LearningDataController::class);
     Route::get('auth/me', [AuthController::class, 'me']);
     Route::post('auth/logout', [AuthController::class, 'logout']);
@@ -49,6 +50,7 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
 
         Route::get('laporan/{scope}/{id}', [ProgressController::class, 'report'])->whereIn('scope', ['siswa', 'kelas']);
 
+        Route::post('lampiran', [\App\Http\Controllers\MaterialLibraryController::class, 'upload']);
         Route::get('materi', [ContentController::class, 'materials']);
         Route::post('materi', [ContentController::class, 'material']);
         Route::put('materi/{id}', [ContentController::class, 'material']);
@@ -81,6 +83,7 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
         Route::patch('siswa/{id}/status', [StudentAdminController::class, 'status']);
 
         Route::get('soal', [ContentController::class, 'questions']);
+        Route::get('soal/{id}', [ContentController::class, 'questionDetail']);
         Route::post('soal', [ContentController::class, 'question']);
         Route::put('soal/{id}', [ContentController::class, 'question']);
         Route::delete('soal/{id}', [ContentController::class, 'deleteQuestion']);
@@ -91,6 +94,9 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
 
     Route::prefix('siswa')->middleware(RequireRole::class.':siswa')->group(function () {
         Route::get('{kind}/hasil/{id}/soal', [ActivityController::class, 'snapshot'])->whereIn('kind', ['diagnostik', 'latihan']);
+        Route::get('materi', [\App\Http\Controllers\MaterialLibraryController::class, 'index']);
+        Route::get('materi/{id}', [\App\Http\Controllers\MaterialLibraryController::class, 'show']);
+        Route::post('materi/{id}/selesai', [\App\Http\Controllers\MaterialLibraryController::class, 'complete']);
         Route::get('beranda', StudentOverviewController::class);
 
         Route::get('diagnostik/aktif', [DiagnosticController::class, 'active']);

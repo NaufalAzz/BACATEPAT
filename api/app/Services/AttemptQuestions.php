@@ -18,6 +18,7 @@ enum AttemptQuestions: string
                 $this->value.'_attempt_id' => $id, 'question_id' => $q->id, 'aspect_code' => $q->aspect_code,
                 'level_snapshot' => $q->level, 'question_type' => $q->question_type, 'prompt_snapshot' => $q->prompt,
                 'stimulus_text_snapshot' => $q->stimulus_text, 'stimulus_asset_key_snapshot' => $q->stimulus_asset_key,
+                ...(property_exists($q, 'assessment') ? ['assessment_snapshot' => $q->assessment] : []),
                 'target_text_snapshot' => $q->target_text, 'correct_answer_snapshot' => $options->firstWhere('is_correct', 1)?->option_text,
             ]);
             foreach ($options as $option) {
@@ -31,14 +32,18 @@ enum AttemptQuestions: string
     public function saveChoice(int $id, int $questionId, string $choice): bool
     {
         $row = DB::table($this->value.'_attempt_answers')->where($this->value.'_attempt_id', $id)->where('question_id', $questionId)->firstOrFail();
-        abort_unless($row->question_type === 'multiple_choice', 422, 'Jawaban lisan membutuhkan rekaman.');
-        $option = DB::table($this->value.'_answer_options')->where($this->value.'_answer_id', $row->id)
-            ->where('option_text_snapshot', $choice)->first();
-        abort_unless($option, 422, 'Pilihan tidak tersedia.');
-        DB::table($this->value.'_attempt_answers')->where('id', $row->id)->update(['selected_answer' => $option->option_text_snapshot,
-            'score' => $option->is_correct_snapshot ? 100 : 0, 'is_correct' => $option->is_correct_snapshot, 'answered_at' => now()]);
-
-        return (bool) $option->is_correct_snapshot;
+        abort_if($row->question_type === 'oral_reading', 422, 'Jawaban lisan membutuhkan rekaman.');
+        $rules = json_decode($row->assessment_snapshot ?? '{}', true);
+        $response = in_array($row->question_type, ['matching', 'word_arrangement'], true) ? json_decode($choice, true) : $choice;
+        abort_unless(is_string($response) || is_array($response), 422, 'Format jawaban tidak valid.');
+        if (in_array($row->question_type, ['multiple_choice', 'audio_comprehension', 'true_false'], true)) {
+            abort_unless(DB::table($this->value.'_answer_options')->where($this->value.'_answer_id', $row->id)->where('option_text_snapshot',$choice)->exists(),422,'Pilihan tidak tersedia.');
+        }
+        $score = QuestionAssessment::score($row->question_type, $rules, $response, $row->correct_answer_snapshot);
+        $values = ['selected_answer' => mb_substr($choice,0,500), 'score' => $score, 'is_correct' => $score === null ? null : $score === 100.0, 'answered_at' => now()];
+        if (property_exists($row,'response_text')) $values['response_text'] = $choice;
+        DB::table($this->value.'_attempt_answers')->where('id', $row->id)->update($values);
+        return $score === 100.0;
     }
 
     public function present(int $id, bool $audioAllowed): array
@@ -48,6 +53,10 @@ enum AttemptQuestions: string
         $options = DB::table($this->value.'_answer_options')->whereIn($this->value.'_answer_id', $answers->pluck('id'))
             ->orderBy('position')->get([$this->value.'_answer_id', 'option_text_snapshot'])->groupBy($this->value.'_answer_id');
         foreach ($answers as $answer) {
+            $stored = DB::table($this->value.'_attempt_answers')->where('id',$answer->id)->first();
+            $answer->penilaian = QuestionAssessment::publicRules(json_decode($stored->assessment_snapshot ?? '{}',true),$answer->tipe);
+            $answer->jawaban = $stored->response_text ?? $answer->jawaban;
+            $answer->versi = $stored->response_version ?? 0;
             $answer->terkirim = $answer->answered_at !== null;
             unset($answer->answered_at);
             $answer->opsi = $options->get($answer->id, collect())->pluck('option_text_snapshot');

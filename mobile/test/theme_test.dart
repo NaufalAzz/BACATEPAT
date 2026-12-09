@@ -115,6 +115,40 @@ void main() {
     },
   );
 
+  testWidgets('compact brand captions keep their readable layout font size', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 844);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    for (final dark in [false, true]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.forMode(dark),
+          home: const Scaffold(
+            body: Align(
+              alignment: Alignment.topLeft,
+              child: SizedBox(
+                width: 190,
+                child: ReferenceBrand(section: 'Kemajuanku'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final caption = find.text('Kemajuanku');
+      expect(tester.widget<Text>(caption).style!.fontSize, 14);
+      expect(
+        tester.renderObject(caption).getTransformTo(null).getMaxScaleOnAxis(),
+        1,
+      );
+      expect(tester.getRect(caption).right, lessThanOrEqualTo(190));
+      expect(tester.takeException(), isNull);
+    }
+  });
+
   testWidgets('global toggle retains form state and inherited colors update', (
     tester,
   ) async {

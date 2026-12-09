@@ -128,6 +128,8 @@ abstract final class AppTheme {
         trackColor: WidgetStateProperty.resolveWith(
           (states) => states.contains(WidgetState.selected)
               ? palette.primary
+              : dark
+              ? palette.mint
               : const Color(0xFFCFDAD6),
         ),
       ),

@@ -9,7 +9,7 @@ export function installThemeControl(app){
  const place=()=>{
   root.dataset.role=location.hash.includes('/guru')?'teacher':'student';tintBrowser();
   let host=app.querySelector('.topbar .audio-topbar-actions,.exercise-header .audio-topbar-actions,.fullbar .audio-topbar-actions');
-  if(!host){const bar=app.querySelector('.topbar,.fullbar');if(bar){host=bar.querySelector(':scope>.theme-header-actions');if(!host){host=document.createElement('div');host.className='theme-header-actions';const last=bar.lastElementChild;if(last&&last.tagName!=='STRONG'&&!last.classList.contains('back'))host.append(last);bar.append(host);}}}
+  if(!host){const bar=app.querySelector('.topbar,.fullbar,.t-title-row');if(bar){host=bar.querySelector(':scope>.theme-header-actions');if(!host){host=document.createElement('div');host.className='theme-header-actions';const last=bar.lastElementChild;if(!bar.matches('.t-title-row')&&last&&last.tagName!=='STRONG'&&!last.classList.contains('back'))host.append(last);bar.append(host);}}}
   if(!host){host=app.querySelector('.theme-welcome-control');if(!host){host=document.createElement('div');host.className='theme-welcome-control';app.append(host);}}
   if(button.parentNode!==host)host.insertBefore(button,host.querySelector('.avatar,.text-btn'));
  };

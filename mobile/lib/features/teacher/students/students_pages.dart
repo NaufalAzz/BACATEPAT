@@ -3194,7 +3194,7 @@ class _StudentRecordingPlaybackState extends State<_StudentRecordingPlayback> {
             : Icon(_playing ? Icons.stop_rounded : Icons.play_arrow_rounded),
         label: Text(
           _loading
-              ? 'Memuat rekamanÃ¢â‚¬Â¦'
+              ? 'Memuat rekaman\u2026'
               : _playing
               ? 'Hentikan rekaman'
               : 'Dengarkan rekaman',

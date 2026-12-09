@@ -171,7 +171,7 @@ class _LearningNarrationButtonState extends State<LearningNarrationButton>
     final wasPlaying = _state == 'playing', wasPaused = _state == 'paused';
     setState(() {
       _state = 'loading';
-      _message = 'Memuat audioÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦';
+      _message = 'Memuat audio\u2026';
     });
     try {
       await LearningAudioFocus.claim(this);
@@ -417,7 +417,7 @@ class _LearningNarrationButtonState extends State<LearningNarrationButton>
                               _state == 'playing'
                                   ? 'Sedang dibacakan'
                                   : _state == 'loading'
-                                  ? 'Memuat audio'
+                                  ? 'Memuat audio\u2026'
                                   : _state == 'paused'
                                   ? 'Audio dijeda'
                                   : 'Tekan untuk mendengarkan',

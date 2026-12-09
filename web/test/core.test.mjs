@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {LocalAudio,wavBlob,Microphone,resample} from '../src/audio.js';
 import {Api,ApiError} from '../src/api.js';
-import {escape} from '../src/ui.js';
+import {escape,submitButton} from '../src/ui.js';
 import {materialPractice} from '../src/teacher.js';
 import {stimulusClip} from '../src/student.js';
 
@@ -59,3 +59,9 @@ test('leaving during private download aborts transfer and cannot restart audio',
 test('permission denial reports actual cause and leaves no recording',async()=>{const descriptor=Object.getOwnPropertyDescriptor(globalThis,'navigator');Object.defineProperty(globalThis,'navigator',{value:{mediaDevices:{getUserMedia:()=>Promise.reject(new DOMException('denied','NotAllowedError'))}},configurable:true});try{const m=new Microphone(new LocalAudio(()=>new Player()));await m.start();assert.equal(m.state,'error');assert.match(m.error,/Izin mikrofon ditolak/);assert.equal(m.blob,null);}finally{if(descriptor)Object.defineProperty(globalThis,'navigator',descriptor);else delete globalThis.navigator;}});
 test('permission arriving after page exit stops tracks instead of recording',async()=>{let resolve,stopped=0;const descriptor=Object.getOwnPropertyDescriptor(globalThis,'navigator');Object.defineProperty(globalThis,'navigator',{value:{mediaDevices:{getUserMedia:()=>new Promise(r=>resolve=r)}},configurable:true});try{const m=new Microphone(new LocalAudio(()=>new Player()));const p=m.start();m.cancel();resolve({getTracks:()=>[{stop(){stopped++;}}]});await p;assert.equal(stopped,1);assert.equal(m.state,'idle');}finally{if(descriptor)Object.defineProperty(globalThis,'navigator',descriptor);else delete globalThis.navigator;}});
 test('rate limit explains actual retry delay',async()=>{const old=globalThis.fetch;globalThis.fetch=async()=>new Response('{"message":"Too Many Attempts."}',{status:429,headers:{'Retry-After':'12'}});try{await assert.rejects(new Api('/api/v1',null).get('health'),e=>e.status===429&&e.message.includes('12 detik'));}finally{globalThis.fetch=old;}});
+
+test('form controls include the submit button associated outside the form', () => {
+ const external={type:'submit',textContent:'Simpan tes'};
+ const form={elements:[{type:'text'},external],querySelector:()=>null};
+ assert.equal(submitButton(form),external);
+});

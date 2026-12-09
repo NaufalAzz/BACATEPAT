@@ -1,3 +1,4 @@
+import '../../library/question_editor_page.dart';
 import '../../../core/theme/theme_palette.dart';
 import '../../../core/api/learning_session.dart';
 import '../../../core/api/admin_api.dart';
@@ -220,16 +221,21 @@ class _QuestionsPageState extends State<QuestionsPage> {
     ),
   );
 
-  void _addQuestion(BuildContext context) => showDialog<void>(
+  void _addQuestion(BuildContext context) {
+    if (LearningSession.enabled) { Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const QuestionEditorPage())); return; }
+    showDialog<void>(
     context: context,
     builder: (_) => const _QuestionEditorDialog(),
   );
+  }
 
-  void _editQuestion(BuildContext context, DemoQuestion question) =>
+  void _editQuestion(BuildContext context, DemoQuestion question) {
+      if (LearningSession.enabled) { Navigator.push(context, MaterialPageRoute<void>(builder: (_) => QuestionEditorPage(id: question.id))); return; }
       showDialog<void>(
         context: context,
         builder: (_) => _QuestionEditorDialog(question: question),
       );
+  }
 }
 
 class _QuestionEditorDialog extends StatefulWidget {

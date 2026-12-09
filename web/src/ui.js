@@ -15,8 +15,9 @@ export const progress=(value,label='Kemajuan')=>`<progress value="${Math.max(0,M
 export const initials=name=>String(name||'').split(' ').slice(0,2).map(s=>s[0]).join('').toUpperCase();
 export const aspect={huruf:'Huruf',suku_kata:'Suku kata',kata:'Kata',kalimat:'Kalimat'};
 export function listItem(route,label,detail,tile='',badge='',extra='',after='') {return `<a class="list-item" href="#${escape(route)}" ${extra}>${tile?`<span class="tile">${escape(tile)}</span>`:''}<span class="copy"><strong>${escape(label)}</strong><small>${escape(detail)}</small>${after}</span>${badge?`<span class="badge">${escape(badge)}</span>`:''}${arrow}</a>`;}
+export const submitButton=form=>Array.from(form.elements).find(control=>control.type==='submit');
 export function bindForm(form,save,{after,buttonText='Simpan data'}={}) {
-  form.addEventListener('submit',async e=>{e.preventDefault();if(form.dataset.busy)return;form.dataset.busy='1';const b=form.querySelector('[type=submit]'),out=form.querySelector('.form-error');b.disabled=true;b.textContent='Menyimpan…';out.innerHTML='';
+  form.addEventListener('submit',async e=>{e.preventDefault();if(form.dataset.busy)return;form.dataset.busy='1';const b=submitButton(form),out=form.querySelector('.form-error');b.disabled=true;b.textContent='Menyimpan…';out.innerHTML='';
     try{await save(Object.fromEntries(new FormData(form)),form);await after?.();}catch(error){out.innerHTML=errorHTML(error);out.scrollIntoView({block:'nearest'});}finally{delete form.dataset.busy;b.disabled=false;b.textContent=buttonText;}
   });
 }

@@ -185,6 +185,17 @@ class BacaTepatApi {
     return response.bodyBytes;
   }
 
+  Future<String> uploadLearningAttachment(Uint8List bytes, String name, String mime) async {
+    final request = http.MultipartRequest('POST', Uri.parse('$base/guru/lampiran'))
+      ..headers.addAll({'Accept': 'application/json', if (_token != null) 'Authorization': 'Bearer $_token'})
+      ..files.add(http.MultipartFile.fromBytes('file', bytes, filename: name, contentType: MediaType.parse(mime)));
+    final response = await _send(request).timeout(const Duration(seconds: 45));
+    await _checkSession(response.statusCode);
+    final result = jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
+    if (response.statusCode >= 400) throw ApiError(result['message'] ?? 'Lampiran gagal diunggah.', response.statusCode);
+    return result['data']['id'] as String;
+  }
+
   Future<Map<String, dynamic>> login(
     String username,
     String password,

@@ -15,7 +15,9 @@ class ContentController
 
     public function materialDetail(Request $request, int $id)
     {
-        return ['data' => $this->owned('materials', $request)->where('id', $id)->firstOrFail()];
+        $material = $this->owned('materials', $request)->where('id', $id)->firstOrFail();
+        $material->kelas = DB::table('material_classes')->where('material_id', $id)->pluck('class_id');
+        return ['data' => $material];
     }
 
     public function deleteQuestion(Request $request, int $id)
@@ -23,6 +25,7 @@ class ContentController
         return DB::transaction(function () use ($request, $id) {
             $owned = $this->owned('questions', $request)->where('id', $id);
             $owned->lockForUpdate()->firstOrFail();
+            abort_if($this->questionReferenced($id), 409, 'Soal ini sudah dipakai.');
             foreach (['diagnostic_test_questions', 'diagnostic_attempt_answers', 'practice_attempt_answers'] as $table) {
                 abort_if(DB::table($table)->where('question_id', $id)->exists(), 409, 'Soal ini sudah dipakai.');
             }
@@ -35,7 +38,8 @@ class ContentController
     public function materials(Request $request)
     {
         $query = $this->owned('materials', $request);
-        $filters = $request->validate(['status' => 'sometimes|in:aktif,arsip,draft', 'aspek' => 'sometimes|exists:learning_aspects,code', 'tingkat' => 'sometimes|integer|between:1,3']);
+        $filters = $request->validate(['q' => 'sometimes|string|max:150', 'status' => 'sometimes|in:aktif,arsip,draft', 'aspek' => 'sometimes|exists:learning_aspects,code', 'tingkat' => 'sometimes|integer|between:1,3']);
+        if (!empty($filters['q'])) $query->where('title', 'like', '%'.$filters['q'].'%');
         if (isset($filters['status'])) {
             $query->where('status', ['aktif' => 'active', 'arsip' => 'archived', 'draft' => 'draft'][$filters['status']]);
         }
@@ -50,21 +54,9 @@ class ContentController
 
     public function material(Request $request, ?int $id = null)
     {
-        $data = $request->validate(['judul' => 'required|string|max:150', 'aspek' => 'required|exists:learning_aspects,code',
-            'tingkat_kesulitan' => 'required|integer|between:1,3', 'konten' => 'required|string|max:100000', 'status' => 'sometimes|in:aktif']);
-        $values = ['title' => $data['judul'], 'aspect_code' => $data['aspek'], 'level' => $data['tingkat_kesulitan'], 'content' => $data['konten']];
-        if ($id === null) {
-            $id = DB::table('materials')->insertGetId($values + ['teacher_id' => $request->user()->id, 'status' => isset($data['status']) ? 'active' : 'draft']);
-            app(\App\Services\LearningNarration::class)->sync('material', $id);
-
-            return response()->json(['data' => ['id' => $id]], 201);
-        }
-        $owned = $this->owned('materials', $request)->where('id', $id);
-        abort_unless($owned->exists(), 404);
-        $owned->update($values);
-        app(\App\Services\LearningNarration::class)->sync('material', $id);
-
-        return ['data' => ['id' => $id]];
+        $created = $id === null;
+        $id = app(\App\Services\MaterialLibrary::class)->save($request, $id);
+        return response()->json(['data' => ['id' => $id]], $created ? 201 : 200);
     }
 
     public function materialStatus(Request $request, int $id)
@@ -80,6 +72,10 @@ class ContentController
     public function questions(Request $request)
     {
         $query = $this->owned('questions', $request);
+        $filters=$request->validate(['q'=>'sometimes|string|max:150','tipe'=>'sometimes|in:multiple_choice,oral_reading,short_answer,essay,audio_comprehension,word_arrangement,matching,true_false','aspek'=>'sometimes|exists:learning_aspects,code']);
+        if (!empty($filters['q'])) $query->where('prompt','like','%'.$filters['q'].'%');
+        if (!empty($filters['tipe'])) $query->where('question_type',$filters['tipe']);
+        if (!empty($filters['aspek'])) $query->where('aspect_code',$filters['aspek']);
         if ($request->filled('status_review')) {
             $query->where('review_status', $request->query('status_review'));
         }
@@ -96,8 +92,20 @@ class ContentController
         return $questions;
     }
 
+    public function questionDetail(Request $request, int $id)
+    {
+        $row=$this->owned('questions',$request)->where('id',$id)->firstOrFail();
+        $row->options=DB::table('question_options')->where('question_id',$id)->orderBy('position')->get(['option_text','is_correct']);
+        return ['data'=>$row];
+    }
+
     public function question(Request $request, ?int $id = null)
     {
+        if (\Illuminate\Support\Facades\Schema::hasColumn('questions', 'assessment')) {
+            $created = $id === null;
+            $id = app(\App\Services\QuestionAssessment::class)->save($request, $id);
+            return response()->json(['data' => ['id' => $id]], $created ? 201 : 200);
+        }
         $data = $request->validate(['aspek' => 'required|exists:learning_aspects,code', 'tingkat_kesulitan' => 'required|integer|between:1,3',
             'tipe' => 'required|in:pilihan_ganda,baca_lisan', 'penggunaan' => 'required|in:diagnostik,latihan,keduanya',
             'stimulus' => 'nullable|string|max:2000', 'petunjuk' => 'nullable|string|max:4000', 'umpan_balik' => 'nullable|string|max:4000',
@@ -141,6 +149,7 @@ class ContentController
 
     private function questionReferenced(int $id): bool
     {
+        if (\Illuminate\Support\Facades\Schema::hasTable('assignment_questions') && DB::table('assignment_questions')->where('question_id', $id)->exists()) return true;
         foreach (['diagnostic_test_questions', 'diagnostic_attempt_answers', 'practice_attempt_answers'] as $table) {
             if (DB::table($table)->where('question_id', $id)->exists()) return true;
         }

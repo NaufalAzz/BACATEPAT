@@ -1,3 +1,5 @@
+import '../library/material_library_page.dart';
+import '../library/material_editor_page.dart';
 import '../../app/app_session.dart';
 // Fresh page widgets rebuild existing elements when the account cache notifies.
 // ignore_for_file: prefer_const_constructors
@@ -49,9 +51,9 @@ class TeacherPageBody extends StatelessWidget {
           studentId: arguments is int ? arguments as int : null,
         ),
         'G5' => ClassesPage(),
-        'G6' => MaterialsPage(),
-        'G7' => MaterialFormPage(
-          materialId: arguments is int ? arguments as int : null,
+        'G6' => const MaterialLibraryPage(teacher: true),
+        'G7' => MaterialEditorPage(
+          id: arguments is int ? arguments as int : null,
         ),
         'G8' => MaterialGeneratorPage(),
         'G9' => QuestionsPage(),

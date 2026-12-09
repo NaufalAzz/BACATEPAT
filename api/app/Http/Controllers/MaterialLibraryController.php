@@ -1,0 +1,78 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Services\MaterialLibrary;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+
+class MaterialLibraryController
+{
+    private function student(Request $r): int
+    {
+        return DB::table('students')->where('user_id',$r->user()->id)->where('status','aktif')->firstOrFail()->id;
+    }
+
+    public function index(Request $r)
+    {
+        $data=$r->validate(['q'=>'sometimes|string|max:150','aspek'=>'sometimes|exists:learning_aspects,code']);
+        return app(MaterialLibrary::class)->accessible($this->student($r))
+            ->when($data['q']??null,fn($q,$text)=>$q->where('title','like','%'.$text.'%'))
+            ->when($data['aspek']??null,fn($q,$aspect)=>$q->where('aspect_code',$aspect))
+            ->orderBy('title')->paginate(30);
+    }
+
+    public function show(Request $r, int $id)
+    {
+        $student=$this->student($r);
+        $material=app(MaterialLibrary::class)->accessible($student)->where('id',$id)->firstOrFail();
+        $material->completed_at=DB::table('material_completions')->where('material_id',$id)->where('student_id',$student)->value('completed_at');
+        $material->practice_available=DB::table('questions')->where('material_id',$id)->where('aspect_code',$material->aspect_code)->where('level',$material->level)->where('review_status','approved')->whereIn('usage_scope',['practice','both'])->exists();
+        return ['data'=>$material];
+    }
+
+    public function complete(Request $r, int $id)
+    {
+        $student=$this->student($r);
+        app(MaterialLibrary::class)->accessible($student)->where('id',$id)->firstOrFail();
+        DB::table('material_completions')->insertOrIgnore(['material_id'=>$id,'student_id'=>$student,'completed_at'=>now()]);
+        return ['success'=>true];
+    }
+
+    public function upload(Request $r)
+    {
+        $r->validate(['file'=>'required|file|max:20480|extensions:jpg,jpeg,png,webp,mp3,m4a,wav,pdf|mimetypes:image/jpeg,image/png,image/webp,audio/mpeg,audio/mp4,audio/wav,audio/x-wav,application/pdf']);
+        $file=$r->file('file'); $path=$file->store('learning-attachments','local');
+        abort_unless($path,503,'Lampiran belum dapat disimpan.');
+        try {
+            $id=(string) Str::uuid();
+            DB::table('learning_attachments')->insert(['id'=>$id,'teacher_id'=>$r->user()->id,'path'=>$path,
+                'name'=>mb_substr(basename($file->getClientOriginalName()),0,255),'mime'=>$file->getMimeType(),'size'=>$file->getSize()]);
+            return response()->json(['data'=>['id'=>$id]],201);
+        } catch (\Throwable $e) { Storage::disk('local')->delete($path); throw $e; }
+    }
+
+    public function attachment(Request $r, string $asset)
+    {
+        $row=DB::table('learning_attachments')->where('id',$asset)->firstOrFail();
+        if ($r->user()->role==='guru') abort_unless($row->teacher_id===$r->user()->id,404);
+        else {
+            $student=$this->student($r);
+            $materials=app(MaterialLibrary::class)->accessible($student)->get();
+            $allowed=$materials->contains(function ($m) use ($asset) {
+                return $m->cover_attachment_id===$asset || collect(json_decode($m->content_blocks??'[]',true))->contains('lampiran_id',$asset);
+            });
+            foreach (['practice','diagnostic'] as $kind) {
+                if ($allowed) break;
+                $allowed=DB::table($kind.'_attempt_answers as a')->join($kind.'_attempts as t','t.id','=','a.'.$kind.'_attempt_id')
+                    ->where('t.student_id',$student)->where(function($q)use($asset){$q->where('assessment_snapshot->audio_id',$asset)->orWhere('assessment_snapshot->gambar_id',$asset);})->exists();
+            }
+            abort_unless($allowed,404);
+        }
+        abort_unless(Storage::disk('local')->exists($row->path),404);
+        return response()->file(Storage::disk('local')->path($row->path),['Content-Type'=>$row->mime,
+            'Cache-Control'=>'private, no-store','X-Content-Type-Options'=>'nosniff','Content-Security-Policy'=>"default-src 'none'; sandbox"])->setPrivate();
+    }
+}
