@@ -2,6 +2,24 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/features/teacher/teacher_demo_store.dart';
 
 void main() {
+  test('structured question validation preserves each answer contract', () {
+    DemoQuestion question(String type, Map<String, dynamic> rules) => DemoQuestion(
+      id: 999, prompt: 'Bacalah petunjuk.', aspect: 'kata', level: 1,
+      type: type, assessment: rules, status: 'disetujui',
+    );
+    expect(DemoQuestion.validTypes.length, 8);
+    final essay = question('Esai', {'rubrik': 'Ketepatan isi', 'contoh_jawaban': 'Buku'});
+    expect(essay.validationIssues(), isEmpty);
+    expect(essay.withStatus('draf').assessment, essay.assessment);
+    expect(essay.copyWithIdAndStatus(1000, 'draf').assessment, essay.assessment);
+    expect(question('Esai', {}).validationIssues(), isNotEmpty);
+    expect(question('Jawaban singkat', {'jawaban': ['buku']}).validationIssues(), isEmpty);
+    expect(question('Susun kata', {'jawaban': ['Ibu membaca']}).validationIssues(), isEmpty);
+    expect(question('Menjodohkan', {'pasangan': [{'kiri': 'A', 'kanan': 'Apel'}, {'kiri': 'B', 'kanan': 'Buku'}]}).validationIssues(), isEmpty);
+    expect(question('Menjodohkan', {}).validationIssues(), isNotEmpty);
+    expect(question('Pemahaman audio', {}).validationIssues(), isNotEmpty);
+  });
+
   final store = TeacherDemoStore.instance;
 
   test('seeded question bank carries keyed choices and oral targets', () {

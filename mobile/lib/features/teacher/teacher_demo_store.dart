@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:flutter/foundation.dart';
 
 import '../../app/app_session.dart';
@@ -82,6 +83,8 @@ class DemoQuestion {
     this.targetText,
     this.usage = 'keduanya',
     this.status = 'draf',
+    this.assessment = const {},
+    this.response,
   }) : choices = List.unmodifiable(choices);
 
   final int id;
@@ -100,7 +103,9 @@ class DemoQuestion {
   String status;
 
   static const validAspects = {'huruf', 'suku_kata', 'kata', 'kalimat'};
-  static const validTypes = {'Pilihan ganda', 'Baca lisan'};
+  String? response;
+  final Map<String, dynamic> assessment;
+  static const validTypes = {'Pilihan ganda', 'Baca lisan', 'Jawaban singkat', 'Esai', 'Pemahaman audio', 'Susun kata', 'Menjodohkan', 'Benar atau salah'};
   static const validUsages = {'latihan', 'diagnostik', 'keduanya'};
   static const validStatuses = {'draf', 'disetujui', 'ditolak', 'nonaktif'};
 
@@ -146,7 +151,7 @@ class DemoQuestion {
       }
     }
 
-    if (type == 'Pilihan ganda') {
+    if (const {'Pilihan ganda', 'Pemahaman audio', 'Benar atau salah'}.contains(type)) {
       if (choices.length < 2) {
         issues.add('Pilihan ganda memerlukan sedikitnya dua pilihan.');
       }
@@ -168,8 +173,20 @@ class DemoQuestion {
       } else if (_promptContainsAnswer(prompt, correctAnswer!)) {
         issues.add('Pertanyaan tidak boleh menampilkan kunci jawaban.');
       }
-    } else if (targetText?.trim().isEmpty ?? true) {
+    } else if (type == 'Baca lisan' && (targetText?.trim().isEmpty ?? true)) {
       issues.add('Soal baca lisan memerlukan teks target.');
+    }
+    if (type == 'Esai' && ((assessment['rubrik'] as String? ?? '').trim().isEmpty || (assessment['contoh_jawaban'] as String? ?? '').trim().isEmpty)) {
+      issues.add('Esai membutuhkan rubrik dan contoh jawaban.');
+    }
+    if (const {'Jawaban singkat', 'Susun kata'}.contains(type) && (assessment['jawaban'] as List? ?? []).isEmpty) {
+      issues.add('Isi jawaban yang diterima.');
+    }
+    if (type == 'Menjodohkan' && (assessment['pasangan'] as List? ?? []).length < 2) {
+      issues.add('Isi sedikitnya dua pasangan.');
+    }
+    if (type == 'Pemahaman audio' && (assessment['audio_id'] as String? ?? '').isEmpty) {
+      issues.add('Audio pertanyaan belum tersedia.');
     }
     return issues;
   }
@@ -197,6 +214,8 @@ class DemoQuestion {
     targetText: targetText,
     usage: usage,
     status: value,
+    assessment: assessment,
+    response: response,
   );
 
   DemoQuestion copyWithIdAndStatus(int value, String nextStatus) =>
@@ -215,6 +234,8 @@ class DemoQuestion {
         targetText: targetText,
         usage: usage,
         status: nextStatus,
+        assessment: assessment,
+        response: response,
       );
 
   static bool _promptContainsAnswer(String text, String answer) {
@@ -621,6 +642,7 @@ final class TeacherDemoStore extends ChangeNotifier {
             id: r['id'],
             materialId: r['material_id'],
             prompt: r['prompt'],
+            assessment: r['assessment'] is String ? Map<String, dynamic>.from(jsonDecode(r['assessment'] as String) as Map) : Map<String, dynamic>.from(r['assessment'] as Map? ?? {}),
             picture: r['stimulus_text'] ?? '',
             aspect: r['aspect_code'],
             level: r['level'],

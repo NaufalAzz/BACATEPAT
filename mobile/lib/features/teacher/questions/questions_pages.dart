@@ -1,3 +1,4 @@
+import '../../library/question_preview_page.dart';
 import '../../library/question_editor_page.dart';
 import '../../../core/theme/theme_palette.dart';
 import '../../../core/api/learning_session.dart';
@@ -138,8 +139,7 @@ class _QuestionsPageState extends State<QuestionsPage> {
             ),
             _filter<String>('Tipe soal', _type, [
               'Semua tipe',
-              'Pilihan ganda',
-              'Baca lisan',
+              ...DemoQuestion.validTypes,
             ], (value) => setState(() => _type = value)),
           ],
         ),
@@ -184,6 +184,10 @@ class _QuestionsPageState extends State<QuestionsPage> {
     DemoQuestion item,
     String action,
   ) {
+    if (action == 'preview') {
+      Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>QuestionPreviewPage(id:item.id)));
+      return;
+    }
     if (action == 'edit') {
       _editQuestion(context, item);
       return;
@@ -697,6 +701,7 @@ class _QuestionRow extends StatelessWidget {
               ),
               onSelected: onAction,
               itemBuilder: (_) => [
+                if(LearningSession.enabled) const PopupMenuItem(value:'preview',child:Text('Pratinjau soal')),
                 const PopupMenuItem(value: 'edit', child: Text('Edit soal')),
                 if (item.status != 'disetujui')
                   const PopupMenuItem(

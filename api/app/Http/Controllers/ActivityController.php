@@ -11,7 +11,8 @@ class ActivityController
     {
         $type = $kind === 'diagnostik' ? 'diagnostic' : 'practice';
         $student = DB::table('students')->where('user_id', $request->user()->id)->where('status', 'aktif')->firstOrFail();
-        DB::table($type.'_attempts')->where('id', $id)->where('student_id', $student->id)->firstOrFail();
+        $attempt = DB::table($type.'_attempts')->where('id', $id)->where('student_id', $student->id)->firstOrFail();
+        if (!empty($attempt->assignment_id)) return ['data' => app(\App\Services\TeacherAssignments::class)->snapshot($attempt,$student)];
         $questions = $type === 'diagnostic' ? \App\Services\AttemptQuestions::Diagnostic : \App\Services\AttemptQuestions::Practice;
         return ['data' => $questions->present($id, (bool) $student->parent_consent)];
     }

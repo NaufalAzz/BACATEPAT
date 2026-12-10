@@ -29,7 +29,8 @@ class LearningDataController
                 ->get(['id', 'aspect_code', 'level', 'title', 'content', 'status', 'ai_generated']);
             $questions = DB::table('questions')->where('teacher_id', $owner->id)
                 ->when(! $teacher, fn ($q) => $q->whereIn('material_id', $materials->pluck('id'))->where('review_status', 'approved')->whereIn('usage_scope', ['practice', 'both']))
-                ->get(['id', 'material_id', 'aspect_code', 'level', 'question_type', 'usage_scope', 'prompt', 'stimulus_text', 'target_text', 'hint', 'explanation', 'review_status']);
+                ->get(['id', 'material_id', 'aspect_code', 'level', 'question_type', 'usage_scope', 'prompt', 'stimulus_text', 'target_text', 'hint', 'explanation', 'review_status',
+                    ...($teacher && \Illuminate\Support\Facades\Schema::hasColumn('questions', 'assessment') ? ['assessment'] : [])]);
             $options = DB::table('question_options')->whereIn('question_id', $questions->pluck('id'))->orderBy('position')
                 ->get($teacher ? ['question_id', 'option_text', 'is_correct'] : ['question_id', 'option_text'])->groupBy('question_id');
             foreach ($questions as $row) {

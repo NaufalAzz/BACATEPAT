@@ -1,3 +1,4 @@
+import '../../library/assignments_page.dart';
 import '../../../core/theme/theme_palette.dart';
 
 import 'package:flutter/material.dart';
@@ -33,6 +34,7 @@ class StudentDashboardPage extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(20, 34, 20, AppTokens.space24),
           children: [
             _Greeting(name: student.studentName, className: student.className),
+            if(LearningSession.enabled)const AssignmentReminder(),
             const SizedBox(height: 28),
             ReferenceLetterFeature(
               home: true,

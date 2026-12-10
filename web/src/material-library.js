@@ -9,12 +9,14 @@ export function closeMaterialMedia(){cleanup();cleanup=()=>{};}
 
 export function materialBlocks(blocks){return blocks.map((b,i)=>`<figure class="library-block">${b.jenis==='text'?`<p class="material-content">${esc(b.teks)}</p>`:b.jenis==='youtube'?`<iframe title="Video pembelajaran ${i+1}" src="${esc(safeMediaUrl(b.url,true))}" loading="lazy" referrerpolicy="no-referrer" allowfullscreen sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>`:b.jenis==='video'?`<video controls preload="none" src="${esc(safeMediaUrl(b.url))}"></video>`:`<div data-attachment="${esc(b.lampiran_id)}" data-kind="${esc(b.jenis)}" role="status">Memuat lampiran…</div>`}${b.keterangan?`<figcaption>${esc(b.keterangan)}</figcaption>`:''}${b.sumber||b.atribusi?`<small>Sumber: ${esc(b.sumber||'')} ${esc(b.atribusi||'')}</small>`:''}</figure>`).join('');}
 
-async function hydrate(root,ctx){
+export async function hydrateMaterialMedia(root,ctx){
   const urls=[],epoch=ctx.epoch();let disposed=false;
   const apply=()=>root.querySelectorAll('audio,video').forEach(p=>{p.volume=audioPreferences.effectiveVolume;p.playbackRate=audioPreferences.speed;});
   const stopForNarration=()=>{if(ctx.audio.state==='playing')root.querySelectorAll('audio,video').forEach(p=>p.pause());};
   audioPreferences.addEventListener('change',apply);ctx.audio.addEventListener('change',stopForNarration);
-  const priorCleanup=cleanup;cleanup=()=>{priorCleanup();audioPreferences.removeEventListener('change',apply);ctx.audio.removeEventListener('change',stopForNarration);disposed=true;root.querySelectorAll('audio,video').forEach(x=>{x.pause();x.removeAttribute('src');x.load();});urls.forEach(URL.revokeObjectURL);};
+  const priorCleanup=cleanup;const dispose=()=>{audioPreferences.removeEventListener('change',apply);ctx.audio.removeEventListener('change',stopForNarration);disposed=true;root.querySelectorAll('audio,video').forEach(x=>{x.pause();x.removeAttribute('src');x.load();});urls.forEach(URL.revokeObjectURL);};
+  cleanup=()=>{priorCleanup();dispose();};
+  if(root.matches('dialog'))root.addEventListener('close',dispose,{once:true});
   for(const box of root.querySelectorAll('[data-attachment]')){
     try{const blob=await ctx.api.get(`lampiran/${box.dataset.attachment}`,{blob:true});if(disposed||!ctx.isCurrent(epoch))return;const url=URL.createObjectURL(blob);urls.push(url);const kind=box.dataset.kind;
       box.innerHTML=kind==='image'?`<img src="${url}" alt="Ilustrasi materi">`:kind==='pdf'?`<a href="${url}" target="_blank" rel="noopener" class="btn">Buka dokumen PDF</a>`:`<audio controls preload="metadata" src="${url}"></audio>`;
@@ -33,7 +35,7 @@ export async function materialLibrary(ctx,render){
     const root=document.querySelector('.library-reader');bindNarration(root,ctx,{material:`learning-audio/material/${id}/content`});
     root.querySelector('[data-publish]')?.addEventListener('click',async e=>{e.target.disabled=true;try{await ctx.api.patch(`guru/materi/${id}/status`,{status:m.status==='active'?'arsip':'aktif'});ctx.navigate('/guru/materi');}catch(err){root.querySelector('[data-library-error]').innerHTML=errorHTML(err);e.target.disabled=false;}});
     root.querySelector('[data-complete]')?.addEventListener('click',async e=>{e.target.disabled=true;try{await ctx.api.post(`siswa/materi/${id}/selesai`);e.target.textContent='Sudah dipelajari';}catch(err){root.querySelector('[data-library-error]').innerHTML=errorHTML(err);e.target.disabled=false;}});
-    await hydrate(root,ctx);return;
+    await hydrateMaterialMedia(root,ctx);return;
   }
   let page=1,filter='',query='',sequence=0;
   async function draw(){const run=++sequence;const params=new URLSearchParams({page});if(filter)params.set('aspek',filter);if(query)params.set('q',query);const r=await ctx.api.get(`siswa/materi?${params}`);if(!ctx.isCurrent(epoch)||run!==sequence)return;
@@ -51,8 +53,9 @@ async function materialEditor(ctx,render,id){
   let cover=m.cover_attachment_id||null;
   form.querySelector('[data-cover]').onchange=async e=>{const file=e.target.files[0];if(!file)return;const data=new FormData();data.append('file',file);const b=form.querySelector('[type=submit]');b.disabled=true;try{cover=(await ctx.api.post('guru/lampiran',data)).data.id;form.querySelector('[data-cover-status]').textContent='Sampul tersimpan';}catch(err){form.querySelector('[data-cover-status]').textContent=err.message;}finally{b.disabled=false;}};
   paint();container.onclick=e=>{const move=e.target.closest('[data-move]'),remove=e.target.closest('[data-remove]');if(!move&&!remove)return;sync();if(move){const a=Number(move.dataset.move),b=a+Number(move.dataset.dir);[blocks[a],blocks[b]]=[blocks[b],blocks[a]];}else blocks.splice(Number(remove.dataset.remove),1);paint();};
-  container.onchange=async e=>{if(!e.target.matches('[data-upload]'))return;const file=e.target.files[0];if(!file)return;const status=e.target.parentElement.nextElementSibling,b=blocks[Number(e.target.dataset.upload)],data=new FormData();data.append('file',file);e.target.disabled=true;form.querySelector('[type=submit]').disabled=true;status.textContent='Mengunggah…';try{b.lampiran_id=(await ctx.api.post('guru/lampiran',data)).data.id;status.textContent='Lampiran tersimpan';}catch(err){status.textContent=err.message;}finally{e.target.disabled=false;form.querySelector('[type=submit]').disabled=false;}};
+  let uploading=0;
+  container.onchange=async e=>{if(!e.target.matches('[data-upload]'))return;const file=e.target.files[0];if(!file)return;const status=e.target.parentElement.nextElementSibling,b=blocks[Number(e.target.dataset.upload)],data=new FormData();data.append('file',file);e.target.disabled=true;uploading++;form.querySelector('[type=submit]').disabled=true;status.textContent='Mengunggah…';try{b.lampiran_id=(await ctx.api.post('guru/lampiran',data)).data.id;status.textContent='Lampiran tersimpan';}catch(err){status.textContent=err.message;}finally{e.target.disabled=false;uploading--;form.querySelector('[type=submit]').disabled=uploading>0;}};
   form.querySelector('[data-add]').onclick=()=>{sync();if(blocks.length>=50)return;blocks.push({jenis:form.elements.new_block.value});paint();};
-  form.querySelector('[data-preview]').onclick=()=>{sync();ctx.modal('Pratinjau bacaan',materialBlocks(blocks));hydrate(document.querySelector('#dialog'),ctx).catch(e=>ctx.notice(e.message));};
+  form.querySelector('[data-preview]').onclick=()=>{sync();ctx.modal('Pratinjau bacaan',materialBlocks(blocks));hydrateMaterialMedia(document.querySelector('#dialog'),ctx).catch(e=>ctx.notice(e.message));};
   bindForm(form,async data=>{sync();const payload={...data,sampul_id:cover,blok:blocks,tingkat_kesulitan:Number(data.tingkat_kesulitan),durasi_menit:data.durasi_menit?Number(data.durasi_menit):null,kelas:ctx.data.classes.filter(c=>data[`kelas_${c.id}`]).map(c=>c.id)};delete payload.new_block;await ctx.api.request(`guru/materi${id?`/${id}`:''}`,{method:id?'PUT':'POST',data:payload});},{after:()=>{ctx.notice('Materi tersimpan.');ctx.navigate('/guru/materi');},buttonText:'Simpan materi'});
 }

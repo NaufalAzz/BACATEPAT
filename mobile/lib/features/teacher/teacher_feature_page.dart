@@ -1,3 +1,4 @@
+import '../library/assignments_page.dart';
 import '../library/material_library_page.dart';
 import '../library/material_editor_page.dart';
 import '../../app/app_session.dart';
@@ -74,6 +75,7 @@ class TeacherPageBody extends StatelessWidget {
         'G18' => ClassFormPage(
           classId: arguments is int ? arguments as int : null,
         ),
+        'G20' => const AssignmentListPage(teacher: true),
         'G19' => DiagnosticBuilderPage(),
         _ => const Center(child: Text('Halaman Guru tidak ditemukan.')),
       };

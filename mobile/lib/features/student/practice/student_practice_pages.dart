@@ -1,3 +1,5 @@
+import '../../library/structured_answer.dart';
+import '../../library/question_editor_page.dart' show structuredQuestionTypes;
 import '../../../core/components/theme_toggle.dart';
 import '../../../core/theme/theme_palette.dart';
 import '../../../core/components/audio_settings_button.dart';
@@ -54,6 +56,7 @@ class _StudentPracticeListPageState extends State<StudentPracticeListPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              OutlinedButton.icon(onPressed: () => Navigator.pushNamed(context, '/siswa/tugas'), icon: const Icon(Icons.assignment_outlined), label: const Text('Tugas dari Guru')),
               OutlinedButton.icon(onPressed: () => Navigator.pushNamed(context, '/siswa/bacaan'), icon: const Icon(Icons.menu_book_rounded), label: const Text('Materi Belajar')),
               StudentSectionLabel(
                 'Ayo membaca',
@@ -1164,7 +1167,9 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
           picture: r['stimulus'] ?? '',
           aspect: material.aspect,
           level: material.level,
-          type: r['tipe'] == 'oral_reading' ? 'Baca lisan' : 'Pilihan ganda',
+          type: structuredQuestionTypes[r['tipe']]?.$2 ?? 'Jenis belum dikenal',
+          assessment: Map<String, dynamic>.from(r['penilaian'] as Map? ?? {}),
+          response: r['jawaban'] as String?,
           targetText: r['teks_target'],
           choices: List<String>.from(r['opsi']),
           hint:
@@ -1227,6 +1232,12 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
     }
 
     setState(() => _selected = index);
+  }
+
+  Future<void> _submitStructured(String response) async {
+    final q = _questions[_questionIndex];
+    final result = await LearningSession.api.request('siswa/latihan/$_remoteId/jawaban', body: {'soal_id': q.id, 'jawaban': response});
+    if(mounted) setState(() { _selected = 0; _correctSelection = result['benar'] == true; });
   }
 
   bool get _isRight =>
@@ -1752,6 +1763,12 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
     bool answered,
     double availableWidth,
   ) {
+    if (LearningSession.enabled && structuredAnswerTypes.contains(question.type)) {
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        QuestionAttachments(question: question),
+        StructuredAnswer(key: ValueKey(question.id), question: question, submitted: answered, onSubmit: _submitStructured),
+      ]);
+    }
     final columns = question.choices.length == 3
         ? 3
         : question.choices.length < 2
@@ -1760,6 +1777,7 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        QuestionAttachments(question: question),
         if (question.picture.isNotEmpty) ...[
           Container(
             width: double.infinity,
@@ -1975,7 +1993,7 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
                 ),
                 SizedBox(height: 10),
                 Text(
-                  'Bacaanmu sudah tersimpan. Nilai dan catatan akan tersedia setelah guru meninjau rekaman.',
+                  'Jawabanmu sudah tersimpan. Nilai dan catatan akan tersedia setelah guru selesai menilai.',
                 ),
               ],
             ),

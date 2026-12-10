@@ -15,7 +15,8 @@ class _EditorState extends State<MaterialEditorPage> {
   final cover=<String,dynamic>{'jenis':'image'};
   List<Map<String,dynamic>> blocks=[{'jenis':'text','teks':''}];
   @override void initState(){super.initState();load();}
-  Future<void> load() async {try{if(widget.id!=null){final m=(await LearningSession.api.request('guru/materi/${widget.id}'))['data'] as Map<String,dynamic>;cover['lampiran_id']=m['cover_attachment_id'];title.text=m['title'] as String;description.text=m['description'] as String? ?? '';objectives.text=m['objectives'] as String? ?? '';duration.text=m['estimated_minutes']?.toString()??'';aspect=m['aspect_code'] as String;level=m['level'] as int;status={'active':'aktif','archived':'arsip'}[m['status']]??'draft';blocks=materialBlocks(m);selectedClasses.addAll(List<int>.from(m['kelas'] as List));}}catch(e){error='$e';}finally{if(mounted)setState(()=>loading=false);}}
+  bool loadFailed=false;
+  Future<void> load() async {try{if(widget.id!=null){final m=(await LearningSession.api.request('guru/materi/${widget.id}'))['data'] as Map<String,dynamic>;cover['lampiran_id']=m['cover_attachment_id'];title.text=m['title'] as String;description.text=m['description'] as String? ?? '';objectives.text=m['objectives'] as String? ?? '';duration.text=m['estimated_minutes']?.toString()??'';aspect=m['aspect_code'] as String;level=m['level'] as int;status={'active':'aktif','archived':'arsip'}[m['status']]??'draft';blocks=materialBlocks(m);selectedClasses.addAll(List<int>.from(m['kelas'] as List));}}catch(e){loadFailed=true;error='$e';}finally{if(mounted)setState(()=>loading=false);}}
   @override void dispose(){for(final c in [title,description,objectives,duration]){c.dispose();}super.dispose();}
   Future<void> upload(Map<String,dynamic> block) async {
     final kind=block['jenis'];final extensions=kind=='image'?['jpg','jpeg','png','webp']:kind=='pdf'?['pdf']:['mp3','m4a','wav'];
@@ -26,13 +27,13 @@ class _EditorState extends State<MaterialEditorPage> {
     }catch(e){if(mounted)setState(()=>error='$e');}finally{if(mounted)setState(()=>busy=false);}
   }
   Future<void> save() async {
-    if(!form.currentState!.validate()||busy)return;setState((){busy=true;error='';});
+    if(loadFailed||!form.currentState!.validate()||busy)return;setState((){busy=true;error='';});
     try{final data={'sampul_id':cover['lampiran_id'],'judul':title.text.trim(),'deskripsi':description.text,'tujuan':objectives.text,'aspek':aspect,'tingkat_kesulitan':level,'status':status,'durasi_menit':int.tryParse(duration.text),'kelas':selectedClasses.toList(),'blok':blocks};
       await LearningSession.api.request('guru/materi${widget.id==null?'':'/${widget.id}'}',body:data,method:widget.id==null?'POST':'PUT');await LearningSession.refresh();if(mounted)Navigator.pop(context);
     }catch(e){if(mounted)setState(()=>error='$e');}finally{if(mounted)setState(()=>busy=false);}
   }
   Widget input(String label,TextEditingController controller,{int lines=1,bool required=false})=>Padding(padding:const EdgeInsets.only(bottom:16),child:TextFormField(controller:controller,maxLines:lines,decoration:InputDecoration(labelText:label),validator:(v)=>required&&(v??'').trim().isEmpty?'Isi $label.':null));
-  @override Widget build(BuildContext context){if(loading)return const Center(child:CircularProgressIndicator());return Form(key:form,child:ListView(padding:const EdgeInsets.all(22),children:[
+  @override Widget build(BuildContext context){if(loading)return const Center(child:CircularProgressIndicator());if(loadFailed)return Center(child:Column(mainAxisSize:MainAxisSize.min,children:[Text(error),TextButton(onPressed:(){setState((){loading=true;loadFailed=false;});load();},child:const Text('Coba lagi'))]));return Form(key:form,child:ListView(padding:const EdgeInsets.all(22),children:[
     Text(widget.id==null?'Materi baru':'Ubah materi',style:Theme.of(context).textTheme.headlineMedium),const SizedBox(height:8),const Text('Susun bacaan secara bertahap. Simpan sebagai draf atau terbitkan untuk kelas.'),const SizedBox(height:24),
     Text('Identitas bacaan',style:Theme.of(context).textTheme.titleLarge),const SizedBox(height:16),input('Judul',title,required:true),OutlinedButton.icon(onPressed:busy?null:()=>upload(cover),icon:const Icon(Icons.image_outlined),label:Text(cover['lampiran_id']==null?'Tambahkan sampul':'Ganti sampul')),const SizedBox(height:16),input('Deskripsi singkat',description,lines:2),input('Tujuan pembelajaran',objectives,lines:3),
     DropdownButtonFormField<String>(initialValue:aspect,decoration:const InputDecoration(labelText:'Aspek belajar'),items:[for(final e in libraryAspects.entries)DropdownMenuItem(value:e.key,child:Text(e.value))],onChanged:(v)=>aspect=v!),const SizedBox(height:16),

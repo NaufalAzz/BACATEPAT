@@ -79,7 +79,7 @@ class _ReadingState extends State<MaterialReadingPage> {
     if(error.isNotEmpty)Text(error),
     if(widget.teacher)FilledButton(onPressed:()=>Navigator.pushNamed(context,'/guru/materi/tambah',arguments:widget.id).then((_)=>load()),child:const Text('Ubah materi'))
     else ...[FilledButton(onPressed:saving||m['completed_at']!=null?null:finish,child:Text(saving?'Menyimpan…':m['completed_at']!=null?'Sudah dipelajari':'Selesai belajar')),
-      if(m['practice_available']==true)OutlinedButton(onPressed:()=>Navigator.pushNamed(context,'/siswa/materi',arguments:widget.id),child:const Text('Coba latihan terkait'))],
+      if(m['practice_available']==true)OutlinedButton(onPressed:()=>Navigator.pushNamed(context,'/siswa/latihan/materi',arguments:widget.id),child:const Text('Coba latihan terkait'))],
   ])));}
 }
 

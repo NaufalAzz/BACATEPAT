@@ -29,6 +29,15 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
     Route::put('auth/password', [AuthController::class, 'password'])->middleware(RequireRole::class.':guru');
 
     Route::prefix('guru')->middleware(RequireRole::class.':guru')->group(function () {
+        Route::get('tugas', [\App\Http\Controllers\AssignmentController::class, 'index']);
+        Route::post('tugas', [\App\Http\Controllers\AssignmentController::class, 'save']);
+        Route::get('tugas/{id}', [\App\Http\Controllers\AssignmentController::class, 'show']);
+        Route::put('tugas/{id}', [\App\Http\Controllers\AssignmentController::class, 'save']);
+        Route::patch('tugas/{id}/status', [\App\Http\Controllers\AssignmentController::class, 'status']);
+        Route::get('tugas/{id}/pengumpulan', [\App\Http\Controllers\AssignmentController::class, 'submissions']);
+        Route::get('penilaian-tugas/{id}', [\App\Http\Controllers\AssignmentController::class, 'assessment']);
+        Route::put('penilaian-tugas/{id}', [\App\Http\Controllers\AssignmentController::class, 'grade']);
+
         Route::get('ai/permintaan/{id}', [AiDraftController::class, 'show']);
         Route::post('ai/{kind}', [AiDraftController::class, 'create'])->whereIn('kind', ['materi', 'soal']);
 
@@ -42,6 +51,9 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
         Route::patch('diagnostik/{id}/status', [ContentController::class, 'testStatus']);
 
         Route::put('evaluasi/{id}', [RecordingController::class, 'revise']);
+        Route::get('penilaian-esai', [\App\Http\Controllers\EssayAssessmentController::class, 'index']);
+        Route::get('penilaian-esai/{kind}/{id}', [\App\Http\Controllers\EssayAssessmentController::class, 'show'])->whereIn('kind', ['practice', 'diagnostic']);
+        Route::put('penilaian-esai/{kind}/{id}', [\App\Http\Controllers\EssayAssessmentController::class, 'save'])->whereIn('kind', ['practice', 'diagnostic']);
 
         Route::get('kelas', [ClassController::class, 'index']);
         Route::post('kelas', [ClassController::class, 'save']);
@@ -93,6 +105,11 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
     });
 
     Route::prefix('siswa')->middleware(RequireRole::class.':siswa')->group(function () {
+        Route::get('tugas', [\App\Http\Controllers\AssignmentController::class, 'index']);
+        Route::get('tugas/{id}', [\App\Http\Controllers\AssignmentController::class, 'show']);
+        Route::post('tugas/{id}/mulai', [\App\Http\Controllers\AssignmentController::class, 'start']);
+        Route::get('hasil-tugas/{id}', [\App\Http\Controllers\AssignmentController::class, 'result']);
+
         Route::get('{kind}/hasil/{id}/soal', [ActivityController::class, 'snapshot'])->whereIn('kind', ['diagnostik', 'latihan']);
         Route::get('materi', [\App\Http\Controllers\MaterialLibraryController::class, 'index']);
         Route::get('materi/{id}', [\App\Http\Controllers\MaterialLibraryController::class, 'show']);

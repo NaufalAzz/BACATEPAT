@@ -1,3 +1,5 @@
+import '../../library/structured_answer.dart';
+import '../../library/question_editor_page.dart' show structuredQuestionTypes;
 import '../../../core/theme/theme_palette.dart';
 import '../../../core/api/learning_session.dart';
 import '../../../core/api/bacatepat_api.dart';
@@ -71,9 +73,9 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
               aspect: row['aspek'] ?? '',
               level: row['tingkat'] ?? 1,
               picture: row['stimulus'] ?? '',
-              type: row['tipe'] == 'oral_reading'
-                  ? 'Baca lisan'
-                  : 'Pilihan ganda',
+              type: structuredQuestionTypes[row['tipe']]?.$2 ?? 'Jenis belum dikenal',
+              assessment: Map<String, dynamic>.from(row['penilaian'] as Map? ?? {}),
+          response: row['jawaban'] as String?,
               targetText: row['teks_target'],
               choices: List<String>.from(row['opsi']),
             ),
@@ -297,6 +299,12 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
                   ),
                 ],
                 const SizedBox(height: AppTokens.space16),
+                QuestionAttachments(question: item),
+                if (LearningSession.enabled && structuredAnswerTypes.contains(item.type))
+                  StructuredAnswer(key: ValueKey(item.id), question: item, submitted: _answers[_index] != null, onSubmit: (response) async {
+                    await LearningSession.api.request('siswa/diagnostik/hasil/$_remoteId/jawaban', body: {'soal_id': item.id, 'jawaban': response});
+                    if(mounted) setState(() => _answers[_index] = 0);
+                  }),
                 if (LearningSession.enabled && item.type == 'Baca lisan') ...[
                   Text(
                     item.targetText ?? '',

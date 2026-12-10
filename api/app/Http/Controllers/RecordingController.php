@@ -41,6 +41,7 @@ class RecordingController
                 abort_unless($student->parent_consent, 403);
                 $attempt = DB::table($kind.'_attempts')->where('student_id', $student->id)->where('id', $attemptId)->lockForUpdate()->firstOrFail();
                 abort_unless($attempt->status === 'in_progress', 409);
+                app(\App\Services\TeacherAssignments::class)->writable($attempt);
                 $answer = DB::table($kind.'_attempt_answers')->where($kind.'_attempt_id', $attemptId)
                     ->where('question_id', $data['soal_id'])->where('question_type', 'oral_reading')->firstOrFail();
                 abort_if($answer->answered_at !== null, 409, 'Rekaman sudah terkirim.');
@@ -168,7 +169,10 @@ class RecordingController
             $aspect = (clone $oral)->firstOrFail()->aspect_code;
             $score = ($values['accuracy_score'] + $values['fluency_score']) / 2;
             $oral->update(['score' => $score]);
-            if ($attempt->status === 'completed' && ($evaluation->accuracy_score + $evaluation->fluency_score) / 2 != $score) {
+            if (!empty($attempt->assignment_id)) {
+                DB::table('practice_attempts')->where('id',$attemptId)->update(['status'=>'waiting_teacher','score'=>null,'assessment_published_at'=>null]);
+            }
+            if (empty($attempt->assignment_id) && $attempt->status === 'completed' && ($evaluation->accuracy_score + $evaluation->fluency_score) / 2 != $score) {
                 $scores = $answers->get()->groupBy('aspect_code')->map(fn ($rows) => round($rows->avg('score'), 2));
                 $attempt->score = $scores->avg();
                 DB::table($kind.'_attempts')->where('id', $attemptId)->update([($kind === 'practice' ? 'score' : 'overall_score') => $attempt->score]);
@@ -203,7 +207,7 @@ class RecordingController
             DB::table('voice_recordings')->where('id', $id)->update(['status' => 'evaluated',
                 'delete_after' => app(\App\Services\RecordingRetention::class)->reviewedDeadline((int) $request->user()->audio_retention_days),
                 'retention_notified_at' => null, 'retention_notice_for' => null, 'retention_notice_days' => null]);
-            if ($attempt->status === 'waiting_teacher' && ! (clone $answers)->whereNull('score')->exists()) {
+            if (empty($attempt->assignment_id) && $attempt->status === 'waiting_teacher' && ! (clone $answers)->whereNull('score')->exists()) {
                 $scores = $answers->get()->groupBy('aspect_code')->map(fn ($rows) => round($rows->avg('score'), 2));
                 if ($kind === 'diagnostic') {
                     app(DiagnosticPlacement::class)->apply($attempt, $scores);

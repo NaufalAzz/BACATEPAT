@@ -1,3 +1,4 @@
+import {assignmentPage,assignmentRunner} from './assignments.js';
 import {questionEditor,questionDetail} from './question-bank.js';
 import {materialLibrary,closeMaterialMedia} from './material-library.js';
 import {installThemeControl} from './theme.js';
@@ -48,6 +49,8 @@ async function render(){closeMaterialMedia();closeAudioSettings(true);const epoc
     if(epoch!==state.epoch)return;
     app.innerHTML=layout(loadingContent(),teacher);
     await refresh();if(epoch!==state.epoch)return;
+    if(/^\/siswa\/tugas\/kerjakan\/\d+$/.test(state.route)){await assignmentRunner(app,ctx,Number(state.route.split('/').at(-1)));return;}
+    if(/^\/(guru|siswa)\/(tugas|penilaian-tugas|penilaian-esai|hasil-tugas)(\/|\?|$)/.test(state.route)){await assignmentPage(ctx,html=>{if(epoch===state.epoch)app.innerHTML=layout(html,teacher);});return;}
     if(state.route.startsWith('/guru/formulir/soal')){await questionEditor(ctx,html=>{if(epoch===state.epoch)app.innerHTML=layout(html,true);});return;}
     if(/^\/guru\/soal\/\d+$/.test(state.route.split('?')[0])){await questionDetail(ctx,html=>{if(epoch===state.epoch)app.innerHTML=layout(html,true);});return;}
     const libraryRoute=state.route.split('?')[0];

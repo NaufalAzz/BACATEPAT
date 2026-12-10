@@ -40,6 +40,7 @@ class PracticeController
             $teacher = DB::table('classes')->where('id', $student->current_class_id)->value('teacher_id');
             $material = app(\App\Services\MaterialLibrary::class)->accessible($student->id)->where('id', $data['materi_id'])->firstOrFail();
             $attempts = DB::table('practice_attempts')->where('student_id', $student->id)->where('material_id', $material->id);
+            if (\Illuminate\Support\Facades\Schema::hasColumn('practice_attempts','assignment_id')) $attempts->whereNull('assignment_id');
             $runningQuery = (clone $attempts)->where('class_id', $student->current_class_id)->where('status', 'in_progress');
             if ($oralReadingOnly) {
                 $runningQuery
@@ -91,14 +92,26 @@ class PracticeController
 
     public function answer(Request $request, int $id)
     {
-        $data = $request->validate(['soal_id' => 'required|integer', 'jawaban' => 'required|string|max:10000']);
+        $data = $request->validate(['soal_id' => 'required|integer', 'jawaban' => 'present|nullable|string|max:10000', 'versi' => 'sometimes|integer|min:0', 'draf' => 'sometimes|boolean']);
 
         return DB::transaction(function () use ($request, $id, $data) {
             $attempt = DB::table('practice_attempts')->where('student_id', $this->student($request)->id)->where('id', $id)->lockForUpdate()->firstOrFail();
             abort_unless($attempt->status === 'in_progress', 409);
-            $correct = AttemptQuestions::Practice->saveChoice($id, $data['soal_id'], $data['jawaban']);
+            app(\App\Services\TeacherAssignments::class)->writable($attempt);
+            $blank = trim($data['jawaban'] ?? '') === '';
+            abort_if($blank && empty($attempt->assignment_id), 422, 'Jawaban wajib diisi.');
+            if (!empty($attempt->assignment_id)) {
+                $version = DB::table('practice_attempt_answers')->where('practice_attempt_id',$id)->where('question_id',$data['soal_id'])->value('response_version');
+                abort_unless(isset($data['versi']) && $data['versi'] === $version,409,'Jawaban berubah di sesi lain. Muat ulang sebelum menyimpan.');
+            }
+            if ($blank) {
+                $answer = DB::table('practice_attempt_answers')->where('practice_attempt_id', $id)->where('question_id', $data['soal_id'])->firstOrFail();
+                abort_if($answer->question_type === 'oral_reading', 422, 'Rekaman tidak dapat dihapus melalui jawaban teks.');
+                DB::table('practice_attempt_answers')->where('id', $answer->id)->update(['selected_answer' => null, 'response_text' => null, 'score' => null, 'is_correct' => null, 'answered_at' => null, 'response_version' => $version + 1]);
+                $correct = false;
+            } else $correct = AttemptQuestions::Practice->saveChoice($id, $data['soal_id'], $data['jawaban'], !empty($attempt->assignment_id) && ($data['draf'] ?? false));
 
-            return ['success' => true, 'benar' => $correct];
+            return ['success' => true, 'benar' => empty($attempt->assignment_id) ? $correct : null, 'terjawab' => DB::table('practice_attempt_answers')->where('practice_attempt_id',$id)->where('question_id',$data['soal_id'])->value('answered_at') !== null, 'versi' => \Illuminate\Support\Facades\Schema::hasColumn('practice_attempt_answers','response_version') ? DB::table('practice_attempt_answers')->where('practice_attempt_id',$id)->where('question_id',$data['soal_id'])->value('response_version') : 0];
         });
     }
 
@@ -107,6 +120,7 @@ class PracticeController
         return DB::transaction(function () use ($request, $id) {
             $attempt = DB::table('practice_attempts')->where('student_id', $this->student($request)->id)->where('id', $id)->lockForUpdate()->firstOrFail();
             abort_if($attempt->status === 'abandoned', 409);
+            if (!empty($attempt->assignment_id)) return ['data'=>app(\App\Services\TeacherAssignments::class)->finish($attempt)];
             $answers = DB::table('practice_attempt_answers')->where('practice_attempt_id', $id)->get();
             abort_if($answers->isEmpty() || $answers->contains(fn ($a) => ! $a->answered_at), 422, 'Jawaban belum lengkap.');
             if ($attempt->status === 'in_progress') {
