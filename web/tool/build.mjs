@@ -1,4 +1,4 @@
-import {cp, mkdir, readFile, writeFile, readdir} from 'node:fs/promises';
+import {cp, mkdir, readFile, writeFile, readdir, stat} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
@@ -37,7 +37,7 @@ if(process.argv[1]===fileURLToPath(import.meta.url)) {
   await mkdir(dist,{recursive:true});
   const sourceFiles=(await readdir(path.join(root,'src'))).sort();
   const sourceHash=createHash('sha256');
-  for(const f of sourceFiles)sourceHash.update(await readFile(path.join(root,'src',f)));
+  for(const f of sourceFiles){const sourcePath=path.join(root,'src',f);if((await stat(sourcePath)).isDirectory()){for(const nested of (await readdir(sourcePath)).sort())sourceHash.update(await readFile(path.join(sourcePath,nested)));continue;}sourceHash.update(await readFile(sourcePath));}
   const codeVersion=sourceHash.digest('hex').slice(0,16),bundle=`src-${codeVersion}`;
   await cp(path.join(root,'src'),path.join(dist,bundle),{recursive:true});
   await writeFile(path.join(dist,'index.html'),(await readFile(path.join(root,'index.html'),'utf8')).replaceAll('/src/',`/${bundle}/`));

@@ -556,6 +556,64 @@
       "editorial_review": "teacher review required before publication"
     }
   ],
+  "video_candidates": [
+    {
+      "material_id": 900501,
+      "title": "Belajar Huruf dan Benda - Membaca Kata Pertama Bersama Marbel",
+      "author": "Marbel - Learning Together Everyday (Educa Studio)",
+      "url": "https://www.youtube.com/watch?v=nIp4D8v9x8M",
+      "relevance": "Penerbit menjelaskan latihan mencari huruf awal pada nama benda.",
+      "evidence_url": "https://www.educastudio.com/news/9-cara-cepat-hafal-huruf-dengan-metode-learning-by-doing",
+      "status": "candidate_only",
+      "embed_verified": false,
+      "playback_verified": false,
+      "pronunciation_reviewed": false
+    },
+    {
+      "material_id": 900505,
+      "title": "Kelas 1 Tema 1 Subtema 2 - Bahasa Indonesia (Kosakata Anggota Tubuh dan Cara Membaca yang Benar)",
+      "author": "indahwati_indah",
+      "url": "https://www.youtube.com/watch?v=UfmLqlmJdr0",
+      "relevance": "Kosakata anggota tubuh kelas 1, sesuai contoh mata dan telinga dalam materi.",
+      "status": "candidate_only",
+      "embed_verified": false,
+      "playback_verified": false,
+      "pronunciation_reviewed": false
+    },
+    {
+      "material_id": 900506,
+      "title": "Melengkapi kalimat rumpang | Pasti Bisa | B.Indonesia SD",
+      "author": "Televisi Edukasi",
+      "url": "https://www.youtube.com/watch?v=iEsHDG-f-DM",
+      "relevance": "Langsung membahas pemilihan kata untuk melengkapi kalimat rumpang.",
+      "status": "candidate_only",
+      "embed_verified": false,
+      "playback_verified": false,
+      "pronunciation_reviewed": false
+    },
+    {
+      "material_id": 900507,
+      "title": "Kelas 1 SD Kurikulum Merdeka - Bahasa Indonesia (Tanda Titik dan 4 Kata Ajaib)",
+      "author": "indahwati_indah",
+      "url": "https://www.youtube.com/watch?v=1HrNSM4HKyQ",
+      "relevance": "Bab 01:04 mengajarkan tanda titik; bagian selanjutnya membahas topik lain.",
+      "status": "candidate_only",
+      "embed_verified": false,
+      "playback_verified": false,
+      "pronunciation_reviewed": false
+    },
+    {
+      "material_id": 900511,
+      "title": "Kata Tanya|Pelajaran Bahasa Indonesia Kelas 1 SD",
+      "author": "lia patandean",
+      "url": "https://www.youtube.com/watch?v=UCG_wWiP-Fs",
+      "relevance": "Pengenalan kata tanya kelas 1; bagian 'di mana' masih perlu diperiksa langsung.",
+      "status": "candidate_only",
+      "embed_verified": false,
+      "playback_verified": false,
+      "pronunciation_reviewed": false
+    }
+  ],
   "deferred_audio": {
     "count": 40,
     "reason": "52 Sofia files protected; voice/output redistribution rights remain uncertain. Existing narration clips have no complete per-clip listening verification and source transcript mapping suitable for this comprehension set. No audio generated."

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import '../../library/question_preview_page.dart';
 import '../../library/question_editor_page.dart';
 import '../../../core/theme/theme_palette.dart';
@@ -23,21 +25,123 @@ class _QuestionsPageState extends State<QuestionsPage> {
   int? _level;
   String _aspect = 'Semua aspek';
   String _type = 'Semua tipe';
+  String _usage = '';
   String _query = '';
+  String _status = '';
+  int _page = 1, _lastPage = 1, _request = 0;
+  bool _loading = false;
+  String? _error;
+  Timer? _searchTimer;
+  List<DemoQuestion> _remoteQuestions = [];
+  Map<String, int> _counts = {};
+  @override
+  void initState() {
+    super.initState();
+    if (LearningSession.enabled) _load();
+  }
+
+  @override
+  void dispose() {
+    _searchTimer?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _load({bool resetPage = false}) async {
+    if (!LearningSession.enabled) return;
+    if (resetPage) _page = 1;
+    final ticket = ++_request;
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      final params = <String, String>{
+        if (_query.isNotEmpty) 'q': _query,
+        if (_aspect != 'Semua aspek')
+          'aspek': const {
+            'Huruf': 'huruf',
+            'Suku kata': 'suku_kata',
+            'Kata': 'kata',
+            'Kalimat sederhana': 'kalimat',
+          }[_aspect]!,
+        if (_type != 'Semua tipe')
+          'tipe': structuredQuestionTypes.entries
+              .firstWhere((e) => e.value.$2 == _type)
+              .key,
+        if (_level != null) 'tingkat_kesulitan': '$_level',
+        if (_usage.isNotEmpty) 'penggunaan': _usage,
+      };
+      final query = Uri(
+        queryParameters: {
+          ...params,
+          if (_status.isNotEmpty) 'status_review': _status,
+          'page': '$_page',
+        },
+      ).query;
+      final result = await LearningSession.api.request('guru/soal?$query');
+      if (!mounted || ticket != _request) return;
+      setState(() {
+        _remoteQuestions = [
+          for (final raw in result['data'] as List)
+            questionPreviewFromApi(Map<String, dynamic>.from(raw as Map)),
+        ];
+        _lastPage = (result['last_page'] as num?)?.toInt() ?? 1;
+        final rawCounts = Map<String, dynamic>.from(
+          result['status_counts'] as Map? ?? {},
+        );
+        _counts = {
+          for (final status in ['draft', 'approved', 'rejected', 'inactive'])
+            status: (rawCounts[status] as num?)?.toInt() ?? 0,
+        };
+        _loading = false;
+      });
+    } catch (e) {
+      if (mounted && ticket == _request) {
+        setState(() {
+          _error = '$e';
+          _loading = false;
+        });
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final store = TeacherDemoStore.instance;
-    final questions = store.questions
-        .where(
-          (item) =>
-              item.prompt.toLowerCase().contains(_query) &&
-              (_level == null || item.level == _level) &&
-              (_aspect == 'Semua aspek' ||
-                  aspectLabel(item.aspect) == _aspect) &&
-              (_type == 'Semua tipe' || item.type == _type),
-        )
-        .toList();
+    final counts = LearningSession.enabled
+        ? _counts
+        : {
+            for (final entry in const {
+              'draft': 'draf',
+              'approved': 'disetujui',
+              'rejected': 'ditolak',
+              'inactive': 'nonaktif',
+            }.entries)
+              entry.key: store.questions
+                  .where((q) => q.status == entry.value)
+                  .length,
+          };
+    final questions =
+        (LearningSession.enabled ? _remoteQuestions : store.questions)
+            .where(
+              (item) =>
+                  (LearningSession.enabled ||
+                      item.prompt.toLowerCase().contains(_query)) &&
+                  (_level == null || item.level == _level) &&
+                  (_aspect == 'Semua aspek' ||
+                      aspectLabel(item.aspect) == _aspect) &&
+                  (_type == 'Semua tipe' || item.type == _type) &&
+                  (LearningSession.enabled ||
+                      _status.isEmpty ||
+                      item.status ==
+                          const {
+                            'draft': 'draf',
+                            'approved': 'disetujui',
+                            'rejected': 'ditolak',
+                            'inactive': 'nonaktif',
+                          }[_status]),
+            )
+            .toList();
     return ListView(
       padding: ReferenceDesign.pagePadding,
       children: [
@@ -49,7 +153,7 @@ class _QuestionsPageState extends State<QuestionsPage> {
         ),
         const SizedBox(height: 7),
         Text(
-          '${store.questions.length} soal · pilihan ganda dan baca lisan',
+          '${counts.values.fold<int>(0, (a, b) => a + b)} soal · delapan jenis soal',
           style: TextStyle(
             fontSize: 13,
             color: ThemePalette.of(context)
@@ -111,45 +215,130 @@ class _QuestionsPageState extends State<QuestionsPage> {
           ],
         ),
         const SizedBox(height: 16),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final (value, label) in const [
+              ('', 'Semua'),
+              ('draft', 'Draf'),
+              ('approved', 'Disetujui'),
+            ])
+              ChoiceChip(
+                label: Text(
+                  '$label (${value.isEmpty ? counts.values.fold<int>(0, (a, b) => a + b) : counts[value] ?? 0})',
+                ),
+                selected: _status == value,
+                onSelected: (_) {
+                  setState(() => _status = value);
+                  _load(resetPage: true);
+                },
+              ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        DropdownButtonFormField<String>(
+          key: ValueKey('question-status-$_status'),
+          initialValue: ['rejected', 'inactive'].contains(_status)
+              ? _status
+              : '',
+          decoration: const InputDecoration(labelText: 'Status lainnya'),
+          items: [
+            const DropdownMenuItem(value: '', child: Text('Semua status')),
+            DropdownMenuItem(
+              value: 'rejected',
+              child: Text('Ditolak (${counts['rejected'] ?? 0})'),
+            ),
+            DropdownMenuItem(
+              value: 'inactive',
+              child: Text('Nonaktif (${counts['inactive'] ?? 0})'),
+            ),
+          ],
+          onChanged: (value) {
+            setState(() => _status = value ?? '');
+            _load(resetPage: true);
+          },
+        ),
+        const SizedBox(height: 16),
         TextField(
           decoration: const InputDecoration(
             hintText: 'Cari pertanyaan, stimulus, atau materi',
             prefixIcon: Icon(Icons.search, size: 20),
           ),
-          onChanged: (value) => setState(() => _query = value.toLowerCase()),
+          onChanged: (value) {
+            _query = value.toLowerCase();
+            _searchTimer?.cancel();
+            _searchTimer = Timer(
+              const Duration(milliseconds: 350),
+              () => _load(resetPage: true),
+            );
+            if (!LearningSession.enabled) setState(() {});
+          },
         ),
         const SizedBox(height: AppTokens.space12),
         Wrap(
           spacing: AppTokens.space12,
           runSpacing: AppTokens.space12,
           children: [
-            _filter<String>('Aspek', _aspect, [
-              'Semua aspek',
-              'Huruf',
-              'Suku kata',
-              'Kata',
-              'Kalimat sederhana',
-            ], (value) => setState(() => _aspect = value)),
+            _filter<String>(
+              'Aspek',
+              _aspect,
+              [
+                'Semua aspek',
+                'Huruf',
+                'Suku kata',
+                'Kata',
+                'Kalimat sederhana',
+              ],
+              (value) {
+                setState(() => _aspect = value);
+                _load(resetPage: true);
+              },
+            ),
             _filter<int?>(
               'Tingkat',
               _level,
               [null, 1, 2, 3],
-              (value) => setState(() => _level = value),
+              (value) {
+                setState(() => _level = value);
+                _load(resetPage: true);
+              },
               labels: ['Semua tingkat', 'Tingkat 1', 'Tingkat 2', 'Tingkat 3'],
             ),
-            _filter<String>('Tipe soal', _type, [
-              'Semua tipe',
-              ...DemoQuestion.validTypes,
-            ], (value) => setState(() => _type = value)),
+            _filter<String>(
+              'Tipe soal',
+              _type,
+              ['Semua tipe', ...DemoQuestion.validTypes],
+              (value) {
+                setState(() => _type = value);
+                _load(resetPage: true);
+              },
+            ),
+            _filter<String>(
+              'Penggunaan',
+              _usage,
+              const ['', 'practice', 'diagnostic'],
+              (value) {
+                setState(() => _usage = value);
+                _load(resetPage: true);
+              },
+              labels: const ['Semua penggunaan', 'Latihan', 'Diagnostik'],
+            ),
           ],
         ),
         const SizedBox(height: AppTokens.space12),
-        if (questions.isEmpty)
+        if (_loading) const LinearProgressIndicator(),
+        if (_error != null)
+          TextButton(
+            onPressed: () => _load(),
+            child: Text('Gagal memuat soal: $_error · Coba lagi'),
+          ),
+        if (!_loading && questions.isEmpty)
           const EmptyState(
             message: 'Belum ada soal yang cocok dengan filter ini.',
             icon: Icons.quiz_outlined,
           )
-        else
+        else if (!_loading)
           Container(
             decoration: BoxDecoration(
               color: ThemePalette.of(context)
@@ -174,6 +363,35 @@ class _QuestionsPageState extends State<QuestionsPage> {
               ],
             ),
           ),
+        if (LearningSession.enabled && _lastPage > 1)
+          Padding(
+            padding: const EdgeInsets.only(top: 14),
+            child: Wrap(
+              spacing: 12,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                OutlinedButton(
+                  onPressed: _page > 1
+                      ? () {
+                          _page--;
+                          _load();
+                        }
+                      : null,
+                  child: const Text('Sebelumnya'),
+                ),
+                Text('Halaman $_page dari $_lastPage'),
+                OutlinedButton(
+                  onPressed: _page < _lastPage
+                      ? () {
+                          _page++;
+                          _load();
+                        }
+                      : null,
+                  child: const Text('Berikutnya'),
+                ),
+              ],
+            ),
+          ),
       ],
     );
   }
@@ -185,7 +403,12 @@ class _QuestionsPageState extends State<QuestionsPage> {
     String action,
   ) {
     if (action == 'preview') {
-      Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>QuestionPreviewPage(id:item.id)));
+      Navigator.push(
+        context,
+        MaterialPageRoute<void>(
+          builder: (_) => QuestionPreviewPage(id: item.id),
+        ),
+      );
       return;
     }
     if (action == 'edit') {
@@ -197,7 +420,9 @@ class _QuestionsPageState extends State<QuestionsPage> {
       () => action == 'delete'
           ? AdminApi.deleteQuestion(item.id)
           : AdminApi.questionStatus(item.id, action),
-    );
+    ).then((saved) {
+      if (saved && mounted) _load();
+    });
   }
 
   Widget _filter<T>(
@@ -226,19 +451,37 @@ class _QuestionsPageState extends State<QuestionsPage> {
   );
 
   void _addQuestion(BuildContext context) {
-    if (LearningSession.enabled) { Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const QuestionEditorPage())); return; }
+    if (LearningSession.enabled) {
+      Navigator.push(
+        context,
+        MaterialPageRoute<void>(builder: (_) => const QuestionEditorPage()),
+      ).then((_) {
+        if (mounted) _load();
+      });
+      return;
+    }
     showDialog<void>(
-    context: context,
-    builder: (_) => const _QuestionEditorDialog(),
-  );
+      context: context,
+      builder: (_) => const _QuestionEditorDialog(),
+    );
   }
 
   void _editQuestion(BuildContext context, DemoQuestion question) {
-      if (LearningSession.enabled) { Navigator.push(context, MaterialPageRoute<void>(builder: (_) => QuestionEditorPage(id: question.id))); return; }
-      showDialog<void>(
-        context: context,
-        builder: (_) => _QuestionEditorDialog(question: question),
-      );
+    if (LearningSession.enabled) {
+      Navigator.push(
+        context,
+        MaterialPageRoute<void>(
+          builder: (_) => QuestionEditorPage(id: question.id),
+        ),
+      ).then((_) {
+        if (mounted) _load();
+      });
+      return;
+    }
+    showDialog<void>(
+      context: context,
+      builder: (_) => _QuestionEditorDialog(question: question),
+    );
   }
 }
 
@@ -701,7 +944,11 @@ class _QuestionRow extends StatelessWidget {
               ),
               onSelected: onAction,
               itemBuilder: (_) => [
-                if(LearningSession.enabled) const PopupMenuItem(value:'preview',child:Text('Pratinjau soal')),
+                if (LearningSession.enabled)
+                  const PopupMenuItem(
+                    value: 'preview',
+                    child: Text('Pratinjau soal'),
+                  ),
                 const PopupMenuItem(value: 'edit', child: Text('Edit soal')),
                 if (item.status != 'disetujui')
                   const PopupMenuItem(

@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {SoundEffects} from '../src/sound-effects.js';
+import {Microphone} from '../src/audio.js';
+
+function setup(){const values=new Map(),players=[];const storage={getItem:key=>values.get(key),setItem:(key,value)=>values.set(key,value)};let media=false;const sounds=new SoundEffects({storage,mediaActive:()=>media,createAudio:url=>{const player={url,paused:false,volume:0,play(){return Promise.resolve();},pause(){this.paused=true;},removeAttribute(){}};players.push(player);return player;}});return {sounds,players,storage,setMedia:value=>{media=value;}};}
+
+test('default preferences, persistence, categories, and reset',async()=>{const {sounds,players,storage}=setup();assert.equal(sounds.settings.volume,40);await sounds.play('click');assert.equal(players[0].volume,.4);sounds.set({feedback:false,volume:20});await sounds.play('correct');assert.equal(players.length,1);assert.equal(JSON.parse(storage.getItem('bacatepat.sound-effects.v1')).volume,20);sounds.reset();assert.equal(sounds.settings.volume,40);assert.equal(sounds.settings.feedback,true);});
+test('one active effect; meaningful feedback preempts clicks',async()=>{const {sounds,players}=setup();await sounds.play('click');await sounds.play('correct');assert.equal(players.length,2);assert.equal(players[0].paused,true);await sounds.play('click',{preview:true});assert.equal(players.length,2);sounds.stop();assert.equal(players[1].paused,true);});
+test('learning media and microphone guard suppress effects',async()=>{const {sounds,players,setMedia}=setup();setMedia(true);await sounds.play('correct');assert.equal(players.length,0);setMedia(false);await sounds.play('correct');assert.equal(players.length,1);});
+test('autoplay rejection is silent and does not trap the controller',async()=>{const {sounds,players}=setup();sounds.createAudio=url=>{const p={url,play:()=>Promise.reject(Object.assign(Error('blocked'),{name:'NotAllowedError'})),pause(){},removeAttribute(){}};players.push(p);return p;};assert.equal(await sounds.play('click'),false);assert.equal(sounds.current,null);});
+test('leaving during recording-start cue never opens the microphone',async()=>{let release;const mic=new Microphone({stop(){}});mic.beforeCapture=()=>new Promise(resolve=>{release=resolve;});const starting=mic.start();mic.cancel();release();await starting;assert.equal(mic.state,'idle');assert.equal(mic.blob,null);});

@@ -9,7 +9,7 @@ const cfg=config();
 if(!release) await assets(path.join(root,'.cache'));
 const upstream=new URL(process.env.API_UPSTREAM||'http://127.0.0.1:8000');
 if(process.env.APP_ENV==='production'&&(!process.env.API_UPSTREAM||upstream.protocol!=='https:'||/^(localhost|127\.|0\.|\[::1\])/.test(upstream.hostname)))throw Error('API_UPSTREAM production wajib URL HTTPS existing yang valid.');
-const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.json':'application/json','.png':'image/png','.ttf':'font/ttf','.txt':'text/plain','.md':'text/plain','.mp3':'audio/mpeg'};
+const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.json':'application/json','.png':'image/png','.ttf':'font/ttf','.txt':'text/plain','.md':'text/plain','.mp3':'audio/mpeg','.wav':'audio/wav'};
 const server=http.createServer(async(req,res)=>{
   res.setHeader('X-Content-Type-Options','nosniff');
   res.setHeader('Referrer-Policy','same-origin');

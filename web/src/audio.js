@@ -20,7 +20,7 @@ export function wavBlob(chunks,sampleRate){
 export class Microphone extends EventTarget {
   constructor(audio){super();this.audio=audio;this.state='idle';this.seconds=0;this.ticket=0;this.blob=null;}
   change(state,error=''){this.state=state;this.error=error;this.dispatchEvent(new Event('change'));}
-  async start(){this.cancel();const ticket=this.ticket;this.audio.stop();this.change('loading');
+  async start(){this.cancel();const ticket=this.ticket;this.audio.stop();if(this.beforeCapture){await this.beforeCapture();if(ticket!==this.ticket)return;}this.change('loading');
     try{if(!navigator.mediaDevices?.getUserMedia)throw Error('Mikrofon memerlukan HTTPS atau localhost dan browser yang mendukung.');const stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true}});if(ticket!==this.ticket){stream.getTracks().forEach(t=>t.stop());return;}
       this.stream=stream;let context;try{context=new AudioContext({sampleRate:16000});}catch{context=new AudioContext();}this.context=context;await context.resume();if(ticket!==this.ticket){context.close().catch(()=>{});stream.getTracks().forEach(t=>t.stop());return;}
       this.source=this.context.createMediaStreamSource(stream);this.processor=this.context.createScriptProcessor(4096,1,1);this.chunks=[];this.sampleRate=this.context.sampleRate;

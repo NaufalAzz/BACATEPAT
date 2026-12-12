@@ -58,6 +58,8 @@ for material_id, refs in legacy.items():
         'estimated_minutes': 12 if len(refs) > 1 else 8}
 
 output = {'dataset': 'bacatepat-material-refinement-v1', 'drafts': drafts, 'active': active}
+from enrich_materials import enrich
+output = enrich(output)
 (ROOT / 'material_refinements.json').write_text(
     json.dumps(output, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 print(f"Prepared {len(drafts)} draft refinements and {len(active)} active refinements.")

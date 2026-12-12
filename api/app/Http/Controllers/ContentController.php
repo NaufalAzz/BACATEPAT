@@ -72,15 +72,21 @@ class ContentController
     public function questions(Request $request)
     {
         $query = $this->owned('questions', $request);
-        $filters=$request->validate(['q'=>'sometimes|string|max:150','tipe'=>'sometimes|in:multiple_choice,oral_reading,short_answer,essay,audio_comprehension,word_arrangement,matching,true_false','aspek'=>'sometimes|exists:learning_aspects,code']);
-        if (!empty($filters['q'])) $query->where('prompt','like','%'.$filters['q'].'%');
+        $filters=$request->validate(['q'=>'sometimes|string|max:150','tipe'=>'sometimes|in:multiple_choice,oral_reading,short_answer,essay,audio_comprehension,word_arrangement,matching,true_false','aspek'=>'sometimes|exists:learning_aspects,code','tingkat_kesulitan'=>'sometimes|integer|between:1,3','status_review'=>'sometimes|in:draft,approved,rejected,inactive','penggunaan'=>'sometimes|in:practice,diagnostic,both']);
+        if (!empty($filters['q'])) $query->where(function ($search) use ($filters) {
+            $term='%'.$filters['q'].'%';
+            $search->where('prompt','like',$term)->orWhere('stimulus_text','like',$term);
+        });
         if (!empty($filters['tipe'])) $query->where('question_type',$filters['tipe']);
         if (!empty($filters['aspek'])) $query->where('aspect_code',$filters['aspek']);
-        if ($request->filled('status_review')) {
-            $query->where('review_status', $request->query('status_review'));
-        }
+        if (!empty($filters['tingkat_kesulitan'])) $query->where('level',$filters['tingkat_kesulitan']);
         if ($request->filled('penggunaan')) {
             $query->whereIn('usage_scope', [$request->query('penggunaan'), 'both']);
+        }
+        $statusCounts=(clone $query)->select('review_status')->selectRaw('COUNT(*) as total')
+            ->groupBy('review_status')->pluck('total','review_status');
+        if ($request->filled('status_review')) {
+            $query->where('review_status', $request->query('status_review'));
         }
         $questions = $query->orderByDesc('id')->paginate(30);
         $options = DB::table('question_options')->whereIn('question_id', $questions->pluck('id'))->orderBy('position')
@@ -89,7 +95,7 @@ class ContentController
             $question->options = $options->get($question->id, collect());
         }
 
-        return $questions;
+        return response()->json(array_merge($questions->toArray(), ['status_counts'=>$statusCounts]));
     }
 
     public function questionDetail(Request $request, int $id)

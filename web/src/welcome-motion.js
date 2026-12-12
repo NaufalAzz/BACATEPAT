@@ -91,6 +91,7 @@ export function showSignature({app,token}) {
   try {sessionStorage.setItem(seenKey,'1');} catch {return ()=>{};}
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const quiet=reduced.matches||document.body.classList.contains('reduced-motion');
+  if(quiet)return ()=>{};
   const overlay=document.createElement('section');overlay.className=`signature${quiet?' signature-quiet':''}`;
   overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');
   overlay.setAttribute('aria-label','Selamat datang di BACATEPAT. Setiap huruf, sebuah awal.');

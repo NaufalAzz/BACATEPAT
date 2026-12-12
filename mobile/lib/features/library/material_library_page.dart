@@ -15,6 +15,7 @@ import '../student/learning_narration_button.dart';
 import 'youtube_url.dart';
 import 'youtube_embed_native.dart' if (dart.library.js_interop) 'youtube_embed_web.dart';
 import 'private_document_native.dart' if (dart.library.js_interop) 'private_document_web.dart';
+import 'material_animation.dart';
 
 const libraryAspects = {'huruf':'Huruf','suku_kata':'Suku Kata','kata':'Kata','kalimat':'Kalimat'};
 List<Map<String,dynamic>> materialBlocks(Map<String,dynamic> material) {
@@ -293,23 +294,33 @@ class _ContentBlockState extends State<MaterialContentBlock> with RouteAware,Wid
   @override Widget build(BuildContext context){
     final b=widget.block,kind=b['jenis'];
     final colors=Theme.of(context).colorScheme;
+    if(kind=='animation')return MaterialAnimation(block:b);
     if(kind=='text'){
       final original='${b['teks']??''}';
       final prefix=RegExp(r'^(Contoh dan pembahasan|Coba bersama pendamping|Periksa setelah mencoba)\s*\n').firstMatch(original)?.group(1)??'';
       final heading='${b['keterangan']??prefix}';
       final raw=prefix.isEmpty?original:original.substring(original.indexOf('\n')+1);
       final lower=heading.toLowerCase();
-      final stage=lower.contains('pahami')||lower.contains('kenali')?'understand':lower.contains('contoh')||lower.contains('bandingkan')||lower.contains('pola')?'example':lower.contains('periksa')||lower.contains('rangkuman')||lower.contains('ingat')?'summary':lower.contains('coba')||lower.contains('latih')?'try':widget.stageIndex==0?'understand':'read';
+      final stage=lower.contains('pahami')||lower.contains('kenali')?'understand':lower.contains('contoh')||lower.contains('bandingkan')||lower.contains('pola')?'example':lower.contains('rangkuman')||lower.contains('ingat')?'summary':lower.contains('coba')||lower.contains('latih')||lower.contains('periksa')?'try':widget.stageIndex==0?'understand':'read';
       final stageLabel={'understand':'Pahami Dulu','example':'Lihat Contoh','try':'Coba Sendiri','summary':'Rangkuman'}[stage]??heading;
       final example=stage=='example';
       final match=example?RegExp(r'^([^.!?]+[.!?])(?:\s+|$)').firstMatch(raw):null;
       final lead=match?.group(1);
       final demo=example?_lessonDemo(raw,widget.aspect,colors):null;
       final rest=match==null||demo!=null?raw:raw.substring(match.end);
+      final summaryLines=rest.split(RegExp(r'\r?\n')).map((line)=>line.trim()).where((line)=>line.isNotEmpty).toList();
+      final summaryPoints=summaryLines.where((line)=>line.startsWith('• ')).map((line)=>line.substring(2)).toList();
+      final summaryExample=summaryLines.where((line)=>line.startsWith('Contoh: ')).firstOrNull;
+      final summaryTip=summaryLines.where((line)=>line.startsWith('Tips: ')).firstOrNull;
       return Container(margin:const EdgeInsets.symmetric(vertical:9),padding:EdgeInsets.all(example?22:8),decoration:BoxDecoration(color:example?colors.surfaceContainerLow:null,border:example?Border.all(color:colors.outlineVariant):Border(bottom:BorderSide(color:colors.outlineVariant)),borderRadius:example?const BorderRadius.only(topLeft:Radius.circular(26),topRight:Radius.circular(30),bottomLeft:Radius.circular(18),bottomRight:Radius.circular(30)):null),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
         if(stageLabel.isNotEmpty)...[Container(padding:const EdgeInsets.symmetric(horizontal:13,vertical:7),decoration:BoxDecoration(color:colors.primaryContainer,borderRadius:const BorderRadius.only(topLeft:Radius.circular(10),topRight:Radius.circular(18),bottomLeft:Radius.circular(10),bottomRight:Radius.circular(10))),child:Semantics(header:true,child:Text(stageLabel,style:Theme.of(context).textTheme.labelLarge?.copyWith(color:colors.onPrimaryContainer,fontWeight:FontWeight.w800)))),const SizedBox(height:14)],
         if(heading.isNotEmpty&&heading!=prefix&&heading.toLowerCase()!=stageLabel.toLowerCase())...[Text(heading,style:Theme.of(context).textTheme.titleLarge?.copyWith(color:colors.primary,fontWeight:FontWeight.w800)),const SizedBox(height:14)],
-        if(stage=='summary'&&lower.contains('periksa'))Material(type:MaterialType.transparency,child:ExpansionTile(tilePadding:EdgeInsets.zero,title:Text('Cocokkan bacaanmu',style:Theme.of(context).textTheme.titleSmall?.copyWith(color:colors.primary,fontWeight:FontWeight.w800)),children:[Align(alignment:Alignment.centerLeft,child:SelectableText(rest,style:Theme.of(context).textTheme.bodyLarge?.copyWith(height:1.65,fontSize:18))),const SizedBox(height:10),Wrap(spacing:8,runSpacing:8,children:[OutlinedButton(onPressed:()=>setState(()=>checkFeedback='Bagus! Lanjutkan membaca bagian berikutnya.'),child:const Text('Sudah sesuai')),OutlinedButton(onPressed:()=>setState(()=>checkFeedback='Tidak apa-apa. Baca contoh sekali lagi, lalu coba kembali.'),child:const Text('Coba baca lagi'))]),if(checkFeedback.isNotEmpty)Padding(padding:const EdgeInsets.only(top:10),child:Text(checkFeedback,style:Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight:FontWeight.w700))),const SizedBox(height:10),Align(alignment:Alignment.centerLeft,child:Text('Latihan ini tidak memengaruhi nilai.',style:Theme.of(context).textTheme.bodySmall))]))
+        if(stage=='try'&&lower.contains('periksa'))Material(type:MaterialType.transparency,child:ExpansionTile(tilePadding:EdgeInsets.zero,title:Text('Cocokkan bacaanmu',style:Theme.of(context).textTheme.titleSmall?.copyWith(color:colors.primary,fontWeight:FontWeight.w800)),children:[Align(alignment:Alignment.centerLeft,child:SelectableText(rest,style:Theme.of(context).textTheme.bodyLarge?.copyWith(height:1.65,fontSize:18))),const SizedBox(height:10),Wrap(spacing:8,runSpacing:8,children:[OutlinedButton(onPressed:()=>setState(()=>checkFeedback='Bagus! Lanjutkan membaca bagian berikutnya.'),child:const Text('Sudah sesuai')),OutlinedButton(onPressed:()=>setState(()=>checkFeedback='Tidak apa-apa. Baca contoh sekali lagi, lalu coba kembali.'),child:const Text('Coba baca lagi'))]),if(checkFeedback.isNotEmpty)Padding(padding:const EdgeInsets.only(top:10),child:Text(checkFeedback,style:Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight:FontWeight.w700))),const SizedBox(height:10),Align(alignment:Alignment.centerLeft,child:Text('Latihan ini tidak memengaruhi nilai.',style:Theme.of(context).textTheme.bodySmall))]))
+        else if(stage=='summary'&&summaryPoints.isNotEmpty)...[
+          for(final point in summaryPoints)Padding(padding:const EdgeInsets.only(bottom:12),child:Row(crossAxisAlignment:CrossAxisAlignment.start,children:[Padding(padding:const EdgeInsets.only(top:10,right:12),child:Icon(Icons.circle,size:9,color:colors.primary)),Expanded(child:SelectableText(point,style:Theme.of(context).textTheme.bodyLarge?.copyWith(height:1.55,fontSize:18)))])),
+          if(summaryExample!=null)Container(margin:const EdgeInsets.only(top:6),padding:const EdgeInsets.all(16),decoration:BoxDecoration(color:colors.surfaceContainerLow,borderRadius:const BorderRadius.only(topLeft:Radius.circular(16),topRight:Radius.circular(24),bottomLeft:Radius.circular(12),bottomRight:Radius.circular(16))),child:SelectableText(summaryExample,style:Theme.of(context).textTheme.bodyLarge?.copyWith(height:1.5))),
+          if(summaryTip!=null)Padding(padding:const EdgeInsets.only(top:14),child:SelectableText(summaryTip,style:Theme.of(context).textTheme.bodyMedium?.copyWith(color:colors.onSurfaceVariant,height:1.5))),
+        ]
         else ...[for(final visual in [demo].whereType<Widget>())visual,
           if(stage=='understand'&&widget.exampleText.isNotEmpty)MaterialStudyBoard(aspect:widget.aspect,example:widget.exampleText),
           if(stage=='try')MaterialPracticeBoard(aspect:widget.aspect,body:raw),
@@ -319,7 +330,7 @@ class _ContentBlockState extends State<MaterialContentBlock> with RouteAware,Wid
       ]));
     }
     return Padding(padding:const EdgeInsets.symmetric(vertical:16),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-      if(kind=='youtube'||kind=='video')Padding(padding:const EdgeInsets.only(bottom:12),child:Text('Lihat Contoh · Video',style:Theme.of(context).textTheme.titleSmall?.copyWith(color:colors.primary,fontWeight:FontWeight.w800))),
+      if(kind=='youtube'||kind=='video')Padding(padding:const EdgeInsets.only(bottom:12),child:Text('Video Pembelajaran',style:Theme.of(context).textTheme.titleSmall?.copyWith(color:colors.primary,fontWeight:FontWeight.w800))),
       if(kind=='image'&&bytes!=null)Image.memory(bytes!,fit:BoxFit.contain,errorBuilder:(_,_,_)=>const Text('Gambar tidak dapat dibaca.'))
       else ...[if(showYoutube && kind=='youtube' && youtubeId('${b['url']}')!=null) youtubeEmbed(youtubeId('${b['url']}')!),if(video?.value.isInitialized==true)AspectRatio(aspectRatio:video!.value.aspectRatio,child:VideoPlayer(video!)),OutlinedButton.icon(onPressed:busy?null:load,icon:Icon(kind=='pdf'?Icons.picture_as_pdf_outlined:playing?Icons.pause_rounded:Icons.play_arrow_rounded),label:Text(busy?'Memuat…':kind=='pdf'?'Buka PDF':playing?'Jeda':kind=='youtube'?'Tonton di YouTube':kind=='image'?'Muat gambar':'Putar'))],
       if(error.isNotEmpty)Text(error),if(b['keterangan']!=null)Text('${b['keterangan']}',style:Theme.of(context).textTheme.titleSmall),

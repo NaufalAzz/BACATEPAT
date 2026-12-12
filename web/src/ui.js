@@ -1,3 +1,4 @@
+import {soundEffects} from './sound-runtime.js';
 export const escape = v => String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const img=(name,cls='icon',alt='')=>name==='brand-student'||name==='brand-teacher'?`<span class="brand-picture ${cls}"><img class="brand-light" src="/assets/images/reference/${name}.png" alt="${escape(alt)}"><img class="brand-dark" src="/assets/images/reference/${name}-dark.png" alt="${escape(alt)}"></span>`:`<img class="${cls}" src="/assets/images/reference/${name}.png" alt="${escape(alt)}">`;
 export const arrow='<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>';
@@ -18,7 +19,7 @@ export function listItem(route,label,detail,tile='',badge='',extra='',after='') 
 export const submitButton=form=>Array.from(form.elements).find(control=>control.type==='submit');
 export function bindForm(form,save,{after,buttonText='Simpan data'}={}) {
   form.addEventListener('submit',async e=>{e.preventDefault();if(form.dataset.busy)return;form.dataset.busy='1';const b=submitButton(form),out=form.querySelector('.form-error');b.disabled=true;b.textContent='Menyimpan…';out.innerHTML='';
-    try{await save(Object.fromEntries(new FormData(form)),form);await after?.();}catch(error){out.innerHTML=errorHTML(error);out.scrollIntoView({block:'nearest'});}finally{delete form.dataset.busy;b.disabled=false;b.textContent=buttonText;}
+    try{await save(Object.fromEntries(new FormData(form)),form);await after?.();if(document.body.classList.contains('teacher')&&!form.closest('.login'))soundEffects.event('save');}catch(error){soundEffects.event('error');out.innerHTML=errorHTML(error);out.scrollIntoView({block:'nearest'});}finally{delete form.dataset.busy;b.disabled=false;b.textContent=buttonText;}
   });
 }
 export function formHTML(content,submit='Simpan data'){return `<form>${content}<div class="form-error"></div><button type="submit" class="btn primary wide">${submit}</button></form>`;}

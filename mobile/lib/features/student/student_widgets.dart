@@ -229,6 +229,7 @@ class StudentChoiceTile extends StatelessWidget {
     this.enabled = true,
     this.largeVisual = false,
     this.marker,
+    this.preview = false,
   });
 
   final String text;
@@ -238,16 +239,21 @@ class StudentChoiceTile extends StatelessWidget {
   final bool enabled;
   final bool largeVisual;
   final String? marker;
+  final bool preview;
 
   @override
   Widget build(BuildContext context) {
     final background = !selected
         ? ThemePalette.of(context).surface
+        : preview
+        ? ThemePalette.of(context).primaryLight
         : correct
         ? StudentColors.mint
         : StudentColors.peach;
     final border = !selected
         ? ThemePalette.of(context).outline
+        : preview
+        ? ThemePalette.of(context).primary
         : correct
         ? ThemePalette.of(context).primary
         : ThemePalette.of(context).coral;

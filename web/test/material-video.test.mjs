@@ -1,12 +1,39 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {materialBlocks,materialIntroduction,sourceSection} from '../src/material-library.js';
+import {illustrationForStep} from '../src/material-animation.js';
+
+test('animation keeps the original fish illustration until another illustration replaces it',()=>{
+  const steps=[{illustration:'ikan',parts:['i','k','a','n']},{parts:['i','k','a','n']},{illustration:'buku',parts:['b','u','k','u']}];
+  assert.equal(illustrationForStep(steps,0),'ikan');
+  assert.equal(illustrationForStep(steps,1),'ikan');
+  assert.equal(illustrationForStep(steps,2),'buku');
+});
 
 test('student page and teacher preview share the draft introduction',()=>{
   const html=materialIntroduction({title:'Mengenal bunyi awal',description:'Amati huruf pada kata.',objectives:'Membedakan huruf awal.',aspect_code:'huruf',level:1,estimated_minutes:8});
   assert.match(html,/Mengenal bunyi awal/);
   assert.match(html,/Yang akan kita pelajari/);
   assert.match(html,/8 menit/);
+});
+
+test('published learning animations are structured across all four aspects',async()=>{
+  const {readFile}=await import('node:fs/promises');
+  const data=JSON.parse(await readFile(new URL('../../database/datasets/literacy/material_refinements.json',import.meta.url)));
+  assert.equal(Object.keys(data.active).length,12);
+  const aspects=new Set();
+  for(const [id,material] of Object.entries(data.active)){
+    const animations=material.blocks.filter(b=>b.jenis==='animation');
+    assert.equal(animations.length,1,`material ${id}`);
+    const animation=animations[0];aspects.add(animation.animation_type);
+    assert.ok(animation.steps.length>=3);
+    for(const step of animation.steps){assert.ok(step.caption);assert.ok(step.parts.length);assert.ok(step.focus>=0&&step.focus<step.parts.length);}
+    const html=materialBlocks(material.blocks,animation.animation_type);
+    assert.match(html,/Animasi Pembelajaran/);
+    assert.match(html,/data-play/);
+    assert.match(html,/data-replay/);
+  }
+  assert.deepEqual([...aspects].sort(),['huruf','kalimat','kata','suku_kata']);
 });
 
 test('YouTube embed sends only origin cross-site and offers a watch-page fallback',()=>{
@@ -75,7 +102,7 @@ test('sentence demo isolates only the actor and action stated in stored content'
 
 test('video guidance labels the original media without changing its source',()=>{
   const html=materialBlocks([{jenis:'youtube',url:'https://youtu.be/aDyvQzT3rhk',keterangan:'Jeda tayangan setelah contoh.'}]);
-  assert.match(html,/Lihat Contoh · Video/);
+  assert.match(html,/Video Pembelajaran/);
   assert.match(html,/Jeda tayangan setelah contoh/);
   assert.match(html,/youtube-nocookie.com\/embed\/aDyvQzT3rhk/);
 });
@@ -90,17 +117,21 @@ test('Existing checking text is a private, ungraded reveal',()=>{
   assert.doesNotMatch(html,/data-score|type="submit"|data-complete/);
 });
 
-test('legacy content prefixes become the four learning stages without data edits',()=>{
+test('checking remains in practice and recap presents lesson points',()=>{
   const blocks=[
     {jenis:'text',teks:'Amati huruf pada kata.'},
     {jenis:'text',teks:'Contoh dan pembahasan\nBa dan ju membentuk baju.'},
     {jenis:'text',teks:'Coba bersama pendamping\nBaca bu dan ku.'},
     {jenis:'text',teks:'Periksa setelah mencoba\nBu-ku menjadi buku.'},
+    {jenis:'text',keterangan:'Rangkuman',teks:'• Bu dan ku adalah dua suku kata.\n• Baca dari kiri ke kanan.\n• Satukan menjadi buku.\nContoh: bu + ku = buku.\nTips: Baca ulang kata utuh.'},
   ];
   const html=materialBlocks(blocks,'suku_kata');
   for(const label of ['Pahami Dulu','Lihat Contoh','Coba Sendiri','Rangkuman'])assert.match(html,new RegExp(label));
   assert.match(html,/library-demo-syllable/);
   assert.match(html,/Cocokkan bacaanmu/);
+  assert.match(html,/library-stage-try[^]*library-check/);
+  assert.match(html,/library-summary-points/);
+  assert.match(html,/Bu dan ku adalah dua suku kata/);
   assert.equal(blocks[1].teks,'Contoh dan pembahasan\nBa dan ju membentuk baju.');
 });
 

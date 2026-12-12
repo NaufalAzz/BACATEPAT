@@ -50,15 +50,25 @@ class MaterialLibrary
             'status'=>'sometimes|in:aktif,draft,arsip', 'deskripsi'=>'nullable|string|max:2000', 'tujuan'=>'nullable|string|max:4000',
             'durasi_menit'=>'nullable|integer|between:1,600', 'sampul_id'=>'nullable|uuid',
             'kelas'=>'sometimes|array|max:100', 'kelas.*'=>['integer','distinct', Rule::exists('classes','id')->where('teacher_id',$owner)],
-            'blok'=>'sometimes|array|min:1|max:50', 'blok.*.jenis'=>'required|in:text,image,video,youtube,audio,pdf',
+            'blok'=>'sometimes|array|min:1|max:50', 'blok.*.jenis'=>'required|in:text,animation,image,video,youtube,audio,pdf',
             'blok.*.teks'=>'nullable|string|max:30000', 'blok.*.url'=>'nullable|string|max:2000',
             'blok.*.lampiran_id'=>'nullable|uuid', 'blok.*.keterangan'=>'nullable|string|max:1000',
             'blok.*.sumber'=>'nullable|string|max:1000', 'blok.*.atribusi'=>'nullable|string|max:1000',
+            'blok.*.animation_type'=>'required_if:blok.*.jenis,animation|in:huruf,suku_kata,kata,kalimat',
+            'blok.*.steps'=>'required_if:blok.*.jenis,animation|array|min:1|max:12',
+            'blok.*.steps.*.caption'=>'required|string|max:300',
+            'blok.*.steps.*.parts'=>'required|array|min:1|max:12',
+            'blok.*.steps.*.parts.*'=>'required|string|max:80',
+            'blok.*.steps.*.focus'=>'required|integer|min:0|max:11',
+            'blok.*.steps.*.illustration'=>'nullable|in:apel,buku,ikan,bola,pensil,sapu,mata,pintu',
+            'blok.*.steps.*.audio_path'=>'nullable|string|regex:/^assets\/audio\/alphabet\/(letters|words)\/[a-z]\.mp3$/',
         ]);
         $blocks = $data['blok'] ?? null;
         foreach ($blocks ?? [] as $position => $block) {
             if ($block['jenis'] === 'text') {
                 abort_unless(trim($block['teks'] ?? '') !== '', 422, 'Blok teks belum diisi.');
+            } elseif ($block['jenis'] === 'animation') {
+                foreach ($block['steps'] as $step) abort_unless($step['focus'] < count($step['parts']), 422, 'Sorotan animasi harus menunjuk bagian yang tersedia.');
             } elseif ($block['jenis'] === 'youtube' || $block['jenis'] === 'video') {
                 abort_unless(!empty($block['url']), 422, 'Tautan video belum diisi.');
                 $block['url'] = self::safeUrl($block['url'], $block['jenis'] === 'youtube');
