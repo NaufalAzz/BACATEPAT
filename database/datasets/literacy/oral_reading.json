@@ -1,0 +1,805 @@
+{
+  "dataset": "bacatepat-literacy-v1",
+  "items": [
+    {
+      "dataset_id": "baca_lisan-001",
+      "material_ref": "mat-001",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: a i u e o",
+        "teks_target": "a i u e o",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-002",
+      "material_ref": "mat-002",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: A a M m S s",
+        "teks_target": "A a M m S s",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-003",
+      "material_ref": "mat-003",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: ba da buku dadu",
+        "teks_target": "ba da buku dadu",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-004",
+      "material_ref": "mat-004",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: pa pi pu payung",
+        "teks_target": "pa pi pu payung",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-005",
+      "material_ref": "mat-005",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: ma na mama nasi",
+        "teks_target": "ma na mama nasi",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-006",
+      "material_ref": "mat-006",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: tas meja roti",
+        "teks_target": "tas meja roti",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-007",
+      "material_ref": "mat-007",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: bus botol atap",
+        "teks_target": "bus botol atap",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-008",
+      "material_ref": "mat-008",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: pita peta bola",
+        "teks_target": "pita peta bola",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-009",
+      "material_ref": "mat-009",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: Sari Bima Lani",
+        "teks_target": "Sari Bima Lani",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-010",
+      "material_ref": "mat-010",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: taman teman buku bukti",
+        "teks_target": "taman teman buku bukti",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-011",
+      "material_ref": "mat-011",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: ba bi bu baju buku",
+        "teks_target": "ba bi bu baju buku",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-012",
+      "material_ref": "mat-012",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: ma mi mu mata madu",
+        "teks_target": "ma mi mu mata madu",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-013",
+      "material_ref": "mat-013",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: sa si su sapu siku",
+        "teks_target": "sa si su sapu siku",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-014",
+      "material_ref": "mat-014",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: ka ki ku kaki kayu",
+        "teks_target": "ka ki ku kaki kayu",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-015",
+      "material_ref": "mat-015",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: ro-ti to-pi bo-la",
+        "teks_target": "ro-ti to-pi bo-la",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-016",
+      "material_ref": "mat-016",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: se-pa-tu ka-me-ra ke-la-pa",
+        "teks_target": "se-pa-tu ka-me-ra ke-la-pa",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-017",
+      "material_ref": "mat-017",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: lam-pu ker-tas i-kan",
+        "teks_target": "lam-pu ker-tas i-kan",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-018",
+      "material_ref": "mat-018",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: bu-nga pi-sang ta-ngan",
+        "teks_target": "bu-nga pi-sang ta-ngan",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-019",
+      "material_ref": "mat-019",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: nya-muk ba-nyak nya-la",
+        "teks_target": "nya-muk ba-nyak nya-la",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-020",
+      "material_ref": "mat-020",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: bu-ku ku-bu bo-la",
+        "teks_target": "bu-ku ku-bu bo-la",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-021",
+      "material_ref": "mat-021",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: buku pensil penghapus",
+        "teks_target": "buku pensil penghapus",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-022",
+      "material_ref": "mat-022",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: mata telinga tangan kaki",
+        "teks_target": "mata telinga tangan kaki",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-023",
+      "material_ref": "mat-023",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: membaca menulis menyapu",
+        "teks_target": "membaca menulis menyapu",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-024",
+      "material_ref": "mat-024",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: halus kasar besar kecil",
+        "teks_target": "halus kasar besar kecil",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-025",
+      "material_ref": "mat-025",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: terbuka tertutup penuh kosong",
+        "teks_target": "terbuka tertutup penuh kosong",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-026",
+      "material_ref": "mat-026",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: ikan kucing ayam",
+        "teks_target": "ikan kucing ayam",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-027",
+      "material_ref": "mat-027",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: pisang jeruk pepaya",
+        "teks_target": "pisang jeruk pepaya",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-028",
+      "material_ref": "mat-028",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: di atas meja di bawah kursi",
+        "teks_target": "di atas meja di bawah kursi",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-029",
+      "material_ref": "mat-029",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: menunggu giliran merapikan buku",
+        "teks_target": "menunggu giliran merapikan buku",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-030",
+      "material_ref": "mat-030",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: memotong kertas memakai gunting",
+        "teks_target": "memotong kertas memakai gunting",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-031",
+      "material_ref": "mat-031",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: Sari menyapu. Bima membaca.",
+        "teks_target": "Sari menyapu. Bima membaca.",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-032",
+      "material_ref": "mat-032",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: Ini tas Nia. Tas Nia biru.",
+        "teks_target": "Ini tas Nia. Tas Nia biru.",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-033",
+      "material_ref": "mat-033",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: Di mana buku Raka? Buku itu ada di meja.",
+        "teks_target": "Di mana buku Raka? Buku itu ada di meja.",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-034",
+      "material_ref": "mat-034",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: Ambil kain, lalu lap meja. Simpan kain setelah dipakai.",
+        "teks_target": "Ambil kain, lalu lap meja. Simpan kain setelah dipakai.",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-035",
+      "material_ref": "mat-035",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: Dina duduk di teras. Di dekatnya ada pot bunga.",
+        "teks_target": "Dina duduk di teras. Di dekatnya ada pot bunga.",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-036",
+      "material_ref": "mat-036",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: Beni mengambil apel. Ia mencuci apel, lalu memakannya.",
+        "teks_target": "Beni mengambil apel. Ia mencuci apel, lalu memakannya.",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-037",
+      "material_ref": "mat-037",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: Hujan turun sejak pagi. Rani memakai jas hujan agar bajunya tidak basah.",
+        "teks_target": "Hujan turun sejak pagi. Rani memakai jas hujan agar bajunya tidak basah.",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-038",
+      "material_ref": "mat-038",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: Tono membawa sapu. Ia membersihkan teras. Daun kering dikumpulkannya di satu tempat.",
+        "teks_target": "Tono membawa sapu. Ia membersihkan teras. Daun kering dikumpulkannya di satu tempat.",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-039",
+      "material_ref": "mat-039",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: Mila menanam biji di pot. Setiap pagi ia menyiramnya. Beberapa hari kemudian, tunas kecil muncul.",
+        "teks_target": "Mila menanam biji di pot. Setiap pagi ia menyiramnya. Beberapa hari kemudian, tunas kecil muncul.",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "baca_lisan-040",
+      "material_ref": "mat-040",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "baca_lisan",
+        "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: Dua buku ada di rak atas. Satu kotak ada di rak bawah. Rika mengambil buku dan membacanya di kursi.",
+        "teks_target": "Dua buku ada di rak atas. Satu kotak ada di rak bawah. Rika mengambil buku dan membacanya di kursi.",
+        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "penilaian": {
+          "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
+          "skor_maksimal": 100
+        }
+      }
+    }
+  ]
+}

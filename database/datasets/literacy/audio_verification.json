@@ -1,0 +1,2000 @@
+{
+  "model": "Systran/faster-whisper-base",
+  "model_revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+  "compute": "CPU int8",
+  "reference_prompt": null,
+  "language_forced": false,
+  "confidence_note": "language_probability is model language confidence, not pronunciation accuracy. Short clips need human review regardless of detected language.",
+  "assets": [
+    {
+      "hash": "0b02d34b687eb066861cc781dce6f93c702dfb0fab6134add578d2dbaed3ecf3",
+      "expected": "Bunyi yang terdengar: /i/.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/0b02d34b687eb066861cc781dce6f93c702dfb0fab6134add578d2dbaed3ecf3/audio.mp3",
+      "group": "narration",
+      "sha256": "0c9c7d4c87f45105a98fc759b6a826f70d0a65f0701a04b7e68fc5cdb15d0619",
+      "language": "id",
+      "language_probability": 0.6916,
+      "duration": 4.6,
+      "transcript": "bunyi yang terdengar i",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.9,
+          "avg_logprob": -0.766369837981004,
+          "no_speech_prob": 0.1975274235010147
+        },
+        {
+          "start": 3.8000000000000003,
+          "end": 4.5,
+          "avg_logprob": -0.766369837981004,
+          "no_speech_prob": 0.1975274235010147
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "hash": "0d9d4eec207c75c8c2ace38981ac790080651f6b7c4332b9730db1b1cee0cef1",
+      "expected": "Hewan yang suka berenang dan berbunyi kwek-kwek.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/0d9d4eec207c75c8c2ace38981ac790080651f6b7c4332b9730db1b1cee0cef1/audio.mp3",
+      "group": "narration",
+      "sha256": "53f689955a2b47e0467f4090f530bf5637df402fb5b54f0015f7e6d312773ab1",
+      "language": "id",
+      "language_probability": 0.969,
+      "duration": 5.15,
+      "transcript": "Hewan yang suka berenang dan berbunyi Quack Quack.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 5.2,
+          "avg_logprob": -0.49089452922344207,
+          "no_speech_prob": 0.04723748937249184
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "hash": "16a99280b289c8db84f8f4412b235277efda1460982ee0d5a2c8e05b1bc514cc",
+      "expected": "Hewan yang berjalan dengan empat kaki dan dapat ditunggangi.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/16a99280b289c8db84f8f4412b235277efda1460982ee0d5a2c8e05b1bc514cc/audio.mp3",
+      "group": "narration",
+      "sha256": "a7de542ed10c07d183385761f9a47480073e21f3ed2a963891060ce2a641ea9b",
+      "language": "id",
+      "language_probability": 0.9933,
+      "duration": 7.31,
+      "transcript": "Hewan yang berjalan dengan empat kaki dan dapat ditunggangi.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 7.0,
+          "avg_logprob": -0.3487287816547212,
+          "no_speech_prob": 0.014759744517505169
+        }
+      ],
+      "decode_valid": true,
+      "verification": "automatic_content_match"
+    },
+    {
+      "hash": "186f257e2c015c13a03af8e77939cd03ba532dbece63e3bfa4e102d3d7645b4c",
+      "expected": "Benda untuk duduk di kelas.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/186f257e2c015c13a03af8e77939cd03ba532dbece63e3bfa4e102d3d7645b4c/audio.mp3",
+      "group": "narration",
+      "sha256": "890dc806ba9dbec79b1e3b6ab8f419f9bb53f35b5117f50507cf8854c0abfba1",
+      "language": "id",
+      "language_probability": 0.9985,
+      "duration": 4.18,
+      "transcript": "Benda untuk duduk di kelas.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 4.0,
+          "avg_logprob": -0.3456665774186452,
+          "no_speech_prob": 0.0008343156077899039
+        }
+      ],
+      "decode_valid": true,
+      "verification": "automatic_content_match"
+    },
+    {
+      "hash": "1b60b929b7db6ac1e80fd2c5c6c49d5be22ee9f78aa74951d9dd5feb8099551e",
+      "expected": "Kegiatan menanam bunga di halaman.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/1b60b929b7db6ac1e80fd2c5c6c49d5be22ee9f78aa74951d9dd5feb8099551e/audio.mp3",
+      "group": "narration",
+      "sha256": "64f0624411fac598d1b9dc6c158138401270a03a43eab20a48bba6cf307d7e2a",
+      "language": "id",
+      "language_probability": 0.9611,
+      "duration": 4.3,
+      "transcript": "kegiatan menanam bunga di Halaman.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 4.2,
+          "avg_logprob": -0.46789675019681454,
+          "no_speech_prob": 0.006197757553309202
+        }
+      ],
+      "decode_valid": true,
+      "verification": "automatic_content_match"
+    },
+    {
+      "hash": "22968e8854a4db21e239c56164b2d4d05b7e3303064cd3aa005c9b8d679ee260",
+      "expected": "Setiap pagi, Rani menyikat ...",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/22968e8854a4db21e239c56164b2d4d05b7e3303064cd3aa005c9b8d679ee260/audio.mp3",
+      "group": "narration",
+      "sha256": "6cecdb3f492826883b50969f250bde6638049d3a1a6e3390c8490331cbd76a2e",
+      "language": "id",
+      "language_probability": 0.9388,
+      "duration": 5.16,
+      "transcript": "setiap pagi rani menikad.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 5.0,
+          "avg_logprob": -0.47368250148636953,
+          "no_speech_prob": 0.020567068830132484
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "hash": "2682707f1411abfa60add2aeef324c7950e6ebf3e1ffd75fd2645d7828bf4fd6",
+      "expected": "Kegiatan saat seseorang membuka halaman untuk membaca.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/2682707f1411abfa60add2aeef324c7950e6ebf3e1ffd75fd2645d7828bf4fd6/audio.mp3",
+      "group": "narration",
+      "sha256": "c314ba1ae48f7a82fc891e973363c08ab7fdb2392315aaf92a34f59757b652a1",
+      "language": "id",
+      "language_probability": 0.9809,
+      "duration": 6.82,
+      "transcript": "kegiatan saat seorang membuka halaman untuk membaca.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 7.0,
+          "avg_logprob": -0.3499842170212004,
+          "no_speech_prob": 0.0627695769071579
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "hash": "2687cd2e5e5d40700058bb81c5edb43c05480a0280876c050f3b925abc001fbb",
+      "expected": "Buah berwarna kuning yang disukai banyak anak.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/2687cd2e5e5d40700058bb81c5edb43c05480a0280876c050f3b925abc001fbb/audio.mp3",
+      "group": "narration",
+      "sha256": "333ede7cc61937a02ad6662d77db33cb6714619683a242af4f3d5f1904e3c531",
+      "language": "id",
+      "language_probability": 0.9889,
+      "duration": 6.08,
+      "transcript": "Buah berwarna kuning yang disukai banyak anak.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 6.0,
+          "avg_logprob": -0.31264282675350413,
+          "no_speech_prob": 0.02902248501777649
+        }
+      ],
+      "decode_valid": true,
+      "verification": "automatic_content_match"
+    },
+    {
+      "hash": "289675c05f7e8e90a2bdcb011a0fee9e44b2060909095c12877a0e75c566b04d",
+      "expected": "Bunyi yang terdengar: /m/.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/289675c05f7e8e90a2bdcb011a0fee9e44b2060909095c12877a0e75c566b04d/audio.mp3",
+      "group": "narration",
+      "sha256": "5a666c809ba1b5e209faffc144064536ac318073ce64843ddcdc5dd37d1378de",
+      "language": "id",
+      "language_probability": 0.7679,
+      "duration": 3.38,
+      "transcript": "Bunyi yang terdengar",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.692219842563976,
+          "no_speech_prob": 0.1448410302400589
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "hash": "2a298a030c7a95ec85df60877c7878de325e002b059962fcf9862831a7ea8fa3",
+      "expected": "Konteks: anak-anak bersiap pergi ke sekolah.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/2a298a030c7a95ec85df60877c7878de325e002b059962fcf9862831a7ea8fa3/audio.mp3",
+      "group": "narration",
+      "sha256": "70e735c7ca785298a4566fde83a9032b31adf52be3137cf4ee1f6cdb9ca1066f",
+      "language": "id",
+      "language_probability": 0.931,
+      "duration": 4.84,
+      "transcript": "Contacts, anak-anak bersiap pergi ke sekolah.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 5.0,
+          "avg_logprob": -0.38015871612649216,
+          "no_speech_prob": 0.48620063066482544
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "hash": "2c6c7bc655802e00e27c07f62d98ba7720cb19a924e4770062eb308c3f4f88f5",
+      "expected": "Pilih huruf vokal yang sesuai dengan bunyi.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/2c6c7bc655802e00e27c07f62d98ba7720cb19a924e4770062eb308c3f4f88f5/audio.mp3",
+      "group": "narration",
+      "sha256": "5dccf2d44ff93d732d9904791e71f60ab299ac4fcfe02cd0748a37d6a97185a9",
+      "language": "id",
+      "language_probability": 0.9685,
+      "duration": 4.47,
+      "transcript": "pilih hurufokal yang sesuai dengan buni.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 4.0,
+          "avg_logprob": -0.5754608247015212,
+          "no_speech_prob": 0.12356017529964447
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "hash": "30cc827a13f1911efde0724e02b265472118a3c11c19510bc620039fd1aa9bc1",
+      "expected": "Benda bundar yang biasa ditendang saat bermain.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/30cc827a13f1911efde0724e02b265472118a3c11c19510bc620039fd1aa9bc1/audio.mp3",
+      "group": "narration",
+      "sha256": "47fc7aef41583b12ce0abc04bdeb05316e917446c6c422234613536746d6cdb0",
+      "language": "id",
+      "language_probability": 0.9754,
+      "duration": 5.09,
+      "transcript": "Benda Bundar, yang biasa ditendang saat bermain.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 5.0,
+          "avg_logprob": -0.34006086654133266,
+          "no_speech_prob": 0.022950459271669388
+        }
+      ],
+      "decode_valid": true,
+      "verification": "automatic_content_match"
+    },
+    {
+      "hash": "445f20c9c4af65b8cf17ae2ccdfd0334a494692a38fdaefe4c7342a4824bfa25",
+      "expected": "Bacalah kata dengan suara jelas.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/445f20c9c4af65b8cf17ae2ccdfd0334a494692a38fdaefe4c7342a4824bfa25/audio.mp3",
+      "group": "narration",
+      "sha256": "d9627ad9eb829e9eccedb4991cfae47ccfed1a5d3649d0d32708087687bcd782",
+      "language": "id",
+      "language_probability": 0.998,
+      "duration": 4.3,
+      "transcript": "Baca lah kata dengan suara jelas.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 4.3,
+          "avg_logprob": -0.3755246549844742,
+          "no_speech_prob": 0.0030621346086263657
+        }
+      ],
+      "decode_valid": true,
+      "verification": "automatic_content_match"
+    },
+    {
+      "hash": "46cc1d49bda96021f75c3d1cddc2d9abd17aa241de24de51e6f4d9c122de4adf",
+      "expected": "Pilih huruf terakhir pada kata.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/46cc1d49bda96021f75c3d1cddc2d9abd17aa241de24de51e6f4d9c122de4adf/audio.mp3",
+      "group": "narration",
+      "sha256": "4380c05ce00049622c4ebbbffb210f64c04994224467707d4d8eb25210824cad",
+      "language": "id",
+      "language_probability": 0.9871,
+      "duration": 4.14,
+      "transcript": "pilih uruf terakhir pada kata.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 4.0,
+          "avg_logprob": -0.4843169371287028,
+          "no_speech_prob": 0.011232162825763226
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "hash": "47a14aaa9c71dfc74606840f944cc790623258e2daf2352bc4ce870b66b79b94",
+      "expected": "Pakaian yang dipakai untuk menutup badan.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/47a14aaa9c71dfc74606840f944cc790623258e2daf2352bc4ce870b66b79b94/audio.mp3",
+      "group": "narration",
+      "sha256": "ca0cbd49acf6392d9a40530e207fa194061041fb0e7e4825d44422b439a98b4b",
+      "language": "id",
+      "language_probability": 0.9736,
+      "duration": 4.78,
+      "transcript": "Pakayan yang dipakai untuk menutup badan.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 4.6000000000000005,
+          "avg_logprob": -0.39229342516730814,
+          "no_speech_prob": 0.01881423592567444
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "hash": "54553a8b692705e33516a85609527498ff8e35ed45159a7662ec8e59ca1269ba",
+      "expected": "Bunyi yang terdengar: /b/.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/54553a8b692705e33516a85609527498ff8e35ed45159a7662ec8e59ca1269ba/audio.mp3",
+      "group": "narration",
+      "sha256": "08176e39d29a9822fe90da95e741ce3eca46d93f5f02ab24b88a47e30f795298",
+      "language": "id",
+      "language_probability": 0.9204,
+      "duration": 3.22,
+      "transcript": "...bunyi yang terdengar... ...buh!",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.2,
+          "avg_logprob": -0.7670008759749564,
+          "no_speech_prob": 0.03922964632511139
+        },
+        {
+          "start": 2.7,
+          "end": 3.2,
+          "avg_logprob": -0.7670008759749564,
+          "no_speech_prob": 0.03922964632511139
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "hash": "6128435f082de13109a5e715dbafffd9fbdb6ebb53bc473879936aca603fe65d",
+      "expected": "Pilih suku kata awal yang cocok dengan petunjuk.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/6128435f082de13109a5e715dbafffd9fbdb6ebb53bc473879936aca603fe65d/audio.mp3",
+      "group": "narration",
+      "sha256": "afcd106c50283fb61d9a9df63836163acb589dcb3e62344afba8632d05d8fa22",
+      "language": "id",
+      "language_probability": 0.6292,
+      "duration": 4.67,
+      "transcript": "Pilih suku kata awal yang cocok dengan petunjuk.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 4.5,
+          "avg_logprob": -0.29700645357370375,
+          "no_speech_prob": 0.2897668480873108
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "hash": "64ebcfb4890bd3559ee7055cad89e0165e876ce1b7881899d211d164e46e9b7f",
+      "expected": "Pilih huruf yang cocok dengan bunyi awal.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/64ebcfb4890bd3559ee7055cad89e0165e876ce1b7881899d211d164e46e9b7f/audio.mp3",
+      "group": "narration",
+      "sha256": "8b935ef888cbab29ff03635a67f4e1d838dd9c064d1a8f79004fd926c961fcd1",
+      "language": "id",
+      "language_probability": 0.7706,
+      "duration": 4.88,
+      "transcript": "pilih huruf yang cocok dengan bunyi awal.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 4.8,
+          "avg_logprob": -0.41743289723115806,
+          "no_speech_prob": 0.39730849862098694
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "hash": "65fee362e30916da23e8c4262fad15c749c7aa4fbd1e1ca32f30874a8539c389",
+      "expected": "Bunyi yang terdengar: /p/.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/65fee362e30916da23e8c4262fad15c749c7aa4fbd1e1ca32f30874a8539c389/audio.mp3",
+      "group": "narration",
+      "sha256": "4100a39e0d960e5b5f9502c49ed4cd0b83a336b022e4518d89cb8047046bceee",
+      "language": "id",
+      "language_probability": 0.9045,
+      "duration": 3.43,
+      "transcript": "Bunyi yang terdengar. Pah!",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.36,
+          "avg_logprob": -0.8757861144840717,
+          "no_speech_prob": 0.02258698269724846
+        },
+        {
+          "start": 3.16,
+          "end": 3.66,
+          "avg_logprob": -0.8757861144840717,
+          "no_speech_prob": 0.02258698269724846
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "hash": "683c1ef8507bfec0e30811a8dcb05b4fe6c6f8a8d76c4df9e4ea3a51318033c4",
+      "expected": "meja",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/683c1ef8507bfec0e30811a8dcb05b4fe6c6f8a8d76c4df9e4ea3a51318033c4/audio.mp3",
+      "group": "narration",
+      "sha256": "9c3a05db4df25f5d053cd1fc68716bd79931d185a6c3dc3fe9b0055b2ac42ec0",
+      "language": "pt",
+      "language_probability": 0.757,
+      "duration": 1.32,
+      "transcript": "Meja.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.8104828000068665,
+          "no_speech_prob": 0.05913086235523224
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "hash": "89e2c4d08fa5864d88b392fc54459db5bd7f3c7069a0769b792865667859ed19",
+      "expected": "Kegiatan Ibu membuat makanan di dapur.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/89e2c4d08fa5864d88b392fc54459db5bd7f3c7069a0769b792865667859ed19/audio.mp3",
+      "group": "narration",
+      "sha256": "a4d54b16cee9e6f386d28ae297a2ed0b4a67922e06d41d8b3f00554d8aaf280c",
+      "language": "id",
+      "language_probability": 0.9913,
+      "duration": 5.26,
+      "transcript": "kegiatan ibu membuat makanan di dapur.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 5.0,
+          "avg_logprob": -0.261627670791414,
+          "no_speech_prob": 0.016300488263368607
+        }
+      ],
+      "decode_valid": true,
+      "verification": "automatic_content_match"
+    },
+    {
+      "hash": "94475948e6360b40e81fd11954c635304e1ff812eba6fa70dfa888d004760bec",
+      "expected": "Bunyi yang terdengar: /s/.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/94475948e6360b40e81fd11954c635304e1ff812eba6fa70dfa888d004760bec/audio.mp3",
+      "group": "narration",
+      "sha256": "3c2df7fc8b572f6b7f351a26681c331a7f5d03753415dd139cb3c42dd49dad86",
+      "language": "id",
+      "language_probability": 0.9527,
+      "duration": 3.53,
+      "transcript": "bunyi yang terdengar",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.5083381533622742,
+          "no_speech_prob": 0.11844110488891602
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "hash": "9ce333f9672cc0e52ff396dd1294375a5a8dfd4291f08c65944448520a667377",
+      "expected": "Pilih kalimat yang sesuai dengan petunjuk.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/9ce333f9672cc0e52ff396dd1294375a5a8dfd4291f08c65944448520a667377/audio.mp3",
+      "group": "narration",
+      "sha256": "c294e8e8e7952c4cb4fe7707270f77b1108f74c1cd1ba235842a4e7a2e45723a",
+      "language": "id",
+      "language_probability": 0.9719,
+      "duration": 3.83,
+      "transcript": "pilih kalimat yang sesuai dengan petunjuk.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 3.8000000000000003,
+          "avg_logprob": -0.3324008829453412,
+          "no_speech_prob": 0.10824765264987946
+        }
+      ],
+      "decode_valid": true,
+      "verification": "automatic_content_match"
+    },
+    {
+      "hash": "a3b8faf1ac27ddb0ebc20c66d35d9f2e152c42a8ab8a4403ce81c8c588622ca1",
+      "expected": "Pilih kata yang melengkapi kalimat.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/a3b8faf1ac27ddb0ebc20c66d35d9f2e152c42a8ab8a4403ce81c8c588622ca1/audio.mp3",
+      "group": "narration",
+      "sha256": "2946eeb63590820fdfad294f4a6cd2d5efa857598e0f4ebf2874c80f142ed777",
+      "language": "id",
+      "language_probability": 0.9795,
+      "duration": 3.94,
+      "transcript": "pilih kata yang melengkapi kalimat.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 4.0,
+          "avg_logprob": -0.41528494097292423,
+          "no_speech_prob": 0.059344612061977386
+        }
+      ],
+      "decode_valid": true,
+      "verification": "automatic_content_match"
+    },
+    {
+      "hash": "b8c81ddc8e08fd5f88f18b5530812f4b7005560b63a5a168332ab1f5242f6daa",
+      "expected": "Benda yang dipakai untuk membawa buku ke sekolah.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/b8c81ddc8e08fd5f88f18b5530812f4b7005560b63a5a168332ab1f5242f6daa/audio.mp3",
+      "group": "narration",
+      "sha256": "571b10a7258d4990ab12305738da4e17eec11734a4a524f1b517aa80a066d0ce",
+      "language": "id",
+      "language_probability": 0.9811,
+      "duration": 5.55,
+      "transcript": "Benda yang dipakai untuk membawa buku ke sekolah.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 5.5600000000000005,
+          "avg_logprob": -0.33922967471574483,
+          "no_speech_prob": 0.02627602219581604
+        }
+      ],
+      "decode_valid": true,
+      "verification": "automatic_content_match"
+    },
+    {
+      "hash": "bf02117999483ca7c40508e979f52e9fd2199f1c3125497091b0957f707970dc",
+      "expected": "Kata untuk dibaca saat latihan lisan.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/bf02117999483ca7c40508e979f52e9fd2199f1c3125497091b0957f707970dc/audio.mp3",
+      "group": "narration",
+      "sha256": "d304291ca47cd28b92680950f5d7e35bc3e5bdd043d7a086921ca9924610c263",
+      "language": "id",
+      "language_probability": 0.9817,
+      "duration": 5.71,
+      "transcript": "kata untuk dibaca saat latihan lisan.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 6.0,
+          "avg_logprob": -0.4794058322906494,
+          "no_speech_prob": 0.013229242525994778
+        }
+      ],
+      "decode_valid": true,
+      "verification": "automatic_content_match"
+    },
+    {
+      "hash": "c63dbd668ca457dd895dd15e2e0965bb745afea29106a0745c65b4c475a8bc60",
+      "expected": "Benda berisi halaman untuk dibaca.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/c63dbd668ca457dd895dd15e2e0965bb745afea29106a0745c65b4c475a8bc60/audio.mp3",
+      "group": "narration",
+      "sha256": "308101ae5a701e148b8a7b7f0a4e3f4b2f8922e83a7f9d1db4d5434e3ba91eb6",
+      "language": "id",
+      "language_probability": 0.9977,
+      "duration": 4.57,
+      "transcript": "benda berisi halaman untuk dibaca.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 4.4,
+          "avg_logprob": -0.36764224675985485,
+          "no_speech_prob": 0.0003042430034838617
+        }
+      ],
+      "decode_valid": true,
+      "verification": "automatic_content_match"
+    },
+    {
+      "hash": "c6af63a626f2ab296694c269d4c6f8419c1b6414c1c9268ae35e2a4b802157f9",
+      "expected": "Benda yang memiliki halaman dan dibaca.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/c6af63a626f2ab296694c269d4c6f8419c1b6414c1c9268ae35e2a4b802157f9/audio.mp3",
+      "group": "narration",
+      "sha256": "121f9f1bb77aed052d15dfbc840fb71b0f823494a2e25209d874a9242b4faa1d",
+      "language": "id",
+      "language_probability": 0.9866,
+      "duration": 4.57,
+      "transcript": "Benda yang memiliki halaman dan dibaca.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 4.5,
+          "avg_logprob": -0.31543776591618855,
+          "no_speech_prob": 0.0066063725389540195
+        }
+      ],
+      "decode_valid": true,
+      "verification": "automatic_content_match"
+    },
+    {
+      "hash": "ca0bbfaf860cfee28c3f2fd57c60af707ab53d1727f6264ebc5440ddb5367a98",
+      "expected": "Pilih kalimat dengan urutan kata yang benar.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/ca0bbfaf860cfee28c3f2fd57c60af707ab53d1727f6264ebc5440ddb5367a98/audio.mp3",
+      "group": "narration",
+      "sha256": "dff71e023305ff101cae05c660c21a204b05375c97da57993d464566e5ba48d6",
+      "language": "id",
+      "language_probability": 0.9946,
+      "duration": 4.69,
+      "transcript": "pilih kalimak dengan urutan kata yang benar.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 4.0,
+          "avg_logprob": -0.4127313478125466,
+          "no_speech_prob": 0.08164556324481964
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "hash": "d01c9343ace062c8a33470bea02650931a41b303e56623ddcebd17494c1a0783",
+      "expected": "Kegiatan menyiram tanaman pada pagi hari.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/d01c9343ace062c8a33470bea02650931a41b303e56623ddcebd17494c1a0783/audio.mp3",
+      "group": "narration",
+      "sha256": "c66282f57adf77416ff370690a061855ced02940d2baa287116b365bcb027841",
+      "language": "id",
+      "language_probability": 0.6376,
+      "duration": 5.54,
+      "transcript": "kegiatan mengiram tanaman pada pagi hari.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 5.0,
+          "avg_logprob": -0.3908068713019876,
+          "no_speech_prob": 0.04202693700790405
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "hash": "d4513f87da26d911fe74a58d5be3f8fb158160147cae1875c0e613c5b65891e4",
+      "expected": "Pilih suku kata pertama yang cocok dengan petunjuk.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/d4513f87da26d911fe74a58d5be3f8fb158160147cae1875c0e613c5b65891e4/audio.mp3",
+      "group": "narration",
+      "sha256": "5d45121ccfb381175acbdc84bc7d5e88805c1e7c7580395c0b78aeaaea293772",
+      "language": "id",
+      "language_probability": 0.9825,
+      "duration": 5.34,
+      "transcript": "pilih suku kata pertama yang cocok dengan petunjuk.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 5.0,
+          "avg_logprob": -0.2883550869791131,
+          "no_speech_prob": 0.13874495029449463
+        }
+      ],
+      "decode_valid": true,
+      "verification": "automatic_content_match"
+    },
+    {
+      "hash": "e0800b079a0ae8cce0a6f6b3ecb5b2ae4257eb8f0c73b59819970dd76e8e580f",
+      "expected": "Tempat murid belajar bersama Guru.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/e0800b079a0ae8cce0a6f6b3ecb5b2ae4257eb8f0c73b59819970dd76e8e580f/audio.mp3",
+      "group": "narration",
+      "sha256": "ecbe2f56516e32a9e1f505dc27c05cab00ceee0852262d75e2c2c8e14342f564",
+      "language": "id",
+      "language_probability": 0.9693,
+      "duration": 4.36,
+      "transcript": "tempat murid, belajar bersama guru.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 4.0,
+          "avg_logprob": -0.3412168105443319,
+          "no_speech_prob": 0.1383085697889328
+        }
+      ],
+      "decode_valid": true,
+      "verification": "automatic_content_match"
+    },
+    {
+      "hash": "e0ec22afe468706e81f414c51a31317b79db48648f2a63abc6bf429ffd90bc71",
+      "expected": "Pilih kalimat yang cocok dengan petunjuk.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/e0ec22afe468706e81f414c51a31317b79db48648f2a63abc6bf429ffd90bc71/audio.mp3",
+      "group": "narration",
+      "sha256": "884e4ee757d820ca0037cb080fe759cfa3e69dcd9f1e2c45e18eb355d9a8a726",
+      "language": "ms",
+      "language_probability": 0.5683,
+      "duration": 5.37,
+      "transcript": "pilih kalimat yang cocok dengan petunjuk.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 5.0,
+          "avg_logprob": -0.3519801702350378,
+          "no_speech_prob": 0.33549150824546814
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "hash": "e77f42935625025c44396385952985ae9626d5a9fa143f05c34b931d994a89e0",
+      "expected": "Kegiatan anak merapikan buku ke dalam tas.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/e77f42935625025c44396385952985ae9626d5a9fa143f05c34b931d994a89e0/audio.mp3",
+      "group": "narration",
+      "sha256": "e2ccac63ac17e0e3ed601331bf6d8c22ba8e0af7ab0b9c2c58c04f960482ac56",
+      "language": "id",
+      "language_probability": 0.9299,
+      "duration": 5.98,
+      "transcript": "kegiatan anak merapikan buku ke dalam tas.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 6.0,
+          "avg_logprob": -0.35671503403607535,
+          "no_speech_prob": 0.061797160655260086
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "hash": "e8352ece0308ac25d61f5db41e4ebc7233f32bcec2087cbb11ca64fcafd45b97",
+      "expected": "Bacalah kalimat dengan suara jelas.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/e8352ece0308ac25d61f5db41e4ebc7233f32bcec2087cbb11ca64fcafd45b97/audio.mp3",
+      "group": "narration",
+      "sha256": "98bf6b45201b7c6409029788c203d9d66795113ce2ddd40cc5ab6d1759affde2",
+      "language": "id",
+      "language_probability": 0.9901,
+      "duration": 4.7,
+      "transcript": "Baca lah, kalimat dengan suara jelas.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 4.8,
+          "avg_logprob": -0.477440611521403,
+          "no_speech_prob": 0.0031470104586333036
+        }
+      ],
+      "decode_valid": true,
+      "verification": "automatic_content_match"
+    },
+    {
+      "hash": "ef52d2f33b915717b6ff4fcc7c58bac2a3db794f6a4e081e06dd8f253da8498d",
+      "expected": "Buah yang jika dipotong melintang berbentuk bintang.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/ef52d2f33b915717b6ff4fcc7c58bac2a3db794f6a4e081e06dd8f253da8498d/audio.mp3",
+      "group": "narration",
+      "sha256": "c83d80f4b1a5b56fc51b4cc406b348b4f9b4cd025a4821a3c8c98b9ce1230b02",
+      "language": "id",
+      "language_probability": 0.9905,
+      "duration": 6.79,
+      "transcript": "Buah yang jika dipotong melintang berbentuk bintang.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 6.8,
+          "avg_logprob": -0.2701854570345445,
+          "no_speech_prob": 0.0044486611150205135
+        }
+      ],
+      "decode_valid": true,
+      "verification": "automatic_content_match"
+    },
+    {
+      "hash": "f54a69d404ebef142f03e63becea33517c50a7c96cdbf254609aaba211a67de9",
+      "expected": "Pilih kata yang sesuai dengan petunjuk.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/f54a69d404ebef142f03e63becea33517c50a7c96cdbf254609aaba211a67de9/audio.mp3",
+      "group": "narration",
+      "sha256": "a48b65d729621909dd7abb1e14916413e6414155ff78c6c888c679aead0024d5",
+      "language": "id",
+      "language_probability": 0.4952,
+      "duration": 4.21,
+      "transcript": "pilih kata yang sesuai dengan petunjuk.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 4.0,
+          "avg_logprob": -0.29204794939826517,
+          "no_speech_prob": 0.6829007863998413
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "hash": "f610ba02b3869e8c33d35aa01245fe7d29392873ee2a6bd3d5d7043fb3b014fc",
+      "expected": "Benda untuk melihat waktu.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/f610ba02b3869e8c33d35aa01245fe7d29392873ee2a6bd3d5d7043fb3b014fc/audio.mp3",
+      "group": "narration",
+      "sha256": "406282f6a7937a3652691c4aa96e0e663e8128df325e7d3b4a673365155069fd",
+      "language": "id",
+      "language_probability": 0.9457,
+      "duration": 3.36,
+      "transcript": "Benda untuk melihat waktu.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 3.3000000000000003,
+          "avg_logprob": -0.4008365571498871,
+          "no_speech_prob": 0.005193938966840506
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "hash": "fe0ec62c8f97928b92ee9d9482a7d8abc7d6050eec389c752c4add3f66017ad1",
+      "expected": "Pilih huruf yang sesuai dengan bunyi awal.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/fe0ec62c8f97928b92ee9d9482a7d8abc7d6050eec389c752c4add3f66017ad1/audio.mp3",
+      "group": "narration",
+      "sha256": "2639fa06577bebc0767ad7b92fb20449f79a955f3e579bf4777a2d9150b7a023",
+      "language": "id",
+      "language_probability": 0.8572,
+      "duration": 4.05,
+      "transcript": "Pilih, huruf yang sesuai dengan bunyi awal.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 4.0,
+          "avg_logprob": -0.3685667734397085,
+          "no_speech_prob": 0.246223583817482
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "hash": "ffafd806141f32bb34dbd4eaa5db330233de610a82ca4b2efd1656eab94fbd7e",
+      "expected": "Kalimat untuk latihan membaca lisan.",
+      "source": "Gemini Achernar configuration hash; historical provider output not independently identifiable from waveform",
+      "path": "api/storage/app/private/learning-audio/ffafd806141f32bb34dbd4eaa5db330233de610a82ca4b2efd1656eab94fbd7e/audio.mp3",
+      "group": "narration",
+      "sha256": "0b269dd06ef5ae6f5e45065131585cb3950643c447058059141849410aca68d8",
+      "language": "id",
+      "language_probability": 0.9955,
+      "duration": 4.41,
+      "transcript": "Kali mat untuk latihan membaca lisan.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 5.0,
+          "avg_logprob": -0.4758535146713257,
+          "no_speech_prob": 0.002674888586625457
+        }
+      ],
+      "decode_valid": true,
+      "verification": "automatic_content_match"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/letters/a.mp3",
+      "expected": "A",
+      "source": "Libra-TTS Sofia",
+      "group": "letters",
+      "sha256": "7a1438f9d31c8ebd0d8e6d0355bcf4e5f6c700208f2aac5541424538f59c9892",
+      "language": "en",
+      "language_probability": 0.3419,
+      "duration": 0.8,
+      "transcript": "Ah.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 0.5,
+          "avg_logprob": -0.8945730209350586,
+          "no_speech_prob": 0.31696030497550964
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/words/a.mp3",
+      "expected": "Apel",
+      "source": "Libra-TTS Sofia",
+      "group": "words",
+      "sha256": "12424219a1e515b04490ce835ae77dee9baaf95919a0acbcd00aa0e9960722f4",
+      "language": "en",
+      "language_probability": 0.3595,
+      "duration": 0.96,
+      "transcript": "Apple",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 0.5,
+          "avg_logprob": -0.8048889935016632,
+          "no_speech_prob": 0.12106245011091232
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/letters/b.mp3",
+      "expected": "Be",
+      "source": "Libra-TTS Sofia",
+      "group": "letters",
+      "sha256": "da7dc124a5d2724dbb462d2ed6454d134647f990754af3165f20937c3960b2dc",
+      "language": "en",
+      "language_probability": 0.7457,
+      "duration": 0.88,
+      "transcript": "Bye.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -1.0446605682373047,
+          "no_speech_prob": 0.27577492594718933
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/words/b.mp3",
+      "expected": "Buku",
+      "source": "Libra-TTS Sofia",
+      "group": "words",
+      "sha256": "e045b94b3bace01eb4f0f8592627d903cb245fce2d783099912bc9df39c425de",
+      "language": "ja",
+      "language_probability": 0.298,
+      "duration": 1.12,
+      "transcript": "ぶっこ",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.9013826648394266,
+          "no_speech_prob": 0.30218836665153503
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/letters/c.mp3",
+      "expected": "Ce",
+      "source": "Libra-TTS Sofia",
+      "group": "letters",
+      "sha256": "17a807bcc2ee5eb559e6cc9edcd18ef8cfda8a441b18d67a2d3b7cdde8b660b7",
+      "language": "en",
+      "language_probability": 0.4753,
+      "duration": 0.88,
+      "transcript": "So",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -1.0683960914611816,
+          "no_speech_prob": 0.5678507089614868
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/words/c.mp3",
+      "expected": "Cicak",
+      "source": "Libra-TTS Sofia",
+      "group": "words",
+      "sha256": "2387426480aa8b95647e5c23538a4fa1442d43c82d0431e0c274cac2f4543a8e",
+      "language": "ja",
+      "language_probability": 0.7515,
+      "duration": 1.12,
+      "transcript": "チッチャーク",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.7043247222900391,
+          "no_speech_prob": 0.08218467235565186
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/letters/d.mp3",
+      "expected": "De",
+      "source": "Libra-TTS Sofia",
+      "group": "letters",
+      "sha256": "46a62372d2edc57f825e576c23fa99a02ecb5587507fe2e62b3e6ee9d10071dc",
+      "language": "en",
+      "language_probability": 0.4164,
+      "duration": 0.96,
+      "transcript": "D.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.7594642639160156,
+          "no_speech_prob": 0.32418930530548096
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/words/d.mp3",
+      "expected": "Dadu",
+      "source": "Libra-TTS Sofia",
+      "group": "words",
+      "sha256": "41d96b1f2ec5b4cc152ecb0fe22662224d718b48fa6f42ee13a49dbfb3283f80",
+      "language": "fr",
+      "language_probability": 0.4722,
+      "duration": 1.04,
+      "transcript": "D'accord.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.8543959174837384,
+          "no_speech_prob": 0.07457738369703293
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/letters/e.mp3",
+      "expected": "E",
+      "source": "Libra-TTS Sofia",
+      "group": "letters",
+      "sha256": "96411aa612ff875fa4f4e3a89e331edaf2c82d1d8dc1154b3b41cc6d6bdde38f",
+      "language": "en",
+      "language_probability": 0.6496,
+      "duration": 0.88,
+      "transcript": "A",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.6682491302490234,
+          "no_speech_prob": 0.5017573237419128
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/words/e.mp3",
+      "expected": "Ember",
+      "source": "Libra-TTS Sofia",
+      "group": "words",
+      "sha256": "ece60cb89a6009c5377275138cfe6dd031009de0ad1e95cb1a11c25eb30f60ad",
+      "language": "en",
+      "language_probability": 0.3666,
+      "duration": 1.2,
+      "transcript": "Ember.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.6609853108723959,
+          "no_speech_prob": 0.19516804814338684
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/letters/f.mp3",
+      "expected": "Ef",
+      "source": "Libra-TTS Sofia",
+      "group": "letters",
+      "sha256": "9b52f5b44d2d5bb73511c0a66f3184e05036a294f70fbcf7372da70e315f8ded",
+      "language": "en",
+      "language_probability": 0.802,
+      "duration": 0.96,
+      "transcript": "F.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.6825160980224609,
+          "no_speech_prob": 0.2716769278049469
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/words/f.mp3",
+      "expected": "Foto",
+      "source": "Libra-TTS Sofia",
+      "group": "words",
+      "sha256": "fa9b75a5b815356e3c9efe2e3e18b5fd11fa384b833b1f90f40510bb10deb2d7",
+      "language": "ja",
+      "language_probability": 0.4927,
+      "duration": 1.04,
+      "transcript": "フォト。",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.6872565820813179,
+          "no_speech_prob": 0.09535544365644455
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/letters/g.mp3",
+      "expected": "Ge",
+      "source": "Libra-TTS Sofia",
+      "group": "letters",
+      "sha256": "8823cfe6c4ce586f40f1f241c81423483f6bee0d142d21b06d99316180c811e6",
+      "language": "en",
+      "language_probability": 0.4361,
+      "duration": 0.96,
+      "transcript": "Yeah.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 0.5,
+          "avg_logprob": -0.6675487518310547,
+          "no_speech_prob": 0.16930456459522247
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/words/g.mp3",
+      "expected": "Gajah",
+      "source": "Libra-TTS Sofia",
+      "group": "words",
+      "sha256": "81b75e523539e142004789c7a62e63df0edacaf344a3ccb805190a9fcf374c44",
+      "language": "ja",
+      "language_probability": 0.2749,
+      "duration": 1.36,
+      "transcript": "ガッチャー",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -1.0121092455727714,
+          "no_speech_prob": 0.1264481544494629
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/letters/h.mp3",
+      "expected": "Ha",
+      "source": "Libra-TTS Sofia",
+      "group": "letters",
+      "sha256": "31158c4f059b38cf8cbcf9e32e10bc818deaa4b3991e4dcaddc0128ab7916f37",
+      "language": "en",
+      "language_probability": 0.5869,
+      "duration": 0.72,
+      "transcript": "Ha!",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 0.5,
+          "avg_logprob": -0.9042926788330078,
+          "no_speech_prob": 0.4856761395931244
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/words/h.mp3",
+      "expected": "Hujan",
+      "source": "Libra-TTS Sofia",
+      "group": "words",
+      "sha256": "eecd0deef80f9cd4bc273f7532ce5c9cf359d17155df1e6997a72098476735fe",
+      "language": "pl",
+      "language_probability": 0.3065,
+      "duration": 1.2,
+      "transcript": "Hojan.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.891046424706777,
+          "no_speech_prob": 0.07413066178560257
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/letters/i.mp3",
+      "expected": "I",
+      "source": "Libra-TTS Sofia",
+      "group": "letters",
+      "sha256": "fe0e46ed8a8a100601e0b5a4abd97cbffb0fd7db9feec2ef2bbc9db13a73c0ba",
+      "language": "ja",
+      "language_probability": 0.4566,
+      "duration": 0.88,
+      "transcript": "いっ",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -1.1392534255981446,
+          "no_speech_prob": 0.14920765161514282
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/words/i.mp3",
+      "expected": "Ikan",
+      "source": "Libra-TTS Sofia",
+      "group": "words",
+      "sha256": "6b693c44d1df11e61056b5720ab03b97676332fc016ae7d9cb2632abb491904b",
+      "language": "ja",
+      "language_probability": 0.4888,
+      "duration": 1.12,
+      "transcript": "いかん",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.5839747190475464,
+          "no_speech_prob": 0.07330065965652466
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/letters/j.mp3",
+      "expected": "Je",
+      "source": "Libra-TTS Sofia",
+      "group": "letters",
+      "sha256": "47df922c365668c249ddc0e2285ff017c1d15fcb5a326421ae22aacacd78d030",
+      "language": "en",
+      "language_probability": 0.449,
+      "duration": 0.96,
+      "transcript": "See you next time.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -1.2185091972351074,
+          "no_speech_prob": 0.2605641186237335
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/words/j.mp3",
+      "expected": "Jeruk",
+      "source": "Libra-TTS Sofia",
+      "group": "words",
+      "sha256": "8e57d01eb1016e00c14672857b8d63c122625ec4a66f77c762b2940ef3c9e50f",
+      "language": "hi",
+      "language_probability": 0.3008,
+      "duration": 1.12,
+      "transcript": "जिरोग जिरोग जिरोग जिरोग जिरोग जिरोग जिरोग जिरोग जिरोग जिरोग जिरोग जिरोग जिरोग",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.12,
+          "avg_logprob": -0.4539557785116216,
+          "no_speech_prob": 0.24010519683361053
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/letters/k.mp3",
+      "expected": "Ka",
+      "source": "Libra-TTS Sofia",
+      "group": "letters",
+      "sha256": "33ca45c3a58626a15d4fb7bba80826aa9313dc085832b67eca39fc7c4393d1f0",
+      "language": "zh",
+      "language_probability": 0.3293,
+      "duration": 1.04,
+      "transcript": "看",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -1.345918893814087,
+          "no_speech_prob": 0.15563565492630005
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/words/k.mp3",
+      "expected": "Kucing",
+      "source": "Libra-TTS Sofia",
+      "group": "words",
+      "sha256": "3f169ef83000dbcbee40e7287e29e8db1a17ecb73ff52901ee26696c360f7d76",
+      "language": "ko",
+      "language_probability": 0.3738,
+      "duration": 1.28,
+      "transcript": "쿠칭",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -1.0024959842363994,
+          "no_speech_prob": 0.09464319795370102
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/letters/l.mp3",
+      "expected": "El",
+      "source": "Libra-TTS Sofia",
+      "group": "letters",
+      "sha256": "c8ba15b88b228e8c1f252f7c5fc9fd378414161c11057ee9026e7740d88d9348",
+      "language": "en",
+      "language_probability": 0.6768,
+      "duration": 0.8,
+      "transcript": "L",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -1.0142834186553955,
+          "no_speech_prob": 0.44693028926849365
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/words/l.mp3",
+      "expected": "Lampu",
+      "source": "Libra-TTS Sofia",
+      "group": "words",
+      "sha256": "df03cdc752fbe0235d7dbd643306812135a1a3d9e2d2f5b50e71dba9d0fa1852",
+      "language": "fr",
+      "language_probability": 0.1536,
+      "duration": 1.2,
+      "transcript": "Lampeau.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.8879524980272565,
+          "no_speech_prob": 0.15790189802646637
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/letters/m.mp3",
+      "expected": "Em",
+      "source": "Libra-TTS Sofia",
+      "group": "letters",
+      "sha256": "6575e68a3bad5cddd56854fe3dfd79968ccdf3a09c93b23d1db31e7bdf166685",
+      "language": "en",
+      "language_probability": 0.5914,
+      "duration": 0.8,
+      "transcript": "I'm...",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -1.303082803885142,
+          "no_speech_prob": 0.3690192997455597
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/words/m.mp3",
+      "expected": "Mangga",
+      "source": "Libra-TTS Sofia",
+      "group": "words",
+      "sha256": "bc76ca12dd8b454f1b785136e6cde172c643d7f57b82be2d099e6e6ab6ee0d20",
+      "language": "th",
+      "language_probability": 0.1823,
+      "duration": 1.04,
+      "transcript": "มังดี",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.6883244886994362,
+          "no_speech_prob": 0.20818668603897095
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/letters/n.mp3",
+      "expected": "En",
+      "source": "Libra-TTS Sofia",
+      "group": "letters",
+      "sha256": "1511dcce29c22abd7fa0b2f601a14adcd80f2c5c22b8f3d6cc766b5b0ec27475",
+      "language": "en",
+      "language_probability": 0.6482,
+      "duration": 0.88,
+      "transcript": "You",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.9837052524089813,
+          "no_speech_prob": 0.4849547743797302
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/words/n.mp3",
+      "expected": "Nanas",
+      "source": "Libra-TTS Sofia",
+      "group": "words",
+      "sha256": "e15dacb90ba9d289dd19c3dc104144590b1b756c3c4cca76d020b4c7cc442fec",
+      "language": "ja",
+      "language_probability": 0.4988,
+      "duration": 1.2,
+      "transcript": "ママス",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.49604033430417377,
+          "no_speech_prob": 0.08736056834459305
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/letters/o.mp3",
+      "expected": "O",
+      "source": "Libra-TTS Sofia",
+      "group": "letters",
+      "sha256": "231724bb91ba1eb00ceaa93b60195a9b9cbe999f7558803c9a94ecba8f0aaf5a",
+      "language": "en",
+      "language_probability": 0.5704,
+      "duration": 0.8,
+      "transcript": "or",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.9901672303676605,
+          "no_speech_prob": 0.42181551456451416
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/words/o.mp3",
+      "expected": "Obat",
+      "source": "Libra-TTS Sofia",
+      "group": "words",
+      "sha256": "2e0ff6b746f355228ca5e2a67287a73478708254232e7548b9e7aaeee7f1e012",
+      "language": "cs",
+      "language_probability": 0.2214,
+      "duration": 1.04,
+      "transcript": "obět.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.8927834374564034,
+          "no_speech_prob": 0.28441280126571655
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/letters/p.mp3",
+      "expected": "Pe",
+      "source": "Libra-TTS Sofia",
+      "group": "letters",
+      "sha256": "8cef29264de09338b55bead1f816f2bb7fea724b11f2b71e0850405ef3aced6f",
+      "language": "en",
+      "language_probability": 0.5019,
+      "duration": 0.88,
+      "transcript": "Bye.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.8988876342773438,
+          "no_speech_prob": 0.23918528854846954
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/words/p.mp3",
+      "expected": "Pisang",
+      "source": "Libra-TTS Sofia",
+      "group": "words",
+      "sha256": "df958aabb2fcebe74c9d9f292763f7e4b3c9779c1b00fac6dbe87315135c91cf",
+      "language": "ko",
+      "language_probability": 0.1959,
+      "duration": 1.04,
+      "transcript": "비상",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.6818376541137695,
+          "no_speech_prob": 0.13517552614212036
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/letters/q.mp3",
+      "expected": "Ki",
+      "source": "Libra-TTS Sofia",
+      "group": "letters",
+      "sha256": "d5b2a834da4ce7b3365278db4cbc072734e6606c394ece53a4750dd1ed8229d8",
+      "language": "ja",
+      "language_probability": 0.5822,
+      "duration": 0.96,
+      "transcript": "キー",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.8385635375976562,
+          "no_speech_prob": 0.13784612715244293
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/words/q.mp3",
+      "expected": "Qari",
+      "source": "Libra-TTS Sofia",
+      "group": "words",
+      "sha256": "79165ea901d0c6cc17285d8029981e534b81f49e4cb26be27a394b0549f15508",
+      "language": "ja",
+      "language_probability": 0.2912,
+      "duration": 1.2,
+      "transcript": "カリー",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.6713854273160299,
+          "no_speech_prob": 0.241770401597023
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/letters/r.mp3",
+      "expected": "Er",
+      "source": "Libra-TTS Sofia",
+      "group": "letters",
+      "sha256": "abccccc3e44148315e8ff719d3fa7c3a5c71efad09bb326e3c82722adb422d9b",
+      "language": "en",
+      "language_probability": 0.6278,
+      "duration": 0.8,
+      "transcript": "You",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.9720077812671661,
+          "no_speech_prob": 0.6269617676734924
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/words/r.mp3",
+      "expected": "Roti",
+      "source": "Libra-TTS Sofia",
+      "group": "words",
+      "sha256": "402e6673bb4366f500b61503855a6e628d05ef07460de9d0cc3a3888710af31a",
+      "language": "hi",
+      "language_probability": 0.1666,
+      "duration": 1.2,
+      "transcript": "Roti",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.688408088684082,
+          "no_speech_prob": 0.13622364401817322
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/letters/s.mp3",
+      "expected": "Es",
+      "source": "Libra-TTS Sofia",
+      "group": "letters",
+      "sha256": "b31bf4771dedc02f462d9e74e4af8c43c0846b304da9029efa1a1cddf79dc8e4",
+      "language": "en",
+      "language_probability": 0.5665,
+      "duration": 1.04,
+      "transcript": "S.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.6738056182861328,
+          "no_speech_prob": 0.24040602147579193
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/words/s.mp3",
+      "expected": "Sapi",
+      "source": "Libra-TTS Sofia",
+      "group": "words",
+      "sha256": "074a809b22a9497e7ff22a6c0cc358a394654a67a2920852b8721523acbace6a",
+      "language": "hi",
+      "language_probability": 0.1331,
+      "duration": 1.36,
+      "transcript": "Saabbi",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.5802553395430247,
+          "no_speech_prob": 0.1357695311307907
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/letters/t.mp3",
+      "expected": "Te",
+      "source": "Libra-TTS Sofia",
+      "group": "letters",
+      "sha256": "44195a0c4a11c6002c4e58377529382402cb56d390a470733ebe7768632210ed",
+      "language": "hi",
+      "language_probability": 0.5923,
+      "duration": 0.96,
+      "transcript": "Pee.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 0.84,
+          "avg_logprob": -1.18924876054128,
+          "no_speech_prob": 0.08136331290006638
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/words/t.mp3",
+      "expected": "Topi",
+      "source": "Libra-TTS Sofia",
+      "group": "words",
+      "sha256": "a0feed7790c068d353d85e307646dfd2116f09cd3a4f06b981094aab9c48b705",
+      "language": "ja",
+      "language_probability": 0.1569,
+      "duration": 0.96,
+      "transcript": "ポッピー",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.7110706227166312,
+          "no_speech_prob": 0.21628360450267792
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/letters/u.mp3",
+      "expected": "U",
+      "source": "Libra-TTS Sofia",
+      "group": "letters",
+      "sha256": "df839aa44af365c7671480b04530938deccca7f981536585543a1b834f788a1c",
+      "language": "en",
+      "language_probability": 0.3813,
+      "duration": 0.8,
+      "transcript": "Ooh.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 0.5,
+          "avg_logprob": -0.8628030776977539,
+          "no_speech_prob": 0.23057053983211517
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/words/u.mp3",
+      "expected": "Ular",
+      "source": "Libra-TTS Sofia",
+      "group": "words",
+      "sha256": "76f2abe0e93a047a32dca8cf77298727e71b100d0fa98700a2efb5814574fc31",
+      "language": "es",
+      "language_probability": 0.1744,
+      "duration": 1.04,
+      "transcript": "ULAR.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -1.0827014105660575,
+          "no_speech_prob": 0.13649190962314606
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/letters/v.mp3",
+      "expected": "Ve",
+      "source": "Libra-TTS Sofia",
+      "group": "letters",
+      "sha256": "eb244d0e1810dfd31a35b8c846756d0d357eb909faca010ea3d3fa3203702f6d",
+      "language": "en",
+      "language_probability": 0.6677,
+      "duration": 1.04,
+      "transcript": "Faye",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -1.0937399864196777,
+          "no_speech_prob": 0.2856367230415344
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/words/v.mp3",
+      "expected": "Vas",
+      "source": "Libra-TTS Sofia",
+      "group": "words",
+      "sha256": "97021a4f22906aac57b3e21724b11ee6e64a0d4f5868c1248dbb770c27b49d23",
+      "language": "de",
+      "language_probability": 0.2494,
+      "duration": 1.04,
+      "transcript": "Was?",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.7287727355957031,
+          "no_speech_prob": 0.09317975491285324
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/letters/w.mp3",
+      "expected": "We",
+      "source": "Libra-TTS Sofia",
+      "group": "letters",
+      "sha256": "0ce4de3e41c9b110042ffc335beb3030ac6264a0760838fcbc3a73f4d7fb35fc",
+      "language": "en",
+      "language_probability": 0.4831,
+      "duration": 1.04,
+      "transcript": "What?",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.9313995361328125,
+          "no_speech_prob": 0.12462212145328522
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/words/w.mp3",
+      "expected": "Wortel",
+      "source": "Libra-TTS Sofia",
+      "group": "words",
+      "sha256": "1220f372ad4d906dbfccc43557d2a1f39d945e312527cb9d092d798db47d0d7c",
+      "language": "en",
+      "language_probability": 0.4525,
+      "duration": 1.12,
+      "transcript": "Work all.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -1.0695348183314006,
+          "no_speech_prob": 0.16186966001987457
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/letters/x.mp3",
+      "expected": "Eks",
+      "source": "Libra-TTS Sofia",
+      "group": "letters",
+      "sha256": "a69aac3d7acc5f558547c405548e7a84911ad40f3fc74b972f9188a61149a373",
+      "language": "en",
+      "language_probability": 0.7365,
+      "duration": 1.04,
+      "transcript": "X",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.485048308968544,
+          "no_speech_prob": 0.31242531538009644
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/words/x.mp3",
+      "expected": "Xilofon",
+      "source": "Libra-TTS Sofia",
+      "group": "words",
+      "sha256": "cbca471f5779f08fa744d55d56053e9d7236df60274b65fe4c2a1b26394aa89d",
+      "language": "en",
+      "language_probability": 0.3554,
+      "duration": 1.04,
+      "transcript": "Seal off on.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.9342685767582485,
+          "no_speech_prob": 0.13151952624320984
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/letters/y.mp3",
+      "expected": "Ye",
+      "source": "Libra-TTS Sofia",
+      "group": "letters",
+      "sha256": "3e84b17d7f3e4bbe8e9e7f7b827100bc194424273386f97709241ca006e49808",
+      "language": "en",
+      "language_probability": 0.7389,
+      "duration": 0.88,
+      "transcript": "Yeah.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.7083335876464844,
+          "no_speech_prob": 0.20304912328720093
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/words/y.mp3",
+      "expected": "Yoyo",
+      "source": "Libra-TTS Sofia",
+      "group": "words",
+      "sha256": "c0cacf54e99fe91dbb16539ec6ca76a3ebf4a2979d6a3862f2af22c765af5dca",
+      "language": "ja",
+      "language_probability": 0.9084,
+      "duration": 1.12,
+      "transcript": "よよ",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.6215332508087158,
+          "no_speech_prob": 0.06378554552793503
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/letters/z.mp3",
+      "expected": "Zet",
+      "source": "Libra-TTS Sofia",
+      "group": "letters",
+      "sha256": "99a3fc49bb074547109e8e62287a8cfedc2f95f298631fa3924a7a76cdef8bb2",
+      "language": "en",
+      "language_probability": 0.16,
+      "duration": 1.12,
+      "transcript": "Z",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.0,
+          "avg_logprob": -0.636923298239708,
+          "no_speech_prob": 0.3171587288379669
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    },
+    {
+      "path": "mobile/assets/audio/alphabet/words/z.mp3",
+      "expected": "Zebra",
+      "source": "Libra-TTS Sofia",
+      "group": "words",
+      "sha256": "f65618d8eec59b90bea73de41d114bf1c84b6ae91e7260e7429de90db81840b7",
+      "language": "pl",
+      "language_probability": 0.5747,
+      "duration": 1.2,
+      "transcript": "Zebra.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "avg_logprob": -0.6078759829203287,
+          "no_speech_prob": 0.1395271122455597
+        }
+      ],
+      "decode_valid": true,
+      "verification": "manual_listening_required"
+    }
+  ]
+}

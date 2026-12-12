@@ -1,0 +1,1288 @@
+{
+  "dataset": "bacatepat-literacy-audio-v1",
+  "verification": "Whisper base CPU int8; automatic language detection; no reference prompt; normalized exact transcript, id probability >=0.95, segment avg_logprob >=-0.5. Automated content verification only, not human pronunciation certification.",
+  "assets": {
+    "a7de542ed10c07d183385761f9a47480073e21f3ed2a963891060ce2a641ea9b": {
+      "hash": "16a99280b289c8db84f8f4412b235277efda1460982ee0d5a2c8e05b1bc514cc",
+      "expected": "Hewan yang berjalan dengan empat kaki dan dapat ditunggangi.",
+      "source": "Gemini Achernar",
+      "path": "api/storage/app/private/learning-audio/16a99280b289c8db84f8f4412b235277efda1460982ee0d5a2c8e05b1bc514cc/audio.mp3",
+      "group": "narration",
+      "sha256": "a7de542ed10c07d183385761f9a47480073e21f3ed2a963891060ce2a641ea9b",
+      "language": "id",
+      "language_probability": 0.9933,
+      "duration": 7.31,
+      "transcript": "Hewan yang berjalan dengan empat kaki dan dapat ditunggangi.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 7.0,
+          "avg_logprob": -0.3487287816547212,
+          "no_speech_prob": 0.014759744517505169
+        }
+      ]
+    },
+    "890dc806ba9dbec79b1e3b6ab8f419f9bb53f35b5117f50507cf8854c0abfba1": {
+      "hash": "186f257e2c015c13a03af8e77939cd03ba532dbece63e3bfa4e102d3d7645b4c",
+      "expected": "Benda untuk duduk di kelas.",
+      "source": "Gemini Achernar",
+      "path": "api/storage/app/private/learning-audio/186f257e2c015c13a03af8e77939cd03ba532dbece63e3bfa4e102d3d7645b4c/audio.mp3",
+      "group": "narration",
+      "sha256": "890dc806ba9dbec79b1e3b6ab8f419f9bb53f35b5117f50507cf8854c0abfba1",
+      "language": "id",
+      "language_probability": 0.9985,
+      "duration": 4.18,
+      "transcript": "Benda untuk duduk di kelas.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 4.0,
+          "avg_logprob": -0.3456665774186452,
+          "no_speech_prob": 0.0008343156077899039
+        }
+      ]
+    },
+    "64f0624411fac598d1b9dc6c158138401270a03a43eab20a48bba6cf307d7e2a": {
+      "hash": "1b60b929b7db6ac1e80fd2c5c6c49d5be22ee9f78aa74951d9dd5feb8099551e",
+      "expected": "Kegiatan menanam bunga di halaman.",
+      "source": "Gemini Achernar",
+      "path": "api/storage/app/private/learning-audio/1b60b929b7db6ac1e80fd2c5c6c49d5be22ee9f78aa74951d9dd5feb8099551e/audio.mp3",
+      "group": "narration",
+      "sha256": "64f0624411fac598d1b9dc6c158138401270a03a43eab20a48bba6cf307d7e2a",
+      "language": "id",
+      "language_probability": 0.9611,
+      "duration": 4.3,
+      "transcript": "kegiatan menanam bunga di Halaman.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 4.2,
+          "avg_logprob": -0.46789675019681454,
+          "no_speech_prob": 0.006197757553309202
+        }
+      ]
+    },
+    "333ede7cc61937a02ad6662d77db33cb6714619683a242af4f3d5f1904e3c531": {
+      "hash": "2687cd2e5e5d40700058bb81c5edb43c05480a0280876c050f3b925abc001fbb",
+      "expected": "Buah berwarna kuning yang disukai banyak anak.",
+      "source": "Gemini Achernar",
+      "path": "api/storage/app/private/learning-audio/2687cd2e5e5d40700058bb81c5edb43c05480a0280876c050f3b925abc001fbb/audio.mp3",
+      "group": "narration",
+      "sha256": "333ede7cc61937a02ad6662d77db33cb6714619683a242af4f3d5f1904e3c531",
+      "language": "id",
+      "language_probability": 0.9889,
+      "duration": 6.08,
+      "transcript": "Buah berwarna kuning yang disukai banyak anak.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 6.0,
+          "avg_logprob": -0.31264282675350413,
+          "no_speech_prob": 0.02902248501777649
+        }
+      ]
+    },
+    "47fc7aef41583b12ce0abc04bdeb05316e917446c6c422234613536746d6cdb0": {
+      "hash": "30cc827a13f1911efde0724e02b265472118a3c11c19510bc620039fd1aa9bc1",
+      "expected": "Benda bundar yang biasa ditendang saat bermain.",
+      "source": "Gemini Achernar",
+      "path": "api/storage/app/private/learning-audio/30cc827a13f1911efde0724e02b265472118a3c11c19510bc620039fd1aa9bc1/audio.mp3",
+      "group": "narration",
+      "sha256": "47fc7aef41583b12ce0abc04bdeb05316e917446c6c422234613536746d6cdb0",
+      "language": "id",
+      "language_probability": 0.9754,
+      "duration": 5.09,
+      "transcript": "Benda Bundar, yang biasa ditendang saat bermain.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 5.0,
+          "avg_logprob": -0.34006086654133266,
+          "no_speech_prob": 0.022950459271669388
+        }
+      ]
+    },
+    "a4d54b16cee9e6f386d28ae297a2ed0b4a67922e06d41d8b3f00554d8aaf280c": {
+      "hash": "89e2c4d08fa5864d88b392fc54459db5bd7f3c7069a0769b792865667859ed19",
+      "expected": "Kegiatan Ibu membuat makanan di dapur.",
+      "source": "Gemini Achernar",
+      "path": "api/storage/app/private/learning-audio/89e2c4d08fa5864d88b392fc54459db5bd7f3c7069a0769b792865667859ed19/audio.mp3",
+      "group": "narration",
+      "sha256": "a4d54b16cee9e6f386d28ae297a2ed0b4a67922e06d41d8b3f00554d8aaf280c",
+      "language": "id",
+      "language_probability": 0.9913,
+      "duration": 5.26,
+      "transcript": "kegiatan ibu membuat makanan di dapur.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 5.0,
+          "avg_logprob": -0.261627670791414,
+          "no_speech_prob": 0.016300488263368607
+        }
+      ]
+    },
+    "571b10a7258d4990ab12305738da4e17eec11734a4a524f1b517aa80a066d0ce": {
+      "hash": "b8c81ddc8e08fd5f88f18b5530812f4b7005560b63a5a168332ab1f5242f6daa",
+      "expected": "Benda yang dipakai untuk membawa buku ke sekolah.",
+      "source": "Gemini Achernar",
+      "path": "api/storage/app/private/learning-audio/b8c81ddc8e08fd5f88f18b5530812f4b7005560b63a5a168332ab1f5242f6daa/audio.mp3",
+      "group": "narration",
+      "sha256": "571b10a7258d4990ab12305738da4e17eec11734a4a524f1b517aa80a066d0ce",
+      "language": "id",
+      "language_probability": 0.9811,
+      "duration": 5.55,
+      "transcript": "Benda yang dipakai untuk membawa buku ke sekolah.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 5.5600000000000005,
+          "avg_logprob": -0.33922967471574483,
+          "no_speech_prob": 0.02627602219581604
+        }
+      ]
+    },
+    "308101ae5a701e148b8a7b7f0a4e3f4b2f8922e83a7f9d1db4d5434e3ba91eb6": {
+      "hash": "c63dbd668ca457dd895dd15e2e0965bb745afea29106a0745c65b4c475a8bc60",
+      "expected": "Benda berisi halaman untuk dibaca.",
+      "source": "Gemini Achernar",
+      "path": "api/storage/app/private/learning-audio/c63dbd668ca457dd895dd15e2e0965bb745afea29106a0745c65b4c475a8bc60/audio.mp3",
+      "group": "narration",
+      "sha256": "308101ae5a701e148b8a7b7f0a4e3f4b2f8922e83a7f9d1db4d5434e3ba91eb6",
+      "language": "id",
+      "language_probability": 0.9977,
+      "duration": 4.57,
+      "transcript": "benda berisi halaman untuk dibaca.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 4.4,
+          "avg_logprob": -0.36764224675985485,
+          "no_speech_prob": 0.0003042430034838617
+        }
+      ]
+    },
+    "ecbe2f56516e32a9e1f505dc27c05cab00ceee0852262d75e2c2c8e14342f564": {
+      "hash": "e0800b079a0ae8cce0a6f6b3ecb5b2ae4257eb8f0c73b59819970dd76e8e580f",
+      "expected": "Tempat murid belajar bersama Guru.",
+      "source": "Gemini Achernar",
+      "path": "api/storage/app/private/learning-audio/e0800b079a0ae8cce0a6f6b3ecb5b2ae4257eb8f0c73b59819970dd76e8e580f/audio.mp3",
+      "group": "narration",
+      "sha256": "ecbe2f56516e32a9e1f505dc27c05cab00ceee0852262d75e2c2c8e14342f564",
+      "language": "id",
+      "language_probability": 0.9693,
+      "duration": 4.36,
+      "transcript": "tempat murid, belajar bersama guru.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 4.0,
+          "avg_logprob": -0.3412168105443319,
+          "no_speech_prob": 0.1383085697889328
+        }
+      ]
+    },
+    "c83d80f4b1a5b56fc51b4cc406b348b4f9b4cd025a4821a3c8c98b9ce1230b02": {
+      "hash": "ef52d2f33b915717b6ff4fcc7c58bac2a3db794f6a4e081e06dd8f253da8498d",
+      "expected": "Buah yang jika dipotong melintang berbentuk bintang.",
+      "source": "Gemini Achernar",
+      "path": "api/storage/app/private/learning-audio/ef52d2f33b915717b6ff4fcc7c58bac2a3db794f6a4e081e06dd8f253da8498d/audio.mp3",
+      "group": "narration",
+      "sha256": "c83d80f4b1a5b56fc51b4cc406b348b4f9b4cd025a4821a3c8c98b9ce1230b02",
+      "language": "id",
+      "language_probability": 0.9905,
+      "duration": 6.79,
+      "transcript": "Buah yang jika dipotong melintang berbentuk bintang.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 6.8,
+          "avg_logprob": -0.2701854570345445,
+          "no_speech_prob": 0.0044486611150205135
+        }
+      ]
+    },
+    "d9627ad9eb829e9eccedb4991cfae47ccfed1a5d3649d0d32708087687bcd782": {
+      "hash": "445f20c9c4af65b8cf17ae2ccdfd0334a494692a38fdaefe4c7342a4824bfa25",
+      "expected": "Bacalah kata dengan suara jelas.",
+      "source": "Gemini Achernar",
+      "path": "api/storage/app/private/learning-audio/445f20c9c4af65b8cf17ae2ccdfd0334a494692a38fdaefe4c7342a4824bfa25/audio.mp3",
+      "group": "narration",
+      "sha256": "d9627ad9eb829e9eccedb4991cfae47ccfed1a5d3649d0d32708087687bcd782",
+      "language": "id",
+      "language_probability": 0.998,
+      "duration": 4.3,
+      "transcript": "Baca lah kata dengan suara jelas.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 4.3,
+          "avg_logprob": -0.3755246549844742,
+          "no_speech_prob": 0.0030621346086263657
+        }
+      ]
+    },
+    "5d45121ccfb381175acbdc84bc7d5e88805c1e7c7580395c0b78aeaaea293772": {
+      "hash": "d4513f87da26d911fe74a58d5be3f8fb158160147cae1875c0e613c5b65891e4",
+      "expected": "Pilih suku kata pertama yang cocok dengan petunjuk.",
+      "source": "Gemini Achernar",
+      "path": "api/storage/app/private/learning-audio/d4513f87da26d911fe74a58d5be3f8fb158160147cae1875c0e613c5b65891e4/audio.mp3",
+      "group": "narration",
+      "sha256": "5d45121ccfb381175acbdc84bc7d5e88805c1e7c7580395c0b78aeaaea293772",
+      "language": "id",
+      "language_probability": 0.9825,
+      "duration": 5.34,
+      "transcript": "pilih suku kata pertama yang cocok dengan petunjuk.",
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 5.0,
+          "avg_logprob": -0.2883550869791131,
+          "no_speech_prob": 0.13874495029449463
+        }
+      ]
+    }
+  },
+  "items": [
+    {
+      "dataset_id": "audio-001",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-026",
+      "audio_ref": "a7de542ed10c07d183385761f9a47480073e21f3ed2a963891060ce2a641ea9b",
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Hewan apa yang paling sesuai dengan ciri dalam rekaman?",
+        "opsi_jawaban": [
+          "kuda",
+          "ikan",
+          "ayam",
+          "ular"
+        ],
+        "kunci_jawaban": "kuda",
+        "umpan_balik": "Jawaban yang sesuai adalah kuda. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-002",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-029",
+      "audio_ref": "a7de542ed10c07d183385761f9a47480073e21f3ed2a963891060ce2a641ea9b",
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Berapa kaki hewan yang disebutkan dalam rekaman?",
+        "opsi_jawaban": [
+          "dua",
+          "enam",
+          "delapan",
+          "empat"
+        ],
+        "kunci_jawaban": "empat",
+        "umpan_balik": "Jawaban yang sesuai adalah empat. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-003",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-040",
+      "audio_ref": "a7de542ed10c07d183385761f9a47480073e21f3ed2a963891060ce2a641ea9b",
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Selain berjalan, hewan dalam rekaman dapat diapakan?",
+        "opsi_jawaban": [
+          "ditulis",
+          "disiram",
+          "ditunggangi",
+          "dilipat"
+        ],
+        "kunci_jawaban": "ditunggangi",
+        "umpan_balik": "Jawaban yang sesuai adalah ditunggangi. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-004",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-006",
+      "audio_ref": "a7de542ed10c07d183385761f9a47480073e21f3ed2a963891060ce2a641ea9b",
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Petunjuk dalam rekaman mengarah pada kuda. Apa huruf awal kata kuda?",
+        "opsi_jawaban": [
+          "a",
+          "k",
+          "d",
+          "u"
+        ],
+        "kunci_jawaban": "k",
+        "umpan_balik": "Jawaban yang sesuai adalah k. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-005",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-014",
+      "audio_ref": "a7de542ed10c07d183385761f9a47480073e21f3ed2a963891060ce2a641ea9b",
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Petunjuk rekaman mengarah pada kuda. Apa suku kata awal kata kuda?",
+        "opsi_jawaban": [
+          "ku",
+          "da",
+          "ka",
+          "du"
+        ],
+        "kunci_jawaban": "ku",
+        "umpan_balik": "Jawaban yang sesuai adalah ku. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-006",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-030",
+      "audio_ref": "890dc806ba9dbec79b1e3b6ab8f419f9bb53f35b5117f50507cf8854c0abfba1",
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Benda mana yang sesuai dengan kegunaan dalam rekaman?",
+        "opsi_jawaban": [
+          "jam",
+          "tas",
+          "pensil",
+          "kursi"
+        ],
+        "kunci_jawaban": "kursi",
+        "umpan_balik": "Jawaban yang sesuai adalah kursi. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-007",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-023",
+      "audio_ref": "890dc806ba9dbec79b1e3b6ab8f419f9bb53f35b5117f50507cf8854c0abfba1",
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Apa kegunaan benda yang dijelaskan dalam rekaman?",
+        "opsi_jawaban": [
+          "untuk menyapu",
+          "untuk makan",
+          "untuk duduk",
+          "untuk menulis"
+        ],
+        "kunci_jawaban": "untuk duduk",
+        "umpan_balik": "Jawaban yang sesuai adalah untuk duduk. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-008",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-035",
+      "audio_ref": "890dc806ba9dbec79b1e3b6ab8f419f9bb53f35b5117f50507cf8854c0abfba1",
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Di mana benda untuk duduk itu digunakan menurut rekaman?",
+        "opsi_jawaban": [
+          "di sungai",
+          "di kelas",
+          "di kebun",
+          "di pantai"
+        ],
+        "kunci_jawaban": "di kelas",
+        "umpan_balik": "Jawaban yang sesuai adalah di kelas. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-009",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-006",
+      "audio_ref": "890dc806ba9dbec79b1e3b6ab8f419f9bb53f35b5117f50507cf8854c0abfba1",
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Benda dalam rekaman adalah kursi. Apa huruf awal kata kursi?",
+        "opsi_jawaban": [
+          "k",
+          "s",
+          "r",
+          "i"
+        ],
+        "kunci_jawaban": "k",
+        "umpan_balik": "Jawaban yang sesuai adalah k. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-010",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-015",
+      "audio_ref": "890dc806ba9dbec79b1e3b6ab8f419f9bb53f35b5117f50507cf8854c0abfba1",
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 2,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Benda dalam rekaman adalah kursi. Apa suku kata terakhir kata kursi?",
+        "opsi_jawaban": [
+          "kur",
+          "ku",
+          "ri",
+          "si"
+        ],
+        "kunci_jawaban": "si",
+        "umpan_balik": "Jawaban yang sesuai adalah si. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-011",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-023",
+      "audio_ref": "64f0624411fac598d1b9dc6c158138401270a03a43eab20a48bba6cf307d7e2a",
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Kegiatan apa yang disebutkan dalam rekaman tentang bunga?",
+        "opsi_jawaban": [
+          "menggambar",
+          "menjual",
+          "menanam",
+          "memotong"
+        ],
+        "kunci_jawaban": "menanam",
+        "umpan_balik": "Jawaban yang sesuai adalah menanam. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-012",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-029",
+      "audio_ref": "64f0624411fac598d1b9dc6c158138401270a03a43eab20a48bba6cf307d7e2a",
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Apa yang ditanam menurut rekaman?",
+        "opsi_jawaban": [
+          "pohon mangga",
+          "bunga",
+          "padi",
+          "jagung"
+        ],
+        "kunci_jawaban": "bunga",
+        "umpan_balik": "Jawaban yang sesuai adalah bunga. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-013",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-035",
+      "audio_ref": "64f0624411fac598d1b9dc6c158138401270a03a43eab20a48bba6cf307d7e2a",
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Di mana kegiatan menanam dilakukan menurut rekaman?",
+        "opsi_jawaban": [
+          "di halaman",
+          "di kelas",
+          "di dapur",
+          "di pasar"
+        ],
+        "kunci_jawaban": "di halaman",
+        "umpan_balik": "Jawaban yang sesuai adalah di halaman. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-014",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-024",
+      "audio_ref": "333ede7cc61937a02ad6662d77db33cb6714619683a242af4f3d5f1904e3c531",
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Apa warna buah yang dijelaskan dalam rekaman?",
+        "opsi_jawaban": [
+          "ungu",
+          "biru",
+          "merah",
+          "kuning"
+        ],
+        "kunci_jawaban": "kuning",
+        "umpan_balik": "Jawaban yang sesuai adalah kuning. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-015",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-027",
+      "audio_ref": "333ede7cc61937a02ad6662d77db33cb6714619683a242af4f3d5f1904e3c531",
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Buah mana yang sesuai dengan warna dalam rekaman?",
+        "opsi_jawaban": [
+          "semangka merah",
+          "stroberi merah",
+          "pisang matang",
+          "anggur ungu"
+        ],
+        "kunci_jawaban": "pisang matang",
+        "umpan_balik": "Jawaban yang sesuai adalah pisang matang. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-016",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-030",
+      "audio_ref": "47fc7aef41583b12ce0abc04bdeb05316e917446c6c422234613536746d6cdb0",
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Benda apa yang sesuai dengan petunjuk bundar dan ditendang?",
+        "opsi_jawaban": [
+          "jam dinding",
+          "bola",
+          "buku",
+          "tas"
+        ],
+        "kunci_jawaban": "bola",
+        "umpan_balik": "Jawaban yang sesuai adalah bola. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-017",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-024",
+      "audio_ref": "47fc7aef41583b12ce0abc04bdeb05316e917446c6c422234613536746d6cdb0",
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Bagaimana bentuk benda yang disebutkan dalam rekaman?",
+        "opsi_jawaban": [
+          "bundar",
+          "segitiga",
+          "persegi",
+          "lonjong panjang"
+        ],
+        "kunci_jawaban": "bundar",
+        "umpan_balik": "Jawaban yang sesuai adalah bundar. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-018",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-023",
+      "audio_ref": "47fc7aef41583b12ce0abc04bdeb05316e917446c6c422234613536746d6cdb0",
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Apa yang biasa dilakukan pada benda bundar dalam rekaman?",
+        "opsi_jawaban": [
+          "dilipat",
+          "dikupas",
+          "ditulis",
+          "ditendang"
+        ],
+        "kunci_jawaban": "ditendang",
+        "umpan_balik": "Jawaban yang sesuai adalah ditendang. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-019",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-040",
+      "audio_ref": "47fc7aef41583b12ce0abc04bdeb05316e917446c6c422234613536746d6cdb0",
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Kapan benda bundar itu biasa ditendang menurut rekaman?",
+        "opsi_jawaban": [
+          "saat mandi",
+          "saat makan",
+          "saat bermain",
+          "saat tidur"
+        ],
+        "kunci_jawaban": "saat bermain",
+        "umpan_balik": "Jawaban yang sesuai adalah saat bermain. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-020",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-031",
+      "audio_ref": "a4d54b16cee9e6f386d28ae297a2ed0b4a67922e06d41d8b3f00554d8aaf280c",
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 1,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Siapa yang membuat makanan dalam rekaman?",
+        "opsi_jawaban": [
+          "Adik",
+          "Ibu",
+          "Ayah",
+          "Guru"
+        ],
+        "kunci_jawaban": "Ibu",
+        "umpan_balik": "Jawaban yang sesuai adalah Ibu. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-021",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-031",
+      "audio_ref": "a4d54b16cee9e6f386d28ae297a2ed0b4a67922e06d41d8b3f00554d8aaf280c",
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 1,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Apa yang dibuat Ibu dalam rekaman?",
+        "opsi_jawaban": [
+          "makanan",
+          "mainan",
+          "lukisan",
+          "pakaian"
+        ],
+        "kunci_jawaban": "makanan",
+        "umpan_balik": "Jawaban yang sesuai adalah makanan. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-022",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-035",
+      "audio_ref": "a4d54b16cee9e6f386d28ae297a2ed0b4a67922e06d41d8b3f00554d8aaf280c",
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Di mana Ibu membuat makanan menurut rekaman?",
+        "opsi_jawaban": [
+          "di kamar",
+          "di halaman",
+          "di kelas",
+          "di dapur"
+        ],
+        "kunci_jawaban": "di dapur",
+        "umpan_balik": "Jawaban yang sesuai adalah di dapur. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-023",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-030",
+      "audio_ref": "571b10a7258d4990ab12305738da4e17eec11734a4a524f1b517aa80a066d0ce",
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Benda mana yang cocok untuk membawa buku seperti petunjuk rekaman?",
+        "opsi_jawaban": [
+          "jam",
+          "kursi",
+          "tas",
+          "piring"
+        ],
+        "kunci_jawaban": "tas",
+        "umpan_balik": "Jawaban yang sesuai adalah tas. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-024",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-029",
+      "audio_ref": "571b10a7258d4990ab12305738da4e17eec11734a4a524f1b517aa80a066d0ce",
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Apa yang dibawa menggunakan benda dalam rekaman?",
+        "opsi_jawaban": [
+          "bola",
+          "buku",
+          "bunga",
+          "makanan"
+        ],
+        "kunci_jawaban": "buku",
+        "umpan_balik": "Jawaban yang sesuai adalah buku. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-025",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-035",
+      "audio_ref": "571b10a7258d4990ab12305738da4e17eec11734a4a524f1b517aa80a066d0ce",
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Ke mana buku dibawa menurut rekaman?",
+        "opsi_jawaban": [
+          "ke sekolah",
+          "ke pantai",
+          "ke pasar",
+          "ke kebun"
+        ],
+        "kunci_jawaban": "ke sekolah",
+        "umpan_balik": "Jawaban yang sesuai adalah ke sekolah. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-026",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-021",
+      "audio_ref": "308101ae5a701e148b8a7b7f0a4e3f4b2f8922e83a7f9d1db4d5434e3ba91eb6",
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Benda apa yang berisi halaman untuk dibaca menurut petunjuk?",
+        "opsi_jawaban": [
+          "penghapus",
+          "penggaris",
+          "pensil",
+          "buku"
+        ],
+        "kunci_jawaban": "buku",
+        "umpan_balik": "Jawaban yang sesuai adalah buku. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-027",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-029",
+      "audio_ref": "308101ae5a701e148b8a7b7f0a4e3f4b2f8922e83a7f9d1db4d5434e3ba91eb6",
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Apa isi benda yang disebutkan dalam rekaman tentang bacaan?",
+        "opsi_jawaban": [
+          "pasir",
+          "biji",
+          "halaman",
+          "air"
+        ],
+        "kunci_jawaban": "halaman",
+        "umpan_balik": "Jawaban yang sesuai adalah halaman. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-028",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-023",
+      "audio_ref": "308101ae5a701e148b8a7b7f0a4e3f4b2f8922e83a7f9d1db4d5434e3ba91eb6",
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Untuk kegiatan apa benda berisi halaman itu digunakan?",
+        "opsi_jawaban": [
+          "menanam",
+          "membaca",
+          "berenang",
+          "memasak"
+        ],
+        "kunci_jawaban": "membaca",
+        "umpan_balik": "Jawaban yang sesuai adalah membaca. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-029",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-028",
+      "audio_ref": "ecbe2f56516e32a9e1f505dc27c05cab00ceee0852262d75e2c2c8e14342f564",
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Tempat mana yang sesuai dengan petunjuk murid belajar bersama guru?",
+        "opsi_jawaban": [
+          "sekolah",
+          "pasar",
+          "pantai",
+          "kebun"
+        ],
+        "kunci_jawaban": "sekolah",
+        "umpan_balik": "Jawaban yang sesuai adalah sekolah. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-030",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-031",
+      "audio_ref": "ecbe2f56516e32a9e1f505dc27c05cab00ceee0852262d75e2c2c8e14342f564",
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 1,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Siapa yang belajar bersama guru dalam rekaman?",
+        "opsi_jawaban": [
+          "pedagang",
+          "nelayan",
+          "petani",
+          "murid"
+        ],
+        "kunci_jawaban": "murid",
+        "umpan_balik": "Jawaban yang sesuai adalah murid. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-031",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-031",
+      "audio_ref": "ecbe2f56516e32a9e1f505dc27c05cab00ceee0852262d75e2c2c8e14342f564",
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 1,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Bersama siapa murid belajar dalam rekaman?",
+        "opsi_jawaban": [
+          "penjual",
+          "pelatih renang",
+          "Guru",
+          "dokter"
+        ],
+        "kunci_jawaban": "Guru",
+        "umpan_balik": "Jawaban yang sesuai adalah Guru. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-032",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-023",
+      "audio_ref": "ecbe2f56516e32a9e1f505dc27c05cab00ceee0852262d75e2c2c8e14342f564",
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Kegiatan apa yang dilakukan murid dalam rekaman?",
+        "opsi_jawaban": [
+          "memasak",
+          "belajar",
+          "berjualan",
+          "memancing"
+        ],
+        "kunci_jawaban": "belajar",
+        "umpan_balik": "Jawaban yang sesuai adalah belajar. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-033",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-027",
+      "audio_ref": "c83d80f4b1a5b56fc51b4cc406b348b4f9b4cd025a4821a3c8c98b9ce1230b02",
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Buah apa yang cocok dengan petunjuk potongan berbentuk bintang?",
+        "opsi_jawaban": [
+          "belimbing",
+          "pisang",
+          "apel",
+          "jeruk"
+        ],
+        "kunci_jawaban": "belimbing",
+        "umpan_balik": "Jawaban yang sesuai adalah belimbing. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-034",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-024",
+      "audio_ref": "c83d80f4b1a5b56fc51b4cc406b348b4f9b4cd025a4821a3c8c98b9ce1230b02",
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Bentuk apa yang tampak pada potongan buah dalam rekaman?",
+        "opsi_jawaban": [
+          "segitiga",
+          "persegi",
+          "hati",
+          "bintang"
+        ],
+        "kunci_jawaban": "bintang",
+        "umpan_balik": "Jawaban yang sesuai adalah bintang. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-035",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-040",
+      "audio_ref": "c83d80f4b1a5b56fc51b4cc406b348b4f9b4cd025a4821a3c8c98b9ce1230b02",
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Kapan bentuk bintang terlihat menurut rekaman tentang buah?",
+        "opsi_jawaban": [
+          "ketika buah disiram",
+          "saat buah ditanam",
+          "setelah buah dipotong melintang",
+          "sebelum buah tumbuh"
+        ],
+        "kunci_jawaban": "setelah buah dipotong melintang",
+        "umpan_balik": "Jawaban yang sesuai adalah setelah buah dipotong melintang. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-036",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-034",
+      "audio_ref": "c83d80f4b1a5b56fc51b4cc406b348b4f9b4cd025a4821a3c8c98b9ce1230b02",
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Bagaimana buah dipotong agar bentuk yang disebutkan terlihat?",
+        "opsi_jawaban": [
+          "menjadi serpihan",
+          "melintang",
+          "memanjang",
+          "menjadi bubur"
+        ],
+        "kunci_jawaban": "melintang",
+        "umpan_balik": "Jawaban yang sesuai adalah melintang. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-037",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-034",
+      "audio_ref": "d9627ad9eb829e9eccedb4991cfae47ccfed1a5d3649d0d32708087687bcd782",
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Apa yang diminta untuk dibaca dalam instruksi rekaman ini?",
+        "opsi_jawaban": [
+          "kata",
+          "angka",
+          "not lagu",
+          "judul gambar"
+        ],
+        "kunci_jawaban": "kata",
+        "umpan_balik": "Jawaban yang sesuai adalah kata. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-038",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-040",
+      "audio_ref": "d9627ad9eb829e9eccedb4991cfae47ccfed1a5d3649d0d32708087687bcd782",
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Bagaimana suara kita saat membaca menurut instruksi rekaman?",
+        "opsi_jawaban": [
+          "berbisik sangat pelan",
+          "tanpa bersuara",
+          "sambil berteriak",
+          "jelas"
+        ],
+        "kunci_jawaban": "jelas",
+        "umpan_balik": "Jawaban yang sesuai adalah jelas. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-039",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-034",
+      "audio_ref": "5d45121ccfb381175acbdc84bc7d5e88805c1e7c7580395c0b78aeaaea293772",
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Apa yang harus dipilih menurut instruksi tentang petunjuk dalam rekaman?",
+        "opsi_jawaban": [
+          "nama hewan",
+          "tanda baca",
+          "suku kata",
+          "warna gambar"
+        ],
+        "kunci_jawaban": "suku kata",
+        "umpan_balik": "Jawaban yang sesuai adalah suku kata. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    },
+    {
+      "dataset_id": "audio-040",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "material_ref": "mat-015",
+      "audio_ref": "5d45121ccfb381175acbdc84bc7d5e88805c1e7c7580395c0b78aeaaea293772",
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 2,
+        "tipe": "pemahaman_audio",
+        "penggunaan": "latihan",
+        "pertanyaan": "Suku kata pada urutan mana yang diminta dalam rekaman?",
+        "opsi_jawaban": [
+          "terakhir",
+          "pertama",
+          "kedua",
+          "ketiga"
+        ],
+        "kunci_jawaban": "pertama",
+        "umpan_balik": "Jawaban yang sesuai adalah pertama. Simak kembali petunjuk dalam rekaman.",
+        "penilaian": {
+          "skor_maksimal": 100
+        }
+      }
+    }
+  ]
+}

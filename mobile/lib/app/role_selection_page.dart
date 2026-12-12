@@ -92,10 +92,17 @@ class _RoleSelectionPageState extends State<RoleSelectionPage> {
                             220.0,
                             290.0,
                           ),
-                          child: Image.asset(
-                            'assets/images/reference/welcome-books.png',
-                            fit: BoxFit.contain,
-                            semanticLabel: 'Buku ba dan ca',
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: ThemePalette.of(context)
+                                  .illustrationBackdrop,
+                            ),
+                            child: Image.asset(
+                              'assets/images/reference/welcome-books.png',
+                              fit: BoxFit.contain,
+                              semanticLabel: 'Buku ba dan ca',
+                            ),
                           ),
                         ),
                         const SizedBox(height: 14),

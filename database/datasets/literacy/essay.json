@@ -1,0 +1,765 @@
+{
+  "dataset": "bacatepat-literacy-v1",
+  "items": [
+    {
+      "dataset_id": "esai-001",
+      "material_ref": "mat-001",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Pada kata susu, vokal apa yang terlihat? Jelaskan berapa kali vokal itu muncul.",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Vokal u muncul dua kali.",
+          "rubrik": "Menyebut u (50); menyebut dua kemunculan (50). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-002",
+      "material_ref": "mat-002",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Jelaskan mengapa A dan a dapat dipasangkan meskipun bentuknya berbeda.",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "A adalah huruf kapital dan a adalah bentuk kecil dari huruf yang sama.",
+          "rubrik": "Menyebut kapital dan kecil (50); menjelaskan keduanya huruf yang sama (50). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-003",
+      "material_ref": "mat-003",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Bagaimana kamu membedakan b dan d pada tulisan cetak?",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Pada b, bulatan di kanan garis. Pada d, bulatan di kiri garis.",
+          "rubrik": "Letak bulatan b benar (50); letak bulatan d benar (50). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-004",
+      "material_ref": "mat-004",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Jelaskan perbedaan posisi garis panjang pada huruf p dan q.",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Garis panjang p berada di kiri bulatan, sedangkan pada q di kanan.",
+          "rubrik": "Penjelasan p tepat (50); penjelasan q tepat (50). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-005",
+      "material_ref": "mat-005",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Jelaskan perbedaan bentuk m dan n pada huruf cetak yang dipelajari.",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "m memiliki dua lengkungan, sedangkan n memiliki satu lengkungan.",
+          "rubrik": "Dua lengkungan m (50); satu lengkungan n (50). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-006",
+      "material_ref": "mat-006",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Bandingkan huruf pertama kata tas dan topi. Apa persamaannya?",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Keduanya dimulai dengan huruf t.",
+          "rubrik": "Huruf t benar (50); menyatakan kedua kata memiliki awal yang sama (50). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-007",
+      "material_ref": "mat-007",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Kata rumah dan ramah berbeda, tetapi huruf akhirnya sama. Jelaskan huruf akhir keduanya.",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Rumah dan ramah sama-sama berakhir dengan h.",
+          "rubrik": "Menyebut h (50); menghubungkannya dengan kedua kata (50). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-008",
+      "material_ref": "mat-008",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Jelaskan perubahan huruf dari kata pita menjadi peta.",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Huruf i pada posisi kedua diganti e; huruf lainnya tetap.",
+          "rubrik": "Pergantian i ke e benar (60); posisi atau huruf lain tetap dijelaskan (40). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-009",
+      "material_ref": "mat-009",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Perbaiki nama bima dan jelaskan bagian yang diubah.",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Bima. Huruf pertama b menjadi B karena awal nama memakai kapital.",
+          "rubrik": "Penulisan Bima (50); alasan kapital di awal nama (50). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-010",
+      "material_ref": "mat-010",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Mengapa kita perlu membaca sampai huruf terakhir ketika membandingkan ibu dan ikan?",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Keduanya diawali i, tetapi huruf setelahnya berbeda sehingga katanya berbeda.",
+          "rubrik": "Persamaan huruf awal (30); perbedaan huruf berikutnya (40); kaitan dengan kata berbeda (30). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-011",
+      "material_ref": "mat-011",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Jelaskan cara merangkai ba dan ju, lalu sebutkan kata hasilnya.",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Baca ba lebih dahulu, lalu ju. Keduanya menjadi baju.",
+          "rubrik": "Urutan ba lalu ju (50); kata baju (50). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-012",
+      "material_ref": "mat-012",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Bandingkan ma-ta dan ma-du. Bagian mana yang sama dan berbeda?",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Bagian awal ma sama; bagian akhir ta dan du berbeda.",
+          "rubrik": "Persamaan ma (50); perbedaan ta dan du (50). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-013",
+      "material_ref": "mat-013",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Jelaskan apa yang berubah ketika sa-pu menjadi su-su.",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Bagian sa berubah menjadi su dan bagian pu berubah menjadi su.",
+          "rubrik": "Perubahan bagian pertama (50); perubahan bagian kedua (50). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-014",
+      "material_ref": "mat-014",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Kaki dan kayu memiliki bagian awal yang sama. Sebutkan bagian itu dan bagian akhirnya.",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Awalnya ka. Akhir kaki adalah ki, sedangkan akhir kayu adalah yu.",
+          "rubrik": "Awal ka (40); akhir ki (30); akhir yu (30). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-015",
+      "material_ref": "mat-015",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Uraikan kata topi menjadi dua suku kata dan jelaskan urutannya.",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "To-pi. To dibaca lebih dahulu, kemudian pi.",
+          "rubrik": "Pemisahan to-pi (50); urutan benar (50). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-016",
+      "material_ref": "mat-016",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Uraikan kata kamera menjadi suku kata. Berapa jumlah bagiannya?",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Ka-me-ra, terdiri dari tiga suku kata.",
+          "rubrik": "Pemisahan benar (60); jumlah tiga (40). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-017",
+      "material_ref": "mat-017",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Mengapa bagian kan dalam i-kan tidak boleh dibaca ka-na?",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Kan berakhir n tanpa vokal tambahan; ka-na menambah a dan mengubah penggalan.",
+          "rubrik": "Konsonan akhir n (50); menjelaskan vokal tambahan mengubah bacaan (50). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-018",
+      "material_ref": "mat-018",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Pada bunga dan pisang, di mana letak gabungan ng?",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Pada bunga, ng ada di awal nga; pada pisang, ng ada di akhir sang.",
+          "rubrik": "Letak pada bunga (50); letak pada pisang (50). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-019",
+      "material_ref": "mat-019",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Jelaskan mengapa ny pada nyala dibaca bersama, bukan diganti n.",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Ny adalah gabungan huruf; menggantinya dengan n mengubah bunyi kata.",
+          "rubrik": "Menyebut gabungan ny (50); akibat penggantian dengan n (50). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-020",
+      "material_ref": "mat-020",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Apa perbedaan susunan suku kata buku dan kubu?",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Buku tersusun bu-ku, sedangkan kubu tersusun ku-bu.",
+          "rubrik": "Susunan buku (50); susunan kubu (50). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-021",
+      "material_ref": "mat-021",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Pilih buku dan pensil. Jelaskan satu kegunaan masing-masing.",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Buku untuk dibaca; pensil untuk menulis atau menggambar.",
+          "rubrik": "Kegunaan buku (50); kegunaan pensil (50). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-022",
+      "material_ref": "mat-022",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Jelaskan perbedaan kegunaan mata dan telinga.",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Mata untuk melihat; telinga untuk mendengar.",
+          "rubrik": "Kegunaan mata (50); kegunaan telinga (50). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-023",
+      "material_ref": "mat-023",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Buat satu kalimat menggunakan kata menyapu. Sebutkan siapa yang melakukan kegiatan.",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Rani menyapu lantai. Rani yang menyapu.",
+          "rubrik": "Kalimat memakai menyapu dengan tepat (60); pelaku jelas (40). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-024",
+      "material_ref": "mat-024",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Jelaskan perbedaan makna besar dan kecil dengan dua benda yang kamu pilih.",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Bola besar memiliki ukuran lebih besar daripada kelereng kecil.",
+          "rubrik": "Perbandingan ukuran tepat (60); dua contoh benda masuk akal (40). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-025",
+      "material_ref": "mat-025",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Buat satu kalimat dengan pasangan kata terbuka dan tertutup.",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Pintu depan terbuka, tetapi pintu belakang tertutup.",
+          "rubrik": "Terbuka digunakan tepat (50); tertutup digunakan tepat (50). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-026",
+      "material_ref": "mat-026",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Baca: Ikan hidup di air dan bernapas dengan insang. Tuliskan dua informasi tentang ikan.",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Ikan hidup di air. Ikan bernapas dengan insang.",
+          "rubrik": "Tempat hidup (50); alat pernapasan (50). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-027",
+      "material_ref": "mat-027",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Daftar belanja berisi jeruk, pisang, dan apel. Ceritakan kembali urutannya.",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Pertama jeruk, kedua pisang, ketiga apel.",
+          "rubrik": "Urutan lengkap dan tepat (70); kalimat dapat dipahami (30). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-028",
+      "material_ref": "mat-028",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Buat petunjuk tempat menggunakan kata di bawah agar teman dapat menemukan tas.",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Tas berada di bawah meja.",
+          "rubrik": "Tas sebagai benda yang dicari (30); posisi di bawah (40); benda acuan jelas (30). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-029",
+      "material_ref": "mat-029",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Baca: Anak-anak mengantre untuk meminjam buku. Jelaskan arti mengantre pada kalimat itu.",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Anak-anak menunggu giliran untuk meminjam buku.",
+          "rubrik": "Makna menunggu giliran (70); konteks meminjam buku (30). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-030",
+      "material_ref": "mat-030",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Pilih kata untuk melengkapi: Ibu memotong kain dengan .... Jelaskan mengapa kamu memilih gunting, bukan bantal.",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Gunting digunakan untuk memotong; bantal tidak digunakan untuk memotong kain.",
+          "rubrik": "Pilihan gunting (40); alasan fungsi alat (60). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-031",
+      "material_ref": "mat-031",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Baca: Dita mencuci piring. Tuliskan siapa yang melakukan kegiatan dan benda yang dicuci.",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Dita melakukan kegiatan. Yang dicuci adalah piring.",
+          "rubrik": "Pelaku Dita (50); objek piring (50). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-032",
+      "material_ref": "mat-032",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Tulis dua kalimat berita tentang kegiatan pagi dan gunakan tanda titik.",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Saya bangun pagi. Saya merapikan tempat tidur.",
+          "rubrik": "Dua kalimat bermakna (60); dua tanda titik pada akhir kalimat (40). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-033",
+      "material_ref": "mat-033",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Buat satu pertanyaan untuk mengetahui tempat Rani menyimpan sepatu.",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Di mana Rani menyimpan sepatu?",
+          "rubrik": "Menanyakan tempat (50); menyebut sepatu Rani (30); tanda tanya (20). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-034",
+      "material_ref": "mat-034",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Baca: Ambil buku, lalu buka halaman pertama. Jelaskan urutan kegiatannya.",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Mengambil buku dilakukan lebih dahulu, kemudian membuka halaman pertama.",
+          "rubrik": "Urutan benar (60); dua kegiatan lengkap (40). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-035",
+      "material_ref": "mat-035",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Baca: Beni meletakkan tas di kursi dekat jendela. Jelaskan tempat tas berdasarkan bacaan.",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Tas berada di kursi yang dekat jendela.",
+          "rubrik": "Kursi (60); dekat jendela (40). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-036",
+      "material_ref": "mat-036",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Baca: Lala mengambil gelas, menuang air, lalu minum. Ceritakan kembali tiga kejadian itu berurutan.",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Lala mengambil gelas, kemudian menuang air, dan terakhir minum.",
+          "rubrik": "Tiga kegiatan lengkap (50); urutan tepat (50). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-037",
+      "material_ref": "mat-037",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Baca: Jalan licin karena hujan. Rudi berjalan pelan agar tidak jatuh. Jelaskan alasan Rudi berjalan pelan.",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Jalan licin setelah hujan, sehingga Rudi berjalan pelan agar tidak jatuh.",
+          "rubrik": "Kondisi jalan licin (50); tujuan tidak jatuh (50). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-038",
+      "material_ref": "mat-038",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Baca: Wina membawa ember. Ia mengambil air. Jelaskan siapa ia dan kegiatan yang dilakukan.",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Ia adalah Wina. Wina mengambil air.",
+          "rubrik": "Rujukan Wina (50); kegiatan mengambil air (50). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-039",
+      "material_ref": "mat-039",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Baca: Riko mengambil kain. Ia mengelap jendela hingga bersih. Ringkas kegiatan utama Riko dalam satu kalimat.",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Riko membersihkan jendela.",
+          "rubrik": "Kegiatan membersihkan (50); objek jendela (50). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    },
+    {
+      "dataset_id": "esai-040",
+      "material_ref": "mat-040",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "esai",
+        "pertanyaan": "Baca: Di rak ada empat buku dan dua kotak. Seseorang menjawab ada enam buku. Jelaskan perbaikannya.",
+        "penilaian": {
+          "skor_maksimal": 100,
+          "contoh_jawaban": "Ada empat buku; enam adalah jumlah buku dan kotak, bukan jumlah buku.",
+          "rubrik": "Jumlah empat buku (60); membedakan jumlah seluruh benda (40). Beri skor hanya untuk unsur yang terpenuhi. Terima ungkapan setara; contoh jawaban bukan satu-satunya redaksi yang benar."
+        }
+      }
+    }
+  ]
+}

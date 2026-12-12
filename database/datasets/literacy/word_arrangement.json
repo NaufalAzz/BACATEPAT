@@ -1,0 +1,805 @@
+{
+  "dataset": "bacatepat-literacy-v1",
+  "items": [
+    {
+      "dataset_id": "susun_kata-001",
+      "material_ref": "mat-031",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Ibu dan akhiri dengan buku.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Ibu membaca buku."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-002",
+      "material_ref": "mat-031",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Rani dan akhiri dengan lantai.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Rani menyapu lantai."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-003",
+      "material_ref": "mat-031",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Bima dan akhiri dengan biru.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Bima membawa tas biru."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-004",
+      "material_ref": "mat-031",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Dina dan akhiri dengan bunga.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Dina menyiram bunga."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-005",
+      "material_ref": "mat-031",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Ayah dan akhiri dengan kaca.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Ayah mencuci piring kaca."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-006",
+      "material_ref": "mat-031",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Nina dan akhiri dengan hitam.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Nina memakai sepatu hitam."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-007",
+      "material_ref": "mat-031",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Tono dan akhiri dengan kamar.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Tono membuka pintu kamar."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-008",
+      "material_ref": "mat-031",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Lala dan akhiri dengan besar.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Lala menggambar rumah besar."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-009",
+      "material_ref": "mat-031",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Sita dan akhiri dengan baru.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Sita memegang pensil baru."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-010",
+      "material_ref": "mat-031",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Raka dan akhiri dengan jendela.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Raka menutup jendela."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-011",
+      "material_ref": "mat-035",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Buku dan akhiri dengan belajar.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Buku ada di meja belajar."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-012",
+      "material_ref": "mat-035",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Bola dan akhiri dengan kursi.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Bola ada di bawah kursi."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-013",
+      "material_ref": "mat-035",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Sepatu dan akhiri dengan kayu.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Sepatu ada di rak kayu."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-014",
+      "material_ref": "mat-035",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Nia dan akhiri dengan teras.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Nia duduk di teras."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-015",
+      "material_ref": "mat-035",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Kucing dan akhiri dengan tikar.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Kucing tidur di tikar."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-016",
+      "material_ref": "mat-035",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Ibu dan akhiri dengan dapur.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Ibu memasak di dapur."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-017",
+      "material_ref": "mat-035",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Rudi dan akhiri dengan baru.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Rudi belajar di kelas baru."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-018",
+      "material_ref": "mat-035",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Sari dan akhiri dengan bunga.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Sari bermain di taman bunga."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-019",
+      "material_ref": "mat-035",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Tas dan akhiri dengan lemari.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Tas berada di samping lemari."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-020",
+      "material_ref": "mat-035",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Ayah dan akhiri dengan tamu.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Ayah membaca di ruang tamu."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-021",
+      "material_ref": "mat-034",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Cuci dan akhiri dengan makan.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Cuci tangan sebelum makan."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-022",
+      "material_ref": "mat-034",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Tutup dan akhiri dengan digunakan.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Tutup keran setelah digunakan."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-023",
+      "material_ref": "mat-034",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Simpan dan akhiri dengan membaca.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Simpan buku setelah membaca."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-024",
+      "material_ref": "mat-034",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Buka dan akhiri dengan keluar.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Buka payung sebelum keluar."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-025",
+      "material_ref": "mat-034",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Ambil dan akhiri dengan kecil.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Ambil kain lalu lap meja kecil."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-026",
+      "material_ref": "mat-036",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Rani dan akhiri dengan memakannya.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Rani mencuci apel lalu memakannya."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-027",
+      "material_ref": "mat-036",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Beni dan akhiri dengan membacanya.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Beni mengambil buku kemudian membacanya."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-028",
+      "material_ref": "mat-036",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Sita dan akhiri dengan mewarnainya.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Sita menggambar bunga lalu mewarnainya."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-029",
+      "material_ref": "mat-036",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Nina dan akhiri dengan berangkat.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Nina memakai sepatu sebelum berangkat."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-030",
+      "material_ref": "mat-036",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Tono dan akhiri dengan belajar.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Tono merapikan meja setelah belajar."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-031",
+      "material_ref": "mat-037",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Lantai dan akhiri dengan tumpah.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Lantai basah karena air tumpah."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-032",
+      "material_ref": "mat-037",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Rani dan akhiri dengan hujan.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Rani membawa payung karena hujan."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-033",
+      "material_ref": "mat-037",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Beni dan akhiri dengan lelah.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Beni beristirahat karena merasa lelah."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-034",
+      "material_ref": "mat-037",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Sari dan akhiri dengan dingin.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Sari memakai jaket karena udara dingin."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-035",
+      "material_ref": "mat-037",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Dina dan akhiri dengan kencang.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Dina menutup jendela karena angin kencang."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-036",
+      "material_ref": "mat-038",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Raka dan akhiri dengan menyimpannya.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Raka membaca buku lalu ia menyimpannya."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-037",
+      "material_ref": "mat-039",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Mila dan akhiri dengan kecil.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Mila menanam biji di pot kecil."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-038",
+      "material_ref": "mat-039",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Danu dan akhiri dengan lembut.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Danu membersihkan jendela dengan kain lembut."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-039",
+      "material_ref": "mat-040",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Ada dan akhiri dengan atas.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Ada dua buku di rak atas."
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "susun_kata-040",
+      "material_ref": "mat-040",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "susun_kata",
+        "pertanyaan": "Susun kata menjadi kalimat. Mulai dengan Kotak dan akhiri dengan biru.",
+        "petunjuk": "Pertahankan tanda baca pada kata. Baca kembali kalimat lengkapnya.",
+        "penilaian": {
+          "jawaban": [
+            "Kotak merah berisi tiga kelereng biru."
+          ]
+        }
+      }
+    }
+  ]
+}

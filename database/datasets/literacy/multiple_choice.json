@@ -1,0 +1,2105 @@
+{
+  "dataset": "bacatepat-literacy-v1",
+  "items": [
+    {
+      "dataset_id": "pilihan_ganda-001",
+      "material_ref": "mat-001",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Manakah yang termasuk huruf vokal?",
+        "opsi_jawaban": [
+          "b",
+          "k",
+          "t",
+          "a"
+        ],
+        "kunci_jawaban": "a"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-002",
+      "material_ref": "mat-001",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Huruf vokal apa yang muncul dua kali pada kata toko?",
+        "opsi_jawaban": [
+          "i",
+          "e",
+          "o",
+          "a"
+        ],
+        "kunci_jawaban": "o"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-003",
+      "material_ref": "mat-001",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Manakah kelompok yang hanya berisi huruf vokal?",
+        "opsi_jawaban": [
+          "a, i, t",
+          "a, i, u",
+          "b, i, u",
+          "a, k, u"
+        ],
+        "kunci_jawaban": "a, i, u"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-004",
+      "material_ref": "mat-002",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Huruf kecil pasangan D adalah ....",
+        "opsi_jawaban": [
+          "d",
+          "b",
+          "p",
+          "q"
+        ],
+        "kunci_jawaban": "d"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-005",
+      "material_ref": "mat-002",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Huruf kapital pasangan n adalah ....",
+        "opsi_jawaban": [
+          "M",
+          "H",
+          "U",
+          "N"
+        ],
+        "kunci_jawaban": "N"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-006",
+      "material_ref": "mat-002",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Pasangan huruf mana yang benar?",
+        "opsi_jawaban": [
+          "P dan q",
+          "M dan n",
+          "R dan r",
+          "B dan d"
+        ],
+        "kunci_jawaban": "R dan r"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-007",
+      "material_ref": "mat-003",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Kata bola dimulai dengan huruf ....",
+        "opsi_jawaban": [
+          "q",
+          "b",
+          "d",
+          "p"
+        ],
+        "kunci_jawaban": "b"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-008",
+      "material_ref": "mat-003",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Kata dadu dimulai dengan huruf ....",
+        "opsi_jawaban": [
+          "d",
+          "b",
+          "p",
+          "q"
+        ],
+        "kunci_jawaban": "d"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-009",
+      "material_ref": "mat-003",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Manakah kata yang dimulai dengan d?",
+        "opsi_jawaban": [
+          "baju",
+          "paku",
+          "sapu",
+          "daun"
+        ],
+        "kunci_jawaban": "daun"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-010",
+      "material_ref": "mat-004",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Huruf awal kata payung adalah ....",
+        "opsi_jawaban": [
+          "b",
+          "d",
+          "p",
+          "q"
+        ],
+        "kunci_jawaban": "p"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-011",
+      "material_ref": "mat-004",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Huruf awal kata qari adalah ....",
+        "opsi_jawaban": [
+          "d",
+          "q",
+          "p",
+          "g"
+        ],
+        "kunci_jawaban": "q"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-012",
+      "material_ref": "mat-005",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Huruf yang muncul dua kali pada kata nanas adalah ....",
+        "opsi_jawaban": [
+          "n",
+          "m",
+          "s",
+          "i"
+        ],
+        "kunci_jawaban": "n"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-013",
+      "material_ref": "mat-005",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Kata mana yang dimulai dengan m?",
+        "opsi_jawaban": [
+          "nasi",
+          "roti",
+          "sapi",
+          "meja"
+        ],
+        "kunci_jawaban": "meja"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-014",
+      "material_ref": "mat-005",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Huruf awal kata nasi adalah ....",
+        "opsi_jawaban": [
+          "u",
+          "r",
+          "n",
+          "m"
+        ],
+        "kunci_jawaban": "n"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-015",
+      "material_ref": "mat-006",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Kata mana yang memiliki huruf awal sama dengan ikan?",
+        "opsi_jawaban": [
+          "obat",
+          "ibu",
+          "apel",
+          "ular"
+        ],
+        "kunci_jawaban": "ibu"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-016",
+      "material_ref": "mat-006",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Huruf awal kata topi adalah ....",
+        "opsi_jawaban": [
+          "t",
+          "p",
+          "o",
+          "i"
+        ],
+        "kunci_jawaban": "t"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-017",
+      "material_ref": "mat-006",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Kata mana yang diawali huruf s?",
+        "opsi_jawaban": [
+          "buku",
+          "kaki",
+          "meja",
+          "sapu"
+        ],
+        "kunci_jawaban": "sapu"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-018",
+      "material_ref": "mat-007",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Huruf terakhir kata sapu adalah ....",
+        "opsi_jawaban": [
+          "a",
+          "p",
+          "u",
+          "s"
+        ],
+        "kunci_jawaban": "u"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-019",
+      "material_ref": "mat-007",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Kata mana yang berakhir dengan huruf n?",
+        "opsi_jawaban": [
+          "meja",
+          "ikan",
+          "sapi",
+          "buku"
+        ],
+        "kunci_jawaban": "ikan"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-020",
+      "material_ref": "mat-008",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Huruf vokal di antara b dan l pada kata bola adalah ....",
+        "opsi_jawaban": [
+          "o",
+          "a",
+          "i",
+          "u"
+        ],
+        "kunci_jawaban": "o"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-021",
+      "material_ref": "mat-008",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Pada kata pita, huruf setelah p adalah ....",
+        "opsi_jawaban": [
+          "a",
+          "t",
+          "u",
+          "i"
+        ],
+        "kunci_jawaban": "i"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-022",
+      "material_ref": "mat-009",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Manakah penulisan nama orang yang memakai huruf awal kapital?",
+        "opsi_jawaban": [
+          "raNi",
+          "ranI",
+          "Rani",
+          "rani"
+        ],
+        "kunci_jawaban": "Rani"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-023",
+      "material_ref": "mat-009",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Huruf pertama pada nama Bima adalah ....",
+        "opsi_jawaban": [
+          "m",
+          "B",
+          "b",
+          "M"
+        ],
+        "kunci_jawaban": "B"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-024",
+      "material_ref": "mat-010",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Apa perbedaan kata pita dan peta?",
+        "opsi_jawaban": [
+          "Huruf kedua",
+          "Huruf pertama",
+          "Huruf ketiga",
+          "Huruf terakhir"
+        ],
+        "kunci_jawaban": "Huruf kedua"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-025",
+      "material_ref": "mat-010",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Manakah kata yang sama persis dengan batu?",
+        "opsi_jawaban": [
+          "buta",
+          "bata",
+          "ratu",
+          "batu"
+        ],
+        "kunci_jawaban": "batu"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-026",
+      "material_ref": "mat-011",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Gabungan ba dan ju membentuk kata ....",
+        "opsi_jawaban": [
+          "buku",
+          "bajuju",
+          "baju",
+          "batu"
+        ],
+        "kunci_jawaban": "baju"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-027",
+      "material_ref": "mat-011",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Suku kata pertama pada ba-tu adalah ....",
+        "opsi_jawaban": [
+          "bu",
+          "ba",
+          "tu",
+          "ta"
+        ],
+        "kunci_jawaban": "ba"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-028",
+      "material_ref": "mat-011",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Kata mana yang dimulai dengan suku kata ba?",
+        "opsi_jawaban": [
+          "bata",
+          "buku",
+          "bola",
+          "bisa"
+        ],
+        "kunci_jawaban": "bata"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-029",
+      "material_ref": "mat-012",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Gabungan ma dan ta membentuk kata ....",
+        "opsi_jawaban": [
+          "mama",
+          "meja",
+          "masa",
+          "mata"
+        ],
+        "kunci_jawaban": "mata"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-030",
+      "material_ref": "mat-012",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Suku kata terakhir pada ma-du adalah ....",
+        "opsi_jawaban": [
+          "da",
+          "mu",
+          "du",
+          "ma"
+        ],
+        "kunci_jawaban": "du"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-031",
+      "material_ref": "mat-012",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Kata mana yang dimulai dengan ma?",
+        "opsi_jawaban": [
+          "mobil",
+          "madu",
+          "meja",
+          "minum"
+        ],
+        "kunci_jawaban": "madu"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-032",
+      "material_ref": "mat-013",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Gabungan sa dan pi membentuk kata ....",
+        "opsi_jawaban": [
+          "sapi",
+          "sapu",
+          "saku",
+          "satu"
+        ],
+        "kunci_jawaban": "sapi"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-033",
+      "material_ref": "mat-013",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Suku kata pertama pada sa-pu adalah ....",
+        "opsi_jawaban": [
+          "pu",
+          "su",
+          "pa",
+          "sa"
+        ],
+        "kunci_jawaban": "sa"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-034",
+      "material_ref": "mat-014",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Gabungan ka dan ki membentuk kata ....",
+        "opsi_jawaban": [
+          "kuku",
+          "kita",
+          "kaki",
+          "kaku"
+        ],
+        "kunci_jawaban": "kaki"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-035",
+      "material_ref": "mat-014",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Suku kata terakhir pada ka-yu adalah ....",
+        "opsi_jawaban": [
+          "ku",
+          "yu",
+          "ka",
+          "ya"
+        ],
+        "kunci_jawaban": "yu"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-036",
+      "material_ref": "mat-015",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Suku kata pertama pada bo-la adalah ....",
+        "opsi_jawaban": [
+          "bo",
+          "la",
+          "ba",
+          "lo"
+        ],
+        "kunci_jawaban": "bo"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-037",
+      "material_ref": "mat-015",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Suku kata terakhir pada bu-ku adalah ....",
+        "opsi_jawaban": [
+          "bu",
+          "ka",
+          "ba",
+          "ku"
+        ],
+        "kunci_jawaban": "ku"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-038",
+      "material_ref": "mat-015",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Pasangan suku kata mana yang membentuk meja?",
+        "opsi_jawaban": [
+          "mi-ja",
+          "me-ju",
+          "me-ja",
+          "ma-je"
+        ],
+        "kunci_jawaban": "me-ja"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-039",
+      "material_ref": "mat-016",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Ada berapa suku kata pada se-pa-tu?",
+        "opsi_jawaban": [
+          "empat",
+          "tiga",
+          "satu",
+          "dua"
+        ],
+        "kunci_jawaban": "tiga"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-040",
+      "material_ref": "mat-016",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Suku kata tengah pada ke-la-pa adalah ....",
+        "opsi_jawaban": [
+          "la",
+          "ke",
+          "pa",
+          "ka"
+        ],
+        "kunci_jawaban": "la"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-041",
+      "material_ref": "mat-016",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Pemenggalan suku kata mana yang tepat untuk tomat?",
+        "opsi_jawaban": [
+          "tom-a-t",
+          "to-ma-t",
+          "t-o-mat",
+          "to-mat"
+        ],
+        "kunci_jawaban": "to-mat"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-042",
+      "material_ref": "mat-017",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Pemenggalan suku kata mana yang tepat untuk makan?",
+        "opsi_jawaban": [
+          "m-a-kan",
+          "maka-n",
+          "ma-kan",
+          "mak-a-n"
+        ],
+        "kunci_jawaban": "ma-kan"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-043",
+      "material_ref": "mat-017",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Suku kata terakhir pada pin-tu adalah ....",
+        "opsi_jawaban": [
+          "in",
+          "tu",
+          "pin",
+          "pi"
+        ],
+        "kunci_jawaban": "tu"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-044",
+      "material_ref": "mat-017",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Huruf penutup suku kata kan adalah ....",
+        "opsi_jawaban": [
+          "n",
+          "k",
+          "a",
+          "t"
+        ],
+        "kunci_jawaban": "n"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-045",
+      "material_ref": "mat-018",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Gabungan huruf pada akhir kata pisang adalah ....",
+        "opsi_jawaban": [
+          "ny",
+          "sy",
+          "kh",
+          "ng"
+        ],
+        "kunci_jawaban": "ng"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-046",
+      "material_ref": "mat-018",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Kata mana yang memiliki gabungan ng?",
+        "opsi_jawaban": [
+          "sapu",
+          "baju",
+          "bunga",
+          "nyala"
+        ],
+        "kunci_jawaban": "bunga"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-047",
+      "material_ref": "mat-019",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Gabungan huruf pada awal kata nyamuk adalah ....",
+        "opsi_jawaban": [
+          "kh",
+          "ny",
+          "ng",
+          "sy"
+        ],
+        "kunci_jawaban": "ny"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-048",
+      "material_ref": "mat-019",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Kata mana yang memiliki gabungan ny?",
+        "opsi_jawaban": [
+          "nyala",
+          "bunga",
+          "tangan",
+          "lampu"
+        ],
+        "kunci_jawaban": "nyala"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-049",
+      "material_ref": "mat-020",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Urutan suku kata yang membentuk buku adalah ....",
+        "opsi_jawaban": [
+          "ku-bu",
+          "ba-ku",
+          "ku-ba",
+          "bu-ku"
+        ],
+        "kunci_jawaban": "bu-ku"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-050",
+      "material_ref": "mat-020",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Susun se, pa, tu menjadi nama benda yang dipakai di kaki.",
+        "opsi_jawaban": [
+          "tu-se-pa",
+          "se-tu-pa",
+          "se-pa-tu",
+          "pa-tu-se"
+        ],
+        "kunci_jawaban": "se-pa-tu"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-051",
+      "material_ref": "mat-021",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Benda yang digunakan untuk menulis di buku adalah ....",
+        "opsi_jawaban": [
+          "sepatu",
+          "pensil",
+          "bantal",
+          "piring"
+        ],
+        "kunci_jawaban": "pensil"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-052",
+      "material_ref": "mat-021",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Kata mana yang menyebut benda untuk menghapus tulisan pensil?",
+        "opsi_jawaban": [
+          "penghapus",
+          "penggaris",
+          "gelas",
+          "topi"
+        ],
+        "kunci_jawaban": "penghapus"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-053",
+      "material_ref": "mat-021",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Bacalah: Sari memasukkan buku ke tas. Benda apa yang dimasukkan?",
+        "opsi_jawaban": [
+          "pensil",
+          "roti",
+          "sapu",
+          "buku"
+        ],
+        "kunci_jawaban": "buku"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-054",
+      "material_ref": "mat-022",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Bagian tubuh untuk mendengar adalah ....",
+        "opsi_jawaban": [
+          "kaki",
+          "tangan",
+          "telinga",
+          "mata"
+        ],
+        "kunci_jawaban": "telinga"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-055",
+      "material_ref": "mat-022",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Bacalah: Dina mencuci tangan. Apa yang dicuci Dina?",
+        "opsi_jawaban": [
+          "wajah",
+          "tangan",
+          "kaki",
+          "rambut"
+        ],
+        "kunci_jawaban": "tangan"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-056",
+      "material_ref": "mat-023",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Kata mana yang menunjukkan kegiatan?",
+        "opsi_jawaban": [
+          "membaca",
+          "merah",
+          "meja",
+          "lembut"
+        ],
+        "kunci_jawaban": "membaca"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-057",
+      "material_ref": "mat-023",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Bacalah: Raka menyapu teras. Kegiatan Raka adalah ....",
+        "opsi_jawaban": [
+          "teras",
+          "Raka",
+          "rumah",
+          "menyapu"
+        ],
+        "kunci_jawaban": "menyapu"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-058",
+      "material_ref": "mat-023",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Bacalah: Ibu mengiris wortel. Apa yang dilakukan Ibu?",
+        "opsi_jawaban": [
+          "menggambar",
+          "melipat",
+          "mengiris",
+          "menyiram"
+        ],
+        "kunci_jawaban": "mengiris"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-059",
+      "material_ref": "mat-024",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Bacalah: Kain ini lembut. Kata yang menyebut sifat kain adalah ....",
+        "opsi_jawaban": [
+          "adalah",
+          "lembut",
+          "kain",
+          "ini"
+        ],
+        "kunci_jawaban": "lembut"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-060",
+      "material_ref": "mat-024",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Bacalah: Tas Beni berat. Bagaimana tas Beni?",
+        "opsi_jawaban": [
+          "berat",
+          "ringan",
+          "kecil",
+          "kosong"
+        ],
+        "kunci_jawaban": "berat"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-061",
+      "material_ref": "mat-025",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Lawan kata panas adalah ....",
+        "opsi_jawaban": [
+          "hangat",
+          "cerah",
+          "terang",
+          "dingin"
+        ],
+        "kunci_jawaban": "dingin"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-062",
+      "material_ref": "mat-025",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Lawan kata tinggi adalah ....",
+        "opsi_jawaban": [
+          "panjang",
+          "jauh",
+          "rendah",
+          "besar"
+        ],
+        "kunci_jawaban": "rendah"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-063",
+      "material_ref": "mat-025",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Lawan kata masuk adalah ....",
+        "opsi_jawaban": [
+          "duduk",
+          "keluar",
+          "datang",
+          "berjalan"
+        ],
+        "kunci_jawaban": "keluar"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-064",
+      "material_ref": "mat-026",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Hewan yang bernapas dengan insang adalah ....",
+        "opsi_jawaban": [
+          "ikan",
+          "ayam",
+          "kucing",
+          "kambing"
+        ],
+        "kunci_jawaban": "ikan"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-065",
+      "material_ref": "mat-026",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Bacalah: Kucing itu mengeong. Hewan apa yang disebut?",
+        "opsi_jawaban": [
+          "ikan",
+          "ayam",
+          "sapi",
+          "kucing"
+        ],
+        "kunci_jawaban": "kucing"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-066",
+      "material_ref": "mat-027",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Daftar buah: pisang, jeruk, pepaya. Buah kedua adalah ....",
+        "opsi_jawaban": [
+          "pepaya",
+          "mangga",
+          "jeruk",
+          "pisang"
+        ],
+        "kunci_jawaban": "jeruk"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-067",
+      "material_ref": "mat-027",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Daftar buah: apel, melon, mangga. Buah terakhir adalah ....",
+        "opsi_jawaban": [
+          "jeruk",
+          "mangga",
+          "apel",
+          "melon"
+        ],
+        "kunci_jawaban": "mangga"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-068",
+      "material_ref": "mat-027",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Ada berapa nama buah pada daftar jambu, salak, duku?",
+        "opsi_jawaban": [
+          "tiga",
+          "dua",
+          "empat",
+          "lima"
+        ],
+        "kunci_jawaban": "tiga"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-069",
+      "material_ref": "mat-028",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Bacalah: Bola di bawah kursi. Di mana bola?",
+        "opsi_jawaban": [
+          "di atas kursi",
+          "di dalam tas",
+          "di atas meja",
+          "di bawah kursi"
+        ],
+        "kunci_jawaban": "di bawah kursi"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-070",
+      "material_ref": "mat-028",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Bacalah: Buku di samping kotak. Kata yang menyatakan posisi adalah ....",
+        "opsi_jawaban": [
+          "kotak",
+          "kata",
+          "samping",
+          "buku"
+        ],
+        "kunci_jawaban": "samping"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-071",
+      "material_ref": "mat-029",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Bacalah: Anak-anak mengantre agar mendapat giliran. Arti mengantre adalah ....",
+        "opsi_jawaban": [
+          "mencari tempat tidur",
+          "menunggu giliran",
+          "berlari bersama",
+          "pulang lebih dahulu"
+        ],
+        "kunci_jawaban": "menunggu giliran"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-072",
+      "material_ref": "mat-029",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Bacalah: Sari merapikan buku yang berserakan. Arti merapikan adalah ....",
+        "opsi_jawaban": [
+          "membuat susunan teratur",
+          "membuat buku basah",
+          "menambah sampah",
+          "menyembunyikan buku"
+        ],
+        "kunci_jawaban": "membuat susunan teratur"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-073",
+      "material_ref": "mat-029",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Bacalah: Beni menutup keran agar air berhenti mengalir. Benda yang ditutup adalah ....",
+        "opsi_jawaban": [
+          "pintu",
+          "buku",
+          "kotak",
+          "keran"
+        ],
+        "kunci_jawaban": "keran"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-074",
+      "material_ref": "mat-030",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Lengkapi: Aku minum ... dari gelas.",
+        "opsi_jawaban": [
+          "kertas",
+          "pasir",
+          "air",
+          "batu"
+        ],
+        "kunci_jawaban": "air"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-075",
+      "material_ref": "mat-030",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Lengkapi: Ibu memotong kain dengan ....",
+        "opsi_jawaban": [
+          "sandal",
+          "gunting",
+          "bantal",
+          "gelas"
+        ],
+        "kunci_jawaban": "gunting"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-076",
+      "material_ref": "mat-031",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Bacalah: Lani menyiram bunga. Siapa yang menyiram bunga?",
+        "opsi_jawaban": [
+          "Lani",
+          "Bima",
+          "Ibu",
+          "Raka"
+        ],
+        "kunci_jawaban": "Lani"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-077",
+      "material_ref": "mat-031",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Bacalah: Bima mencuci tangan. Apa yang dicuci?",
+        "opsi_jawaban": [
+          "baju",
+          "sepatu",
+          "piring",
+          "tangan"
+        ],
+        "kunci_jawaban": "tangan"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-078",
+      "material_ref": "mat-031",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Bacalah: Sita membawa payung. Apa yang dibawa Sita?",
+        "opsi_jawaban": [
+          "buku",
+          "bola",
+          "payung",
+          "tas"
+        ],
+        "kunci_jawaban": "payung"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-079",
+      "material_ref": "mat-032",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Tanda apa yang menutup kalimat berita Ini tas Raka?",
+        "opsi_jawaban": [
+          "hubung",
+          "titik",
+          "tanya",
+          "koma"
+        ],
+        "kunci_jawaban": "titik"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-080",
+      "material_ref": "mat-032",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Bacalah: Nia makan roti. Ia minum air. Ada berapa kalimat?",
+        "opsi_jawaban": [
+          "dua",
+          "satu",
+          "tiga",
+          "empat"
+        ],
+        "kunci_jawaban": "dua"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-081",
+      "material_ref": "mat-033",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Kata tanya untuk menanyakan orang adalah ....",
+        "opsi_jawaban": [
+          "kapan",
+          "di mana",
+          "berapa",
+          "siapa"
+        ],
+        "kunci_jawaban": "siapa"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-082",
+      "material_ref": "mat-033",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Pertanyaan Kapan Rani berangkat? meminta informasi tentang ....",
+        "opsi_jawaban": [
+          "orang",
+          "benda",
+          "waktu",
+          "warna"
+        ],
+        "kunci_jawaban": "waktu"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-083",
+      "material_ref": "mat-033",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Jawaban yang sesuai untuk Di mana Raka membaca? adalah ....",
+        "opsi_jawaban": [
+          "dua buku",
+          "di teras",
+          "pagi hari",
+          "Raka"
+        ],
+        "kunci_jawaban": "di teras"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-084",
+      "material_ref": "mat-034",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Petunjuk: Cuci tangan dahulu, lalu makan bekal. Apa yang dilakukan pertama?",
+        "opsi_jawaban": [
+          "mencuci tangan",
+          "makan bekal",
+          "membuka buku",
+          "memakai sepatu"
+        ],
+        "kunci_jawaban": "mencuci tangan"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-085",
+      "material_ref": "mat-034",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Petunjuk: Ambil buku, lalu buka halaman pertama. Apa yang dilakukan setelah mengambil buku?",
+        "opsi_jawaban": [
+          "menutup tas",
+          "menulis nama",
+          "menaruh pensil",
+          "membuka halaman pertama"
+        ],
+        "kunci_jawaban": "membuka halaman pertama"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-086",
+      "material_ref": "mat-035",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Bacalah: Dina membaca di teras. Angin bertiup pelan. Di mana Dina membaca?",
+        "opsi_jawaban": [
+          "taman",
+          "dapur",
+          "teras",
+          "kelas"
+        ],
+        "kunci_jawaban": "teras"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-087",
+      "material_ref": "mat-035",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Bacalah: Sepatu Rafi ada di rak dekat pintu. Di mana sepatu Rafi?",
+        "opsi_jawaban": [
+          "di atas kursi",
+          "di rak dekat pintu",
+          "di bawah tempat tidur",
+          "di dalam tas"
+        ],
+        "kunci_jawaban": "di rak dekat pintu"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-088",
+      "material_ref": "mat-036",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Bacalah: Ana mengambil kertas, lalu menggambar rumah. Apa yang dilakukan Ana lebih dahulu?",
+        "opsi_jawaban": [
+          "mengambil kertas",
+          "menggambar rumah",
+          "menyiram bunga",
+          "mencuci tangan"
+        ],
+        "kunci_jawaban": "mengambil kertas"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-089",
+      "material_ref": "mat-036",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Bacalah: Beni mencuci apel, memotongnya, lalu memakannya. Kegiatan di tengah adalah ....",
+        "opsi_jawaban": [
+          "mencuci apel",
+          "memakan apel",
+          "membeli apel",
+          "memotong apel"
+        ],
+        "kunci_jawaban": "memotong apel"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-090",
+      "material_ref": "mat-036",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Bacalah: Mula-mula Sari membuka kotak. Kemudian ia mengambil pita. Akhirnya kotak ditutup. Kegiatan terakhir adalah ....",
+        "opsi_jawaban": [
+          "membuka kotak",
+          "membeli pita",
+          "menutup kotak",
+          "mengambil pita"
+        ],
+        "kunci_jawaban": "menutup kotak"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-091",
+      "material_ref": "mat-037",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Bacalah: Lantai basah karena air tumpah. Mengapa lantai basah?",
+        "opsi_jawaban": [
+          "angin bertiup",
+          "air tumpah",
+          "lantai disapu",
+          "pintu ditutup"
+        ],
+        "kunci_jawaban": "air tumpah"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-092",
+      "material_ref": "mat-037",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Bacalah: Hujan turun. Rara memakai jas hujan agar bajunya tidak basah. Mengapa Rara memakai jas hujan?",
+        "opsi_jawaban": [
+          "agar bajunya tidak basah",
+          "agar cepat tidur",
+          "agar bukunya hilang",
+          "agar bisa menggambar"
+        ],
+        "kunci_jawaban": "agar bajunya tidak basah"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-093",
+      "material_ref": "mat-038",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Bacalah: Tono menyapu teras. Ia mengumpulkan daun. Kata ia merujuk kepada ....",
+        "opsi_jawaban": [
+          "Sari",
+          "Ibu",
+          "Raka",
+          "Tono"
+        ],
+        "kunci_jawaban": "Tono"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-094",
+      "material_ref": "mat-038",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Bacalah: Sari membawa buku. Ia membacanya di kursi. Siapa yang membaca buku?",
+        "opsi_jawaban": [
+          "Dina",
+          "Tono",
+          "Sari",
+          "Beni"
+        ],
+        "kunci_jawaban": "Sari"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-095",
+      "material_ref": "mat-039",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Bacalah: Nisa mengelap meja. Ia menata buku di atasnya. Kegiatan utama Nisa adalah ....",
+        "opsi_jawaban": [
+          "mencuci sepatu",
+          "membersihkan dan merapikan meja",
+          "menanam bunga",
+          "memasak bekal"
+        ],
+        "kunci_jawaban": "membersihkan dan merapikan meja"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-096",
+      "material_ref": "mat-039",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Bacalah: Danu mengisi pot dengan tanah, lalu menanam biji. Apa kegiatan utama Danu?",
+        "opsi_jawaban": [
+          "menanam biji",
+          "bermain bola",
+          "membaca buku",
+          "membeli sepatu"
+        ],
+        "kunci_jawaban": "menanam biji"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-097",
+      "material_ref": "mat-039",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Bacalah: Rika mengambil sapu. Ia menyapu daun di halaman. Ringkasan yang sesuai adalah ....",
+        "opsi_jawaban": [
+          "Rika membeli daun",
+          "Rika memasak nasi",
+          "Rika membaca di kelas",
+          "Rika membersihkan halaman"
+        ],
+        "kunci_jawaban": "Rika membersihkan halaman"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-098",
+      "material_ref": "mat-040",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Bacalah: Lala membawa dua buku dan satu pensil. Berapa buku yang dibawa Lala?",
+        "opsi_jawaban": [
+          "tiga",
+          "empat",
+          "dua",
+          "satu"
+        ],
+        "kunci_jawaban": "dua"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-099",
+      "material_ref": "mat-040",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Bacalah: Fani menyimpan kelereng di kotak merah. Apa warna kotaknya?",
+        "opsi_jawaban": [
+          "hijau",
+          "merah",
+          "biru",
+          "kuning"
+        ],
+        "kunci_jawaban": "merah"
+      }
+    },
+    {
+      "dataset_id": "pilihan_ganda-100",
+      "material_ref": "mat-040",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "pilihan_ganda",
+        "pertanyaan": "Bacalah: Dina punya tiga pita. Dua pita berwarna biru dan satu berwarna merah. Berapa pita biru Dina?",
+        "opsi_jawaban": [
+          "dua",
+          "satu",
+          "tiga",
+          "empat"
+        ],
+        "kunci_jawaban": "dua"
+      }
+    }
+  ]
+}

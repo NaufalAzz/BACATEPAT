@@ -1,0 +1,1177 @@
+{
+  "dataset": "bacatepat-literacy-v1",
+  "items": [
+    {
+      "dataset_id": "menjodohkan-001",
+      "material_ref": "mat-001",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Pasangkan kata dengan satu-satunya jenis vokal di dalamnya.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "susu",
+              "kanan": "u"
+            },
+            {
+              "kiri": "toko",
+              "kanan": "o"
+            },
+            {
+              "kiri": "pipi",
+              "kanan": "i"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-002",
+      "material_ref": "mat-002",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Pasangkan huruf kapital dengan bentuk kecilnya.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "A",
+              "kanan": "a"
+            },
+            {
+              "kiri": "D",
+              "kanan": "d"
+            },
+            {
+              "kiri": "G",
+              "kanan": "g"
+            },
+            {
+              "kiri": "M",
+              "kanan": "m"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-003",
+      "material_ref": "mat-003",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Pasangkan kata dengan huruf pertamanya.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "buku",
+              "kanan": "b"
+            },
+            {
+              "kiri": "dadu",
+              "kanan": "d"
+            },
+            {
+              "kiri": "sapu",
+              "kanan": "s"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-004",
+      "material_ref": "mat-004",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Pasangkan bentuk dengan letak garis panjangnya.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "p",
+              "kanan": "kiri bulatan"
+            },
+            {
+              "kiri": "q",
+              "kanan": "kanan bulatan"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-005",
+      "material_ref": "mat-005",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Pasangkan huruf dengan jumlah lengkungannya dalam cetak ini.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "m",
+              "kanan": "dua lengkungan"
+            },
+            {
+              "kiri": "n",
+              "kanan": "satu lengkungan"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-006",
+      "material_ref": "mat-006",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Pasangkan benda dengan huruf awal namanya.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "tas",
+              "kanan": "t"
+            },
+            {
+              "kiri": "meja",
+              "kanan": "m"
+            },
+            {
+              "kiri": "roti",
+              "kanan": "r"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-007",
+      "material_ref": "mat-007",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Pasangkan kata dengan huruf terakhirnya.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "atap",
+              "kanan": "p"
+            },
+            {
+              "kiri": "botol",
+              "kanan": "l"
+            },
+            {
+              "kiri": "bus",
+              "kanan": "s"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-008",
+      "material_ref": "mat-008",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Pasangkan kata dengan huruf keduanya.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "pita",
+              "kanan": "i"
+            },
+            {
+              "kiri": "peta",
+              "kanan": "e"
+            },
+            {
+              "kiri": "putar",
+              "kanan": "u"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-009",
+      "material_ref": "mat-009",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Pasangkan nama dengan huruf kapital awalnya.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "Sari",
+              "kanan": "S"
+            },
+            {
+              "kiri": "Bima",
+              "kanan": "B"
+            },
+            {
+              "kiri": "Lani",
+              "kanan": "L"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-010",
+      "material_ref": "mat-010",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Pasangkan kata dengan jumlah hurufnya.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "ibu",
+              "kanan": "3"
+            },
+            {
+              "kiri": "buku",
+              "kanan": "4"
+            },
+            {
+              "kiri": "taman",
+              "kanan": "5"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-011",
+      "material_ref": "mat-011",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Pasangkan penggalan dengan kata utuhnya.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "ba-ju",
+              "kanan": "baju"
+            },
+            {
+              "kiri": "bu-ku",
+              "kanan": "buku"
+            },
+            {
+              "kiri": "bi-ru",
+              "kanan": "biru"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-012",
+      "material_ref": "mat-012",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Pasangkan kata dengan suku kata akhirnya.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "mata",
+              "kanan": "ta"
+            },
+            {
+              "kiri": "madu",
+              "kanan": "du"
+            },
+            {
+              "kiri": "meja",
+              "kanan": "ja"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-013",
+      "material_ref": "mat-013",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Pasangkan kata dengan suku kata awalnya.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "sapu",
+              "kanan": "sa"
+            },
+            {
+              "kiri": "siku",
+              "kanan": "si"
+            },
+            {
+              "kiri": "susu",
+              "kanan": "su"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-014",
+      "material_ref": "mat-014",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Pasangkan penggalan dengan kata yang terbentuk.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "ka-ki",
+              "kanan": "kaki"
+            },
+            {
+              "kiri": "ku-da",
+              "kanan": "kuda"
+            },
+            {
+              "kiri": "ko-ta",
+              "kanan": "kota"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-015",
+      "material_ref": "mat-015",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Pasangkan kata dengan bagian akhirnya.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "roti",
+              "kanan": "ti"
+            },
+            {
+              "kiri": "bola",
+              "kanan": "la"
+            },
+            {
+              "kiri": "topi",
+              "kanan": "pi"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-016",
+      "material_ref": "mat-016",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Pasangkan kata tiga suku dengan bagian tengahnya.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "kamera",
+              "kanan": "me"
+            },
+            {
+              "kiri": "sepatu",
+              "kanan": "pa"
+            },
+            {
+              "kiri": "kelapa",
+              "kanan": "la"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-017",
+      "material_ref": "mat-017",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Pasangkan penggalan dengan konsonan akhirnya.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "lam",
+              "kanan": "m"
+            },
+            {
+              "kiri": "kan",
+              "kanan": "n"
+            },
+            {
+              "kiri": "tas",
+              "kanan": "s"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-018",
+      "material_ref": "mat-018",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Pasangkan kata dengan letak ng dalam bagian terakhir.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "bunga",
+              "kanan": "awal nga"
+            },
+            {
+              "kiri": "pisang",
+              "kanan": "akhir sang"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-019",
+      "material_ref": "mat-019",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Pasangkan penggalan ny dengan kata utuhnya.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "nya-la",
+              "kanan": "nyala"
+            },
+            {
+              "kiri": "nya-muk",
+              "kanan": "nyamuk"
+            },
+            {
+              "kiri": "ba-nyak",
+              "kanan": "banyak"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-020",
+      "material_ref": "mat-020",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Pasangkan susunan dengan kata hasilnya.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "bu-ku",
+              "kanan": "buku"
+            },
+            {
+              "kiri": "ku-bu",
+              "kanan": "kubu"
+            },
+            {
+              "kiri": "bo-la",
+              "kanan": "bola"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-021",
+      "material_ref": "mat-021",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Pasangkan alat belajar dengan kegunaannya.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "pensil",
+              "kanan": "menulis"
+            },
+            {
+              "kiri": "penghapus",
+              "kanan": "menghapus tulisan pensil"
+            },
+            {
+              "kiri": "penggaris",
+              "kanan": "mengukur panjang"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-022",
+      "material_ref": "mat-022",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Pasangkan anggota tubuh dengan kegunaannya.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "mata",
+              "kanan": "melihat"
+            },
+            {
+              "kiri": "telinga",
+              "kanan": "mendengar"
+            },
+            {
+              "kiri": "hidung",
+              "kanan": "mencium bau"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-023",
+      "material_ref": "mat-023",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Pasangkan kegiatan dengan bendanya pada kalimat berikut: Rani membaca buku. Beni menendang bola. Sita menyiram bunga.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "membaca",
+              "kanan": "buku"
+            },
+            {
+              "kiri": "menendang",
+              "kanan": "bola"
+            },
+            {
+              "kiri": "menyiram",
+              "kanan": "bunga"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-024",
+      "material_ref": "mat-024",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Pasangkan benda dengan sifat dalam frasa yang dipelajari.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "es",
+              "kanan": "dingin"
+            },
+            {
+              "kiri": "kain",
+              "kanan": "halus"
+            },
+            {
+              "kiri": "batu",
+              "kanan": "keras"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-025",
+      "material_ref": "mat-025",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Pasangkan kata dengan lawan maknanya.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "penuh",
+              "kanan": "kosong"
+            },
+            {
+              "kiri": "bersih",
+              "kanan": "kotor"
+            },
+            {
+              "kiri": "panjang",
+              "kanan": "pendek"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-026",
+      "material_ref": "mat-026",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Pasangkan hewan dengan ciri yang disebut.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "ikan",
+              "kanan": "bernapas dengan insang"
+            },
+            {
+              "kiri": "kucing",
+              "kanan": "mengeong"
+            },
+            {
+              "kiri": "ayam",
+              "kanan": "berkokok atau berkotek"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-027",
+      "material_ref": "mat-027",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Daftar buah: apel, pisang, melon. Pasangkan buah dengan urutannya.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "apel",
+              "kanan": "pertama"
+            },
+            {
+              "kiri": "pisang",
+              "kanan": "kedua"
+            },
+            {
+              "kiri": "melon",
+              "kanan": "ketiga"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-028",
+      "material_ref": "mat-028",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Buku di atas meja. Bola di bawah kursi. Tas di samping lemari. Pasangkan benda dengan posisinya.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "buku",
+              "kanan": "di atas meja"
+            },
+            {
+              "kiri": "bola",
+              "kanan": "di bawah kursi"
+            },
+            {
+              "kiri": "tas",
+              "kanan": "di samping lemari"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-029",
+      "material_ref": "mat-029",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Pasangkan kata kegiatan dengan artinya.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "mengantre",
+              "kanan": "menunggu giliran"
+            },
+            {
+              "kiri": "merapikan",
+              "kanan": "membuat teratur"
+            },
+            {
+              "kiri": "mengumpulkan",
+              "kanan": "menghimpun di satu tempat"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-030",
+      "material_ref": "mat-030",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Pasangkan kegiatan dengan alat yang sesuai.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "memotong kertas",
+              "kanan": "gunting"
+            },
+            {
+              "kiri": "menyapu lantai",
+              "kanan": "sapu"
+            },
+            {
+              "kiri": "menulis di buku",
+              "kanan": "pensil"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-031",
+      "material_ref": "mat-031",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Rina menyapu. Bimo membaca. Lala menggambar. Pasangkan nama dengan kegiatannya.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "Rina",
+              "kanan": "menyapu"
+            },
+            {
+              "kiri": "Bimo",
+              "kanan": "membaca"
+            },
+            {
+              "kiri": "Lala",
+              "kanan": "menggambar"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-032",
+      "material_ref": "mat-032",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Pasangkan tanda baca dengan kegunaannya.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "titik",
+              "kanan": "mengakhiri kalimat berita"
+            },
+            {
+              "kiri": "tanda tanya",
+              "kanan": "mengakhiri pertanyaan"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-033",
+      "material_ref": "mat-033",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Pasangkan kata tanya dengan informasi yang diminta.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "siapa",
+              "kanan": "orang"
+            },
+            {
+              "kiri": "kapan",
+              "kanan": "waktu"
+            },
+            {
+              "kiri": "di mana",
+              "kanan": "tempat"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-034",
+      "material_ref": "mat-034",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Basahi tangan, pakai sabun, lalu bilas. Pasangkan kegiatan dengan urutannya.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "membasahi tangan",
+              "kanan": "pertama"
+            },
+            {
+              "kiri": "memakai sabun",
+              "kanan": "kedua"
+            },
+            {
+              "kiri": "membilas",
+              "kanan": "ketiga"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-035",
+      "material_ref": "mat-035",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Nia di teras. Beni di taman. Sari di kelas. Pasangkan tokoh dengan tempatnya.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "Nia",
+              "kanan": "teras"
+            },
+            {
+              "kiri": "Beni",
+              "kanan": "taman"
+            },
+            {
+              "kiri": "Sari",
+              "kanan": "kelas"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-036",
+      "material_ref": "mat-036",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Ambil kertas, gambar rumah, lalu warnai. Pasangkan kegiatan dengan urutannya.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "mengambil kertas",
+              "kanan": "awal"
+            },
+            {
+              "kiri": "menggambar rumah",
+              "kanan": "tengah"
+            },
+            {
+              "kiri": "mewarnai",
+              "kanan": "akhir"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-037",
+      "material_ref": "mat-037",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Pasangkan kejadian dengan penyebab yang tertulis: Lantai basah karena air tumpah. Buku jatuh karena meja tersenggol.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "lantai basah",
+              "kanan": "air tumpah"
+            },
+            {
+              "kiri": "buku jatuh",
+              "kanan": "meja tersenggol"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-038",
+      "material_ref": "mat-038",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Pasangkan bacaan dengan orang yang dirujuk ia.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "Rina membaca. Ia duduk.",
+              "kanan": "Rina"
+            },
+            {
+              "kiri": "Beni berlari. Ia lelah.",
+              "kanan": "Beni"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-039",
+      "material_ref": "mat-039",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Pasangkan rangkaian kegiatan dengan inti kegiatannya.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "mengisi pot dan menanam biji",
+              "kanan": "menanam tanaman"
+            },
+            {
+              "kiri": "mengambil kain dan mengelap jendela",
+              "kanan": "membersihkan jendela"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "menjodohkan-040",
+      "material_ref": "mat-040",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "menjodohkan",
+        "pertanyaan": "Baca: Ada dua buku merah dan tiga pensil biru. Pasangkan benda dengan keterangannya.",
+        "penilaian": {
+          "pasangan": [
+            {
+              "kiri": "buku",
+              "kanan": "dua, merah"
+            },
+            {
+              "kiri": "pensil",
+              "kanan": "tiga, biru"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

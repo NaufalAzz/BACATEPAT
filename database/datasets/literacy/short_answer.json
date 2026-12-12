@@ -1,0 +1,772 @@
+{
+  "dataset": "bacatepat-literacy-v1",
+  "items": [
+    {
+      "dataset_id": "jawaban_singkat-001",
+      "material_ref": "mat-001",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Tuliskan semua huruf vokal yang berbeda pada kata ibu, sesuai urutannya.",
+        "penilaian": {
+          "jawaban": [
+            "i u",
+            "i, u"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-002",
+      "material_ref": "mat-002",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Tuliskan huruf kecil dari G.",
+        "penilaian": {
+          "jawaban": [
+            "g"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-003",
+      "material_ref": "mat-003",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Huruf apa yang mengawali kata dadu?",
+        "penilaian": {
+          "jawaban": [
+            "d"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-004",
+      "material_ref": "mat-004",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Tuliskan huruf pertama pada kata payung.",
+        "penilaian": {
+          "jawaban": [
+            "p"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-005",
+      "material_ref": "mat-005",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Tuliskan konsonan yang muncul dua kali pada kata mama.",
+        "penilaian": {
+          "jawaban": [
+            "m"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-006",
+      "material_ref": "mat-006",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Tuliskan huruf awal kata roti.",
+        "penilaian": {
+          "jawaban": [
+            "r"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-007",
+      "material_ref": "mat-007",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Tuliskan huruf terakhir pada kata kebun.",
+        "penilaian": {
+          "jawaban": [
+            "n"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-008",
+      "material_ref": "mat-008",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Pada kata pita dan peta, huruf i diganti dengan huruf apa?",
+        "penilaian": {
+          "jawaban": [
+            "e"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-009",
+      "material_ref": "mat-009",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Tuliskan huruf pertama pada nama Sari.",
+        "penilaian": {
+          "jawaban": [
+            "s"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-010",
+      "material_ref": "mat-010",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Tuliskan huruf kedua pada kata teman.",
+        "penilaian": {
+          "jawaban": [
+            "e"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-011",
+      "material_ref": "mat-011",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Gabungkan bu dan ku menjadi satu kata.",
+        "penilaian": {
+          "jawaban": [
+            "buku"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-012",
+      "material_ref": "mat-012",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Lengkapi ma-... agar menjadi madu. Tuliskan bagian yang hilang saja.",
+        "penilaian": {
+          "jawaban": [
+            "du"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-013",
+      "material_ref": "mat-013",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Tuliskan suku kata pertama pada kata siku.",
+        "penilaian": {
+          "jawaban": [
+            "si"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-014",
+      "material_ref": "mat-014",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Gabungkan ka dan yu menjadi satu kata.",
+        "penilaian": {
+          "jawaban": [
+            "kayu"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-015",
+      "material_ref": "mat-015",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Tuliskan suku kata terakhir pada ro-ti.",
+        "penilaian": {
+          "jawaban": [
+            "ti"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-016",
+      "material_ref": "mat-016",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Tuliskan bagian tengah dari se-pa-tu.",
+        "penilaian": {
+          "jawaban": [
+            "pa"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-017",
+      "material_ref": "mat-017",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Tuliskan konsonan terakhir pada bagian lam dalam lam-pu.",
+        "penilaian": {
+          "jawaban": [
+            "m"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-018",
+      "material_ref": "mat-018",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Gabungan dua huruf apa yang terdapat pada awal bagian nga dalam bu-nga?",
+        "penilaian": {
+          "jawaban": [
+            "ng"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-019",
+      "material_ref": "mat-019",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Tuliskan gabungan dua huruf pada awal kata nyala.",
+        "penilaian": {
+          "jawaban": [
+            "ny"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-020",
+      "material_ref": "mat-020",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Susun penggalan la dan bo menjadi nama benda untuk bermain.",
+        "penilaian": {
+          "jawaban": [
+            "bola"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-021",
+      "material_ref": "mat-021",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Benda untuk menghapus tulisan pensil disebut apa?",
+        "penilaian": {
+          "jawaban": [
+            "penghapus"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-022",
+      "material_ref": "mat-022",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Bagian tubuh yang membantu mendengar disebut apa?",
+        "penilaian": {
+          "jawaban": [
+            "telinga"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-023",
+      "material_ref": "mat-023",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Baca: Tono melompat. Tuliskan kata kegiatannya.",
+        "penilaian": {
+          "jawaban": [
+            "melompat"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-024",
+      "material_ref": "mat-024",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Baca: Bantal itu empuk. Tuliskan kata yang menjelaskan keadaan bantal.",
+        "penilaian": {
+          "jawaban": [
+            "empuk"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-025",
+      "material_ref": "mat-025",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Apa lawan kata kosong saat membicarakan isi gelas?",
+        "penilaian": {
+          "jawaban": [
+            "penuh"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-026",
+      "material_ref": "mat-026",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Baca: Ikan bernapas dengan insang. Dengan apa ikan bernapas?",
+        "penilaian": {
+          "jawaban": [
+            "insang"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-027",
+      "material_ref": "mat-027",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Baca daftar: jeruk, apel, pisang. Tuliskan buah yang berada di tengah.",
+        "penilaian": {
+          "jawaban": [
+            "apel"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-028",
+      "material_ref": "mat-028",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Baca: Sandal berada di bawah bangku. Tuliskan kata posisi sandal.",
+        "penilaian": {
+          "jawaban": [
+            "bawah",
+            "di bawah"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-029",
+      "material_ref": "mat-029",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Baca: Wati mengantre di depan loket. Ia menunggu giliran. Apa arti mengantre pada bacaan itu?",
+        "penilaian": {
+          "jawaban": [
+            "menunggu giliran"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-030",
+      "material_ref": "mat-030",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Lengkapi dengan satu kata: Kita memotong kertas menggunakan ....",
+        "penilaian": {
+          "jawaban": [
+            "gunting"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-031",
+      "material_ref": "mat-031",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Baca: Raka menyapu teras. Siapa yang menyapu teras?",
+        "penilaian": {
+          "jawaban": [
+            "Raka"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-032",
+      "material_ref": "mat-032",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Tanda baca apa yang mengakhiri kalimat berita?",
+        "penilaian": {
+          "jawaban": [
+            "titik",
+            "tanda titik"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-033",
+      "material_ref": "mat-033",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Kata tanya apa yang digunakan untuk menanyakan orang?",
+        "penilaian": {
+          "jawaban": [
+            "siapa"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-034",
+      "material_ref": "mat-034",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Baca: Basahi tangan, lalu gunakan sabun. Apa yang dilakukan lebih dahulu?",
+        "penilaian": {
+          "jawaban": [
+            "membasahi tangan",
+            "basahi tangan"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-035",
+      "material_ref": "mat-035",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Baca: Dini membaca di teras. Di mana Dini membaca?",
+        "penilaian": {
+          "jawaban": [
+            "teras",
+            "di teras"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-036",
+      "material_ref": "mat-036",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Baca: Sari mengambil apel, mencucinya, lalu memakannya. Apa yang dilakukan setelah mengambil apel?",
+        "penilaian": {
+          "jawaban": [
+            "mencuci apel",
+            "mencucinya"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-037",
+      "material_ref": "mat-037",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Baca: Pot jatuh karena tersenggol bola. Apa yang menyenggol pot?",
+        "penilaian": {
+          "jawaban": [
+            "bola"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-038",
+      "material_ref": "mat-038",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Baca: Beni membawa payung. Ia berjalan ke sekolah. Siapa yang dimaksud dengan ia?",
+        "penilaian": {
+          "jawaban": [
+            "Beni"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-039",
+      "material_ref": "mat-039",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Baca: Mila mengisi pot dengan tanah. Ia menanam biji dan menyiramnya. Apa yang ditanam Mila?",
+        "penilaian": {
+          "jawaban": [
+            "biji"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "jawaban_singkat-040",
+      "material_ref": "mat-040",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "jawaban_singkat",
+        "pertanyaan": "Baca: Ada dua buku dan satu penggaris di tas. Berapa jumlah buku?",
+        "penilaian": {
+          "jawaban": [
+            "dua",
+            "2"
+          ]
+        }
+      }
+    }
+  ]
+}

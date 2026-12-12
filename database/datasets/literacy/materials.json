@@ -1,0 +1,2625 @@
+{
+  "dataset": "bacatepat-literacy-v1",
+  "items": [
+    {
+      "dataset_id": "mat-001",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Lima Huruf Vokal",
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "deskripsi": "Mengenali a, i, u, e, o di dalam kata.",
+        "tujuan": "Mengenali a, i, u, e, o di dalam kata.",
+        "durasi_menit": 8,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Huruf membantu kita menuliskan kata. Ada lima huruf vokal: a, i, u, e, dan o. Amati bentuknya satu per satu. Mulailah dengan melihat huruf, lalu mintalah pendamping menyebutkan namanya. Jangan terburu-buru menebak dari bentuk kata.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nPada kata api ada vokal a dan i. Pada kata susu ada vokal u yang muncul dua kali. Huruf yang sama dapat ditemukan di tempat yang berbeda.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nTunjuk semua huruf o pada kata toko. Hitung kemunculannya, lalu bacalah kata itu bersama pendamping.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nHuruf o muncul dua kali, sesudah t dan sesudah k.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-002",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Pasangan Huruf Besar dan Kecil",
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "deskripsi": "Memasangkan huruf kapital dengan huruf kecilnya.",
+        "tujuan": "Memasangkan huruf kapital dengan huruf kecilnya.",
+        "durasi_menit": 8,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Satu huruf dapat ditulis dalam bentuk kapital atau kecil. Bentuknya kadang mirip, seperti C dan c. Ada juga yang berbeda, seperti A dan a. Perbedaan bentuk tidak membuat keduanya menjadi dua huruf yang berlainan.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nB dan b adalah pasangan. M dan m juga pasangan. Tuliskan pasangan itu di dua kartu, lalu letakkan berdampingan agar mudah dibandingkan.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nCari pasangan huruf kecil untuk A, D, dan S. Sebutkan satu kata yang memuat salah satu huruf tersebut.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nPasangannya a, d, dan s. Contoh kata: ada.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-003",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Membedakan b dan d",
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "deskripsi": "Membedakan b dan d tanpa menukar urutannya.",
+        "tujuan": "Membedakan b dan d tanpa menukar urutannya.",
+        "durasi_menit": 8,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Perhatikan garis tegak dan bagian bulat pada huruf kecil. Pada b, bagian bulat berada di kanan garis tegak. Pada d, bagian bulat berada di kiri. Gunakan petunjuk bentuk ini saat membaca, bukan hanya menghafal arah tangan.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nBaca ba, lalu da. Bandingkan kata batu dan dadu. Lihat huruf pertamanya sebelum membaca seluruh kata.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nSalin b dan d pada dua kartu. Letakkan kata buku di dekat kartu huruf awal yang sesuai, lalu lakukan hal yang sama untuk dadu.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nBuku diletakkan pada b; dadu pada d.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-004",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Membedakan p dan q",
+        "aspek": "huruf",
+        "tingkat_kesulitan": 2,
+        "deskripsi": "Mengamati letak garis pada p dan q.",
+        "tujuan": "Mengamati letak garis pada p dan q.",
+        "durasi_menit": 12,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Huruf p dan q memiliki bagian yang turun melewati garis dasar tulisan. Pada p, garis panjang berada di kiri bagian bulat. Pada q, garis panjang berada di kanan. Amati keduanya dalam ukuran besar sebelum mencari di dalam kata.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nPagi dimulai dengan p. Kata qari dimulai dengan q; qari adalah pembaca Al-Qur'an. Kata itu diperkenalkan untuk melihat bentuk huruf, bukan untuk menebak bunyinya dari bahasa lain.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nPada deret p q p q, tunjuk p tanpa mengubah urutan. Setelah itu tulis huruf awal kata pagi.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\np berada di posisi pertama dan ketiga. Pagi diawali p.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-005",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Membedakan m dan n",
+        "aspek": "huruf",
+        "tingkat_kesulitan": 2,
+        "deskripsi": "Membaca m dan n melalui bentuk dan kata.",
+        "tujuan": "Membaca m dan n melalui bentuk dan kata.",
+        "durasi_menit": 12,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Dalam bentuk huruf cetak ini, m memiliki dua lengkungan, sedangkan n memiliki satu. Lihat seluruh bentuk huruf sebelum membaca. Bila keliru, berhenti sebentar dan periksa lengkungannya lagi.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nBandingkan ma dan na. Kata mama dimulai dengan m, sedangkan nasi dimulai dengan n. Bacalah perlahan agar kedua kata tidak tertukar.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nKelompokkan huruf awal dari mata, nama, meja, dan nasi. Sebutkan alasan pengelompokanmu berdasarkan huruf yang terlihat.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nMata dan meja masuk kelompok m; nama dan nasi masuk kelompok n.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-006",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Huruf Awal Nama Benda",
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "deskripsi": "Menemukan huruf pertama pada kata yang akrab.",
+        "tujuan": "Menemukan huruf pertama pada kata yang akrab.",
+        "durasi_menit": 8,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Bacalah tulisan dari kiri ke kanan. Huruf pertama ada di bagian paling kiri kata. Nama benda di sekitar dapat membantu latihan, tetapi tetap periksa tulisannya. Suara awal dan nama huruf tidak selalu disebut dengan cara yang sama.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nKata sapu dimulai dengan s. Kata bola dimulai dengan b. Lihat huruf paling kiri, lalu baca seluruh kata dengan bantuan pendamping.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nTulis kata tas, meja, dan roti. Lingkari hanya huruf pertama pada setiap kata.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nHuruf yang dilingkari adalah t, m, dan r.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-007",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Huruf Terakhir dalam Kata",
+        "aspek": "huruf",
+        "tingkat_kesulitan": 2,
+        "deskripsi": "Mengenali huruf akhir tanpa melewati huruf lain.",
+        "tujuan": "Mengenali huruf akhir tanpa melewati huruf lain.",
+        "durasi_menit": 12,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Setelah membaca kata dari kiri ke kanan, berhentilah pada huruf terakhir. Huruf akhir berada di sisi paling kanan. Memeriksa huruf akhir membantu kita membedakan kata yang bentuk depannya hampir sama.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nPada kata ikan, huruf terakhir adalah n. Pada kata ikut, huruf terakhir adalah t. Kedua kata dimulai dengan i, tetapi huruf akhirnya berbeda.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nBaca kata bus, botol, dan atap. Tunjuk huruf terakhir setiap kata. Ulangi dengan menunjuk huruf pertamanya agar perbedaannya terasa.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nHuruf akhir ketiga kata itu adalah s, l, dan p.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-008",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Vokal di Tengah Kata",
+        "aspek": "huruf",
+        "tingkat_kesulitan": 2,
+        "deskripsi": "Mengamati perubahan kata saat satu vokal berubah.",
+        "tujuan": "Mengamati perubahan kata saat satu vokal berubah.",
+        "durasi_menit": 12,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Huruf di tengah kata perlu dibaca dengan cermat. Mengganti satu huruf dapat menghasilkan kata dengan makna berbeda. Kita tidak perlu membaca makin cepat; lebih baik memeriksa setiap huruf secara berurutan.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nPita dan peta memiliki huruf awal serta akhir yang sama. Perbedaannya ada pada i dan e. Pita dapat dipakai menghias, sedangkan peta membantu menunjukkan tempat.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nBandingkan kata bola dan bala. Tunjuk satu huruf yang berbeda. Salin kedua kata tanpa mengubah huruf lainnya.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nHuruf kedua berbeda: o pada bola dan a pada bala.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-009",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Huruf Kapital pada Nama",
+        "aspek": "huruf",
+        "tingkat_kesulitan": 3,
+        "deskripsi": "Menggunakan huruf kapital pada awal nama orang.",
+        "tujuan": "Menggunakan huruf kapital pada awal nama orang.",
+        "durasi_menit": 12,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Nama orang diawali huruf kapital. Huruf-huruf setelahnya biasanya ditulis kecil. Saat membaca sebuah nama, tetap baca semua hurufnya; huruf kapital tidak berarti kata itu harus diteriakkan.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nNama Sari diawali S, lalu a, r, i. Nama Bima diawali B. Dalam kalimat Sari datang, kata Sari juga berada di awal kalimat.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nPerbaiki penulisan nama lani dan tono. Setelah diperbaiki, sebutkan huruf yang berubah bentuknya.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nLani dan Tono. Huruf l menjadi L; t menjadi T.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-010",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Mencermati Semua Huruf",
+        "aspek": "huruf",
+        "tingkat_kesulitan": 3,
+        "deskripsi": "Membandingkan dua kata tanpa menghilangkan huruf.",
+        "tujuan": "Membandingkan dua kata tanpa menghilangkan huruf.",
+        "durasi_menit": 12,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Dua kata dapat tampak mirip, tetapi tidak selalu sama. Bandingkan dari huruf pertama sampai terakhir. Tunjuk huruf dengan jari bila perlu. Jika ada huruf tambahan, jangan melewatinya saat membaca.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nKata buku memiliki empat huruf. Kata bukti memiliki lima huruf dan urutan akhirnya berbeda. Membaca hanya bagian bu belum cukup untuk mengenali kata.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nBandingkan kata taman dan teman. Sebutkan posisi huruf yang berbeda, kemudian baca kedua kata dengan jelas.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nHuruf kedua berbeda: a pada taman dan e pada teman.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-011",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Merangkai ba dan bi",
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "deskripsi": "Membaca suku kata sederhana berawalan b.",
+        "tujuan": "Membaca suku kata sederhana berawalan b.",
+        "durasi_menit": 8,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Suku kata adalah bagian kata yang diucapkan dalam satu penggalan. Mulai dengan ba, bi, bu, be, bo. Baca dengan suara wajar. Pendamping dapat memberi contoh, lalu anak mencoba tanpa harus menambah suara di belakangnya.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nBa dan ju membentuk baju. Bi dan ru membentuk biru. Setelah membaca bagian-bagiannya, ucapkan kata utuh dengan jeda yang makin singkat.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nBaca bu dan ku secara terpisah, lalu satukan. Tunjuk bagian pertama dan kedua saat mengucapkannya.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nBu-ku menjadi buku.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-012",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Suku Kata ma mi mu",
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "deskripsi": "Merangkai suku kata berawalan m menjadi kata.",
+        "tujuan": "Merangkai suku kata berawalan m menjadi kata.",
+        "durasi_menit": 8,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Perhatikan pergantian vokal pada ma, mi, mu, me, mo. Huruf awal tetap m, tetapi bunyinya berubah bersama vokal. Latihan dilakukan sedikit demi sedikit, dengan mengulang bagian yang belum lancar.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nMa-ta dibaca mata. Me-ja dibaca meja. Jangan membaca kedua kata hanya dari huruf pertama karena bagian akhirnya juga menentukan kata.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nSatukan ma dengan du. Setelah itu bandingkan kata yang terbentuk dengan mata.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nMa-du menjadi madu; bagian akhirnya du, bukan ta.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-013",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Membaca sa si su",
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "deskripsi": "Membedakan suku kata sa, si, su dalam kata.",
+        "tujuan": "Membedakan suku kata sa, si, su dalam kata.",
+        "durasi_menit": 8,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Baca sa, si, dan su sambil melihat vokalnya. Dengarkan perubahan bunyi pada setiap penggalan. Saat menyatukannya dengan suku kata lain, pertahankan urutan dari kiri ke kanan.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nSa-pu menjadi sapu. Si-ku menjadi siku. Su-su menjadi susu. Ketiganya dimulai dengan s, tetapi bukan kata yang sama.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nBaca su-su dua kali: pertama dengan jeda antarbagian, kedua sebagai kata utuh.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nKata yang dibaca adalah susu.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-014",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Suku Kata ka ki ku",
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "deskripsi": "Menggabungkan penggalan berawalan k.",
+        "tujuan": "Menggabungkan penggalan berawalan k.",
+        "durasi_menit": 8,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Lihat huruf k diikuti vokal pada ka, ki, ku, ke, ko. Baca tiap penggalan dengan jelas. Jika satu bagian sulit, ulangi bagian itu sebelum kembali membaca kata utuh.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nKa-ki menjadi kaki. Ku-da menjadi kuda. Ko-ta menjadi kota. Perubahan vokal membuat bagian awal kata berbeda.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nSatukan ka dan yu, lalu temukan bagian awal yang sama dengan kata kaki.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nKa-yu menjadi kayu. Kaki dan kayu sama-sama diawali ka.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-015",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Suku Kata Awal dan Akhir",
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 2,
+        "deskripsi": "Menentukan penggalan pertama serta terakhir pada kata.",
+        "tujuan": "Menentukan penggalan pertama serta terakhir pada kata.",
+        "durasi_menit": 12,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Kata sederhana sering memiliki dua suku kata. Kita dapat membacanya sambil memberi satu ketukan untuk tiap penggalan. Ketukan hanya alat bantu; tujuan akhirnya tetap membaca kata dengan lancar.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nPada ro-ti, ro adalah bagian awal dan ti bagian akhir. Pada bo-la, bagian awalnya bo dan akhirnya la.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nBeri dua ketukan saat membaca to-pi. Sebutkan bagian pertama, lalu bagian terakhirnya.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nBagian pertama to, bagian terakhir pi.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-016",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Tiga Suku Kata",
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 2,
+        "deskripsi": "Membaca kata tiga penggalan secara berurutan.",
+        "tujuan": "Membaca kata tiga penggalan secara berurutan.",
+        "durasi_menit": 12,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Kata yang lebih panjang dapat dibaca dengan membaginya menjadi suku kata. Jangan berhenti hanya setelah dua bagian. Lihat apakah masih ada huruf di sebelah kanan, lalu satukan seluruh bagian.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nSe-pa-tu memiliki tiga bagian. Ke-la-pa juga memiliki tiga bagian. Baca dengan tiga ketukan, kemudian ulangi tanpa ketukan.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nBacalah ka-me-ra. Tunjuk bagian tengah dan baca kembali kata utuhnya.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nBagian tengah me. Kata utuhnya kamera.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-017",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Suku Kata yang Berakhir Konsonan",
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 2,
+        "deskripsi": "Membaca penggalan tertutup tanpa menghilangkan huruf akhir.",
+        "tujuan": "Membaca penggalan tertutup tanpa menghilangkan huruf akhir.",
+        "durasi_menit": 12,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Tidak semua suku kata berakhir dengan vokal. Ada yang berakhir dengan konsonan, seperti kan dan tas. Ucapkan bagian akhir dengan jelas, tetapi jangan menambah vokal baru setelahnya.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nI-kan memiliki bagian kan. Ker-tas memiliki bagian tas. Saat membaca kan, jangan mengubahnya menjadi ka-na.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nBaca lam-pu. Tunjuk huruf akhir bagian lam, lalu baca seluruh kata.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nBagian lam berakhir m. Kata utuhnya lampu.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-018",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Gabungan ng dalam Kata",
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 3,
+        "deskripsi": "Membaca ng sebagai gabungan huruf yang tetap utuh.",
+        "tujuan": "Membaca ng sebagai gabungan huruf yang tetap utuh.",
+        "durasi_menit": 12,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Dalam kata tertentu, n dan g berdampingan membentuk gabungan ng. Amati letaknya dan dengarkan contoh dari pendamping. Jangan memisahkan kedua huruf itu sembarangan ketika berlatih membaca suku kata.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nBu-nga dibaca bunga. Pi-sang dibaca pisang. Gabungan ng ada di awal bagian nga dan di akhir bagian sang.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nBaca ta-ngan dengan dua ketukan. Cari gabungan ng pada tulisan tangan tanpa menambahkan huruf lain.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nGabungan ng berada di awal bagian ngan; kata utuhnya tangan.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-019",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Gabungan ny dalam Kata",
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 3,
+        "deskripsi": "Membaca kata yang mengandung ny.",
+        "tujuan": "Membaca kata yang mengandung ny.",
+        "durasi_menit": 12,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Gabungan ny dijumpai dalam kata yang sering kita dengar. Dengarkan contoh nyamuk dari pendamping, lalu lihat bagaimana kata itu ditulis. Gabungan hurufnya tetap dibaca bersama.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nNya-muk menjadi nyamuk. Ba-nyak menjadi banyak. Jangan mengubah nya menjadi na karena akan menghilangkan bagian bunyi kata.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nBaca nya-la secara perlahan. Setelah lancar, ucapkan kata itu tanpa jeda antarbagian.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nKata utuhnya nyala, dengan ny pada bagian pertama.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-020",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Mengubah Urutan Suku Kata",
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 3,
+        "deskripsi": "Memahami bahwa urutan penggalan memengaruhi kata.",
+        "tujuan": "Memahami bahwa urutan penggalan memengaruhi kata.",
+        "durasi_menit": 12,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Dua penggalan yang sama dapat menghasilkan kata berbeda jika urutannya ditukar. Karena itu, membaca perlu mengikuti urutan tulisan. Tidak semua pertukaran membentuk kata yang biasa dipakai.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nKu-bu menjadi kubu, sedangkan bu-ku menjadi buku. Keduanya memakai bu dan ku, tetapi letaknya berbeda.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nSusun la dan bo agar menjadi nama benda untuk bermain. Jelaskan bagian yang harus dibaca lebih dahulu.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nBo dibaca dahulu, lalu la: bola.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-021",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Benda di Meja Belajar",
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "deskripsi": "Membaca dan memahami nama alat belajar.",
+        "tujuan": "Membaca dan memahami nama alat belajar.",
+        "durasi_menit": 8,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Perhatikan benda di meja, lalu cocokkan dengan nama tertulisnya. Nama benda membantu kita menyampaikan apa yang dibutuhkan. Jangan hanya memilih kata paling pendek; baca semua huruf sebelum mencocokkannya.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nBuku memuat tulisan atau gambar. Pensil digunakan untuk menulis. Penghapus membantu menghapus tulisan pensil. Ketiga kata menyebut benda yang berbeda.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nBacalah kata pensil, lalu jelaskan untuk apa benda itu digunakan. Cari benda tersebut jika ada di dekatmu.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nPensil digunakan untuk menulis atau menggambar.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-022",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Kata untuk Anggota Tubuh",
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "deskripsi": "Menghubungkan nama anggota tubuh dengan fungsinya.",
+        "tujuan": "Menghubungkan nama anggota tubuh dengan fungsinya.",
+        "durasi_menit": 8,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Baca kata mata, telinga, tangan, dan kaki dengan tenang. Setiap kata menyebut bagian tubuh yang berbeda. Kita dapat menunjuk bagian tubuh sendiri jika nyaman, tanpa menyentuh tubuh teman.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nMata membantu melihat. Telinga membantu mendengar. Tangan dapat memegang benda, sedangkan kaki membantu berpindah tempat.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nPilih kata yang sesuai untuk bagian tubuh yang digunakan mendengar, lalu baca kata itu.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nKata yang sesuai adalah telinga.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-023",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Mengenali Kata Kerja",
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "deskripsi": "Menemukan kata yang menyatakan kegiatan.",
+        "tujuan": "Menemukan kata yang menyatakan kegiatan.",
+        "durasi_menit": 12,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Kata kerja dapat menyatakan apa yang dilakukan seseorang. Saat membaca, tanyakan kegiatan apa yang terjadi. Perhatikan juga siapa yang melakukan kegiatan agar makna bacaan tidak tertukar.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nPada Ibu menyapu, kegiatan Ibu adalah menyapu. Pada Adik duduk, kegiatannya duduk. Ibu dan adik menyebut pelaku, bukan kegiatan.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nBaca Rani menulis. Sebutkan kata yang menunjukkan kegiatan Rani dan lakukan geraknya tanpa alat.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nKata kegiatannya menulis.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-024",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Kata Sifat di Sekitar Kita",
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "deskripsi": "Membaca kata yang menjelaskan keadaan benda.",
+        "tujuan": "Membaca kata yang menjelaskan keadaan benda.",
+        "durasi_menit": 12,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Kata sifat membantu menjelaskan keadaan. Sebuah benda dapat terasa halus atau kasar, terlihat besar atau kecil. Gunakan pengamatan yang aman; tidak perlu menyentuh benda panas untuk mengetahui artinya.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nPada batu besar, besar menjelaskan batu. Pada kain halus, halus menjelaskan kain. Kata penjelas membuat gambaran benda lebih jelas.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nBaca es dingin. Kata mana yang menjelaskan keadaan es? Bandingkan dengan air hangat.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nDingin menjelaskan es; hangat menjelaskan air.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-025",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Kata dengan Makna Berlawanan",
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "deskripsi": "Memilih pasangan kata yang berlawanan sesuai konteks.",
+        "tujuan": "Memilih pasangan kata yang berlawanan sesuai konteks.",
+        "durasi_menit": 12,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Beberapa kata mempunyai makna berlawanan. Kita perlu melihat keadaan yang sedang dibicarakan. Lawan tinggi untuk ukuran adalah rendah, sedangkan panjang dipasangkan dengan pendek.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nPintu terbuka berlawanan dengan pintu tertutup. Gelas penuh berlawanan dengan gelas kosong. Pasangan harus membahas keadaan yang sama.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nSebutkan lawan kata bersih ketika membicarakan keadaan lantai.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nLawan bersih adalah kotor.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-026",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Nama Hewan dan Ciri Sederhana",
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "deskripsi": "Membaca nama hewan serta mencocokkan cirinya.",
+        "tujuan": "Membaca nama hewan serta mencocokkan cirinya.",
+        "durasi_menit": 8,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Baca nama hewan dengan melihat setiap suku katanya. Ciri yang disebut dalam bacaan membantu mengenalinya. Gunakan ciri yang cukup jelas agar satu pertanyaan tidak memiliki banyak jawaban yang sama-sama benar.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nIkan hidup di air dan bernapas dengan insang. Kucing mempunyai kumis dan biasa mengeong. Ayam mempunyai paruh dan dua kaki.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nBaca kata ikan. Temukan tempat hidupnya dari penjelasan di atas, lalu sebutkan satu ciri yang tertulis.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nIkan hidup di air dan bernapas dengan insang.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-027",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Nama Buah dalam Daftar",
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "deskripsi": "Membaca daftar kata tanpa melewatkan satu entri.",
+        "tujuan": "Membaca daftar kata tanpa melewatkan satu entri.",
+        "durasi_menit": 8,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Daftar membantu mencatat beberapa benda. Bacalah dari entri pertama sampai terakhir. Setelah membaca satu nama, pindahkan perhatian ke nama berikutnya agar tidak melompat atau mengulang tanpa sengaja.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nDaftar belanja: pisang, jeruk, pepaya. Ada tiga nama buah. Nama pertama adalah pisang, sedangkan nama terakhir adalah pepaya.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nBaca daftar apel, mangga, melon. Sebutkan nama buah pada urutan kedua.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nNama pada urutan kedua adalah mangga.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-028",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Kata Penunjuk Tempat",
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "deskripsi": "Membedakan kata posisi dalam petunjuk sederhana.",
+        "tujuan": "Membedakan kata posisi dalam petunjuk sederhana.",
+        "durasi_menit": 12,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Kata posisi membantu menemukan benda. Bacalah hubungan antara benda yang dicari dan benda acuan. Atas tidak sama dengan bawah; kiri dan kanan juga perlu dilihat dari arah yang disepakati.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nPada Bola di bawah kursi, kursi menjadi acuan. Pada Buku di atas meja, meja menjadi acuan. Jangan menukar kedua tempatnya.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nBaca Tas berada di samping lemari. Kata apa yang menunjukkan posisi tas terhadap lemari?",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nKata posisi itu adalah samping.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-029",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Memahami Kata dari Kalimat",
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "deskripsi": "Menggunakan kalimat untuk memilih makna kata.",
+        "tujuan": "Menggunakan kalimat untuk memilih makna kata.",
+        "durasi_menit": 12,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Satu kata lebih mudah dipahami jika dibaca bersama kalimatnya. Cari kegiatan atau benda lain yang membantu menjelaskan maknanya. Jika belum paham, baca ulang seluruh kalimat, bukan hanya kata yang sulit.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nPada Rina mengantre di loket, mengantre berarti menunggu giliran. Pada Rudi merapikan buku, merapikan berarti membuat susunannya teratur.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nBaca Sita menutup keran agar air tidak terus mengalir. Benda apa yang ditutup Sita?",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nSita menutup keran.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-030",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Memilih Kata yang Tepat",
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "deskripsi": "Melengkapi kalimat berdasarkan makna.",
+        "tujuan": "Melengkapi kalimat berdasarkan makna.",
+        "durasi_menit": 12,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Untuk melengkapi kalimat, baca bagian sebelum dan sesudah tempat kosong. Pilih kata yang membuat seluruh kalimat masuk akal. Setelah memilih, baca lagi kalimat lengkap untuk memeriksa kecocokannya.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nPada Aku minum ... dari gelas, air cocok karena dapat diminum. Pada Aku memakai ... di kaki, sepatu cocok karena dipakai di kaki.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nLengkapi Ibu memotong kertas dengan .... Pilih antara gunting dan bantal, lalu jelaskan pilihanmu.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nGunting cocok karena digunakan untuk memotong kertas.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-031",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Siapa Melakukan Apa?",
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 1,
+        "deskripsi": "Menemukan pelaku dan kegiatan dalam kalimat.",
+        "tujuan": "Menemukan pelaku dan kegiatan dalam kalimat.",
+        "durasi_menit": 8,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Kalimat sederhana menyampaikan satu informasi yang utuh. Mulailah dengan mencari siapa yang dibicarakan, lalu apa yang dilakukan. Jangan menukar jawaban pertanyaan siapa dengan jawaban pertanyaan apa.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nPada Bima mencuci tangan, pelakunya Bima dan kegiatannya mencuci tangan. Kalimat itu tidak mengatakan bahwa Bima mencuci baju.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nBaca Lani menyiram bunga. Siapa yang menyiram? Apa yang disiram?",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nLani menyiram bunga; pelakunya Lani dan yang disiram adalah bunga.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-032",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Membaca Tanda Titik",
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 1,
+        "deskripsi": "Berhenti sejenak pada akhir kalimat berita.",
+        "tujuan": "Berhenti sejenak pada akhir kalimat berita.",
+        "durasi_menit": 8,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Tanda titik menunjukkan akhir kalimat berita. Saat membacanya, beri jeda singkat sebelum masuk ke kalimat berikutnya. Kita tidak perlu mengucapkan kata titik jika sedang membaca isi cerita.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nIni tas Raka. Tas itu biru. Ada dua kalimat. Jeda setelah Raka membantu pendengar membedakan informasi pemilik tas dan warna tas.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nBaca Nia makan roti. Ia minum air. Tunjuk kedua tanda titik dan baca kembali dengan jeda yang wajar.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nAda dua tanda titik, masing-masing menutup satu kalimat.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-033",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Membaca Kalimat Tanya",
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "deskripsi": "Mengenali pertanyaan dan informasi yang diminta.",
+        "tujuan": "Mengenali pertanyaan dan informasi yang diminta.",
+        "durasi_menit": 12,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Kalimat tanya meminta informasi. Tanda tanya berada di akhir tulisan. Perhatikan kata tanya: siapa menanyakan orang, di mana menanyakan tempat, dan kapan menanyakan waktu.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nPada Siapa membawa payung?, jawaban yang dicari adalah orang. Pada Di mana payung disimpan?, jawaban yang dicari adalah tempat.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nBaca Kapan Rani berangkat? Pilih jenis jawaban yang sesuai: nama orang, waktu, atau warna.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nJawabannya berupa waktu, misalnya pagi hari.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-034",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Membaca Petunjuk Berurutan",
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "deskripsi": "Mengikuti dua petunjuk dengan urutan yang benar.",
+        "tujuan": "Mengikuti dua petunjuk dengan urutan yang benar.",
+        "durasi_menit": 12,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Petunjuk memberi tahu apa yang perlu dilakukan. Baca seluruh petunjuk sebelum mulai. Kata dahulu, lalu, dan setelah itu membantu menentukan urutan. Mintalah bantuan jika kegiatan membutuhkan alat yang belum aman digunakan.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nAmbil buku, lalu buka halaman pertama. Mengambil buku dilakukan sebelum membuka halaman. Jika urutannya dibalik, petunjuk sulit diikuti.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nBaca Cuci tangan dahulu, lalu makan bekal. Apa yang dilakukan sebelum makan?",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nMencuci tangan dilakukan sebelum makan bekal.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-035",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Menemukan Tempat dalam Bacaan",
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "deskripsi": "Mencari informasi tempat yang tertulis jelas.",
+        "tujuan": "Mencari informasi tempat yang tertulis jelas.",
+        "durasi_menit": 12,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Pertanyaan tentang tempat dapat dijawab dengan mencari bagian bacaan yang menjelaskan lokasi. Jangan mengganti tempat itu dengan tebakan dari pengalaman sendiri. Jawaban harus sesuai dengan informasi yang tersedia.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nDina membaca di teras. Angin bertiup pelan. Tempat Dina membaca adalah teras; bacaan tidak menyebut kelas atau taman.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nBaca Rafi menaruh sepatu di rak dekat pintu. Di mana sepatu diletakkan?",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nSepatu diletakkan di rak dekat pintu.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-036",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Mengurutkan Kejadian",
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "deskripsi": "Menceritakan kembali urutan dua atau tiga kejadian.",
+        "tujuan": "Menceritakan kembali urutan dua atau tiga kejadian.",
+        "durasi_menit": 12,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Cerita dapat memuat beberapa kejadian. Cari apa yang terjadi lebih dahulu dan apa yang terjadi sesudahnya. Gunakan petunjuk seperti mula-mula, kemudian, dan akhirnya. Urutan membantu cerita tetap mudah dipahami.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nMula-mula Ana mengambil kertas. Kemudian ia menggambar rumah. Akhirnya ia mewarnainya. Menggambar dilakukan setelah mengambil kertas.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nBaca Beni mencuci apel, lalu memotongnya. Setelah itu ia makan apel. Kegiatan apa yang ada di tengah?",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nMemotong apel dilakukan setelah mencuci dan sebelum makan.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-037",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Sebab dan Akibat Sederhana",
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "deskripsi": "Menghubungkan alasan dengan kejadian dalam bacaan.",
+        "tujuan": "Menghubungkan alasan dengan kejadian dalam bacaan.",
+        "durasi_menit": 12,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Sebab menjelaskan mengapa sesuatu terjadi. Akibat menjelaskan apa yang terjadi setelahnya. Periksa apakah bacaan benar-benar menyebut hubungan itu. Jangan membuat alasan baru yang tidak didukung tulisan.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nHujan turun. Rara memakai jas hujan agar bajunya tidak basah. Hujan menjadi alasan Rara memakai pelindung, bukan karena ia hendak tidur.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nBaca Lantai basah karena air tumpah. Mengapa lantai menjadi basah?",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nLantai basah karena air tumpah.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-038",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Memahami Kata Ganti Ia",
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "deskripsi": "Menemukan orang yang dirujuk kata ia.",
+        "tujuan": "Menemukan orang yang dirujuk kata ia.",
+        "durasi_menit": 12,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Kata ia dapat menggantikan nama orang yang sudah disebut. Baca kalimat sebelumnya agar jelas siapa yang dimaksud. Jika ada beberapa orang, lihat kegiatan yang dihubungkan oleh cerita dan jangan langsung menebak.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nSari membawa buku. Ia membacanya di kursi. Pada bacaan ini, ia merujuk kepada Sari karena Sari adalah orang yang baru disebut.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nBaca Tono menyapu teras. Ia mengumpulkan daun. Siapa yang dimaksud dengan ia?",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nIa merujuk kepada Tono.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-039",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Menyimpulkan Cerita Pendek",
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "deskripsi": "Menyebutkan inti cerita berdasarkan kejadian penting.",
+        "tujuan": "Menyebutkan inti cerita berdasarkan kejadian penting.",
+        "durasi_menit": 12,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Untuk mencari inti cerita, tanyakan kegiatan utama tokohnya. Ringkasan tidak perlu menyalin semua kalimat. Tetap gunakan informasi dari bacaan dan jangan menambahkan kejadian yang tidak tertulis.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nPagi itu Nisa membawa kain. Ia mengelap meja yang berdebu. Setelah bersih, ia menata buku. Intinya, Nisa membersihkan dan merapikan meja.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nBaca Danu mengambil pot. Ia mengisi pot dengan tanah, lalu menanam biji. Apa kegiatan utama Danu?",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nDanu menanam biji di dalam pot.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "mat-040",
+      "source_ids": [
+        "sibi-2023",
+        "jenjang-2022"
+      ],
+      "payload": {
+        "judul": "Membaca dan Memeriksa Kembali",
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "deskripsi": "Memeriksa jawaban dengan kembali ke bacaan.",
+        "tujuan": "Memeriksa jawaban dengan kembali ke bacaan.",
+        "durasi_menit": 12,
+        "status": "draft",
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Pembaca yang teliti boleh membaca ulang. Setelah menjawab pertanyaan, cari kalimat yang menjadi bukti jawaban. Jika jawaban berbeda dengan bacaan, perbaiki. Mengoreksi diri adalah bagian dari belajar membaca.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Contoh dan pembahasan\nLala membawa dua buku dan satu pensil. Jika ditanya jumlah buku, jawabannya dua, bukan tiga. Tiga adalah jumlah seluruh benda yang disebut.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Coba bersama pendamping\nBaca Fani menyimpan tiga kelereng di kotak merah. Di kotak warna apa kelereng disimpan? Tunjuk kata buktinya.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          },
+          {
+            "jenis": "text",
+            "teks": "Periksa setelah mencoba\nKotak merah; bukti jawabannya adalah kata merah.",
+            "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
+            "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku."
+          }
+        ],
+        "kelas": [
+          900101,
+          900102
+        ]
+      }
+    },
+    {
+      "dataset_id": "video-001",
+      "source_ids": [
+        "youtube-aDyvQzT3rhk",
+        "original-bacatepat"
+      ],
+      "payload": {
+        "judul": "Membaca Kalimat Panjang dengan Jeda",
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "deskripsi": "Membagi kalimat menjadi kelompok kata yang mudah dibaca.",
+        "tujuan": "Membagi kalimat menjadi kelompok kata yang mudah dibaca.",
+        "durasi_menit": 15,
+        "status": "draft",
+        "kelas": [
+          900101,
+          900102
+        ],
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Perhatikan bagian ketika Dika belajar membaca bersama Kak Wawan. Kalimat panjang boleh dibaca bertahap; jeda tetap mengikuti maknanya, bukan berhenti di setiap huruf.\nTonton bersama guru atau wali. Jeda dan ulangi bagian yang dibutuhkan; tidak wajib menonton seluruh tayangan dalam satu sesi.",
+            "atribusi": "Panduan aktivitas orisinal BACATEPAT."
+          },
+          {
+            "jenis": "youtube",
+            "url": "https://www.youtube-nocookie.com/embed/aDyvQzT3rhk",
+            "sumber": "https://www.youtube.com/watch?v=aDyvQzT3rhk",
+            "atribusi": "Televisi Edukasi — BDR | SD Kelas I | Episode 96 - Jangan Menyerah, Teruslah Belajar!. Ditautkan melalui pemutar resmi; tidak diunduh atau disalin.",
+            "keterangan": "Video eksternal. Koneksi internet dan pendampingan diperlukan; iklan/rekomendasi mengikuti platform sumber."
+          },
+          {
+            "jenis": "text",
+            "teks": "Latihan orisinal: Rani membawa buku cerita ke teras setelah sarapan. Baca sampai teras, lalu lanjutkan setelah sarapan. Siapa yang membawa buku? Rani. Bagian setelah sarapan menyebut waktu kegiatan.\nPeriksa jawaban dengan membaca ulang. Jika kata masih sulit, minta pendamping memberi contoh lalu coba kembali.",
+            "atribusi": "Contoh dan latihan orisinal BACATEPAT; bukan salinan naskah video."
+          }
+        ]
+      }
+    },
+    {
+      "dataset_id": "video-002",
+      "source_ids": [
+        "youtube-y68d2IakgFM",
+        "original-bacatepat"
+      ],
+      "payload": {
+        "judul": "Membaca tentang Ruangan Rumah",
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "deskripsi": "Menemukan kegiatan dan tempat dalam kalimat.",
+        "tujuan": "Menemukan kegiatan dan tempat dalam kalimat.",
+        "durasi_menit": 15,
+        "status": "draft",
+        "kelas": [
+          900101,
+          900102
+        ],
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Tonton bagian pengenalan rumah dan membaca bersama dalam episode Tentang Rumah. Amati bagaimana gambar membantu memahami tempat. Bagian numerasi tidak wajib untuk latihan literasi ini.\nTonton bersama guru atau wali. Jeda dan ulangi bagian yang dibutuhkan; tidak wajib menonton seluruh tayangan dalam satu sesi.",
+            "atribusi": "Panduan aktivitas orisinal BACATEPAT."
+          },
+          {
+            "jenis": "youtube",
+            "url": "https://www.youtube-nocookie.com/embed/y68d2IakgFM",
+            "sumber": "https://www.youtube.com/watch?v=y68d2IakgFM",
+            "atribusi": "Rumah Pendidikan Kemendikdasmen — BDR | SD Kelas I | Episode 1 - Tentang Rumah. Ditautkan melalui pemutar resmi; tidak diunduh atau disalin.",
+            "keterangan": "Video eksternal. Koneksi internet dan pendampingan diperlukan; iklan/rekomendasi mengikuti platform sumber."
+          },
+          {
+            "jenis": "text",
+            "teks": "Latihan orisinal: Ayah memasak di dapur. Sari membaca di teras. Sebutkan tempat kedua kegiatan. Jawabannya dapur dan teras. Tulis satu kalimat tentang ruangan yang kamu kenal.\nPeriksa jawaban dengan membaca ulang. Jika kata masih sulit, minta pendamping memberi contoh lalu coba kembali.",
+            "atribusi": "Contoh dan latihan orisinal BACATEPAT; bukan salinan naskah video."
+          }
+        ]
+      }
+    },
+    {
+      "dataset_id": "video-003",
+      "source_ids": [
+        "youtube-CVFyqmH0s9Q",
+        "original-bacatepat"
+      ],
+      "payload": {
+        "judul": "Mengenali Kata dalam Cerita Kemandirian",
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "deskripsi": "Membaca kata yang dikenali kembali di dalam kalimat.",
+        "tujuan": "Membaca kata yang dikenali kembali di dalam kalimat.",
+        "durasi_menit": 15,
+        "status": "draft",
+        "kelas": [
+          900101,
+          900102
+        ],
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Ikuti bagian membaca cerita dan BALIMA pada episode Hal yang Bisa Dilakukan Sendiri. Saat menemukan kata yang belum lancar, amati semua hurufnya, lalu baca ulang bersama pendamping.\nTonton bersama guru atau wali. Jeda dan ulangi bagian yang dibutuhkan; tidak wajib menonton seluruh tayangan dalam satu sesi.",
+            "atribusi": "Panduan aktivitas orisinal BACATEPAT."
+          },
+          {
+            "jenis": "youtube",
+            "url": "https://www.youtube-nocookie.com/embed/CVFyqmH0s9Q",
+            "sumber": "https://www.youtube.com/watch?v=CVFyqmH0s9Q",
+            "atribusi": "Televisi Edukasi — BDR | SD Kelas I | Episode 93 - Hal yang Bisa Dilakukan Sendiri. Ditautkan melalui pemutar resmi; tidak diunduh atau disalin.",
+            "keterangan": "Video eksternal. Koneksi internet dan pendampingan diperlukan; iklan/rekomendasi mengikuti platform sumber."
+          },
+          {
+            "jenis": "text",
+            "teks": "Latihan orisinal: buku, baju, sapu. Baca ketiga kata itu, lalu baca kalimat Dita membawa buku. Kata mana yang muncul kembali? Buku. Jangan menebak kata hanya dari gambar.\nPeriksa jawaban dengan membaca ulang. Jika kata masih sulit, minta pendamping memberi contoh lalu coba kembali.",
+            "atribusi": "Contoh dan latihan orisinal BACATEPAT; bukan salinan naskah video."
+          }
+        ]
+      }
+    },
+    {
+      "dataset_id": "video-004",
+      "source_ids": [
+        "youtube-MBscs40gNc0",
+        "original-bacatepat"
+      ],
+      "payload": {
+        "judul": "Membaca Puisi Pendek dengan Wajar",
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "deskripsi": "Membaca baris pendek dengan jeda yang membantu makna.",
+        "tujuan": "Membaca baris pendek dengan jeda yang membantu makna.",
+        "durasi_menit": 15,
+        "status": "draft",
+        "kelas": [
+          900101,
+          900102
+        ],
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Gunakan video pengenalan puisi untuk memperhatikan cara membaca. Volume tidak perlu keras dan suara tidak perlu dibuat-buat. Pendamping membantu memilih bagian tentang pembacaan, bukan menghafal semua istilah.\nTonton bersama guru atau wali. Jeda dan ulangi bagian yang dibutuhkan; tidak wajib menonton seluruh tayangan dalam satu sesi.",
+            "atribusi": "Panduan aktivitas orisinal BACATEPAT."
+          },
+          {
+            "jenis": "youtube",
+            "url": "https://www.youtube-nocookie.com/embed/MBscs40gNc0",
+            "sumber": "https://www.youtube.com/watch?v=MBscs40gNc0",
+            "atribusi": "Bibit Sri Rahayu — Pengertian, Ciri-Ciri, dan Cara Membaca Puisi Kelas 2 SD. Ditautkan melalui pemutar resmi; tidak diunduh atau disalin.",
+            "keterangan": "Video eksternal. Koneksi internet dan pendampingan diperlukan; iklan/rekomendasi mengikuti platform sumber."
+          },
+          {
+            "jenis": "text",
+            "teks": "Puisi latihan orisinal: Pagi datang. Bunga merekah. Aku menyapa. Hati pun cerah. Baca tiap baris dengan jeda singkat. Suasana apa yang kamu bayangkan? Jelaskan menggunakan kata dari puisi; jawaban boleh berbeda jika sesuai.\nPeriksa jawaban dengan membaca ulang. Jika kata masih sulit, minta pendamping memberi contoh lalu coba kembali.",
+            "atribusi": "Contoh dan latihan orisinal BACATEPAT; bukan salinan naskah video."
+          }
+        ]
+      }
+    },
+    {
+      "dataset_id": "video-005",
+      "source_ids": [
+        "youtube-nQHi9fBXVJs",
+        "original-bacatepat"
+      ],
+      "payload": {
+        "judul": "Membaca Kata Sapaan",
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "deskripsi": "Mengenali kata untuk menyapa orang dengan sopan.",
+        "tujuan": "Mengenali kata untuk menyapa orang dengan sopan.",
+        "durasi_menit": 15,
+        "status": "draft",
+        "kelas": [
+          900101,
+          900102
+        ],
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Tonton penjelasan kata sapaan. Perhatikan nama atau sebutan orang yang digunakan saat menyapa. Pilih sapaan yang sesuai dengan orang yang diajak berbicara.\nTonton bersama guru atau wali. Jeda dan ulangi bagian yang dibutuhkan; tidak wajib menonton seluruh tayangan dalam satu sesi.",
+            "atribusi": "Panduan aktivitas orisinal BACATEPAT."
+          },
+          {
+            "jenis": "youtube",
+            "url": "https://www.youtube-nocookie.com/embed/nQHi9fBXVJs",
+            "sumber": "https://www.youtube.com/watch?v=nQHi9fBXVJs",
+            "atribusi": "Danikfiday — Kata sapaan ll Kelas 2 SD. Ditautkan melalui pemutar resmi; tidak diunduh atau disalin.",
+            "keterangan": "Video eksternal. Koneksi internet dan pendampingan diperlukan; iklan/rekomendasi mengikuti platform sumber."
+          },
+          {
+            "jenis": "text",
+            "teks": "Latihan orisinal: Selamat pagi, Bu Guru. Terima kasih, Kak. Kata sapaan pada contoh pertama adalah Bu Guru, pada contoh kedua Kak. Bacakan keduanya dengan suara ramah, kemudian buat satu sapaan untuk teman.\nPeriksa jawaban dengan membaca ulang. Jika kata masih sulit, minta pendamping memberi contoh lalu coba kembali.",
+            "atribusi": "Contoh dan latihan orisinal BACATEPAT; bukan salinan naskah video."
+          }
+        ]
+      }
+    },
+    {
+      "dataset_id": "video-006",
+      "source_ids": [
+        "youtube-yqee13sp470",
+        "original-bacatepat"
+      ],
+      "payload": {
+        "judul": "Merangkai Suku Kata melalui Video",
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "deskripsi": "Merangkai dua suku kata menjadi kata sederhana.",
+        "tujuan": "Merangkai dua suku kata menjadi kata sederhana.",
+        "durasi_menit": 15,
+        "status": "draft",
+        "kelas": [
+          900101,
+          900102
+        ],
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Tonton contoh suku kata bersama pendamping. Jeda video setelah satu contoh, lalu ulangi bagian kata sesuai urutannya. Jika belum lancar, kembali ke contoh yang sama sebelum menambah kata baru.\nTonton bersama guru atau wali. Jeda dan ulangi bagian yang dibutuhkan; tidak wajib menonton seluruh tayangan dalam satu sesi.",
+            "atribusi": "Panduan aktivitas orisinal BACATEPAT."
+          },
+          {
+            "jenis": "youtube",
+            "url": "https://www.youtube-nocookie.com/embed/yqee13sp470",
+            "sumber": "https://www.youtube.com/watch?v=yqee13sp470",
+            "atribusi": "Learning Production — MIGO   Konsonan Vokal   Suku Kata. Ditautkan melalui pemutar resmi; tidak diunduh atau disalin.",
+            "keterangan": "Video eksternal. Koneksi internet dan pendampingan diperlukan; iklan/rekomendasi mengikuti platform sumber."
+          },
+          {
+            "jenis": "text",
+            "teks": "Latihan orisinal: ba-ju menjadi baju, ka-ki menjadi kaki, dan ma-ta menjadi mata. Bacalah bagian awal, bagian akhir, lalu kata utuh. Bagian akhir kaki adalah ki.\nPeriksa jawaban dengan membaca ulang. Jika kata masih sulit, minta pendamping memberi contoh lalu coba kembali.",
+            "atribusi": "Contoh dan latihan orisinal BACATEPAT; bukan salinan naskah video."
+          }
+        ]
+      }
+    },
+    {
+      "dataset_id": "video-007",
+      "source_ids": [
+        "youtube-MRuVdGKkdsA",
+        "original-bacatepat"
+      ],
+      "payload": {
+        "judul": "Membaca Kata Kegiatan Mandiri",
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "deskripsi": "Menghubungkan kata kegiatan dengan maknanya.",
+        "tujuan": "Menghubungkan kata kegiatan dengan maknanya.",
+        "durasi_menit": 15,
+        "status": "draft",
+        "kelas": [
+          900101,
+          900102
+        ],
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Pilih bagian membaca BALIMA dan pembicaraan tentang kegiatan mandiri pada episode Mengikat Tali Sepatuku Sendiri. Tidak perlu mengikuti latihan hitung untuk menyelesaikan materi ini.\nTonton bersama guru atau wali. Jeda dan ulangi bagian yang dibutuhkan; tidak wajib menonton seluruh tayangan dalam satu sesi.",
+            "atribusi": "Panduan aktivitas orisinal BACATEPAT."
+          },
+          {
+            "jenis": "youtube",
+            "url": "https://www.youtube-nocookie.com/embed/MRuVdGKkdsA",
+            "sumber": "https://www.youtube.com/watch?v=MRuVdGKkdsA",
+            "atribusi": "Televisi Edukasi — BDR | SD Kelas I | Episode 94 - Mengikat Tali Sepatuku Sendiri. Ditautkan melalui pemutar resmi; tidak diunduh atau disalin.",
+            "keterangan": "Video eksternal. Koneksi internet dan pendampingan diperlukan; iklan/rekomendasi mengikuti platform sumber."
+          },
+          {
+            "jenis": "text",
+            "teks": "Latihan orisinal: menyisir, memakai, mengikat. Pasangkan dengan rambut, baju, dan tali sepatu. Menyisir rambut, memakai baju, mengikat tali sepatu. Bacakan satu pasangan dalam kalimat yang lengkap.\nPeriksa jawaban dengan membaca ulang. Jika kata masih sulit, minta pendamping memberi contoh lalu coba kembali.",
+            "atribusi": "Contoh dan latihan orisinal BACATEPAT; bukan salinan naskah video."
+          }
+        ]
+      }
+    },
+    {
+      "dataset_id": "video-008",
+      "source_ids": [
+        "youtube-5ivD1wT4yBY",
+        "original-bacatepat"
+      ],
+      "payload": {
+        "judul": "Membaca Kata Warna di Sekitar Kita",
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "deskripsi": "Membaca kata sifat warna dalam frasa sederhana.",
+        "tujuan": "Membaca kata sifat warna dalam frasa sederhana.",
+        "durasi_menit": 15,
+        "status": "draft",
+        "kelas": [
+          900101,
+          900102
+        ],
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Gunakan pembahasan warna dan bagian membaca cerita dalam episode Warna-warna Pelangi Bagian 2. Setelah mengenali warna pada tayangan, lihat kembali tulisan namanya bersama pendamping.\nTonton bersama guru atau wali. Jeda dan ulangi bagian yang dibutuhkan; tidak wajib menonton seluruh tayangan dalam satu sesi.",
+            "atribusi": "Panduan aktivitas orisinal BACATEPAT."
+          },
+          {
+            "jenis": "youtube",
+            "url": "https://www.youtube-nocookie.com/embed/5ivD1wT4yBY",
+            "sumber": "https://www.youtube.com/watch?v=5ivD1wT4yBY",
+            "atribusi": "Televisi Edukasi — BDR | SD Kelas I | Episode 56 - Warna-warna Pelangi (Bagian 2). Ditautkan melalui pemutar resmi; tidak diunduh atau disalin.",
+            "keterangan": "Video eksternal. Koneksi internet dan pendampingan diperlukan; iklan/rekomendasi mengikuti platform sumber."
+          },
+          {
+            "jenis": "text",
+            "teks": "Latihan orisinal: pita merah, tas biru, daun hijau. Tunjuk kata yang menyebut warna. Merah, biru, dan hijau menyatakan warna. Buat satu frasa tentang benda di dekatmu tanpa harus menyalin cerita dalam video.\nPeriksa jawaban dengan membaca ulang. Jika kata masih sulit, minta pendamping memberi contoh lalu coba kembali.",
+            "atribusi": "Contoh dan latihan orisinal BACATEPAT; bukan salinan naskah video."
+          }
+        ]
+      }
+    },
+    {
+      "dataset_id": "video-009",
+      "source_ids": [
+        "youtube-18lLUJni0s8",
+        "original-bacatepat"
+      ],
+      "payload": {
+        "judul": "Menemukan Huruf Akhir melalui Cerita Rumah",
+        "aspek": "huruf",
+        "tingkat_kesulitan": 2,
+        "deskripsi": "Mengenali huruf akhir tanpa mengabaikan huruf sebelumnya.",
+        "tujuan": "Mengenali huruf akhir tanpa mengabaikan huruf sebelumnya.",
+        "durasi_menit": 15,
+        "status": "draft",
+        "kelas": [
+          900101,
+          900102
+        ],
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Ikuti bagian literasi episode Aturan di Rumah, terutama kegiatan menulis huruf akhir. Baca kata sampai selesai sebelum menyebut huruf paling belakang. Pendamping dapat menghentikan video untuk memberi waktu mencoba.\nTonton bersama guru atau wali. Jeda dan ulangi bagian yang dibutuhkan; tidak wajib menonton seluruh tayangan dalam satu sesi.",
+            "atribusi": "Panduan aktivitas orisinal BACATEPAT."
+          },
+          {
+            "jenis": "youtube",
+            "url": "https://www.youtube-nocookie.com/embed/18lLUJni0s8",
+            "sumber": "https://www.youtube.com/watch?v=18lLUJni0s8",
+            "atribusi": "Televisi Edukasi — BDR | SD Kelas I | Episode 2 - Aturan di Rumah. Ditautkan melalui pemutar resmi; tidak diunduh atau disalin.",
+            "keterangan": "Video eksternal. Koneksi internet dan pendampingan diperlukan; iklan/rekomendasi mengikuti platform sumber."
+          },
+          {
+            "jenis": "text",
+            "teks": "Latihan orisinal: sapu, kasur, pintu. Huruf akhirnya u, r, dan u. Dua kata memiliki akhir yang sama, tetapi katanya tetap berbeda. Tunjuk huruf awal dan akhir masing-masing kata.\nPeriksa jawaban dengan membaca ulang. Jika kata masih sulit, minta pendamping memberi contoh lalu coba kembali.",
+            "atribusi": "Contoh dan latihan orisinal BACATEPAT; bukan salinan naskah video."
+          }
+        ]
+      }
+    },
+    {
+      "dataset_id": "video-010",
+      "source_ids": [
+        "youtube-sBgJA9NROhs",
+        "original-bacatepat"
+      ],
+      "payload": {
+        "judul": "Menceritakan Kembali Bacaan tentang Nelayan",
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "deskripsi": "Menjawab pertanyaan berdasarkan isi yang disimak.",
+        "tujuan": "Menjawab pertanyaan berdasarkan isi yang disimak.",
+        "durasi_menit": 15,
+        "status": "draft",
+        "kelas": [
+          900101,
+          900102
+        ],
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Tonton bagian pembacaan cerita pada episode Nelayan Bagian II. Setelah satu bagian, hentikan tayangan dan ceritakan siapa yang dibicarakan serta kegiatannya. Hindari menambah kejadian yang tidak disampaikan.\nTonton bersama guru atau wali. Jeda dan ulangi bagian yang dibutuhkan; tidak wajib menonton seluruh tayangan dalam satu sesi.",
+            "atribusi": "Panduan aktivitas orisinal BACATEPAT."
+          },
+          {
+            "jenis": "youtube",
+            "url": "https://www.youtube-nocookie.com/embed/sBgJA9NROhs",
+            "sumber": "https://www.youtube.com/watch?v=sBgJA9NROhs",
+            "atribusi": "Televisi Edukasi — BDR | SD Kelas I | Episode 75 - Nelayan (Bagian II). Ditautkan melalui pemutar resmi; tidak diunduh atau disalin.",
+            "keterangan": "Video eksternal. Koneksi internet dan pendampingan diperlukan; iklan/rekomendasi mengikuti platform sumber."
+          },
+          {
+            "jenis": "text",
+            "teks": "Latihan orisinal: Pak Danu menyiapkan jala. Ia berangkat ke laut. Kegiatan pertama adalah menyiapkan jala. Kata ia merujuk kepada Pak Danu. Bacakan dua kalimat itu lalu jelaskan urutannya.\nPeriksa jawaban dengan membaca ulang. Jika kata masih sulit, minta pendamping memberi contoh lalu coba kembali.",
+            "atribusi": "Contoh dan latihan orisinal BACATEPAT; bukan salinan naskah video."
+          }
+        ]
+      }
+    },
+    {
+      "dataset_id": "video-011",
+      "source_ids": [
+        "youtube-N3zlojJiuOo",
+        "original-bacatepat"
+      ],
+      "payload": {
+        "judul": "Menyusun Huruf Menjadi Kata Bermakna",
+        "aspek": "huruf",
+        "tingkat_kesulitan": 3,
+        "deskripsi": "Memeriksa semua huruf saat menyusun kata.",
+        "tujuan": "Memeriksa semua huruf saat menyusun kata.",
+        "durasi_menit": 15,
+        "status": "draft",
+        "kelas": [
+          900101,
+          900102
+        ],
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Ikuti bagian permainan acak huruf dan membaca BALIMA dalam episode Hari Pahlawan. Kata hasil susunan perlu dibaca kembali agar tidak tertukar. Bagian kalender dapat dilewati bersama pendamping.\nTonton bersama guru atau wali. Jeda dan ulangi bagian yang dibutuhkan; tidak wajib menonton seluruh tayangan dalam satu sesi.",
+            "atribusi": "Panduan aktivitas orisinal BACATEPAT."
+          },
+          {
+            "jenis": "youtube",
+            "url": "https://www.youtube-nocookie.com/embed/N3zlojJiuOo",
+            "sumber": "https://www.youtube.com/watch?v=N3zlojJiuOo",
+            "atribusi": "Televisi Edukasi — BDR | SD Kelas I | Episode 86 - Hari Pahlawan. Ditautkan melalui pemutar resmi; tidak diunduh atau disalin.",
+            "keterangan": "Video eksternal. Koneksi internet dan pendampingan diperlukan; iklan/rekomendasi mengikuti platform sumber."
+          },
+          {
+            "jenis": "text",
+            "teks": "Latihan orisinal: susun huruf b, u, k, u menjadi nama benda untuk dibaca. Jawabannya buku. Pastikan ada dua u; jangan menghilangkan satu huruf. Kemudian bacalah Aku membaca buku.\nPeriksa jawaban dengan membaca ulang. Jika kata masih sulit, minta pendamping memberi contoh lalu coba kembali.",
+            "atribusi": "Contoh dan latihan orisinal BACATEPAT; bukan salinan naskah video."
+          }
+        ]
+      }
+    },
+    {
+      "dataset_id": "video-012",
+      "source_ids": [
+        "youtube-2Nrx3AAlMGk",
+        "original-bacatepat"
+      ],
+      "payload": {
+        "judul": "Menjawab Pertanyaan setelah Menyimak",
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "deskripsi": "Membedakan informasi yang disebut dan dugaan sendiri.",
+        "tujuan": "Membedakan informasi yang disebut dan dugaan sendiri.",
+        "durasi_menit": 15,
+        "status": "draft",
+        "kelas": [
+          900101,
+          900102
+        ],
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Tonton bagian tanya jawab tentang pelaut. Dengarkan pertanyaan sampai selesai dan cari informasi yang mendukung jawaban. Bila belum yakin, putar ulang bagian yang berkaitan.\nTonton bersama guru atau wali. Jeda dan ulangi bagian yang dibutuhkan; tidak wajib menonton seluruh tayangan dalam satu sesi.",
+            "atribusi": "Panduan aktivitas orisinal BACATEPAT."
+          },
+          {
+            "jenis": "youtube",
+            "url": "https://www.youtube-nocookie.com/embed/2Nrx3AAlMGk",
+            "sumber": "https://www.youtube.com/watch?v=2Nrx3AAlMGk",
+            "atribusi": "Televisi Edukasi — BDR | SD Kelas I | Episode 77 - Pelaut. Ditautkan melalui pemutar resmi; tidak diunduh atau disalin.",
+            "keterangan": "Video eksternal. Koneksi internet dan pendampingan diperlukan; iklan/rekomendasi mengikuti platform sumber."
+          },
+          {
+            "jenis": "text",
+            "teks": "Latihan orisinal: Rafi melihat kapal dari dermaga. Di mana Rafi berada? Di dermaga. Bacaan tidak menyebut warna kapal, jadi kita belum dapat menjawab pertanyaan tentang warnanya.\nPeriksa jawaban dengan membaca ulang. Jika kata masih sulit, minta pendamping memberi contoh lalu coba kembali.",
+            "atribusi": "Contoh dan latihan orisinal BACATEPAT; bukan salinan naskah video."
+          }
+        ]
+      }
+    },
+    {
+      "dataset_id": "video-013",
+      "source_ids": [
+        "youtube-GR5UnDotVL0",
+        "original-bacatepat"
+      ],
+      "payload": {
+        "judul": "Memahami Kosakata melalui Cerita",
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "deskripsi": "Menggunakan kalimat untuk membantu memahami kata baru.",
+        "tujuan": "Menggunakan kalimat untuk membantu memahami kata baru.",
+        "durasi_menit": 15,
+        "status": "draft",
+        "kelas": [
+          900101,
+          900102
+        ],
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Pilih bagian cerita dan pembahasan kosakata pada episode Hari Pancasila. Minta pendamping menuliskan satu kata yang belum dipahami. Dengarkan kalimat di sekitarnya sebelum menjelaskan maknanya.\nTonton bersama guru atau wali. Jeda dan ulangi bagian yang dibutuhkan; tidak wajib menonton seluruh tayangan dalam satu sesi.",
+            "atribusi": "Panduan aktivitas orisinal BACATEPAT."
+          },
+          {
+            "jenis": "youtube",
+            "url": "https://www.youtube-nocookie.com/embed/GR5UnDotVL0",
+            "sumber": "https://www.youtube.com/watch?v=GR5UnDotVL0",
+            "atribusi": "Televisi Edukasi — BDR | SD Kelas I | Episode 85 - Hari Pancasila. Ditautkan melalui pemutar resmi; tidak diunduh atau disalin.",
+            "keterangan": "Video eksternal. Koneksi internet dan pendampingan diperlukan; iklan/rekomendasi mengikuti platform sumber."
+          },
+          {
+            "jenis": "text",
+            "teks": "Latihan orisinal: Anak-anak bekerja sama membersihkan halaman. Bekerja sama berarti melakukan kegiatan bersama. Sebutkan kegiatan dan orang yang terlibat pada kalimat itu, lalu buat contoh dengan kata yang sama.\nPeriksa jawaban dengan membaca ulang. Jika kata masih sulit, minta pendamping memberi contoh lalu coba kembali.",
+            "atribusi": "Contoh dan latihan orisinal BACATEPAT; bukan salinan naskah video."
+          }
+        ]
+      }
+    },
+    {
+      "dataset_id": "video-014",
+      "source_ids": [
+        "youtube-NuRQb9RW21M",
+        "original-bacatepat"
+      ],
+      "payload": {
+        "judul": "Membaca Kata tentang Jalan dan Rumah",
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "deskripsi": "Mengenali nama tempat dalam lingkungan yang dekat.",
+        "tujuan": "Mengenali nama tempat dalam lingkungan yang dekat.",
+        "durasi_menit": 15,
+        "status": "draft",
+        "kelas": [
+          900101,
+          900102
+        ],
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Tonton pengenalan tempat tinggal dan jalan di sekitarnya. Gunakan gambar sebagai bantuan, kemudian baca tulisan nama tempat bersama pendamping. Jangan melakukan pengamatan di jalan tanpa orang dewasa.\nTonton bersama guru atau wali. Jeda dan ulangi bagian yang dibutuhkan; tidak wajib menonton seluruh tayangan dalam satu sesi.",
+            "atribusi": "Panduan aktivitas orisinal BACATEPAT."
+          },
+          {
+            "jenis": "youtube",
+            "url": "https://www.youtube-nocookie.com/embed/NuRQb9RW21M",
+            "sumber": "https://www.youtube.com/watch?v=NuRQb9RW21M",
+            "atribusi": "Televisi Edukasi — BDR | SD Kelas I | Episode 6 - Tempat Tinggal dan Kondisi Jalan Sekitar Rumah. Ditautkan melalui pemutar resmi; tidak diunduh atau disalin.",
+            "keterangan": "Video eksternal. Koneksi internet dan pendampingan diperlukan; iklan/rekomendasi mengikuti platform sumber."
+          },
+          {
+            "jenis": "text",
+            "teks": "Latihan orisinal: rumah, jalan, taman. Baca kalimat Taman berada di samping rumah. Kata samping menunjukkan posisi. Sebutkan tempat yang menjadi acuan: rumah. Buat kalimat sederhana tentang tempat yang kamu kenal.\nPeriksa jawaban dengan membaca ulang. Jika kata masih sulit, minta pendamping memberi contoh lalu coba kembali.",
+            "atribusi": "Contoh dan latihan orisinal BACATEPAT; bukan salinan naskah video."
+          }
+        ]
+      }
+    },
+    {
+      "dataset_id": "video-015",
+      "source_ids": [
+        "youtube-ib6ea0FhRmw",
+        "original-bacatepat"
+      ],
+      "payload": {
+        "judul": "Memahami Kata Membuat dan Menjual",
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "deskripsi": "Membedakan makna kegiatan dalam kalimat.",
+        "tujuan": "Membedakan makna kegiatan dalam kalimat.",
+        "durasi_menit": 15,
+        "status": "draft",
+        "kelas": [
+          900101,
+          900102
+        ],
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Perhatikan percakapan tentang pembuat kue dan pakaian pada tayangan. Kata yang belum dikenal dapat dijelaskan melalui kegiatan tokohnya. Untuk latihan ini, fokus pada pemahaman kata, bukan hitungan uang.\nTonton bersama guru atau wali. Jeda dan ulangi bagian yang dibutuhkan; tidak wajib menonton seluruh tayangan dalam satu sesi.",
+            "atribusi": "Panduan aktivitas orisinal BACATEPAT."
+          },
+          {
+            "jenis": "youtube",
+            "url": "https://www.youtube-nocookie.com/embed/ib6ea0FhRmw",
+            "sumber": "https://www.youtube.com/watch?v=ib6ea0FhRmw",
+            "atribusi": "Televisi Edukasi — BDR | SD Kelas I | Episode 64 - Produsen yang Ada di Sekitar Kita. Ditautkan melalui pemutar resmi; tidak diunduh atau disalin.",
+            "keterangan": "Video eksternal. Koneksi internet dan pendampingan diperlukan; iklan/rekomendasi mengikuti platform sumber."
+          },
+          {
+            "jenis": "text",
+            "teks": "Latihan orisinal: Bu Rini membuat kue. Pak Arif menjual kue di warung. Siapa yang membuat? Bu Rini. Siapa yang menjual? Pak Arif. Membuat dan menjual adalah dua kegiatan yang berbeda.\nPeriksa jawaban dengan membaca ulang. Jika kata masih sulit, minta pendamping memberi contoh lalu coba kembali.",
+            "atribusi": "Contoh dan latihan orisinal BACATEPAT; bukan salinan naskah video."
+          }
+        ]
+      }
+    },
+    {
+      "dataset_id": "video-016",
+      "source_ids": [
+        "youtube-mbzMcBhGQkY",
+        "original-bacatepat"
+      ],
+      "payload": {
+        "judul": "Membaca Informasi tentang Pekerjaan",
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "deskripsi": "Menemukan kegiatan tokoh dari dua kalimat.",
+        "tujuan": "Menemukan kegiatan tokoh dari dua kalimat.",
+        "durasi_menit": 15,
+        "status": "draft",
+        "kelas": [
+          900101,
+          900102
+        ],
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Ikuti bagian membaca bersama dalam episode Nelayan. Dengarkan nama pekerjaan dan kegiatan yang dijelaskan. Ceritakan kembali dengan kalimat sendiri setelah pendamping menjeda tayangan.\nTonton bersama guru atau wali. Jeda dan ulangi bagian yang dibutuhkan; tidak wajib menonton seluruh tayangan dalam satu sesi.",
+            "atribusi": "Panduan aktivitas orisinal BACATEPAT."
+          },
+          {
+            "jenis": "youtube",
+            "url": "https://www.youtube-nocookie.com/embed/mbzMcBhGQkY",
+            "sumber": "https://www.youtube.com/watch?v=mbzMcBhGQkY",
+            "atribusi": "Televisi Edukasi — BDR | SD Kelas I | Episode 74 - Nelayan. Ditautkan melalui pemutar resmi; tidak diunduh atau disalin.",
+            "keterangan": "Video eksternal. Koneksi internet dan pendampingan diperlukan; iklan/rekomendasi mengikuti platform sumber."
+          },
+          {
+            "jenis": "text",
+            "teks": "Latihan orisinal: Nelayan menangkap ikan. Penjual menata ikan di pasar. Kalimat pertama menyebut menangkap, kalimat kedua menata. Baca kedua kata kerja itu dengan jelas dan cocokkan dengan pelakunya.\nPeriksa jawaban dengan membaca ulang. Jika kata masih sulit, minta pendamping memberi contoh lalu coba kembali.",
+            "atribusi": "Contoh dan latihan orisinal BACATEPAT; bukan salinan naskah video."
+          }
+        ]
+      }
+    },
+    {
+      "dataset_id": "video-017",
+      "source_ids": [
+        "youtube-hm6zbtiPiec",
+        "original-bacatepat"
+      ],
+      "payload": {
+        "judul": "Membaca Kata tentang Langit Siang",
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "deskripsi": "Membaca nama benda yang dikenal dalam konteks.",
+        "tujuan": "Membaca nama benda yang dikenal dalam konteks.",
+        "durasi_menit": 15,
+        "status": "draft",
+        "kelas": [
+          900101,
+          900102
+        ],
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Tonton pengenalan benda langit pada siang hari bersama pendamping. Tulis kata yang dipelajari, lalu bandingkan huruf-hurufnya. Jangan melihat matahari secara langsung.\nTonton bersama guru atau wali. Jeda dan ulangi bagian yang dibutuhkan; tidak wajib menonton seluruh tayangan dalam satu sesi.",
+            "atribusi": "Panduan aktivitas orisinal BACATEPAT."
+          },
+          {
+            "jenis": "youtube",
+            "url": "https://www.youtube-nocookie.com/embed/hm6zbtiPiec",
+            "sumber": "https://www.youtube.com/watch?v=hm6zbtiPiec",
+            "atribusi": "Televisi Edukasi — BDR | SD Kelas I | Episode 40 - Benda Langit Di Siang Hari. Ditautkan melalui pemutar resmi; tidak diunduh atau disalin.",
+            "keterangan": "Video eksternal. Koneksi internet dan pendampingan diperlukan; iklan/rekomendasi mengikuti platform sumber."
+          },
+          {
+            "jenis": "text",
+            "teks": "Latihan orisinal: awan, langit, matahari. Awan memiliki empat huruf. Bacalah kalimat Awan putih tampak di langit. Putih menerangkan warna awan pada contoh, bukan semua awan setiap saat.\nPeriksa jawaban dengan membaca ulang. Jika kata masih sulit, minta pendamping memberi contoh lalu coba kembali.",
+            "atribusi": "Contoh dan latihan orisinal BACATEPAT; bukan salinan naskah video."
+          }
+        ]
+      }
+    },
+    {
+      "dataset_id": "video-018",
+      "source_ids": [
+        "youtube-C6w3-m90JeQ",
+        "original-bacatepat"
+      ],
+      "payload": {
+        "judul": "Memahami Kata Menyerap dalam Kalimat",
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "deskripsi": "Menghubungkan kata baru dengan penjelasan yang konkret.",
+        "tujuan": "Menghubungkan kata baru dengan penjelasan yang konkret.",
+        "durasi_menit": 15,
+        "status": "draft",
+        "kelas": [
+          900101,
+          900102
+        ],
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Perhatikan perbandingan bahan pada episode Meresap atau Tidak. Fokus pada kata yang digunakan pembicara untuk menjelaskan air dan bahan. Percobaan tambahan tidak diperlukan untuk latihan membaca ini.\nTonton bersama guru atau wali. Jeda dan ulangi bagian yang dibutuhkan; tidak wajib menonton seluruh tayangan dalam satu sesi.",
+            "atribusi": "Panduan aktivitas orisinal BACATEPAT."
+          },
+          {
+            "jenis": "youtube",
+            "url": "https://www.youtube-nocookie.com/embed/C6w3-m90JeQ",
+            "sumber": "https://www.youtube.com/watch?v=C6w3-m90JeQ",
+            "atribusi": "Televisi Edukasi — BDR | SD Kelas I | Episode 33 - Meresap Atau Tidak?. Ditautkan melalui pemutar resmi; tidak diunduh atau disalin.",
+            "keterangan": "Video eksternal. Koneksi internet dan pendampingan diperlukan; iklan/rekomendasi mengikuti platform sumber."
+          },
+          {
+            "jenis": "text",
+            "teks": "Latihan orisinal: Kain menyerap air yang tumpah. Menyerap berarti memasukkan cairan ke dalam bahan. Apa yang diserap kain pada kalimat itu? Air. Baca kembali kalimat untuk memeriksa jawaban.\nPeriksa jawaban dengan membaca ulang. Jika kata masih sulit, minta pendamping memberi contoh lalu coba kembali.",
+            "atribusi": "Contoh dan latihan orisinal BACATEPAT; bukan salinan naskah video."
+          }
+        ]
+      }
+    },
+    {
+      "dataset_id": "video-019",
+      "source_ids": [
+        "youtube-06tjR040x9Y",
+        "original-bacatepat"
+      ],
+      "payload": {
+        "judul": "Menyimak Urutan dalam Penjelasan",
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "deskripsi": "Menggunakan penanda urutan untuk menceritakan informasi.",
+        "tujuan": "Menggunakan penanda urutan untuk menceritakan informasi.",
+        "durasi_menit": 15,
+        "status": "draft",
+        "kelas": [
+          900101,
+          900102
+        ],
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Tonton bagian penjelasan perjalanan air. Pendamping membantu memilih satu urutan pendek untuk diceritakan kembali. Tidak perlu menghafal seluruh istilah sains untuk latihan literasi ini.\nTonton bersama guru atau wali. Jeda dan ulangi bagian yang dibutuhkan; tidak wajib menonton seluruh tayangan dalam satu sesi.",
+            "atribusi": "Panduan aktivitas orisinal BACATEPAT."
+          },
+          {
+            "jenis": "youtube",
+            "url": "https://www.youtube-nocookie.com/embed/06tjR040x9Y",
+            "sumber": "https://www.youtube.com/watch?v=06tjR040x9Y",
+            "atribusi": "Televisi Edukasi — BDR | SD Kelas I | Episode 38 - Perjalanan Siklus Air. Ditautkan melalui pemutar resmi; tidak diunduh atau disalin.",
+            "keterangan": "Video eksternal. Koneksi internet dan pendampingan diperlukan; iklan/rekomendasi mengikuti platform sumber."
+          },
+          {
+            "jenis": "text",
+            "teks": "Latihan orisinal: Mula-mula Rani mengisi gelas. Lalu ia membawa gelas ke meja. Akhirnya ia minum. Ceritakan urutan itu. Mengisi gelas dilakukan pertama, sedangkan minum dilakukan terakhir.\nPeriksa jawaban dengan membaca ulang. Jika kata masih sulit, minta pendamping memberi contoh lalu coba kembali.",
+            "atribusi": "Contoh dan latihan orisinal BACATEPAT; bukan salinan naskah video."
+          }
+        ]
+      }
+    },
+    {
+      "dataset_id": "video-020",
+      "source_ids": [
+        "youtube-zUtc40Ik6Kg",
+        "original-bacatepat"
+      ],
+      "payload": {
+        "judul": "Membaca Kata Kegiatan Malam",
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "deskripsi": "Mengenali kata kerja dari kegiatan sehari-hari.",
+        "tujuan": "Mengenali kata kerja dari kegiatan sehari-hari.",
+        "durasi_menit": 15,
+        "status": "draft",
+        "kelas": [
+          900101,
+          900102
+        ],
+        "blok": [
+          {
+            "jenis": "text",
+            "teks": "Perhatikan kegiatan yang dikenalkan dalam episode Kegiatan-kegiatan di Malam Hari. Tuliskan satu kata kegiatan bersama pendamping dan baca tanpa menebak dari huruf awal saja.\nTonton bersama guru atau wali. Jeda dan ulangi bagian yang dibutuhkan; tidak wajib menonton seluruh tayangan dalam satu sesi.",
+            "atribusi": "Panduan aktivitas orisinal BACATEPAT."
+          },
+          {
+            "jenis": "youtube",
+            "url": "https://www.youtube-nocookie.com/embed/zUtc40Ik6Kg",
+            "sumber": "https://www.youtube.com/watch?v=zUtc40Ik6Kg",
+            "atribusi": "Televisi Edukasi — BDR | SD Kelas I | Episode 47 - Kegiatan-kegiatan di Malam Hari. Ditautkan melalui pemutar resmi; tidak diunduh atau disalin.",
+            "keterangan": "Video eksternal. Koneksi internet dan pendampingan diperlukan; iklan/rekomendasi mengikuti platform sumber."
+          },
+          {
+            "jenis": "text",
+            "teks": "Latihan orisinal: makan, membaca, tidur. Baca kalimat Nina membaca sebelum tidur. Kegiatan yang dilakukan lebih dahulu adalah membaca. Ceritakan rutinitasmu dengan satu kalimat; tidak harus sama dengan tokoh video.\nPeriksa jawaban dengan membaca ulang. Jika kata masih sulit, minta pendamping memberi contoh lalu coba kembali.",
+            "atribusi": "Contoh dan latihan orisinal BACATEPAT; bukan salinan naskah video."
+          }
+        ]
+      }
+    }
+  ]
+}

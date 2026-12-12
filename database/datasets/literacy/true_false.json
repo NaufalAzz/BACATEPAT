@@ -1,0 +1,645 @@
+{
+  "dataset": "bacatepat-literacy-v1",
+  "items": [
+    {
+      "dataset_id": "benar_salah-001",
+      "material_ref": "mat-001",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Pada kata ibu terdapat vokal i dan u.",
+        "kunci_jawaban": "Benar",
+        "umpan_balik": "Ibu memuat i dan u; b adalah konsonan."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-002",
+      "material_ref": "mat-002",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Huruf kecil dari D adalah b.",
+        "kunci_jawaban": "Salah",
+        "umpan_balik": "Huruf kecil dari D adalah d."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-003",
+      "material_ref": "mat-003",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Kata dadu dimulai dengan d.",
+        "kunci_jawaban": "Benar",
+        "umpan_balik": "Huruf pertama dadu adalah d."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-004",
+      "material_ref": "mat-004",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Pada huruf p, garis panjang berada di kanan bulatan.",
+        "kunci_jawaban": "Salah",
+        "umpan_balik": "Pada p, garis panjang berada di kiri bulatan."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-005",
+      "material_ref": "mat-005",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Huruf cetak n memiliki satu lengkungan.",
+        "kunci_jawaban": "Benar",
+        "umpan_balik": "Satu lengkungan membedakan n dari m."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-006",
+      "material_ref": "mat-006",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Huruf pertama kata sapu adalah u.",
+        "kunci_jawaban": "Salah",
+        "umpan_balik": "S adalah huruf pertama; u adalah huruf terakhir."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-007",
+      "material_ref": "mat-007",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Kata atap berakhir dengan p.",
+        "kunci_jawaban": "Benar",
+        "umpan_balik": "Huruf paling kanan pada atap adalah p."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-008",
+      "material_ref": "mat-008",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Kata pita dan peta memiliki vokal yang persis sama.",
+        "kunci_jawaban": "Salah",
+        "umpan_balik": "Pita memakai i, sedangkan peta memakai e."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-009",
+      "material_ref": "mat-009",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Nama orang Sari ditulis dengan S kapital di awal.",
+        "kunci_jawaban": "Benar",
+        "umpan_balik": "Awal nama orang menggunakan huruf kapital."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-010",
+      "material_ref": "mat-010",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "huruf",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Taman dan teman berbeda pada huruf terakhir.",
+        "kunci_jawaban": "Salah",
+        "umpan_balik": "Keduanya berakhir n; perbedaannya pada huruf kedua."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-011",
+      "material_ref": "mat-011",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Bu dan ku dapat digabung menjadi buku.",
+        "kunci_jawaban": "Benar",
+        "umpan_balik": "Urutan bu-ku membentuk buku."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-012",
+      "material_ref": "mat-012",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Ma-ta dan ma-du mempunyai suku kata akhir yang sama.",
+        "kunci_jawaban": "Salah",
+        "umpan_balik": "Bagian akhirnya ta dan du."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-013",
+      "material_ref": "mat-013",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Suku kata pertama siku adalah si.",
+        "kunci_jawaban": "Benar",
+        "umpan_balik": "Siku dipenggal si-ku."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-014",
+      "material_ref": "mat-014",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Ka dan yu jika digabung menjadi kaki.",
+        "kunci_jawaban": "Salah",
+        "umpan_balik": "Ka-yu menjadi kayu, bukan kaki."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-015",
+      "material_ref": "mat-015",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Suku kata terakhir topi adalah pi.",
+        "kunci_jawaban": "Benar",
+        "umpan_balik": "Topi dipenggal to-pi."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-016",
+      "material_ref": "mat-016",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Kamera terdiri dari dua suku kata.",
+        "kunci_jawaban": "Salah",
+        "umpan_balik": "Ka-me-ra terdiri dari tiga suku kata."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-017",
+      "material_ref": "mat-017",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Bagian lam dalam lampu berakhir dengan m.",
+        "kunci_jawaban": "Benar",
+        "umpan_balik": "Lam berakhir dengan konsonan m."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-018",
+      "material_ref": "mat-018",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Kata bunga tidak memiliki gabungan ng.",
+        "kunci_jawaban": "Salah",
+        "umpan_balik": "Bunga memiliki ng pada bagian nga."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-019",
+      "material_ref": "mat-019",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Ny pada nyamuk adalah gabungan dua huruf.",
+        "kunci_jawaban": "Benar",
+        "umpan_balik": "Gabungan n dan y dibaca bersama dalam nyamuk."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-020",
+      "material_ref": "mat-020",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "suku_kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Buku dan kubu memiliki urutan suku kata yang sama.",
+        "kunci_jawaban": "Salah",
+        "umpan_balik": "Buku adalah bu-ku; kubu adalah ku-bu."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-021",
+      "material_ref": "mat-021",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Pensil dapat digunakan untuk menulis.",
+        "kunci_jawaban": "Benar",
+        "umpan_balik": "Menulis merupakan salah satu kegunaan pensil."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-022",
+      "material_ref": "mat-022",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Telinga adalah nama bagian tubuh untuk melihat.",
+        "kunci_jawaban": "Salah",
+        "umpan_balik": "Mata membantu melihat; telinga membantu mendengar."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-023",
+      "material_ref": "mat-023",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Pada kalimat Rani menulis, menulis menyatakan kegiatan.",
+        "kunci_jawaban": "Benar",
+        "umpan_balik": "Menulis adalah kegiatan yang dilakukan Rani."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-024",
+      "material_ref": "mat-024",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Pada kain halus, kain adalah kata yang menjelaskan sifatnya.",
+        "kunci_jawaban": "Salah",
+        "umpan_balik": "Halus menjelaskan sifat kain."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-025",
+      "material_ref": "mat-025",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Terbuka dan tertutup mempunyai makna berlawanan.",
+        "kunci_jawaban": "Benar",
+        "umpan_balik": "Keduanya menggambarkan keadaan yang berlawanan."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-026",
+      "material_ref": "mat-026",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Bacaan Ikan hidup di air menyatakan ikan hidup di lemari.",
+        "kunci_jawaban": "Salah",
+        "umpan_balik": "Tempat hidup yang disebut adalah air."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-027",
+      "material_ref": "mat-027",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Pada daftar apel, jeruk, melon, jeruk berada di urutan kedua.",
+        "kunci_jawaban": "Benar",
+        "umpan_balik": "Jeruk berada setelah apel dan sebelum melon."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-028",
+      "material_ref": "mat-028",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Kalimat Bola di bawah kursi berarti bola berada di atas kursi.",
+        "kunci_jawaban": "Salah",
+        "umpan_balik": "Bawah dan atas menunjukkan posisi yang berbeda."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-029",
+      "material_ref": "mat-029",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Mengantre berarti menunggu giliran.",
+        "kunci_jawaban": "Benar",
+        "umpan_balik": "Orang yang mengantre menunggu gilirannya."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-030",
+      "material_ref": "mat-030",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kata",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Kata bantal tepat untuk melengkapi Memotong kertas dengan ....",
+        "kunci_jawaban": "Salah",
+        "umpan_balik": "Alat yang sesuai adalah gunting."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-031",
+      "material_ref": "mat-031",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Dalam Lani menyiram bunga, Lani adalah pelakunya.",
+        "kunci_jawaban": "Benar",
+        "umpan_balik": "Lani melakukan kegiatan menyiram."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-032",
+      "material_ref": "mat-032",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 1,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Tanda titik menunjukkan awal sebuah pertanyaan.",
+        "kunci_jawaban": "Salah",
+        "umpan_balik": "Titik menutup kalimat berita; tanda tanya menutup pertanyaan."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-033",
+      "material_ref": "mat-033",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Kata tanya kapan digunakan untuk menanyakan waktu.",
+        "kunci_jawaban": "Benar",
+        "umpan_balik": "Kapan meminta informasi waktu."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-034",
+      "material_ref": "mat-034",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Pada Cuci tangan lalu makan, makan dilakukan lebih dahulu.",
+        "kunci_jawaban": "Salah",
+        "umpan_balik": "Cuci tangan dilakukan sebelum makan."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-035",
+      "material_ref": "mat-035",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Dini membaca di teras. Tempat Dini membaca adalah teras.",
+        "kunci_jawaban": "Benar",
+        "umpan_balik": "Tempat itu dinyatakan langsung dalam kalimat."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-036",
+      "material_ref": "mat-036",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 2,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Pada Ambil gelas, tuang air, lalu minum, minum adalah kegiatan pertama.",
+        "kunci_jawaban": "Salah",
+        "umpan_balik": "Kegiatan pertama mengambil gelas."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-037",
+      "material_ref": "mat-037",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Lantai basah karena air tumpah menyebut air tumpah sebagai penyebab.",
+        "kunci_jawaban": "Benar",
+        "umpan_balik": "Kata karena menghubungkan keadaan dengan penyebabnya."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-038",
+      "material_ref": "mat-038",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Sari membawa sapu. Ia menyapu teras. Kata ia merujuk pada sapu.",
+        "kunci_jawaban": "Salah",
+        "umpan_balik": "Ia merujuk kepada Sari, bukan benda sapu."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-039",
+      "material_ref": "mat-039",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Menanam biji dan menyiramnya termasuk kegiatan merawat tanaman.",
+        "kunci_jawaban": "Benar",
+        "umpan_balik": "Kedua kegiatan berhubungan dengan tanaman."
+      }
+    },
+    {
+      "dataset_id": "benar_salah-040",
+      "material_ref": "mat-040",
+      "source_ids": [
+        "original-bacatepat"
+      ],
+      "payload": {
+        "aspek": "kalimat",
+        "tingkat_kesulitan": 3,
+        "penggunaan": "latihan",
+        "tipe": "benar_salah",
+        "pertanyaan": "Dua buku dan satu kotak berarti ada tiga buku.",
+        "kunci_jawaban": "Salah",
+        "umpan_balik": "Jumlah bukunya dua; tiga adalah jumlah seluruh benda."
+      }
+    }
+  ]
+}

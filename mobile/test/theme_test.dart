@@ -76,6 +76,10 @@ void main() {
       expect(const ThemePalette(teacher: true).success, AppTokens.success);
       for (final teacher in [false, true]) {
         final p = ThemePalette(dark: true, teacher: teacher);
+        expect(p.background, Color(teacher ? 0xFF0F172A : 0xFF111827));
+        expect(p.surface, Color(teacher ? 0xFF1E293B : 0xFF1B2430));
+        expect(p.surfaceRaised, Color(teacher ? 0xFF2D3E55 : 0xFF2B3B4E));
+        expect(p.primary, Color(teacher ? 0xFF7BA9E0 : 0xFF7CC6B6));
         double contrast(Color a, Color b) {
           final x = a.computeLuminance(), y = b.computeLuminance();
           return (x > y ? x + .05 : y + .05) / (x > y ? y + .05 : x + .05);
@@ -84,6 +88,8 @@ void main() {
         for (final background in [
           p.background,
           p.surface,
+          p.surfaceRaised,
+          p.surfaceField,
           p.fill(p.primary),
           p.mint,
           p.sky,
@@ -96,6 +102,30 @@ void main() {
           contrast(p.onPrimaryAction, p.primaryFill),
           greaterThanOrEqualTo(4.5),
         );
+        expect(
+          contrast(p.onPrimaryAction, p.primaryHover),
+          greaterThanOrEqualTo(4.5),
+        );
+        expect(
+          contrast(p.onPrimaryAction, p.primaryPressed),
+          greaterThanOrEqualTo(4.5),
+        );
+        expect(
+          contrast(p.interactiveAccent, p.interactiveHover),
+          greaterThanOrEqualTo(4.5),
+        );
+        expect(contrast(p.controlOutline, p.surface), greaterThanOrEqualTo(3));
+        expect(
+          contrast(p.controlOutline, p.surfaceRaised),
+          greaterThanOrEqualTo(3),
+        );
+        expect(
+          contrast(p.mutedText, p.surfaceRaised),
+          greaterThanOrEqualTo(4.5),
+        );
+        expect(light.surfaceField, light.surface);
+        expect(light.surfaceRaised, light.surface);
+        expect(light.controlOutline, light.outline);
         expect(p.strokeTone(0xFFCAE2D8), p.outline);
         expect(p.fill(p.primary), isNot(p.primaryFill));
 
@@ -216,12 +246,20 @@ void main() {
           .style!,
       tester.widget<FilledButton>(find.byType(FilledButton)).style!,
     ]) {
-      final ink = button.foregroundColor!.resolve({})!.computeLuminance();
-      final fill = button.backgroundColor!.resolve({})!.computeLuminance();
-      expect(
-        ((ink > fill ? ink : fill) + .05) / ((ink < fill ? ink : fill) + .05),
-        greaterThanOrEqualTo(4.5),
-      );
+      for (final states in [
+        <WidgetState>{},
+        {WidgetState.hovered},
+        {WidgetState.pressed},
+      ]) {
+        final ink = button.foregroundColor!.resolve(states)!.computeLuminance();
+        final fill = button.backgroundColor!
+            .resolve(states)!
+            .computeLuminance();
+        expect(
+          ((ink > fill ? ink : fill) + .05) / ((ink < fill ? ink : fill) + .05),
+          greaterThanOrEqualTo(4.5),
+        );
+      }
     }
   });
 

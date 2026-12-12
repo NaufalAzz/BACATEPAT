@@ -850,8 +850,11 @@ class _AssignmentListState extends State<AssignmentListPage> {
             load();
           },
         ),
-      Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 8,
+        runSpacing: 6,
         children: [
           TextButton(
             onPressed: page > 1

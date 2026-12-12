@@ -15,6 +15,11 @@ class ThemePalette extends ThemeExtension<ThemePalette> {
       : AppTokens.background;
   Color get surface =>
       dark ? Color(teacher ? 0xFF1E293B : 0xFF1B2430) : AppTokens.surface;
+  Color get surfaceRaised =>
+      dark ? Color(teacher ? 0xFF2D3E55 : 0xFF2B3B4E) : surface;
+  Color get surfaceField =>
+      dark ? Color(teacher ? 0xFF162235 : 0xFF15202E) : surface;
+  Color get controlOutline => dark ? const Color(0xFF7B8C9E) : outline;
   Color get text =>
       dark ? Color(teacher ? 0xFFF8FAFC : 0xFFF3F4F6) : AppTokens.text;
   Color get mutedText =>
@@ -27,6 +32,20 @@ class ThemePalette extends ThemeExtension<ThemePalette> {
   Color get primaryDark => dark ? text : AppTokens.primaryDark;
   Color get primaryFill => dark ? primary : fill(primary);
   Color get onPrimaryAction => dark ? background : surface;
+  Color get primaryHover =>
+      dark ? Color(teacher ? 0xFF92B9E8 : 0xFF91D0C2) : primaryFill;
+  Color get primaryPressed =>
+      dark ? Color(teacher ? 0xFF6D99CB : 0xFF6AB4A5) : primaryFill;
+  Color get interactiveHover =>
+      dark ? Color(teacher ? 0xFF344A64 : 0xFF304354) : surface;
+  Color get interactivePressed =>
+      dark ? Color(teacher ? 0xFF293E56 : 0xFF263849) : surface;
+  Color get interactiveAccent =>
+      dark ? Color(teacher ? 0xFF98C1EC : 0xFF8AD1C1) : primary;
+  Color get disabledFill =>
+      dark ? Color(teacher ? 0xFF27364A : 0xFF263440) : surface;
+  Color get disabledInk =>
+      dark ? Color(teacher ? 0xFFAFBED0 : 0xFFAAB7C4) : mutedText;
   Color get primaryLight => resolve(AppTokens.primaryLight);
   Color get secondary => resolve(AppTokens.secondary);
   Color get accent => resolve(AppTokens.accent);
@@ -45,6 +64,8 @@ class ThemePalette extends ThemeExtension<ThemePalette> {
   Color get warning => resolve(AppTokens.warning);
   Color get onAccent => dark ? text : surface;
   Color get brandBackdrop => Colors.transparent;
+  Color get illustrationBackdrop =>
+      dark ? AppTokens.background : Colors.transparent;
   Color shadow(Color color) =>
       dark ? const Color(0xFF071319).withValues(alpha: color.a) : color;
   Color actionFill(Color color) {
@@ -226,6 +247,12 @@ class _PaletteTransition extends ThemePalette {
   @override
   Color get surface => _color((p) => p.surface);
   @override
+  Color get surfaceRaised => _color((p) => p.surfaceRaised);
+  @override
+  Color get surfaceField => _color((p) => p.surfaceField);
+  @override
+  Color get controlOutline => _color((p) => p.controlOutline);
+  @override
   Color get text => _color((p) => p.text);
   @override
   Color get mutedText => _color((p) => p.mutedText);
@@ -237,6 +264,20 @@ class _PaletteTransition extends ThemePalette {
   Color get primaryFill => _color((p) => p.primaryFill);
   @override
   Color get onPrimaryAction => _color((p) => p.onPrimaryAction);
+  @override
+  Color get primaryHover => _color((p) => p.primaryHover);
+  @override
+  Color get primaryPressed => _color((p) => p.primaryPressed);
+  @override
+  Color get interactiveHover => _color((p) => p.interactiveHover);
+  @override
+  Color get interactivePressed => _color((p) => p.interactivePressed);
+  @override
+  Color get interactiveAccent => _color((p) => p.interactiveAccent);
+  @override
+  Color get disabledFill => _color((p) => p.disabledFill);
+  @override
+  Color get disabledInk => _color((p) => p.disabledInk);
   @override
   Color get primaryLight => _color((p) => p.primaryLight);
   @override
@@ -269,6 +310,8 @@ class _PaletteTransition extends ThemePalette {
   Color get onAccent => _color((p) => p.onAccent);
   @override
   Color get brandBackdrop => _color((p) => p.brandBackdrop);
+  @override
+  Color get illustrationBackdrop => _color((p) => p.illustrationBackdrop);
   @override
   Color resolve(Color color) =>
       Color.lerp(from.resolve(color), to.resolve(color), t)!;
