@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_tokens.dart';
 import '../../core/components/reference_design.dart';
 import '../../core/motion/app_motion.dart';
+import 'dart:async';
+import '../../core/feedback/feedback_manager.dart';
 
 abstract final class StudentColors {
   static const mint = AppTokens.mint;
@@ -129,7 +131,10 @@ class StudentAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MotionPress(
     child: FilledButton.icon(
-      onPressed: onPressed,
+      onPressed: () {
+        unawaited(MobileFeedback.instance.emit(FeedbackCue.click));
+        onPressed();
+      },
       icon: Icon(
         icon,
         color: ThemePalette.of(context).dark

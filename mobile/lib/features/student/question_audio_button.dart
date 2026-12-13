@@ -115,6 +115,7 @@ class _QuestionAudioButtonState extends State<QuestionAudioButton>
   void _markError(String code) {
     if (_disposed || !mounted) return;
     _watchdog?.cancel();
+    LearningAudioFocus.setActive(this, false);
     setState(() {
       _isStarting = false;
       _isPlaying = false;
@@ -140,6 +141,7 @@ class _QuestionAudioButtonState extends State<QuestionAudioButton>
 
   void _markPlaying() {
     if (_disposed || !mounted) return;
+    LearningAudioFocus.setActive(this, true);
     setState(() {
       _isStarting = false;
       _isPlaying = true;
@@ -149,6 +151,7 @@ class _QuestionAudioButtonState extends State<QuestionAudioButton>
 
   void _markStopped() {
     _watchdog?.cancel();
+    LearningAudioFocus.setActive(this, false);
     if (_disposed || !mounted) return;
     setState(() {
       _isStarting = false;
@@ -206,6 +209,7 @@ class _QuestionAudioButtonState extends State<QuestionAudioButton>
 
   Future<void> _stop() async {
     _requestId++;
+    LearningAudioFocus.setActive(this, false);
     _watchdog?.cancel();
     final engine = _engine;
     final cancellation = engine.stop().catchError((Object _) {});

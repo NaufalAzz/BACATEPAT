@@ -25,6 +25,7 @@ import '../../teacher/teacher_demo_store.dart';
 import '../student_demo_store.dart';
 import '../student_widgets.dart';
 import '../../../core/components/reference_profile.dart';
+import '../../../core/feedback/feedback_settings.dart';
 
 class StudentRecordingPage extends StatefulWidget {
   const StudentRecordingPage({this.targetText, this.request, super.key});
@@ -1691,6 +1692,8 @@ class StudentProfilePage extends StatelessWidget {
             ],
           ),
         ),
+        const SizedBox(height: AppTokens.space12),
+        StudentPanel(child: const FeedbackSettings()),
         const SizedBox(height: AppTokens.space12),
         StudentPanel(
           padding: EdgeInsets.zero,

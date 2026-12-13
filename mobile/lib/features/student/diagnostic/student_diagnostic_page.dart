@@ -5,6 +5,7 @@ import '../../../core/api/learning_session.dart';
 import '../../../core/api/bacatepat_api.dart';
 import '../../../core/components/api_action.dart';
 import '../../../core/audio/recording_request.dart';
+import '../../../core/feedback/feedback_manager.dart';
 
 import 'package:flutter/material.dart';
 
@@ -109,7 +110,10 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
         body: {'soal_id': item.id, 'jawaban': item.choices[choice]},
       );
     });
-    if (saved && mounted) setState(() => _answers[_index] = choice);
+    if (saved && mounted) {
+      setState(() => _answers[_index] = choice);
+      await MobileFeedback.instance.emit(FeedbackCue.select);
+    }
   }
 
   Future<void> _record() async {

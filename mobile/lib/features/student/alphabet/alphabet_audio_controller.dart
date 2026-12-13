@@ -79,6 +79,8 @@ class AlphabetAudioController extends ChangeNotifier {
 
   void _update(AlphabetAudioState value, [String? message]) {
     if (_disposed) return;
+    LearningAudioFocus.setActive(this,
+      value == AlphabetAudioState.loading || value == AlphabetAudioState.playing);
     state = value;
     error = message;
     if (value == AlphabetAudioState.idle || value == AlphabetAudioState.error) {

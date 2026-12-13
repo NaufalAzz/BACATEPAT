@@ -13,6 +13,7 @@ import '../teacher_demo_store.dart';
 import '../teacher_widgets.dart';
 import '../../../core/components/reference_profile.dart';
 import '../../../core/components/reference_design.dart';
+import '../../../core/feedback/feedback_settings.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -168,6 +169,8 @@ class _ProfilePageState extends State<ProfilePage> {
             ),
           ],
         ),
+        const SizedBox(height: AppTokens.space16),
+        TeacherPanel(child: const FeedbackSettings()),
         const SizedBox(height: AppTokens.space16),
         TeacherPanel(
           padding: EdgeInsets.zero,

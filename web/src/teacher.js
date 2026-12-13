@@ -89,8 +89,8 @@ function classRow(x,d){
   const average=classAverage(d,x.id);
   return `<a class="t-row" href="#/guru/kelas/${x.id}"><span class="t-tile lg">${esc(classMark(x))}<i class="dot"></i></span><span class="t-copy"><small>${esc(x.tahun_ajaran||'')}</small><strong>${esc(x.nama_kelas)}</strong><small class="plain">${x.jumlah_siswa} siswa</small></span><span class="t-class-score"><b>${average==null?'—':`${average}%`}</b><small>rata-rata penguasaan</small></span>${go()}</a>`;
 }
-function materialRow(x){
-  return `<a class="t-material" href="#/guru/materi/${x.id}">${materialTile(x)}<span class="t-copy"><small>${esc(aspect[x.aspect_code]||'')} · Tingkat ${esc(x.level)}</small><strong>${esc(name(x))}</strong><small class="plain">${esc(x.content||'').slice(0,60)||'Materi pembelajaran'}</small></span>${statusBadge(x.status)}${go()}</a>`;
+export function materialRow(x){
+  return `<div class="t-material"><a class="t-material-main" href="#/guru/materi/${x.id}" aria-label="Buka materi ${esc(name(x))}">${materialTile(x)}<span class="t-copy"><small>${esc(aspect[x.aspect_code]||'')} · Tingkat ${esc(x.level)}</small><strong>${esc(name(x))}</strong><small class="plain">${esc(x.content||'').slice(0,60)||'Materi pembelajaran'}</small></span>${statusBadge(x.status)}${go()}</a><a class="t-material-edit" href="#${detailForm('materi',x.id)}" aria-label="Ubah materi ${esc(name(x))}">Ubah</a></div>`;
 }
 function questionRow(x,i){
   const usage={both:'Diagnostik & latihan',practice:'Latihan',diagnostic:'Diagnostik'}[x.usage_scope]||'—';

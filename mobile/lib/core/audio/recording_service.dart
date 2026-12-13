@@ -5,6 +5,7 @@ import 'package:record/record.dart';
 import 'package:audioplayers/audioplayers.dart';
 
 import 'audio_focus.dart';
+import '../feedback/feedback_manager.dart';
 import 'playback_cache_native.dart'
     if (dart.library.js_interop) 'playback_cache_web.dart';
 
@@ -57,6 +58,7 @@ class RecordingService {
       await cancel();
       if (interrupted) onInterrupted?.call();
     });
+    playback.onPlayerComplete.listen((_) => LearningAudioFocus.setActive(this, false));
   }
   final recorder = AudioRecorder();
   final playback = AudioPlayer();
@@ -87,6 +89,11 @@ class RecordingService {
       await recorder.cancel();
       throw StateError('Perekaman dibatalkan.');
     }
+    await MobileFeedback.instance.emit(FeedbackCue.recordStart, awaitEnd: true);
+    if (_disposed || generation != _generation) {
+      await recorder.cancel();
+      throw StateError('Perekaman dibatalkan.');
+    }
     final stream = await recorder.startStream(
       const RecordConfig(
         encoder: AudioEncoder.pcm16bits,
@@ -102,6 +109,7 @@ class RecordingService {
       throw StateError('Perekaman dibatalkan.');
     }
     _capturing = true;
+    MobileFeedback.instance.setRecording(true);
     _subscription = stream.listen(
       (bytes) {
         if (_capturing && _pcm.length < 1920000) {
@@ -123,7 +131,11 @@ class RecordingService {
 
   Future<Uint8List> stop() async {
     _stopping = true;
-    await recorder.stop();
+    try {
+      await recorder.stop();
+    } finally {
+      MobileFeedback.instance.setRecording(false);
+    }
     _capturing = false;
     await _subscription?.cancel();
     _subscription = null;
@@ -145,7 +157,9 @@ class RecordingService {
         'Rekaman tidak menangkap suara. Periksa mikrofon dan rekam ulang.',
       );
     }
-    return pcmWav(pcm);
+    final wav = pcmWav(pcm);
+    unawaited(MobileFeedback.instance.emit(FeedbackCue.recordStop));
+    return wav;
   }
 
   Future<void> play(Uint8List bytes, {String mimeType = 'audio/wav'}) async {
@@ -161,6 +175,7 @@ class RecordingService {
     _tempPath = null;
     if (generation != _generation) return;
     await playback.play(BytesSource(bytes, mimeType: mimeType));
+    LearningAudioFocus.setActive(this, true);
     if (generation != _generation || _disposed) {
       await playback.stop();
     }
@@ -168,10 +183,15 @@ class RecordingService {
     if (source is DeviceFileSource) _tempPath = source.path;
   }
 
-  Future<void> stopPlayback() => playback.stop();
+  Future<void> stopPlayback() {
+    LearningAudioFocus.setActive(this, false);
+    return playback.stop();
+  }
   Future<void> cancel() async {
     _generation++;
     _capturing = false;
+    MobileFeedback.instance.setRecording(false);
+    LearningAudioFocus.setActive(this, false);
     await _subscription?.cancel();
     _subscription = null;
     await _states?.cancel();

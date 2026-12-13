@@ -7,6 +7,7 @@ import '../../../core/audio/recording_request.dart';
 import 'reading_practice_request.dart';
 
 import 'dart:math';
+import 'dart:async';
 
 import '../../../core/api/learning_session.dart';
 import '../../../core/api/bacatepat_api.dart';
@@ -15,6 +16,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/motion/app_motion.dart';
+import '../../../core/feedback/feedback_manager.dart';
 import '../../teacher/teacher_demo_store.dart';
 import '../student_demo_store.dart';
 import '../learning_narration_button.dart';
@@ -1093,6 +1095,12 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
         );
         if (!mounted) return;
         _correctSelection = result['benar'] == true;
+        if (result['benar'] is bool) {
+          unawaited(MobileFeedback.instance.emit(
+            result['benar'] == true ? FeedbackCue.correct : FeedbackCue.incorrect));
+        } else {
+          unawaited(MobileFeedback.instance.emit(FeedbackCue.select));
+        }
       } on ApiError catch (e) {
         if (mounted) {
           ScaffoldMessenger.of(context)
@@ -1105,6 +1113,9 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
     }
 
     setState(() => _selected = index);
+    if (!LearningSession.enabled) {
+      unawaited(MobileFeedback.instance.emit(FeedbackCue.select));
+    }
   }
 
   Future<void> _submitStructured(String response) async {
@@ -1118,6 +1129,10 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
         _selected = 0;
         _correctSelection = result['benar'] == true;
       });
+      if (result['benar'] is bool) {
+        unawaited(MobileFeedback.instance.emit(
+          result['benar'] == true ? FeedbackCue.correct : FeedbackCue.incorrect));
+      }
     }
   }
 
@@ -1816,6 +1831,10 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
               .where((a) => a.id == _remoteId)
               .firstOrNull;
           setState(() => _finished = true);
+          if (!_waitingTeacher && _attempt != null) {
+            unawaited(MobileFeedback.instance.emit(
+              _attempt!.score >= 80 ? FeedbackCue.exercise : FeedbackCue.notification));
+          }
         } on ApiError catch (e) {
           if (mounted) {
             ScaffoldMessenger.of(context)
@@ -1852,6 +1871,10 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
         recommendationId: _recommendationId,
       );
       setState(() => _finished = _attempt != null);
+      if (_attempt != null) {
+        unawaited(MobileFeedback.instance.emit(
+          _attempt!.score >= 80 ? FeedbackCue.exercise : FeedbackCue.notification));
+      }
       return;
     }
 

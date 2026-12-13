@@ -46,6 +46,7 @@ class _MaterialAnimationState extends State<MaterialAnimation>
       stop();
       await audio.stop();
     });
+    audio.onPlayerComplete.listen((_) => LearningAudioFocus.setActive(this, false));
     AudioPreferences.instance.addListener(updateAudio);
   }
 
@@ -130,6 +131,7 @@ class _MaterialAnimationState extends State<MaterialAnimation>
   }
 
   void stop() {
+    LearningAudioFocus.setActive(this, false);
     timer?.cancel();
     timer = null;
     remaining = Duration.zero;
@@ -148,6 +150,7 @@ class _MaterialAnimationState extends State<MaterialAnimation>
     if (path is! String ||
         !RegExp(r'^assets/audio/alphabet/(letters|words)/[a-z]\.mp3$')
             .hasMatch(path)) {
+      LearningAudioFocus.setActive(this, false);
       await audio.stop();
       return;
     }
@@ -160,6 +163,7 @@ class _MaterialAnimationState extends State<MaterialAnimation>
         AssetSource(path.replaceFirst('assets/', '')),
         volume: AudioPreferences.instance.effectiveVolume,
       );
+      LearningAudioFocus.setActive(this, true);
       if (ticket != audioTicket || !mounted) return;
       await audio.setPlaybackRate(AudioPreferences.instance.speed);
       if (audioError.isNotEmpty) {
@@ -167,6 +171,7 @@ class _MaterialAnimationState extends State<MaterialAnimation>
         refresh();
       }
     } catch (_) {
+      LearningAudioFocus.setActive(this, false);
       audioError =
           'Audio langkah belum dapat diputar. Lanjutkan membaca teksnya.';
       refresh();

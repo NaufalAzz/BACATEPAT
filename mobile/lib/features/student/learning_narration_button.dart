@@ -113,6 +113,7 @@ class _LearningNarrationButtonState extends State<LearningNarrationButton>
     LearningAudioFocus.register(this, _stop);
     _completed = _player.completed.listen((_) {
       if (mounted && _state == 'playing' && LearningAudioFocus.owns(this)) {
+        LearningAudioFocus.setActive(this, false);
         setState(() {
           _state = 'replay';
           _message = 'Bacaan selesai.';
@@ -143,6 +144,7 @@ class _LearningNarrationButtonState extends State<LearningNarrationButton>
 
   Future<void> _stop() {
     _serial++;
+    LearningAudioFocus.setActive(this, false);
     if (mounted) {
       setState(() {
         _state = 'idle';
@@ -183,6 +185,7 @@ class _LearningNarrationButtonState extends State<LearningNarrationButton>
             _state = 'paused';
             _message = 'Audio dijeda.';
           });
+          LearningAudioFocus.setActive(this, false);
         }
         return;
       }
@@ -195,6 +198,7 @@ class _LearningNarrationButtonState extends State<LearningNarrationButton>
         await (_operations = _operations
             .catchError((Object _) {})
             .then((_) => _player.stop()));
+        LearningAudioFocus.setActive(this, false);
         if (!_current(serial)) return;
         final response = await _api.request(path);
         if (!_current(serial)) return;
@@ -227,12 +231,14 @@ class _LearningNarrationButtonState extends State<LearningNarrationButton>
         _loaded = true;
       }
       if (_current(serial)) {
+        LearningAudioFocus.setActive(this, true);
         setState(() {
           _state = 'playing';
           _message = 'Sedang dibacakan.';
         });
       }
     } catch (_) {
+      LearningAudioFocus.setActive(this, false);
       if (_current(serial)) {
         setState(() {
           _state = 'error';

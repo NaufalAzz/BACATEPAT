@@ -17,6 +17,7 @@ class ContentController
     {
         $material = $this->owned('materials', $request)->where('id', $id)->firstOrFail();
         $material->kelas = DB::table('material_classes')->where('material_id', $id)->pluck('class_id');
+        $material->revision = \App\Services\MaterialLibrary::revision($material, $material->kelas);
         return ['data' => $material];
     }
 

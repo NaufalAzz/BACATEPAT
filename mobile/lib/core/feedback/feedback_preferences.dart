@@ -8,7 +8,10 @@ class FeedbackPreferences extends ChangeNotifier {
     Future<String?> Function()? read,
     Future<void> Function(String)? write,
   }) : _read = read ?? (() => const FlutterSecureStorage().read(key: _key)),
-       _write = write ?? ((value) => const FlutterSecureStorage().write(key: _key, value: value));
+       _write =
+           write ??
+           ((value) =>
+               const FlutterSecureStorage().write(key: _key, value: value));
 
   static const _key = 'bacatepat.feedback.v1';
   static final instance = FeedbackPreferences();
@@ -25,6 +28,12 @@ class FeedbackPreferences extends ChangeNotifier {
   bool celebration = true;
   bool notification = true;
   bool haptic = true;
+
+  void previewVolume(double value) {
+    if (!value.isFinite) return;
+    volume = value.clamp(0, 1);
+    notifyListeners();
+  }
 
   Future<void> load() => _loading ??= _load();
   Future<void> _load() async {
@@ -49,8 +58,15 @@ class FeedbackPreferences extends ChangeNotifier {
     }
   }
 
-  void update({bool? enabled, double? volume, bool? interaction, bool? exercise,
-    bool? celebration, bool? notification, bool? haptic}) {
+  void update({
+    bool? enabled,
+    double? volume,
+    bool? interaction,
+    bool? exercise,
+    bool? celebration,
+    bool? notification,
+    bool? haptic,
+  }) {
     if (enabled != null) this.enabled = enabled;
     if (volume != null && volume.isFinite) this.volume = volume.clamp(0, 1);
     if (interaction != null) this.interaction = interaction;
@@ -59,19 +75,33 @@ class FeedbackPreferences extends ChangeNotifier {
     if (notification != null) this.notification = notification;
     if (haptic != null) this.haptic = haptic;
     final revision = ++_revision;
-    final json = jsonEncode({'enabled': this.enabled, 'volume': this.volume,
-      'interaction': this.interaction, 'exercise': this.exercise,
-      'celebration': this.celebration, 'notification': this.notification,
-      'haptic': this.haptic});
+    final json = jsonEncode({
+      'enabled': this.enabled,
+      'volume': this.volume,
+      'interaction': this.interaction,
+      'exercise': this.exercise,
+      'celebration': this.celebration,
+      'notification': this.notification,
+      'haptic': this.haptic,
+    });
     notifyListeners();
     _saving = _saving.then((_) async {
-      try { await _write(json); } catch (_) {
+      try {
+        await _write(json);
+      } catch (_) {
         if (revision == _revision) notifyListeners();
       }
     });
   }
 
-  void reset() => update(enabled: true, volume: .4, interaction: true,
-    exercise: true, celebration: true, notification: true, haptic: true);
+  void reset() => update(
+    enabled: true,
+    volume: .4,
+    interaction: true,
+    exercise: true,
+    celebration: true,
+    notification: true,
+    haptic: true,
+  );
   Future<void> get saved => _saving;
 }

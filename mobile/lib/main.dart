@@ -8,6 +8,9 @@ import 'package:flutter/material.dart';
 import 'app/app.dart';
 import 'core/api/learning_session.dart';
 import 'core/api/bacatepat_api.dart';
+import 'core/feedback/feedback_preferences.dart';
+import 'core/feedback/feedback_manager.dart';
+import 'core/audio/audio_preferences.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -20,6 +23,9 @@ Future<void> main() async {
   }
   await ThemePreferences.instance.load();
   await ReadingPreferences.instance.load();
+  await AudioPreferences.instance.load();
+  await FeedbackPreferences.instance.load();
+  MobileFeedback.instance;
   ThemePreferences.instance.setTeacher(AppSession.role == AppRole.teacher);
   runApp(const BacaTepatApp());
 }

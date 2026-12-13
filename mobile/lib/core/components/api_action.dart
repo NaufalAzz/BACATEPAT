@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 
 import '../api/bacatepat_api.dart';
 import '../motion/app_motion.dart';
+import '../../app/app_session.dart';
+import '../../app/navigation_plan.dart';
+import '../feedback/feedback_manager.dart';
 
 bool _running = false;
 
@@ -35,8 +38,12 @@ Future<bool> apiAction(
   Overlay.of(context, rootOverlay: true).insert(entry);
   try {
     await action();
+    if (AppSession.role == AppRole.teacher) {
+      await MobileFeedback.instance.emit(FeedbackCue.save);
+    }
     return true;
   } catch (error) {
+    await MobileFeedback.instance.emit(FeedbackCue.error);
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(

@@ -9,6 +9,7 @@ import {escape as esc,img,arrow,link,title,errorHTML,field,button,bindForm,formH
 import {studentPage,alphabetPage,exercisePage} from './student.js';
 import {teacherPage,teacherForm,reviewPage} from './teacher.js';
 import {teacherSections,teacherNavKey} from './teacher-navigation.js';
+import {teacherIcon} from './teacher-icons.js';
 import {showSignature} from './welcome-motion.js';
 import {installStickyHeader} from './sticky-header.js';
 import './living-world.js';
@@ -40,7 +41,7 @@ let lastAnimatedEpoch=0;
 function teacherSidebar(){
   const active=teacherNavKey(state.route);
   requestAnimationFrame(()=>{const nav=document.querySelector('.teacher-nav'),item=nav?.querySelector('a.active');if(nav&&item){const top=item.offsetTop-nav.offsetTop; if(top<nav.scrollTop)nav.scrollTop=top-8;else if(top+item.offsetHeight>nav.scrollTop+nav.clientHeight)nav.scrollTop=top+item.offsetHeight-nav.clientHeight+8;}});
-  const groups=teacherSections.map(section=>`<div class="teacher-nav-section"><p class="teacher-nav-heading">${section.title}</p>${section.items.map(([path,label,icon])=>`<a href="#/guru/${path}" title="${label}" aria-label="${label}" class="${active===path?'active':''}" ${active===path?'aria-current="page"':''}>${img(icon)}<span class="teacher-nav-label">${label}</span></a>`).join('')}</div>`).join('');
+  const groups=teacherSections.map(section=>`<div class="teacher-nav-section"><p class="teacher-nav-heading">${section.title}</p>${section.items.map(([path,label,icon])=>`<a href="#/guru/${path}" title="${label}" aria-label="${label}" class="${active===path?'active':''}" ${active===path?'aria-current="page"':''}>${teacherIcon(icon)}<span class="teacher-nav-label">${label}</span></a>`).join('')}</div>`).join('');
   return `<aside class="sidebar teacher-sidebar" id="teacher-sidebar" aria-label="Navigasi guru">${img('brand-teacher','brand','BACATEPAT')}<p class="caption">Ruang guru</p><button class="teacher-sidebar-collapse" type="button" data-teacher-nav="collapse" aria-label="${teacherCollapsed?'Perluas':'Ringkas'} sidebar" title="${teacherCollapsed?'Perluas':'Ringkas'} sidebar" aria-expanded="${!teacherCollapsed}">${teacherCollapsed?'›':'‹'}</button><nav class="nav teacher-nav" aria-label="Menu guru">${groups}</nav><div class="sidebar-footer teacher-sidebar-account"><span class="avatar">${esc(state.user.nama[0])}</span><span><strong>${esc(state.user.nama)}</strong><small>Guru</small></span></div></aside>`;
 }
 function layout(content,teacher=false){

@@ -11,6 +11,7 @@ import '../../app/learning_route_observer.dart';
 import '../../core/api/learning_session.dart';
 import '../../core/audio/audio_focus.dart';
 import '../../core/audio/audio_preferences.dart';
+import '../../core/feedback/feedback_manager.dart';
 import '../../core/components/audio_settings_button.dart';
 import '../../core/components/theme_toggle.dart';
 import '../student/learning_narration_button.dart';
@@ -207,7 +208,7 @@ class _ReadingState extends State<MaterialReadingPage> {
   Future<void> finish() async {
     if(saving||material?['completed_at']!=null)return;
     setState(()=>saving=true);
-    try{final result=await LearningSession.api.request('siswa/materi/${widget.id}/selesai',body:{});if(mounted){final completedAt=result['completed_at'];setState((){material!['completed_at']=completedAt;final entry=path.where((m)=>m['id']==widget.id);if(entry.isNotEmpty)entry.first['completed_at']=completedAt;});readingTimer?.cancel();}}
+    try{final result=await LearningSession.api.request('siswa/materi/${widget.id}/selesai',body:{});if(mounted){final completedAt=result['completed_at'];setState((){material!['completed_at']=completedAt;final entry=path.where((m)=>m['id']==widget.id);if(entry.isNotEmpty)entry.first['completed_at']=completedAt;});readingTimer?.cancel();if(result['newly_completed']==true)unawaited(MobileFeedback.instance.emit(FeedbackCue.material));}}
     catch(e){if(mounted)setState(()=>error='$e');}finally{if(mounted)setState(()=>saving=false);}
   }
   @override Widget build(BuildContext context){
@@ -404,14 +405,14 @@ class MaterialContentBlock extends StatefulWidget {
 }
 class _ContentBlockState extends State<MaterialContentBlock> with RouteAware,WidgetsBindingObserver {
   Uint8List? bytes;String error='',checkFeedback='';bool busy=false,playing=false,showYoutube=true;final player=AudioPlayer();VideoPlayerController? video;ModalRoute<void>? route;
-  @override void initState(){super.initState();WidgetsBinding.instance.addObserver(this);LearningAudioFocus.register(this,stop);AudioPreferences.instance.addListener(preferences);player.onPlayerComplete.listen((_){if(mounted)setState(()=>playing=false);});
+  @override void initState(){super.initState();WidgetsBinding.instance.addObserver(this);LearningAudioFocus.register(this,stop);AudioPreferences.instance.addListener(preferences);player.onPlayerComplete.listen((_){LearningAudioFocus.setActive(this,false);if(mounted)setState(()=>playing=false);});
     if(widget.block['jenis']=='image')load();
   }
   @override void didChangeDependencies(){super.didChangeDependencies();final next=ModalRoute.of(context);if(route!=next){learningRouteObserver.unsubscribe(this);route=next;if(next!=null)learningRouteObserver.subscribe(this,next);}}
   @override void didPushNext(){stop();if(mounted)setState(()=>showYoutube=false);}
   @override void didPopNext(){if(mounted)setState(()=>showYoutube=true);}
   @override void didChangeAppLifecycleState(AppLifecycleState state){if(state!=AppLifecycleState.resumed)stop();}
-  Future<void> stop() async {await player.pause();await video?.pause();if(mounted)setState(()=>playing=false);}
+  Future<void> stop() async {LearningAudioFocus.setActive(this,false);await player.pause();await video?.pause();if(mounted)setState(()=>playing=false);}
   void preferences(){unawaited(player.setVolume(AudioPreferences.instance.effectiveVolume));unawaited(player.setPlaybackRate(AudioPreferences.instance.speed));video?.setVolume(AudioPreferences.instance.effectiveVolume);video?.setPlaybackSpeed(AudioPreferences.instance.speed);}
   Future<void> load() async {
     if(busy)return;setState((){busy=true;error='';});
@@ -419,8 +420,8 @@ class _ContentBlockState extends State<MaterialContentBlock> with RouteAware,Wid
       if(!mounted)return;
       final kind=widget.block['jenis'];
       if(kind=='pdf')await openPrivatePdf(bytes!);
-      if(kind=='audio'){if(playing){await stop();}else{await LearningAudioFocus.claim(this);await player.setSource(BytesSource(bytes!));preferences();await player.resume();if(mounted)setState(()=>playing=true);}}
-      if(kind=='video'){if(video==null){video=VideoPlayerController.networkUrl(Uri.parse(widget.block['url'] as String));await video!.initialize();}if(!mounted)return;if(playing){await stop();}else{await LearningAudioFocus.claim(this);preferences();await video!.play();setState(()=>playing=true);}}
+      if(kind=='audio'){if(playing){await stop();}else{await LearningAudioFocus.claim(this);await player.setSource(BytesSource(bytes!));preferences();await player.resume();LearningAudioFocus.setActive(this,true);if(mounted)setState(()=>playing=true);}}
+      if(kind=='video'){if(video==null){video=VideoPlayerController.networkUrl(Uri.parse(widget.block['url'] as String));await video!.initialize();}if(!mounted)return;if(playing){await stop();}else{await LearningAudioFocus.claim(this);preferences();await video!.play();LearningAudioFocus.setActive(this,true);setState(()=>playing=true);}}
       if(kind=='youtube'){final id=youtubeId(widget.block['url'] as String);if(id==null)throw StateError('Tautan video tidak valid.');final uri=Uri.https('www.youtube.com','/watch',{'v':id});await stop();if(!await launchUrl(uri,mode:LaunchMode.externalApplication))throw StateError('Video belum dapat dibuka.');}
     }catch(e){if(mounted)setState(()=>error='Media belum dapat dibuka: $e');}finally{if(mounted)setState(()=>busy=false);}
   }
@@ -465,9 +466,9 @@ class _ContentBlockState extends State<MaterialContentBlock> with RouteAware,Wid
     }
     return Padding(padding:const EdgeInsets.symmetric(vertical:16),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
       if(kind=='youtube'||kind=='video')Padding(padding:const EdgeInsets.only(bottom:12),child:Text('Video Pembelajaran',style:Theme.of(context).textTheme.titleSmall?.copyWith(color:colors.primary,fontWeight:FontWeight.w800))),
-      if(kind=='image'&&bytes!=null)Image.memory(bytes!,fit:BoxFit.contain,errorBuilder:(_,_,_)=>const Text('Gambar tidak dapat dibaca.'))
+      if(kind=='image'&&bytes!=null)Image.memory(bytes!,fit:BoxFit.contain,semanticLabel:'${b['alt']??'Ilustrasi materi'}',errorBuilder:(_,_,_)=>const Text('Gambar tidak dapat dibaca.'))
       else ...[if(showYoutube && kind=='youtube' && youtubeId('${b['url']}')!=null) youtubeEmbed(youtubeId('${b['url']}')!),if(video?.value.isInitialized==true)AspectRatio(aspectRatio:video!.value.aspectRatio,child:VideoPlayer(video!)),OutlinedButton.icon(onPressed:busy?null:load,icon:Icon(kind=='pdf'?Icons.picture_as_pdf_outlined:playing?Icons.pause_rounded:Icons.play_arrow_rounded),label:Text(busy?'Memuat…':kind=='pdf'?'Buka PDF':playing?'Jeda':kind=='youtube'?'Tonton di YouTube':kind=='image'?'Muat gambar':'Putar'))],
-      if(error.isNotEmpty)Text(error),if(b['keterangan']!=null)Text('${b['keterangan']}',style:Theme.of(context).textTheme.titleSmall),
+      if(error.isNotEmpty)Text(error),if(b['keterangan']!=null)Text('${b['keterangan']}',style:Theme.of(context).textTheme.titleSmall),if(b['deskripsi']!=null)Text('${b['deskripsi']}',style:Theme.of(context).textTheme.bodyMedium),
       if(widget.showSource&&(b['sumber']!=null||b['atribusi']!=null))Text('Sumber: ${b['sumber']??''} ${b['atribusi']??''}',style:Theme.of(context).textTheme.bodySmall),
     ]));
   }

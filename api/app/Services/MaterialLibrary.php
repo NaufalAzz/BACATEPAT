@@ -9,6 +9,17 @@ use Illuminate\Validation\Rule;
 
 class MaterialLibrary
 {
+    public static function revision(object $material, iterable $classes = []): string
+    {
+        return hash('sha256', json_encode([
+            $material->title, $material->description ?? null, $material->objectives ?? null,
+            $material->aspect_code, $material->level, $material->status,
+            $material->estimated_minutes ?? null, $material->cover_attachment_id ?? null,
+            $material->content_blocks ?? null, $material->updated_at ?? null,
+            collect($classes)->map(fn ($id) => (int) $id)->sort()->values()->all(),
+        ], JSON_UNESCAPED_UNICODE));
+    }
+
     public function accessible(int $studentId)
     {
         $student = DB::table('students')->where('id', $studentId)->where('status', 'aktif')->firstOrFail();
@@ -49,10 +60,13 @@ class MaterialLibrary
             'tingkat_kesulitan'=>'required|integer|between:1,3', 'konten'=>'required_without:blok|nullable|string|max:100000',
             'status'=>'sometimes|in:aktif,draft,arsip', 'deskripsi'=>'nullable|string|max:2000', 'tujuan'=>'nullable|string|max:4000',
             'durasi_menit'=>'nullable|integer|between:1,600', 'sampul_id'=>'nullable|uuid',
+            'revision'=>'sometimes|string|size:64',
             'kelas'=>'sometimes|array|max:100', 'kelas.*'=>['integer','distinct', Rule::exists('classes','id')->where('teacher_id',$owner)],
             'blok'=>'sometimes|array|min:1|max:50', 'blok.*.jenis'=>'required|in:text,animation,image,video,youtube,audio,pdf',
             'blok.*.teks'=>'nullable|string|max:30000', 'blok.*.url'=>'nullable|string|max:2000',
             'blok.*.lampiran_id'=>'nullable|uuid', 'blok.*.keterangan'=>'nullable|string|max:1000',
+            'blok.*.id'=>'nullable|string|max:80',
+            'blok.*.alt'=>'nullable|string|max:300', 'blok.*.deskripsi'=>'nullable|string|max:1000',
             'blok.*.sumber'=>'nullable|string|max:1000', 'blok.*.atribusi'=>'nullable|string|max:1000',
             'blok.*.animation_type'=>'required_if:blok.*.jenis,animation|in:huruf,suku_kata,kata,kalimat',
             'blok.*.steps'=>'required_if:blok.*.jenis,animation|array|min:1|max:12',
@@ -90,7 +104,12 @@ class MaterialLibrary
             if (isset($data['status'])) $values['status']=['aktif'=>'active','draft'=>'draft','arsip'=>'archived'][$data['status']];
             if ($id) {
                 $query=DB::table('materials')->where('id',$id)->where('teacher_id',$owner);
-                $query->lockForUpdate()->firstOrFail(); $query->update($values);
+                $current=$query->lockForUpdate()->firstOrFail();
+                if (isset($data['revision'])) {
+                    $classes=DB::table('material_classes')->where('material_id',$id)->pluck('class_id');
+                    abort_unless(hash_equals(self::revision($current,$classes), $data['revision']), 409, 'Materi telah diubah di tempat lain. Muat ulang sebelum menyimpan.');
+                }
+                $query->update($values);
             } else $id=DB::table('materials')->insertGetId($values+['teacher_id'=>$owner]);
             if (isset($data['kelas'])) {
                 DB::table('material_classes')->where('material_id',$id)->delete();

@@ -1,9 +1,9 @@
 export const teacherSections = [
   {title:'Utama',items:[['ringkasan','Dashboard','guru-nav-home']]},
   {title:'Pengelolaan',items:[['kelas','Kelas','guru-nav-classes'],['siswa','Data Siswa','guru-nav-students']]},
-  {title:'Pembelajaran',items:[['materi','Materi Belajar','guru-nav-book'],['soal','Bank Soal','menu-questions'],['tugas','Latihan & Tugas','menu-questions'],['diagnostik','Tes Diagnostik','menu-diagnostic']]},
-  {title:'Evaluasi',items:[['rekaman','Evaluasi Suara','menu-recording'],['penilaian-esai','Penilaian Esai','menu-questions'],['perkembangan','Perkembangan Siswa','menu-progress'],['laporan','Laporan','menu-report'],['pendampingan','Pendampingan','menu-progress']]},
-  {title:'Akun',items:[['profil','Profil','guru-nav-students']]},
+  {title:'Pembelajaran',items:[['materi','Materi Belajar','guru-nav-book'],['soal','Bank Soal','menu-questions'],['tugas','Latihan & Tugas','menu-tasks'],['diagnostik','Tes Diagnostik','menu-diagnostic']]},
+  {title:'Evaluasi',items:[['rekaman','Evaluasi Suara','menu-recording'],['penilaian-esai','Penilaian Esai','menu-essay'],['perkembangan','Perkembangan Siswa','menu-progress'],['laporan','Laporan','menu-report'],['pendampingan','Pendampingan','menu-support']]},
+  {title:'Akun',items:[['profil','Profil','menu-profile']]},
 ];
 
 export function teacherNavKey(route){
