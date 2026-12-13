@@ -4,6 +4,25 @@ import 'package:mobile/features/library/material_library_page.dart';
 import 'package:mobile/features/library/material_animation.dart';
 
 void main() {
+  test('authorized path progress and next material stay accurate', () {
+    final path=List.generate(8,(i)=><String,dynamic>{'id':i+1,'aspect_code':i<4?'huruf':'kata','level':1,'completed_at':null});
+    expect(materialPathProgress(path),{'completed':0,'total':8});
+    path[0]['completed_at']='2026-12-13';
+    expect(materialPathProgress(path),{'completed':1,'total':8});
+    path[1]['completed_at']='2026-12-13';
+    expect(nextMaterialInPath(path,1)?['id'],3);
+    expect(nextMaterialInPath(path,1,aspect:'huruf')?['id'],3);
+    for(final item in path){item['completed_at']='2026-12-13';}
+    expect(materialPathProgress(path),{'completed':8,'total':8});
+    expect(nextMaterialInPath(path,1),isNull);
+    expect(materialPathProgress([]),{'completed':0,'total':0});
+  });
+  test('opening a reader alone cannot mark it complete',(){
+    expect(readingCompletionEligible(false,true,const Duration(seconds:30)),isFalse);
+    expect(readingCompletionEligible(true,false,const Duration(seconds:30)),isFalse);
+    expect(readingCompletionEligible(true,true,const Duration(seconds:11)),isFalse);
+    expect(readingCompletionEligible(true,true,const Duration(seconds:12)),isTrue);
+  });
   testWidgets('animation advances, pauses, replays and fits a phone', (
     tester,
   ) async {

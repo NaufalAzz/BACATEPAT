@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'app_tokens.dart';
 import 'theme_palette.dart';
 import '../components/reference_design.dart';
+import '../motion/app_motion.dart';
 
 abstract final class AppTheme {
   static ThemeData get light => forMode(false);
@@ -11,11 +12,11 @@ abstract final class AppTheme {
     final colorScheme = ColorScheme(
       brightness: dark ? Brightness.dark : Brightness.light,
       primary: palette.primary,
-      onPrimary: dark ? palette.background : palette.onAccent,
+      onPrimary: dark ? palette.onPrimaryAction : palette.onAccent,
       primaryContainer: palette.mint,
       onPrimaryContainer: palette.text,
       secondary: palette.secondary,
-      onSecondary: dark ? palette.background : palette.onAccent,
+      onSecondary: dark ? palette.onPrimaryAction : palette.onAccent,
       secondaryContainer: palette.sky,
       onSecondaryContainer: palette.text,
       tertiary: palette.accent,
@@ -152,6 +153,15 @@ abstract final class AppTheme {
 
     return ThemeData(
       useMaterial3: true,
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: AppPageTransitions(),
+          TargetPlatform.iOS: AppPageTransitions(),
+          TargetPlatform.windows: AppPageTransitions(),
+          TargetPlatform.macOS: AppPageTransitions(),
+          TargetPlatform.linux: AppPageTransitions(),
+        },
+      ),
       extensions: [palette],
       visualDensity: VisualDensity.standard,
       materialTapTargetSize: MaterialTapTargetSize.padded,
@@ -308,7 +318,7 @@ abstract final class AppTheme {
         labelTextStyle: WidgetStatePropertyAll(
           baseTextTheme.labelSmall?.copyWith(fontWeight: FontWeight.w600),
         ),
-        indicatorColor: palette.primary.withValues(alpha: 0.1),
+        indicatorColor: dark ? palette.mint : palette.primary.withValues(alpha: 0.1),
       ),
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
         backgroundColor: palette.fill(palette.surface),

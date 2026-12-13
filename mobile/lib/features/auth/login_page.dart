@@ -105,9 +105,7 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: _isTeacher
-        ? ThemePalette.of(context).fill(ReferenceDesign.teacherCanvas)
-        : ThemePalette.of(context).fill(ThemePalette.of(context).background),
+    backgroundColor: Colors.transparent,
     body: SafeArea(
       child: LayoutBuilder(
         builder: (context, constraints) {

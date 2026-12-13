@@ -9,65 +9,75 @@ class ThemePalette extends ThemeExtension<ThemePalette> {
   static ThemePalette of(BuildContext context) =>
       Theme.of(context).extension<ThemePalette>() ?? const ThemePalette();
   Color get background => dark
-      ? Color(teacher ? 0xFF0F172A : 0xFF111827)
+      ? Color(teacher ? 0xFF141C28 : 0xFF141C26)
       : teacher
       ? const Color(0xFFF5F8FC)
       : AppTokens.background;
   Color get surface =>
-      dark ? Color(teacher ? 0xFF1E293B : 0xFF1B2430) : AppTokens.surface;
+      dark ? Color(teacher ? 0xFF202C3B : 0xFF202C37) : AppTokens.surface;
   Color get surfaceRaised =>
-      dark ? Color(teacher ? 0xFF2D3E55 : 0xFF2B3B4E) : surface;
+      dark ? Color(teacher ? 0xFF2A3A4D : 0xFF283642) : surface;
   Color get surfaceField =>
-      dark ? Color(teacher ? 0xFF162235 : 0xFF15202E) : surface;
-  Color get controlOutline => dark ? const Color(0xFF7B8C9E) : outline;
+      dark ? Color(teacher ? 0xFF192637 : 0xFF18232D) : surface;
+  Color get controlOutline =>
+      dark ? Color(teacher ? 0xFF74899D : 0xFF71848A) : outline;
   Color get text =>
-      dark ? Color(teacher ? 0xFFF8FAFC : 0xFFF3F4F6) : AppTokens.text;
+      dark ? Color(teacher ? 0xFFE8EDF2 : 0xFFE7EDE9) : AppTokens.text;
   Color get mutedText =>
-      dark ? Color(teacher ? 0xFFCBD5E1 : 0xFFC7D2DA) : AppTokens.mutedText;
+      dark ? Color(teacher ? 0xFFABBBCB : 0xFFA1B1B6) : AppTokens.mutedText;
+  Color get featuredSurface => Color(teacher ? 0xFF243F59 : 0xFF21463F);
+  Color get featuredHeading => Color(teacher ? 0xFFE8EDF2 : 0xFFE7EDE9);
+  Color get featuredCopy => Color(teacher ? 0xFFBDCDDD : 0xFFB8D0C6);
+  Color get exerciseAudioSurface =>
+      dark ? const Color(0xFF174E49) : const Color(0xFF176F63);
+  Color get featuredGold => const Color(0xFFD8BC80);
+  Color get featuredAction => Color(teacher ? 0xFFADC8E1 : 0xFFA1C4B2);
+  Color get featuredActionInk => Color(teacher ? 0xFF15253A : 0xFF142D24);
   Color get primary => dark
-      ? Color(teacher ? 0xFF7BA9E0 : 0xFF7CC6B6)
+      ? Color(teacher ? 0xFF8FAFCF : 0xFF75A895)
       : teacher
       ? const Color(0xFF315F8F)
       : AppTokens.primary;
   Color get primaryDark => dark ? text : AppTokens.primaryDark;
   Color get primaryFill => dark ? primary : fill(primary);
-  Color get onPrimaryAction => dark ? background : surface;
+  Color get onPrimaryAction =>
+      dark ? Color(teacher ? 0xFF15253A : 0xFF10251E) : surface;
   Color get primaryHover =>
-      dark ? Color(teacher ? 0xFF92B9E8 : 0xFF91D0C2) : primaryFill;
+      dark ? Color(teacher ? 0xFFA3BEDA : 0xFF88B6A3) : primaryFill;
   Color get primaryPressed =>
-      dark ? Color(teacher ? 0xFF6D99CB : 0xFF6AB4A5) : primaryFill;
+      dark ? Color(teacher ? 0xFF7E9EBF : 0xFF649781) : primaryFill;
   Color get interactiveHover =>
-      dark ? Color(teacher ? 0xFF344A64 : 0xFF304354) : surface;
+      dark ? Color(teacher ? 0xFF32455A : 0xFF30424B) : surface;
   Color get interactivePressed =>
-      dark ? Color(teacher ? 0xFF293E56 : 0xFF263849) : surface;
+      dark ? Color(teacher ? 0xFF293C50 : 0xFF263841) : surface;
   Color get interactiveAccent =>
-      dark ? Color(teacher ? 0xFF98C1EC : 0xFF8AD1C1) : primary;
+      dark ? Color(teacher ? 0xFFB3CCE4 : 0xFFACCCB8) : primary;
   Color get disabledFill =>
-      dark ? Color(teacher ? 0xFF27364A : 0xFF263440) : surface;
+      dark ? Color(teacher ? 0xFF273545 : 0xFF26343E) : surface;
   Color get disabledInk =>
-      dark ? Color(teacher ? 0xFFAFBED0 : 0xFFAAB7C4) : mutedText;
+      dark ? Color(teacher ? 0xFF9DABBB : 0xFF9AA8AB) : mutedText;
   Color get primaryLight => resolve(AppTokens.primaryLight);
   Color get secondary => resolve(AppTokens.secondary);
   Color get accent => resolve(AppTokens.accent);
   Color get coral => resolve(AppTokens.coral);
   Color get coralLight => resolve(AppTokens.coralLight);
   Color get outline =>
-      dark ? Color(teacher ? 0xFF334155 : 0xFF334155) : AppTokens.outline;
+      dark ? Color(teacher ? 0xFF3A4C60 : 0xFF33434D) : AppTokens.outline;
   Color get mint =>
-      dark ? Color(teacher ? 0xFF26364A : 0xFF243140) : AppTokens.mint;
-  Color get sky => dark ? const Color(0xFF283B52) : AppTokens.sky;
+      dark ? Color(teacher ? 0xFF2A3C50 : 0xFF213830) : AppTokens.mint;
+  Color get sky =>
+      dark ? Color(teacher ? 0xFF2A3A4D : 0xFF283642) : AppTokens.sky;
   Color get sunshine => dark ? const Color(0xFF3C3527) : AppTokens.sunshine;
   Color get coralSoft => dark ? const Color(0xFF412C31) : AppTokens.coralSoft;
   Color get coralDark => resolve(AppTokens.coralDark);
-  Color get success => dark ? const Color(0xFF7CC6B6) : AppTokens.success;
+  Color get success => dark ? const Color(0xFF98C5A2) : AppTokens.success;
   Color get error => resolve(AppTokens.error);
   Color get warning => resolve(AppTokens.warning);
   Color get onAccent => dark ? text : surface;
   Color get brandBackdrop => Colors.transparent;
-  Color get illustrationBackdrop =>
-      dark ? AppTokens.background : Colors.transparent;
+  Color get illustrationBackdrop => dark ? surfaceRaised : Colors.transparent;
   Color shadow(Color color) =>
-      dark ? const Color(0xFF071319).withValues(alpha: color.a) : color;
+      dark ? const Color(0xFF0B141A).withValues(alpha: color.a) : color;
   Color actionFill(Color color) {
     if (!dark || color.a == 0) return color;
     final hsl = HSLColor.fromColor(color);
@@ -91,7 +101,23 @@ class ThemePalette extends ThemeExtension<ThemePalette> {
   Color fillTone(int value) => fill(Color(value));
   Color fill(Color color) {
     if (!dark || color.a == 0) return color;
+    if (color == background ||
+        color == surface ||
+        color == surfaceRaised ||
+        color == surfaceField ||
+        color == mint ||
+        color == sky) {
+      return color;
+    }
     final rgb = color.toARGB32() & 0xffffff;
+    final legacySurface = switch (rgb) {
+      0x0f172a || 0x111827 => background,
+      0x1e293b || 0x1b2430 => surface,
+      0x26364a || 0x243140 || 0x293c46 || 0x2a3b51 => mint,
+      0x283b52 => sky,
+      _ => null,
+    };
+    if (legacySurface != null) return legacySurface.withValues(alpha: color.a);
     if ({
       0x0f172a,
       0x111827,
@@ -116,7 +142,7 @@ class ThemePalette extends ThemeExtension<ThemePalette> {
     } else if (l > .95) {
       result = surface;
     } else if (color == success) {
-      result = const Color(0xFF293C46);
+      result = mint;
     } else if (hsl.saturation > .2 && l < .84 && (h < 25 || h > 330)) {
       result = const Color(0xFF5C3034);
     } else if (hsl.saturation > .2 && l < .84 && h > 25 && h <= 70) {
@@ -124,7 +150,7 @@ class ThemePalette extends ThemeExtension<ThemePalette> {
     } else if (l < .4 || color == primary || color == text) {
       result = Color(
         h > 70 && h < 280 || color == text
-            ? (teacher ? 0xFF2A3B51 : 0xFF293C46)
+            ? (teacher ? 0xFF2A3C50 : 0xFF213830)
             : h > 25 && h <= 70
             ? 0xFF614A26
             : hsl.saturation > .2
@@ -134,9 +160,9 @@ class ThemePalette extends ThemeExtension<ThemePalette> {
     } else if (l > .78) {
       result = Color(
         h > 70 && h < 190
-            ? (teacher ? 0xFF26364A : 0xFF243140)
+            ? (teacher ? 0xFF2A3C50 : 0xFF213830)
             : h >= 190 && h < 280
-            ? 0xFF283B52
+            ? (teacher ? 0xFF2A3A4D : 0xFF283642)
             : h > 25 && h <= 70
             ? 0xFF3C3527
             : 0xFF412C31,
@@ -150,7 +176,30 @@ class ThemePalette extends ThemeExtension<ThemePalette> {
   Color tone(int value) => resolve(Color(value));
   Color resolve(Color color) {
     if (!dark || color.a == 0) return color;
+    if (color == primary ||
+        color == text ||
+        color == mutedText ||
+        color == background ||
+        color == surface ||
+        color == surfaceRaised ||
+        color == outline ||
+        color == mint ||
+        color == sky) {
+      return color;
+    }
     final value = color.toARGB32() & 0xffffff;
+    final legacy = switch (value) {
+      0x0f172a || 0x111827 => background,
+      0x1e293b || 0x1b2430 => surface,
+      0x26364a || 0x243140 || 0x293c46 || 0x2a3b51 => mint,
+      0x283b52 => sky,
+      0xf8fafc || 0xf3f4f6 => text,
+      0xcbd5e1 || 0xc7d2da => mutedText,
+      0x7ba9e0 || 0x7cc6b6 => primary,
+      0x334155 => outline,
+      _ => null,
+    };
+    if (legacy != null) return legacy.withValues(alpha: color.a);
     if ({
       0x0f172a,
       0x111827,

@@ -29,11 +29,24 @@ class LearningDataController
                 ->get(['id', 'aspect_code', 'level', 'title', 'content', 'status', 'ai_generated']);
             $questions = DB::table('questions')->where('teacher_id', $owner->id)
                 ->when(! $teacher, fn ($q) => $q->whereIn('material_id', $materials->pluck('id'))->where('review_status', 'approved')->whereIn('usage_scope', ['practice', 'both']))
-                ->get(['id', 'material_id', 'aspect_code', 'level', 'question_type', 'usage_scope', 'prompt', 'stimulus_text', 'target_text', 'hint', 'explanation', 'review_status',
+                ->get(['id', 'material_id', 'aspect_code', 'level', 'question_type', 'usage_scope', 'prompt', 'stimulus_text', 'target_text', 'hint', 'review_status',
+                    ...($teacher ? ['explanation'] : []),
                     ...($teacher && \Illuminate\Support\Facades\Schema::hasColumn('questions', 'assessment') ? ['assessment'] : [])]);
             $options = DB::table('question_options')->whereIn('question_id', $questions->pluck('id'))->orderBy('position')
                 ->get($teacher ? ['question_id', 'option_text', 'is_correct'] : ['question_id', 'option_text'])->groupBy('question_id');
+            $correctOptions = $teacher ? collect() : DB::table('question_options')->whereIn('question_id', $questions->pluck('id'))
+                ->where('is_correct', true)->get(['question_id', 'option_text'])->groupBy('question_id');
+            $privateRules = ($teacher || ! \Illuminate\Support\Facades\Schema::hasColumn('questions', 'assessment')) ? collect() : DB::table('questions')->whereIn('id', $questions->pluck('id'))
+                ->get(['id', 'assessment'])->keyBy('id');
             foreach ($questions as $row) {
+                if (! $teacher) {
+                    $row->stimulus_text = \App\Services\StudentQuestionText::stimulus($row->stimulus_text, $row->question_type);
+                    $answers = $correctOptions->get($row->id, collect())->pluck('option_text')->all();
+                    $rules = json_decode($privateRules->get($row->id)?->assessment ?? '{}', true) ?: [];
+                    array_push($answers, ...($rules['jawaban'] ?? []));
+                    if (! empty($rules['contoh_jawaban'])) $answers[] = $rules['contoh_jawaban'];
+                    $row->hint = \App\Services\StudentQuestionText::hint($row->hint, $answers);
+                }
                 $row->options = $options->get($row->id, []);
             }
             $tests = DB::table('diagnostic_tests')->whereIn('class_id', $classes->pluck('id'))->when(! $teacher, fn ($q) => $q->where('status', 'active'))->get(['id', 'class_id', 'title', 'status']);

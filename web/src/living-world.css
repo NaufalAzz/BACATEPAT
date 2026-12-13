@@ -1,0 +1,166 @@
+.living-world {
+  --world-sky:#fbf8ee;
+  --world-far:#e6eee6;
+  --world-near:#d5e5d9;
+  --world-air:#b8d8c9;
+  --world-glow:#f4dfa9;
+  --world-hill-distance:36px;
+  --world-air-distance:44px;
+  position:fixed;
+  inset:0;
+  z-index:0;
+  overflow:hidden;
+  pointer-events:none;
+  contain:strict;
+  background:var(--world-sky);
+  transition:none;
+}
+:root[data-theme=dark] .living-world {
+  --world-sky:#141c26;
+  --world-far:#22343d;
+  --world-near:#213830;
+  --world-air:#294139;
+  --world-glow:#d5e2dc;
+}
+.living-world[data-scene=teacher] {
+  --world-sky:#f5f8fc;
+  --world-far:#e9f0f8;
+  --world-near:#e0eaf4;
+  --world-air:#adc6d9;
+  --world-glow:#d4e4f2;
+  --world-hill-distance:18px;
+  --world-air-distance:25px;
+}
+.living-world[data-scene=library],.living-world[data-scene=learn] {--world-hill-distance:26px;--world-air-distance:32px}
+:root[data-theme=dark] .living-world[data-scene=teacher] {
+  --world-sky:#141c28;
+  --world-far:#213247;
+  --world-near:#22374d;
+  --world-air:#405c78;
+  --world-glow:#9ab6cf;
+}
+.living-world__sky {position:absolute;inset:0}
+.living-world__air {
+  position:absolute;
+  width:min(25vw,280px);
+  aspect-ratio:1;
+  border-radius:45% 55% 62% 38%;
+  background:var(--world-air);
+  opacity:.17;
+  animation:world-breathe 8s ease-in-out infinite;
+  transition:none;
+}
+.living-world__air--left {left:-4%;top:23%}
+.living-world__air--right {right:-6%;bottom:20%;width:min(21vw,230px);animation-delay:-3s;animation-duration:10s;animation-name:world-breathe-reverse}
+.living-world__sun,.living-world__moon {
+  position:absolute;
+  right:10%;top:12%;
+  width:72px;height:72px;
+  border-radius:50%;
+  background:var(--world-glow);
+  opacity:.48;
+  transition:none;
+}
+.living-world__sun::before,.living-world__moon::before {
+  content:"";
+  position:absolute;
+  inset:-12px;
+  border:2px solid currentColor;
+  border-radius:50%;
+  color:var(--world-glow);
+  opacity:.55;
+  animation:world-halo 8s ease-in-out infinite;
+}
+.living-world__moon {opacity:0;transform:translateY(90px) scale(.84);background:#d5e2dc;box-shadow:inset -13px -3px 0 #94a9a6}
+.living-world__moon::before {color:#d5e2dc;animation-delay:-3s;animation-duration:9s}
+:root[data-theme=dark] .living-world__sun {opacity:0;transform:translateY(90px) scale(.84)}
+:root[data-theme=dark] .living-world__moon {opacity:.48;transform:translateY(0)}
+.living-world__day,.living-world__night {position:absolute;inset:0;pointer-events:none}
+.living-world__day {opacity:1}
+.living-world__night {opacity:0}
+:root[data-theme=dark] .living-world__day {opacity:0}
+:root[data-theme=dark] .living-world__night {opacity:1}
+.living-world__cloud {
+  position:absolute;
+  left:max(280px,21%);top:17%;
+  width:82px;height:20px;
+  border-radius:50%;
+  background:#fffefa;
+  opacity:.42;
+  animation:world-drift 14s ease-in-out infinite;
+}
+.living-world__cloud:before,.living-world__cloud:after {content:"";position:absolute;bottom:5px;border-radius:50%;background:inherit}
+.living-world__cloud:before {left:16px;width:34px;height:28px}
+.living-world__cloud:after {left:45px;width:26px;height:22px}
+.living-world__cloud--two {left:auto;right:24%;top:28%;scale:.7;animation-delay:-4s;animation-duration:17s;animation-name:world-drift-reverse}
+:root[data-theme=dark] .living-world__cloud {opacity:.12}
+.living-world__star {
+  position:absolute;
+  width:4px;height:4px;
+  border-radius:50%;
+  background:#b5c8c4;
+  opacity:0;
+  animation:world-twinkle 7s ease-in-out infinite;
+}
+.living-world__star--one {top:12%;left:12%}
+.living-world__star--two {top:23%;right:27%;animation-delay:-2.5s;animation-duration:9s}
+.living-world__star--three {top:34%;left:24%;animation-delay:-5s;animation-duration:8s}
+:root[data-theme=dark] .living-world__star {opacity:.35}
+.living-world__particle {position:absolute;width:5px;height:5px;border-radius:50%;background:var(--world-air);opacity:.3;animation:world-particle 9s ease-in-out infinite}
+.living-world__particle--one {left:19%;top:40%}
+.living-world__particle--two {right:11%;top:37%;width:4px;height:4px;animation-delay:-3s;animation-duration:11s}
+.living-world__particle--three {left:32%;bottom:19%;width:4px;height:4px;animation-delay:-6s;animation-duration:10s}
+.living-world__land {position:absolute;inset:auto 0 0;width:100%;height:min(42vh,430px);overflow:visible}
+.living-world__hill {transition:none;transform-box:fill-box;transform-origin:center bottom}
+.living-world__hill--far {fill:var(--world-far);animation:world-hill-far 8s ease-in-out infinite}
+.living-world__hill--near {fill:var(--world-near);animation:world-hill-near 10s ease-in-out infinite;animation-delay:-2s}
+.living-world[data-scene=teacher] :is(.living-world__day,.living-world__night,.living-world__sun,.living-world__moon) {display:none}
+.living-world[data-scene=teacher] .living-world__air {opacity:.09;animation-duration:12s}
+.living-world[data-scene=teacher] .living-world__particle {opacity:.15;animation-duration:13s}
+.living-world[data-scene=teacher] .living-world__sun,.living-world[data-scene=teacher] .living-world__moon {opacity:.09}
+.living-world[data-scene=reader] .living-world__air,.living-world[data-scene=focus] .living-world__air,.living-world[data-scene=record] .living-world__air {opacity:.035;animation:none}
+.living-world[data-scene=reader] .living-world__cloud,.living-world[data-scene=focus] .living-world__cloud,.living-world[data-scene=record] .living-world__cloud {animation:none;opacity:.09}
+.living-world[data-scene=reader] .living-world__star,.living-world[data-scene=focus] .living-world__star,.living-world[data-scene=record] .living-world__star {display:none}
+.living-world[data-scene=reader] .living-world__particle,.living-world[data-scene=focus] .living-world__particle,.living-world[data-scene=record] .living-world__particle {display:none}
+.living-world[data-scene=reader] .living-world__hill,.living-world[data-scene=focus] .living-world__hill,.living-world[data-scene=record] .living-world__hill {animation:none}
+.living-world[data-scene=reader] .living-world__sun,.living-world[data-scene=focus] .living-world__sun,.living-world[data-scene=record] .living-world__sun,.living-world[data-scene=reader] .living-world__moon,.living-world[data-scene=focus] .living-world__moon,.living-world[data-scene=record] .living-world__moon {opacity:.14}
+.living-world[data-scene=reader] :is(.living-world__sun,.living-world__moon)::before,.living-world[data-scene=focus] :is(.living-world__sun,.living-world__moon)::before,.living-world[data-scene=record] :is(.living-world__sun,.living-world__moon)::before {animation:none}
+.living-world[data-scene=result-quiet] .living-world__air {opacity:.055;animation:none}
+.living-world[data-scene=library] .living-world__air,.living-world[data-scene=quiet] .living-world__air,.living-world[data-scene=entry] .living-world__air {opacity:.11}
+.living-world[data-scene=library] .living-world__particle,.living-world[data-scene=quiet] .living-world__particle {opacity:.18}
+:root:not([data-theme=dark]) .living-world__moon,:root[data-theme=dark] .living-world__sun {opacity:0}
+:root.theme-changing .living-world {transition:background-color 850ms 150ms ease-in-out}
+:root.theme-changing .living-world__air {transition:background-color 800ms 150ms ease-in-out}
+:root.theme-changing .living-world__hill {transition:fill 800ms 150ms ease-in-out}
+:root.theme-changing .living-world__particle {transition:background-color 800ms 150ms ease-in-out}
+:root.theme-changing .living-world__sun,:root.theme-changing .living-world__moon {transition:transform 350ms ease-in,opacity 350ms ease-in}
+:root.theme-changing[data-theme=dark] .living-world__moon,:root.theme-changing[data-theme=light] .living-world__sun {transition:transform 650ms 300ms cubic-bezier(.2,.72,.24,1),opacity 600ms 300ms ease-out}
+:root.theme-changing .living-world__day {transition:opacity 500ms ease-out}
+:root.theme-changing[data-theme=light] .living-world__day {transition-delay:350ms}
+:root.theme-changing .living-world__night {transition:opacity 500ms ease-out}
+:root.theme-changing[data-theme=dark] .living-world__night {transition-delay:500ms}
+.living-world.is-paused * {animation-play-state:paused!important}
+body.reduced-motion .living-world *,body.reduced-motion .living-world *::before,body.reduced-motion .living-world *::after {animation:none!important;transition:none!important}
+body>#app {position:relative;z-index:1}
+body>#dialog,body>#notice {z-index:40}
+@keyframes world-breathe {0%,100% {transform:translate3d(0,0,0) scale(1)} 50% {transform:translate3d(var(--world-air-distance),-20px,0) scale(1.12)}}
+@keyframes world-breathe-reverse {0%,100% {transform:translate3d(0,0,0) scale(1)} 50% {transform:translate3d(calc(var(--world-air-distance) * -.8),16px,0) scale(1.09)}}
+@keyframes world-drift {0%,100% {transform:translate3d(-20px,0,0)} 50% {transform:translate3d(140px,5px,0)}}
+@keyframes world-drift-reverse {0%,100% {transform:translate3d(24px,0,0)} 50% {transform:translate3d(-115px,4px,0)}}
+@keyframes world-twinkle {0%,100% {opacity:.12} 50% {opacity:.66}}
+@keyframes world-particle {0%,100% {transform:translate3d(0,0,0);opacity:.16} 50% {transform:translate3d(18px,-24px,0);opacity:.38}}
+@keyframes world-halo {0%,100% {transform:scale(.92);opacity:.25} 50% {transform:scale(1.2);opacity:.55}}
+@keyframes world-hill-far {0%,100% {transform:translateY(0) scaleX(1)} 50% {transform:translateY(var(--world-hill-distance)) scaleX(1.015)}}
+@keyframes world-hill-near {0%,100% {transform:translateY(0) scaleX(1)} 50% {transform:translateY(calc(var(--world-hill-distance) * .72)) scaleX(1.012)}}
+@media(max-width:740px) {
+  .living-world {--world-hill-distance:20px;--world-air-distance:25px}
+  .living-world[data-scene=teacher] {--world-hill-distance:11px;--world-air-distance:15px}
+  .living-world__sun,.living-world__moon {right:6%;top:10%;width:48px;height:48px}
+  .living-world__cloud {left:8%;width:65px;top:15%}
+  .living-world__cloud--two,.living-world__air--right {display:none}
+  .living-world__air--left {width:150px;left:-55px;top:29%}
+  .living-world__land {height:30vh}
+}
+@media(prefers-reduced-motion:reduce) {
+  .living-world *, .living-world *::before,.living-world *::after {animation:none!important;transition:none!important}
+}

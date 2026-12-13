@@ -13,6 +13,7 @@ import '../../teacher/teacher_demo_store.dart';
 import '../student_demo_store.dart';
 import '../learning_narration_button.dart';
 import '../student_widgets.dart';
+import '../student_question_text.dart';
 
 class StudentDiagnosticPage extends StatefulWidget {
   const StudentDiagnosticPage({super.key});
@@ -72,7 +73,7 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
               prompt: row['pertanyaan'],
               aspect: row['aspek'] ?? '',
               level: row['tingkat'] ?? 1,
-              picture: row['stimulus'] ?? '',
+              picture: studentStimulus(row['stimulus'], row['tipe']),
               type: structuredQuestionTypes[row['tipe']]?.$2 ?? 'Jenis belum dikenal',
               assessment: Map<String, dynamic>.from(row['penilaian'] as Map? ?? {}),
           response: row['jawaban'] as String?,
@@ -291,10 +292,15 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
                 if (item.picture.isNotEmpty) ...[
                   const SizedBox(height: AppTokens.space8),
                   Semantics(
-                    label: 'Gambar petunjuk',
+                    label: isNeutralAudioInstruction(item.picture)
+                        ? item.picture
+                        : 'Gambar petunjuk',
                     child: Text(
                       item.picture,
-                      style: const TextStyle(fontSize: 44, height: 1.2),
+                      style: TextStyle(
+                        fontSize: isNeutralAudioInstruction(item.picture) ? 16 : 44,
+                        height: 1.2,
+                      ),
                     ),
                   ),
                 ],

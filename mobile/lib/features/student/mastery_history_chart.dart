@@ -68,14 +68,12 @@ class _MasteryHistoryPainter extends CustomPainter {
     if (points.isEmpty) return;
     final firstTime = points.first.recordedAt;
     final lastTime = points.last.recordedAt;
-    final duration = lastTime.difference(firstTime).inMicroseconds;
     final positions = <Offset>[];
     for (var index = 0; index < points.length; index++) {
       final point = points[index];
-      final elapsed = point.recordedAt.difference(firstTime).inMicroseconds;
-      final x = points.length == 1 || duration == 0
+      final x = points.length == 1
           ? left + plotWidth / 2
-          : left + plotWidth * elapsed / duration;
+          : left + plotWidth * index / (points.length - 1);
       final y = top + plotHeight * (100 - point.score.clamp(0, 100)) / 100;
       positions.add(Offset(x, y));
     }
@@ -99,7 +97,7 @@ class _MasteryHistoryPainter extends CustomPainter {
     }
 
     _drawLabel(canvas, _formatDate(firstTime), Offset(left, size.height - 15));
-    if (points.length > 1) {
+    if (points.length > 1 && _formatDate(lastTime) != _formatDate(firstTime)) {
       final painter = _labelPainter(_formatDate(lastTime))..layout();
       painter.paint(
         canvas,

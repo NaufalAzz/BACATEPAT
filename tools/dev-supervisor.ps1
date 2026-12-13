@@ -29,7 +29,7 @@ function Wait-Http($url) {
 }
 try {
     Save-State
-    $api="http://127.0.0.1:$($settings.apiPort)"
+    $api="http://$($settings.apiBind):$($settings.apiPort)"
     $env:APP_DEBUG='false'
     foreach ($kind in @('ffmpeg','ffprobe')) {
         $binary = if ($kind -eq 'ffmpeg') { [string]$settings.ffmpegPath } else { [string]$settings.ffprobePath }
@@ -63,15 +63,19 @@ try {
             $target=Get-ReverseTarget $listing $port
             if ($target -and $target -ne "tcp:$port") { throw "Port reverse $port pada HP sudah dipakai untuk $target. Mapping tidak ditimpa." }
             if (!$target) {
-                Invoke-Adb $adb @('-s',$device,'reverse','--no-rebind',"tcp:$port","tcp:$port") | Out-Null
+                try { Invoke-Adb $adb @('-s',$device,'reverse','--no-rebind',"tcp:$port","tcp:$port") | Out-Null }
+                catch {
+                    if ((Get-AndroidTransport $device) -eq 'Wi-Fi') { throw 'ADB reverse tidak didukung pada koneksi Wi-Fi ini. Gunakan .\bacatepat.ps1 start -LAN -Mobile android pada jaringan Private tepercaya.' }
+                    throw
+                }
                 $state.reverse=@{adb=$adb;device=$device;port=$port;owned=$true}; Save-State
             }
             if ((Get-ReverseTarget (Invoke-Adb $adb @('-s',$device,'reverse','--list')) $port) -ne "tcp:$port") { throw 'ADB reverse belum aktif.' }
         }
         $mobileApi="http://$($settings.mobileHost):$port/api/v1"
-        $probe="(printf 'GET /api/v1/health HTTP/1.0\r\nHost: localhost\r\n\r\n'; sleep 2) | toybox nc -W 5 -w 5 $($settings.mobileHost) $port"
+        $probe="(printf 'GET /api/v1/health HTTP/1.0\r\nHost: $($settings.mobileHost)\r\n\r\n'; sleep 2) | toybox nc -W 5 -w 5 $($settings.mobileHost) $port"
         $reply=Invoke-Adb $adb @('-s',$device,'shell',$probe)
-        if ($reply -notmatch '"service"\s*:\s*"bacatepat"') { throw 'HP belum dapat menjangkau API. Periksa koneksi USB atau izin firewall jaringan privat untuk mode LAN.' }
+        if ($reply -notmatch '"service"\s*:\s*"bacatepat"') { throw 'HP belum dapat menjangkau API. Periksa ADB reverse atau izin firewall khusus jaringan Private untuk mode LAN.' }
         Start-ServiceProcess 'flutter' $settings.flutter @('run','--debug','-d',$device,"--dart-define=API_BASE_URL=$mobileApi") (Join-Path $root 'mobile') "Android $device -> $mobileApi (compiling)"
     } elseif ($settings.mobile -ne 'none') {
         Start-ServiceProcess 'flutter' $settings.flutter @('run','-d',$settings.mobile,"--web-port=$($settings.mobilePort)",'--web-hostname=127.0.0.1',"--dart-define=API_BASE_URL=$api/api/v1") (Join-Path $root 'mobile') "http://127.0.0.1:$($settings.mobilePort) (compiling)"

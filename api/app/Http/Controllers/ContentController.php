@@ -38,7 +38,7 @@ class ContentController
     public function materials(Request $request)
     {
         $query = $this->owned('materials', $request);
-        $filters = $request->validate(['q' => 'sometimes|string|max:150', 'status' => 'sometimes|in:aktif,arsip,draft', 'aspek' => 'sometimes|exists:learning_aspects,code', 'tingkat' => 'sometimes|integer|between:1,3']);
+        $filters = $request->validate(['q' => 'sometimes|string|max:150', 'status' => 'sometimes|in:aktif,arsip,draft', 'aspek' => 'sometimes|exists:learning_aspects,code', 'tingkat' => 'sometimes|integer|between:1,3', 'urut' => 'sometimes|in:terbaru,terlama,judul_az,judul_za', 'kelas_id' => ['sometimes','integer',Rule::exists('classes','id')->where('teacher_id',$request->user()->id)]]);
         if (!empty($filters['q'])) $query->where('title', 'like', '%'.$filters['q'].'%');
         if (isset($filters['status'])) {
             $query->where('status', ['aktif' => 'active', 'arsip' => 'archived', 'draft' => 'draft'][$filters['status']]);
@@ -48,8 +48,18 @@ class ContentController
                 $query->where($column, $filters[$key]);
             }
         }
+        if (isset($filters['kelas_id'])) $query->where(function ($visible) use ($filters) {
+            $visible->whereNotExists(fn ($sub) => $sub->selectRaw('1')->from('material_classes')->whereColumn('material_id','materials.id'))
+                ->orWhereExists(fn ($sub) => $sub->selectRaw('1')->from('material_classes')->whereColumn('material_id','materials.id')->where('class_id',$filters['kelas_id']));
+        });
 
-        return $query->orderByDesc('id')->paginate(30);
+        switch ($filters['urut'] ?? 'terbaru') {
+            case 'terlama': $query->orderBy('id'); break;
+            case 'judul_az': $query->orderBy('title')->orderBy('id'); break;
+            case 'judul_za': $query->orderByDesc('title')->orderByDesc('id'); break;
+            default: $query->orderByDesc('id');
+        }
+        return $query->paginate(30);
     }
 
     public function material(Request $request, ?int $id = null)
@@ -77,12 +87,16 @@ class ContentController
             $term='%'.$filters['q'].'%';
             $search->where('prompt','like',$term)->orWhere('stimulus_text','like',$term);
         });
-        if (!empty($filters['tipe'])) $query->where('question_type',$filters['tipe']);
         if (!empty($filters['aspek'])) $query->where('aspect_code',$filters['aspek']);
         if (!empty($filters['tingkat_kesulitan'])) $query->where('level',$filters['tingkat_kesulitan']);
         if ($request->filled('penggunaan')) {
             $query->whereIn('usage_scope', [$request->query('penggunaan'), 'both']);
         }
+        $typeQuery=clone $query;
+        if ($request->filled('status_review')) $typeQuery->where('review_status',$request->query('status_review'));
+        $typeCounts=$typeQuery->select('question_type')->selectRaw('COUNT(*) as total')
+            ->groupBy('question_type')->pluck('total','question_type');
+        if (!empty($filters['tipe'])) $query->where('question_type',$filters['tipe']);
         $statusCounts=(clone $query)->select('review_status')->selectRaw('COUNT(*) as total')
             ->groupBy('review_status')->pluck('total','review_status');
         if ($request->filled('status_review')) {
@@ -95,7 +109,7 @@ class ContentController
             $question->options = $options->get($question->id, collect());
         }
 
-        return response()->json(array_merge($questions->toArray(), ['status_counts'=>$statusCounts]));
+        return response()->json(array_merge($questions->toArray(), ['status_counts'=>$statusCounts, 'type_counts'=>$typeCounts]));
     }
 
     public function questionDetail(Request $request, int $id)

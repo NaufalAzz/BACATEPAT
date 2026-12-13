@@ -421,16 +421,24 @@ class _AssignmentRunnerState extends State<AssignmentRunnerPage> {
                       path:
                           'learning-audio/practice/${q.id}/instruction?attempt=${widget.id}',
                     ),
+                    if ('${row!['stimulus'] ?? ''}'.isNotEmpty &&
+                        q.assessment['audio_id'] == null)
+                      LearningNarrationButton(
+                        key: ValueKey('narration-stimulus-${q.id}'),
+                        path:
+                            'learning-audio/practice/${q.id}/question?attempt=${widget.id}',
+                        label: 'Dengarkan bunyinya',
+                      ),
                     const SizedBox(height: 24),
                     if (structuredAnswerTypes.contains(q.type))
                       StructuredAnswer(
                         key: ValueKey(q.id),
                         question: q,
                         submitted: expired,
-                        onChanged: (value) => changed(row!, value),
-                        onSubmit: (value) => save(row!, value),
+                        onChanged: (value) => changed(row, value),
+                        onSubmit: (value) => save(row, value),
                       )
-                    else if (row!['tipe'] == 'oral_reading') ...[
+                    else if (row['tipe'] == 'oral_reading') ...[
                       Text(q.targetText ?? q.prompt),
                       FilledButton.icon(
                         onPressed: busy || expired || row['terkirim'] == true
@@ -773,8 +781,22 @@ class _AssignmentListState extends State<AssignmentListPage> {
     }
   }
 
+  String _studentGroup(Map<String,dynamic> task){
+    final state=(task['latest_attempt'] as Map?)?['status'];
+    return switch(state){'in_progress'=>'Sedang dikerjakan','waiting_teacher'=>'Menunggu penilaian','completed'=>'Selesai',_=>'Perlu dikerjakan'};
+  }
   @override
-  Widget build(BuildContext context) => ListView(
+  Widget build(BuildContext context){
+    final grouped=widget.teacher?<Map<String,dynamic>>[]:[...(rows??[])];
+    grouped.sort((a,b){final left=DateTime.tryParse('${a['deadline_at']??''}')?.millisecondsSinceEpoch??253402300800000,right=DateTime.tryParse('${b['deadline_at']??''}')?.millisecondsSinceEpoch??253402300800000;return left.compareTo(right);});
+    final sections=widget.teacher?[
+      for(final status in const ['draft','scheduled','active','closed','archived'])
+        ...(rows??[]).where((task)=>task['status']==status),
+    ]:[
+      for(final name in const ['Perlu dikerjakan','Sedang dikerjakan','Menunggu penilaian','Selesai'])
+        ...grouped.where((task)=>_studentGroup(task)==name),
+    ];
+    return ListView(
     padding: const EdgeInsets.all(22),
     children: [
       Text(
@@ -829,12 +851,16 @@ class _AssignmentListState extends State<AssignmentListPage> {
           padding: EdgeInsets.symmetric(vertical: 24),
           child: Text('Belum ada tugas yang tersedia.'),
         ),
-      for (final task in rows ?? [])
+      for (final (index,task) in sections.indexed)...[
+        if(widget.teacher&&(index==0||sections[index-1]['status']!=task['status']))
+          Padding(padding:const EdgeInsets.only(top:18,bottom:5),child:Text(assignmentStates[task['status']]??'Status lain',style:Theme.of(context).textTheme.titleLarge)),
+        if(!widget.teacher&&(index==0||_studentGroup(sections[index-1])!=_studentGroup(task)))
+          Padding(padding:const EdgeInsets.only(top:18,bottom:5),child:Text(_studentGroup(task),style:Theme.of(context).textTheme.titleLarge)),
         ListTile(
           contentPadding: const EdgeInsets.symmetric(vertical: 12),
           title: Text('${task['title']}'),
           subtitle: Text(
-            '${task['question_count']} soal · ${assignmentDateLabel(task['deadline_at'])}\n${widget.teacher ? assignmentStates[task['status']] : (assignmentStates[(task['latest_attempt'] as Map?)?['status']] ?? 'Belum dikerjakan')}',
+            '${task['question_count']} soal · ${assignmentDateLabel(task['deadline_at'])}\n${widget.teacher ? TeacherDemoStore.instance.className((task['class_id'] as num).toInt()) : (assignmentStates[(task['latest_attempt'] as Map?)?['status']] ?? 'Belum dikerjakan')}',
           ),
           trailing: const Icon(Icons.chevron_right),
           onTap: () async {
@@ -850,6 +876,7 @@ class _AssignmentListState extends State<AssignmentListPage> {
             load();
           },
         ),
+      ],
       Wrap(
         alignment: WrapAlignment.spaceBetween,
         crossAxisAlignment: WrapCrossAlignment.center,
@@ -879,6 +906,7 @@ class _AssignmentListState extends State<AssignmentListPage> {
       ),
     ],
   );
+  }
 }
 
 class AssignmentDetailPage extends StatefulWidget {

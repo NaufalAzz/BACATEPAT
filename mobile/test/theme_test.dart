@@ -76,10 +76,10 @@ void main() {
       expect(const ThemePalette(teacher: true).success, AppTokens.success);
       for (final teacher in [false, true]) {
         final p = ThemePalette(dark: true, teacher: teacher);
-        expect(p.background, Color(teacher ? 0xFF0F172A : 0xFF111827));
-        expect(p.surface, Color(teacher ? 0xFF1E293B : 0xFF1B2430));
-        expect(p.surfaceRaised, Color(teacher ? 0xFF2D3E55 : 0xFF2B3B4E));
-        expect(p.primary, Color(teacher ? 0xFF7BA9E0 : 0xFF7CC6B6));
+        expect(p.background, Color(teacher ? 0xFF141C28 : 0xFF141C26));
+        expect(p.surface, Color(teacher ? 0xFF202C3B : 0xFF202C37));
+        expect(p.surfaceRaised, Color(teacher ? 0xFF2A3A4D : 0xFF283642));
+        expect(p.primary, Color(teacher ? 0xFF8FAFCF : 0xFF75A895));
         double contrast(Color a, Color b) {
           final x = a.computeLuminance(), y = b.computeLuminance();
           return (x > y ? x + .05 : y + .05) / (x > y ? y + .05 : x + .05);
@@ -115,6 +115,23 @@ void main() {
           greaterThanOrEqualTo(4.5),
         );
         expect(contrast(p.controlOutline, p.surface), greaterThanOrEqualTo(3));
+        expect(p.featuredSurface, Color(teacher ? 0xFF243F59 : 0xFF21463F));
+        expect(
+          contrast(p.featuredHeading, p.featuredSurface),
+          greaterThanOrEqualTo(4.5),
+        );
+        expect(
+          contrast(p.featuredCopy, p.featuredSurface),
+          greaterThanOrEqualTo(4.5),
+        );
+        expect(
+          contrast(p.featuredGold, p.featuredSurface),
+          greaterThanOrEqualTo(4.5),
+        );
+        expect(
+          contrast(p.featuredActionInk, p.featuredAction),
+          greaterThanOrEqualTo(4.5),
+        );
         expect(
           contrast(p.controlOutline, p.surfaceRaised),
           greaterThanOrEqualTo(3),

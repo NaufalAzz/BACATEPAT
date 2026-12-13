@@ -55,6 +55,13 @@ class _StudentProgressPageState extends State<StudentProgressPage> {
   @override
   Widget build(BuildContext context) {
     final store = StudentDemoStore.instance;
+    final pendingRecordings = TeacherDemoStore.instance.recordings
+        .where(
+          (item) =>
+              item.studentId == store.currentStudentId &&
+              item.status != 'dievaluasi',
+        )
+        .length;
     final latestMastery = store.latestMasteryByAspect;
     final diagnosticScores = store.diagnosticScores;
     final masteryHistory =
@@ -139,6 +146,19 @@ class _StudentProgressPageState extends State<StudentProgressPage> {
                   height: 1.5,
                 ),
               ),
+              if (pendingRecordings > 0) ...[
+                const SizedBox(height: 12),
+                Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    '$pendingRecordings rekaman menunggu penilaian guru. Belum ada nilai untuk ditampilkan pada grafik.',
+                    style: TextStyle(
+                      color: ThemePalette.of(context).mutedText,
+                      fontSize: 13,
+                    ),
+                  ),
+                ),
+              ],
               const SizedBox(height: 24),
               LayoutBuilder(
                 builder: (context, bounds) {
@@ -745,8 +765,10 @@ class _ActivityHistoryPanelState extends State<_ActivityHistoryPanel> {
         Container(
           padding: const EdgeInsets.fromLTRB(22, 23, 22, 25),
           decoration: BoxDecoration(
-            color: ThemePalette.of(context)
-                .fill(ThemePalette.of(context).primary),
+            color: ThemePalette.of(context).dark
+                ? ThemePalette.of(context).featuredSurface
+                : ThemePalette.of(context)
+                      .fill(ThemePalette.of(context).primary),
             borderRadius: BorderRadius.only(
               bottomLeft: Radius.circular(36),
               bottomRight: Radius.circular(8),

@@ -382,7 +382,8 @@ class _StudentRecordingPageState extends State<StudentRecordingPage>
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: ThemePalette.of(context).strokeTone(0xFFAACFC1),
+                            color: ThemePalette.of(context)
+                                .strokeTone(0xFFAACFC1),
                           ),
                         ),
                       ),
@@ -392,7 +393,8 @@ class _StudentRecordingPageState extends State<StudentRecordingPage>
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: ThemePalette.of(context).strokeTone(0xFF82B8A8),
+                            color: ThemePalette.of(context)
+                                .strokeTone(0xFF82B8A8),
                           ),
                         ),
                       ),
@@ -872,7 +874,8 @@ class _StudentEvaluationPageState extends State<StudentEvaluationPage> {
                           bottomRight: Radius.circular(8),
                         ),
                         border: Border.all(
-                          color: ThemePalette.of(context).strokeTone(0xFFEBD78D),
+                          color: ThemePalette.of(context)
+                              .strokeTone(0xFFEBD78D),
                         ),
                       ),
                       child: Row(
@@ -1036,7 +1039,9 @@ class _EvaluationHero extends StatelessWidget {
     constraints: const BoxConstraints(minHeight: 228),
     padding: const EdgeInsets.fromLTRB(22, 28, 20, 28),
     decoration: BoxDecoration(
-      color: ThemePalette.of(context).fill(ThemePalette.of(context).primary),
+      color: ThemePalette.of(context).dark
+          ? ThemePalette.of(context).featuredSurface
+          : ThemePalette.of(context).fill(ThemePalette.of(context).primary),
       borderRadius: BorderRadius.only(bottomLeft: Radius.circular(36)),
     ),
     child: Row(

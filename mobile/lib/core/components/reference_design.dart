@@ -2,6 +2,9 @@ import '../../core/theme/theme_palette.dart';
 
 import 'package:flutter/material.dart';
 
+import '../theme/theme_storage.dart';
+import '../motion/app_motion.dart';
+
 abstract final class ReferenceDesign {
   static const teacher = Color(0xFF315F8F);
   static const teacherDeep = Color(0xFF193B57);
@@ -31,15 +34,35 @@ class ReadingPreferences extends ChangeNotifier {
   static final instance = ReadingPreferences();
   bool teacherLargerText = false;
   bool reducedMotion = false;
+  Future<void> _saving = Future.value();
+  Future<void> load() async {
+    try {
+      reducedMotion = await readReducedMotion();
+    } catch (_) {
+      reducedMotion = false;
+    }
+    notifyListeners();
+  }
+
   void setTeacherLargerText(bool value) {
     teacherLargerText = value;
     notifyListeners();
   }
 
   void setReducedMotion(bool value) {
+    if (reducedMotion == value) return;
     reducedMotion = value;
     notifyListeners();
+    _saving = _saving.then((_) async {
+      try {
+        await writeReducedMotion(value);
+      } catch (_) {
+        // The visible preference still works if local storage is unavailable.
+      }
+    });
   }
+
+  Future<void> get saved => _saving;
 }
 
 class ReferenceBrand extends StatelessWidget {
@@ -189,59 +212,64 @@ class ReferenceAction extends StatelessWidget {
     final color = teacher
         ? ThemePalette.of(context).resolve(ReferenceDesign.teacher)
         : ThemePalette.of(context).primary;
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: secondary || ThemePalette.of(context).dark
-            ? null
-            : [
-                BoxShadow(
-                  color: ThemePalette.of(context).shadow(
-                    teacher
-                        ? ThemePalette.of(context)
-                              .resolve(ReferenceDesign.teacherDeep)
-                        : ThemePalette.of(context).primaryDark,
+    return MotionPress(
+      enabled: onPressed != null,
+      child: Container(
+        width: double.infinity,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          boxShadow: secondary || ThemePalette.of(context).dark
+              ? null
+              : [
+                  BoxShadow(
+                    color: ThemePalette.of(context).shadow(
+                      teacher
+                          ? ThemePalette.of(context)
+                                .resolve(ReferenceDesign.teacherDeep)
+                          : ThemePalette.of(context).primaryDark,
+                    ),
+                    offset: const Offset(0, 4),
                   ),
-                  offset: const Offset(0, 4),
-                ),
-              ],
-      ),
-      child: FilledButton(
-        onPressed: onPressed,
-        style: FilledButton.styleFrom(
-          minimumSize: Size(48, minimumHeight),
-          backgroundColor:
-              !secondary &&
-                  backgroundColor == null &&
-                  ThemePalette.of(context).dark
-              ? ThemePalette.of(context).primaryFill
-              : ThemePalette.of(context).fill(
-                  backgroundColor ??
-                      (secondary ? ThemePalette.of(context).background : color),
-                ),
-          foregroundColor: secondary
-              ? color
-              : ThemePalette.of(context).onPrimaryAction,
-          side: secondary ? BorderSide(color: color) : null,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                ],
         ),
-        child: Row(
-          children: [
-            Expanded(
-              child: Text(
-                label,
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
+        child: FilledButton(
+          onPressed: onPressed,
+          style: FilledButton.styleFrom(
+            minimumSize: Size(48, minimumHeight),
+            backgroundColor:
+                !secondary &&
+                    backgroundColor == null &&
+                    ThemePalette.of(context).dark
+                ? ThemePalette.of(context).primaryFill
+                : ThemePalette.of(context).fill(
+                    backgroundColor ??
+                        (secondary
+                            ? ThemePalette.of(context).background
+                            : color),
+                  ),
+            foregroundColor: secondary
+                ? color
+                : ThemePalette.of(context).onPrimaryAction,
+            side: secondary ? BorderSide(color: color) : null,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  label,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
-            ),
-            if (arrow) const Icon(Icons.arrow_forward, size: 21),
-          ],
+              if (arrow) const Icon(Icons.arrow_forward, size: 21),
+            ],
+          ),
         ),
       ),
     );

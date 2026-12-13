@@ -8,6 +8,22 @@ const safeMediaUrl=(value,youtube=false)=>{try{const u=new URL(value);if(u.proto
 const parseBlocks=m=>typeof m.content_blocks==='string'?JSON.parse(m.content_blocks):m.content_blocks||[{jenis:'text',teks:m.content}];
 let cleanup=()=>{};
 export function closeMaterialMedia(){cleanup();stopMaterialAnimations();cleanup=()=>{};}
+export function materialPathProgress(path,aspectCode='',level=null){
+  const rows=path.filter(m=>(!aspectCode||m.aspect_code===aspectCode)&&(level===null||Number(m.level)===level));
+  const completed=rows.filter(m=>m.completed_at!=null).length;
+  return {completed,total:rows.length,ratio:rows.length?completed/rows.length:0};
+}
+export const materialProgressPercent=stat=>new Intl.NumberFormat('id-ID',{maximumFractionDigits:1}).format((stat.total?stat.completed/stat.total:0)*100);
+export function materialProgressMarkup(stat,level){
+  const ratio=stat.total?Math.max(0,Math.min(1,stat.completed/stat.total)):0;
+  return `<svg class="library-progress" viewBox="0 0 100 8" preserveAspectRatio="none" role="progressbar" aria-label="Tingkat ${level} selesai" aria-valuenow="${stat.completed}" aria-valuemin="0" aria-valuemax="${stat.total}"><rect class="library-progress-track" x="0" y="0" width="100" height="8" rx="4"/><rect class="library-progress-fill" x="0" y="0" width="${ratio*100}" height="8" rx="4"/></svg>`;
+}
+export function nextMaterialInPath(path,currentId,aspectCode=''){
+  const rows=path.filter(m=>!aspectCode||m.aspect_code===aspectCode);
+  const index=rows.findIndex(m=>Number(m.id)===Number(currentId));
+  return [...rows.slice(index+1),...rows.slice(0,index+1)].find(m=>m.completed_at==null)||null;
+}
+export const readingCompletionEligible=(engaged,reachedEnd,elapsedMs)=>engaged&&reachedEnd&&elapsedMs>=12000;
 
 function youtubeBlock(b,i){const url=safeMediaUrl(b.url,true);if(!url)return '<p role="status">Tautan video tidak valid.</p>';return `<iframe title="Video pembelajaran ${i+1}" src="${esc(url)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen sandbox="allow-scripts allow-same-origin allow-presentation"></iframe><a class="btn outline" href="https://www.youtube.com/watch?v=${esc(url.split('/').at(-1))}" target="_blank" rel="noopener noreferrer">Tonton di YouTube &#8599;</a>`;}
 export function vocabularyIllustration(word){
@@ -173,20 +189,83 @@ export async function materialLibrary(ctx,render){
   const teacher=ctx.user.role==='guru',parts=ctx.route.split('?')[0].split('/'),id=Number(parts[3]),epoch=ctx.epoch();
   if(teacher&&parts[2]==='formulir'){return materialEditor(ctx,render,Number(new URLSearchParams(ctx.route.split('?')[1]).get('id'))||null);}
   if(id){
-    const m=(await ctx.api.get(`${teacher?'guru':'siswa'}/materi/${id}`)).data;if(!ctx.isCurrent(epoch))return;
+    const response=await ctx.api.get(`${teacher?'guru':'siswa'}/materi/${id}`);const m=response.data;if(!ctx.isCurrent(epoch))return;
     const blocks=parseBlocks(m);
-    render(`<article class="library-reader">${link(teacher?'/guru/materi':'/siswa/materi','← Semua materi','text-btn')}${materialIntroduction(m)}${m.cover_attachment_id?materialBlocks([{jenis:'image',lampiran_id:m.cover_attachment_id,keterangan:'Sampul bacaan'}]):''}<div class="library-narration" data-audio-state="checking">${narrationControl('material','Dengarkan bacaan')}<p class="library-audio-note" role="status" hidden></p></div><div class="library-reading" data-aspect="${esc(m.aspect_code)}">${materialBlocks(blocks,m.aspect_code)}</div>${sourceSection(blocks)}<footer class="row actions">${teacher?`<button class="btn primary" data-publish>${m.status==='active'?'Arsipkan':'Terbitkan'}</button>`:`<button class="btn primary" data-complete ${m.completed_at?'disabled':''}>${m.completed_at?'Sudah dipelajari':'Selesai belajar'}</button>${m.practice_available?link(`/siswa/materi/${id}?latihan=1`,'Coba latihan terkait →','btn outline'):''}`}</footer><div data-library-error role="status"></div></article>`);
+    const path=Array.isArray(response.path)?response.path:[];
+    const aspectContext=new URLSearchParams(ctx.route.split('?')[1]||'').get('aspek')||'';
+    const next=()=>nextMaterialInPath(path,id,aspectContext);
+    const nextAction=()=>m.completed_at?(next()?link(`/siswa/materi/${next().id}${aspectContext?`?aspek=${encodeURIComponent(aspectContext)}`:''}`,'Materi selanjutnya →','btn primary'):link('/siswa/latihan','Coba latihan','btn primary')):'';
+    render(`<article class="library-reader">${link(teacher?'/guru/materi':'/siswa/materi','← Semua materi','text-btn')}${materialIntroduction(m)}${m.cover_attachment_id?materialBlocks([{jenis:'image',lampiran_id:m.cover_attachment_id,keterangan:'Sampul bacaan'}]):''}<div class="library-narration" data-audio-state="checking">${narrationControl('material','Dengarkan bacaan')}<p class="library-audio-note" role="status" hidden></p></div><div class="library-reading" data-aspect="${esc(m.aspect_code)}">${materialBlocks(blocks,m.aspect_code)}</div>${sourceSection(blocks)}<footer class="row actions">${teacher?`<button class="btn primary" data-publish>${m.status==='active'?'Arsipkan':'Terbitkan'}</button>`:`<button class="btn ${m.completed_at?'outline':'primary'}" data-complete ${m.completed_at?'disabled':''}>${m.completed_at?'Sudah dipelajari':'Selesai belajar'}</button><span data-next-material>${nextAction()}</span>${m.practice_available?link(`/siswa/materi/${id}?latihan=1`,'Coba latihan terkait →','btn outline'):''}`}</footer><div data-library-error role="status"></div></article>`);
     const root=document.querySelector('.library-reader');bindMaterialChecks(root);bindMaterialAnimations(root,blocks,ctx);bindNarration(root,ctx,{material:`learning-audio/material/${id}/content`});
     const audioBox=root.querySelector('.library-narration'),audioNote=audioBox.querySelector('.library-audio-note');
     ctx.api.get(`learning-audio/material/${id}/content`).then(({data})=>{if(!root.isConnected||!ctx.isCurrent(epoch))return;if(data.status!=='ready'){audioBox.querySelector('[data-narration]').hidden=true;audioNote.hidden=false;audioNote.textContent=data.status==='pending'?'Audio bacaan sedang disiapkan. Kamu tetap bisa membaca.':'Audio bacaan belum tersedia. Kamu tetap bisa membaca.';}audioBox.dataset.audioState=data.status;}).catch(()=>{if(!root.isConnected||!ctx.isCurrent(epoch))return;audioBox.querySelector('[data-narration]').hidden=true;audioNote.hidden=false;audioNote.textContent='Audio bacaan belum tersedia. Kamu tetap bisa membaca.';});
     root.querySelector('[data-publish]')?.addEventListener('click',async e=>{e.target.disabled=true;try{await ctx.api.patch(`guru/materi/${id}/status`,{status:m.status==='active'?'arsip':'aktif'});ctx.navigate('/guru/materi');}catch(err){root.querySelector('[data-library-error]').innerHTML=errorHTML(err);e.target.disabled=false;}});
-    root.querySelector('[data-complete]')?.addEventListener('click',async e=>{e.target.disabled=true;try{await ctx.api.post(`siswa/materi/${id}/selesai`);e.target.textContent='Sudah dipelajari';soundEffects.event('material');}catch(err){root.querySelector('[data-library-error]').innerHTML=errorHTML(err);e.target.disabled=false;}});
+    const completeButton=root.querySelector('[data-complete]');
+    let completing=false;
+    async function finish(){
+      if(teacher||m.completed_at||completing||!root.isConnected)return;
+      completing=true;completeButton.disabled=true;
+      try{
+        const response=await ctx.api.post(`siswa/materi/${id}/selesai`);
+        if(!root.isConnected||!ctx.isCurrent(epoch))return;
+        m.completed_at=response.completed_at;
+        const entry=path.find(item=>Number(item.id)===id);if(entry)entry.completed_at=response.completed_at;
+        completeButton.textContent='Sudah dipelajari';
+        root.querySelector('[data-next-material]').innerHTML=nextAction();
+        completeButton.classList.replace('primary','outline');
+        if(response.newly_completed)soundEffects.event('material');
+      }catch(err){if(root.isConnected){root.querySelector('[data-library-error]').innerHTML=errorHTML(err);completeButton.disabled=false;}}
+      finally{completing=false;}
+    }
+    completeButton?.addEventListener('click',finish);
+    if(!teacher&&!m.completed_at){
+      const start=Date.now();let interacted=false,ended=false;
+      const end=root.querySelector('footer.actions');
+      const onInteraction=()=>{interacted=true;check();};
+      const check=()=>{if(readingCompletionEligible(interacted,ended,Date.now()-start))void finish();};
+      const reading=root.querySelector('.library-reading');
+      reading.addEventListener('pointerdown',onInteraction);
+      reading.addEventListener('keydown',onInteraction);
+      root.addEventListener('wheel',onInteraction,{passive:true});
+      root.addEventListener('touchmove',onInteraction,{passive:true});
+      const observer=new IntersectionObserver(entries=>{ended=entries.some(entry=>entry.isIntersecting);check();},{threshold:.5});
+      observer.observe(end);
+      const timer=setInterval(check,1000);
+      const previousCleanup=cleanup;
+      cleanup=()=>{previousCleanup();observer.disconnect();clearInterval(timer);reading.removeEventListener('pointerdown',onInteraction);reading.removeEventListener('keydown',onInteraction);root.removeEventListener('wheel',onInteraction);root.removeEventListener('touchmove',onInteraction);};
+    }
+
     await hydrateMaterialMedia(root,ctx);return;
   }
-  let page=1,filter='',query='',sequence=0;
+  let page=1,filter='',query='',view=localStorage.getItem('bacatepat.material-view')==='list'?'list':'path',sequence=0;
+  const collapsed=new Set();
+  const names={huruf:'Kenali bentuk huruf',suku_kata:'Gabungkan bunyinya',kata:'Baca kata bermakna',kalimat:'Rangkai cerita'};
+  const marks={huruf:'Aa',suku_kata:'ba',kata:'buku',kalimat:'Ayo baca.'};
+  const levelName={1:'Dasar',2:'Menengah',3:'Lanjutan'};
   async function draw(){const run=++sequence;const params=new URLSearchParams({page});if(filter)params.set('aspek',filter);if(query)params.set('q',query);const r=await ctx.api.get(`siswa/materi?${params}`);if(!ctx.isCurrent(epoch)||run!==sequence)return;
-    render(`<section class="library-list">${title('Baca dan temukan','Materi Belajar')}<p>Pelajari bacaan terlebih dahulu. Latihan bisa kamu mulai setelahnya.</p><form class="library-search">${field('q','Cari bacaan',query,'search','maxlength="150"')}${select('aspek','Aspek belajar',[['','Semua aspek'],...Object.entries(aspect)],filter)}<button class="btn primary">Cari</button></form><div class="library-items">${r.data.map(m=>`<a class="list-item" href="#/siswa/materi/${m.id}"><span class="tile">${esc(aspect[m.aspect_code]?.slice(0,2))}</span><span class="copy"><small>${esc(aspect[m.aspect_code])} · Tingkat ${m.level}</small><strong>${esc(m.title)}</strong><span>${esc(m.description||m.content.slice(0,140))}</span></span><span aria-hidden="true">→</span></a>`).join('')||empty('Belum ada materi yang sesuai.')}</div><div class="row pagination"><button class="btn" data-page="-1" ${page===1?'disabled':''}>Sebelumnya</button><span>Halaman ${page}</span><button class="btn" data-page="1" ${!r.next_page_url?'disabled':''}>Berikutnya</button></div></section>`);
-    document.querySelector('.library-search').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);query=f.get('q');filter=f.get('aspek');page=1;draw().catch(e=>ctx.notice(e.message));};document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{page+=Number(b.dataset.page);draw().catch(e=>ctx.notice(e.message));});
+    const all=ctx.data.materials||[],path=Array.isArray(r.path)?r.path:[],progress=materialPathProgress(path,filter);
+    const recent=[...ctx.data.practice].filter(p=>p.material_id&&all.some(m=>Number(m.id)===Number(p.material_id))).sort((a,b)=>String(b.finished_at||'').localeCompare(String(a.finished_at||'')))[0];
+    const continueMaterial=recent&&all.find(m=>Number(m.id)===Number(recent.material_id));
+    const categories=Object.entries(aspect).map(([code,label])=>`<button type="button" class="library-category" data-category="${code}" aria-pressed="${filter===code}"><span class="library-category-mark" aria-hidden="true">${marks[code]}</span><span><strong>${esc(label)}</strong><small>${names[code]} · ${path.filter(m=>m.aspect_code===code).length} materi</small></span></button>`).join('');
+    const practiced=m=>ctx.data.practice.some(p=>Number(p.material_id)===Number(m.id));
+    const status=m=>m.completed_at?'<span class="library-status is-complete" aria-label="Sudah dipelajari">✓ Sudah dipelajari</span>':practiced(m)?'<span class="library-status is-practiced">◉ Pernah dilatih</span>':'';
+    const nextRecommended=path.filter(m=>!filter||m.aspect_code===filter).find(m=>!m.completed_at);
+    const href=m=>`#/siswa/materi/${m.id}${filter?`?aspek=${encodeURIComponent(filter)}`:''}`;
+    const card=(m,catalog=false)=>{
+      const target=!catalog&&m.completed_at?nextMaterialInPath(path,m.id,filter):null;
+      const action=m.completed_at?(catalog?'Pelajari lagi':target?'Materi selanjutnya':'Coba latihan'):practiced(m)?'Buka materi':'Mulai belajar';
+      const actionHref=m.completed_at&&!catalog?(target?href(target):'#/siswa/latihan'):href(m);
+      return `<article class="library-material-card${catalog?' is-catalog':''}${nextRecommended&&Number(nextRecommended.id)===Number(m.id)?' is-next':''}"><a class="library-material-main" href="${href(m)}"><span class="library-node-mark" aria-hidden="true">${marks[m.aspect_code]||'Aa'}</span><span class="library-node-copy"><strong>${esc(m.title)}</strong><small>${esc(m.description||m.content?.slice(0,100)||'Buka materi untuk belajar.')}</small><span class="library-material-meta">${esc(aspect[m.aspect_code]||'Materi')} · Tingkat ${esc(m.level||1)}${m.estimated_minutes?` · ${esc(m.estimated_minutes)} menit`:''}</span></span></a><span class="library-material-end">${status(m)}<a class="library-material-action" href="${actionHref}">${action} <span aria-hidden="true">→</span></a></span></article>`;
+    };
+    const groups=view==='list'?`<div class="library-catalog">${r.data.map(m=>card(m,true)).join('')}</div>`:[1,2,3].map(level=>{const rows=r.data.filter(m=>Number(m.level)===level);if(!rows.length)return '';const stat=materialPathProgress(path,filter,level);return `<section class="library-level"><button class="library-level-head" data-level="${level}" aria-expanded="${!collapsed.has(level)}"><span class="library-level-title"><span>Tingkat ${level}</span><strong>${levelName[level]}</strong></span><span class="library-level-summary">${stat.completed} dari ${stat.total} materi selesai pada tingkat ini · ${materialProgressPercent(stat)}% <span aria-hidden="true">${collapsed.has(level)?'⌄':'⌃'}</span></span>${materialProgressMarkup(stat,level)}</button>${collapsed.has(level)?'':`<p class="library-level-description">${level===1?'Mulai dari bentuk dan bunyi yang paling dasar.':level===2?'Gabungkan yang sudah kamu kenal untuk membaca lebih lancar.':'Baca dan pahami materi yang lebih panjang.'}</p><div class="library-timeline">${rows.map((m,i)=>`<div class="library-timeline-row"><span class="library-timeline-track"><span class="library-timeline-node${m.completed_at?' is-complete':nextRecommended&&Number(nextRecommended.id)===Number(m.id)?' is-next':practiced(m)?' is-practiced':''}" aria-hidden="true">${m.completed_at?'✓':practiced(m)?'◉':i+1}</span></span>${card(m)}</div>`).join('')}</div>`}</section>`;}).join('');
+    render(`<section class="library-list library-hub">${title('Baca dan temukan','Materi Belajar')}<p>Jelajahi bacaan yang tersedia untuk kelasmu. Pilih tahap yang ingin kamu pelajari.</p>${continueMaterial?`<a class="library-continue" href="#/siswa/materi/${continueMaterial.id}"><span>Terakhir dilatih</span><strong>${esc(continueMaterial.title)}</strong><small>Buka kembali bacaan ini</small></a>`:''}<div class="library-categories" aria-label="Aspek belajar">${categories}</div><form class="library-search">${field('q','Cari bacaan',query,'search','maxlength="150"')}<button class="btn primary library-search-submit" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>Cari</button>${filter?'<button type="button" class="btn outline" data-clear-category>Semua aspek</button>':''}</form><div class="library-list-heading"><span>${filter?esc(aspect[filter]):'Semua materi'} · ${r.total??r.data.length} hasil${r.data.length?` · Progres ${filter?esc(aspect[filter]):'semua aspek'}: ${progress.completed} dari ${progress.total} selesai`:''}</span><div role="group" aria-label="Tampilan materi"><button data-view="path" aria-pressed="${view==='path'}"><span aria-hidden="true">●─●</span> Jalur</button><button data-view="list" aria-pressed="${view==='list'}"><span aria-hidden="true">☷</span> Daftar</button></div></div>${view==='path'&&path.length&&!nextRecommended?`<p class="library-path-finished">Semua materi tersedia sudah dipelajari. ${link('/siswa/latihan','Coba latihan →','text-btn')}</p>`:''}${groups||empty('Belum ada materi yang sesuai.')}${r.last_page>1?`<div class="row pagination"><button class="btn" data-page="-1" ${page===1?'disabled':''}>Sebelumnya</button><span>Halaman ${page} dari ${r.last_page}</span><button class="btn" data-page="1" ${!r.next_page_url?'disabled':''}>Berikutnya</button></div>`:''}</section>`);
+    const redraw=()=>draw().catch(e=>ctx.notice(e.message));
+    document.querySelector('.library-search').onsubmit=e=>{e.preventDefault();query=String(new FormData(e.target).get('q')||'').trim();page=1;redraw();};
+    document.querySelector('[data-clear-category]')?.addEventListener('click',()=>{filter='';page=1;redraw();});
+    document.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>{filter=filter===b.dataset.category?'':b.dataset.category;page=1;redraw();});
+    document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;localStorage.setItem('bacatepat.material-view',view);redraw();});
+    document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{const level=Number(b.dataset.level);if(collapsed.has(level))collapsed.delete(level);else collapsed.add(level);redraw();});
+    document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{page+=Number(b.dataset.page);redraw();});
   }await draw();
 }
 

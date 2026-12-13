@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../core/motion/app_motion.dart';
+import '../core/components/reference_design.dart';
+
 import '../core/components/route_message_page.dart';
 import '../features/auth/login_page.dart';
 import 'role_selection_page.dart';
@@ -21,7 +24,7 @@ abstract final class AppRouter {
 
   static Route<void> onGenerateRoute(RouteSettings settings) {
     if (settings.name == '/welcome') {
-      return MaterialPageRoute<void>(
+      return MotionPageRoute<void>(
         settings: settings,
         builder: (_) => AppSession.role == null
             ? SignatureWelcome(
@@ -43,7 +46,7 @@ abstract final class AppRouter {
     }
     final resolvedScreen = screen;
     if (resolvedScreen == null) {
-      return MaterialPageRoute<void>(
+      return MotionPageRoute<void>(
         settings: settings,
         builder: (_) => RouteMessagePage(
           title: 'Halaman tidak ditemukan',
@@ -59,7 +62,7 @@ abstract final class AppRouter {
     }
 
     if (resolvedScreen.id == 'G1' || resolvedScreen.id == 'S1') {
-      return MaterialPageRoute<void>(
+      return MotionPageRoute<void>(
         settings: settings,
         builder: (_) => LoginPage(role: resolvedScreen.role),
       );
@@ -75,13 +78,13 @@ abstract final class AppRouter {
                   AppSession.teacherId ==
                       TeacherDemoStore.instance.demoTeacherId);
     if (activeRole == null || !hasValidIdentity) {
-      return MaterialPageRoute<void>(
+      return MotionPageRoute<void>(
         settings: settings,
         builder: (_) => const RoleSelectionPage(),
       );
     }
     if (activeRole != resolvedScreen.role) {
-      return MaterialPageRoute<void>(
+      return MotionPageRoute<void>(
         settings: settings,
         builder: (_) => RouteMessagePage(
           title: 'Akses tidak tersedia',
@@ -97,7 +100,7 @@ abstract final class AppRouter {
     }
 
     if (activeRole == AppRole.teacher) {
-      return MaterialPageRoute<void>(
+      return MotionPageRoute<void>(
         settings: settings,
         builder: (_) =>
             TeacherShell(screen: resolvedScreen, arguments: settings.arguments),
@@ -105,7 +108,7 @@ abstract final class AppRouter {
     }
 
     if (resolvedScreen.placement == NavigationPlacement.primary) {
-      return MaterialPageRoute<void>(
+      return MotionPageRoute<void>(
         settings: settings,
         builder: (_) =>
             StudentShell(screen: resolvedScreen, arguments: settings.arguments),
@@ -113,16 +116,36 @@ abstract final class AppRouter {
     }
 
     if (activeRole == AppRole.student) {
-      return MaterialPageRoute<void>(
+      return MotionPageRoute<void>(
         settings: settings,
         builder: (_) =>
             StudentShell(screen: resolvedScreen, arguments: settings.arguments),
       );
     }
 
-    return MaterialPageRoute<void>(
+    return MotionPageRoute<void>(
       settings: settings,
       builder: (_) => RouteMessagePage.forScreen(resolvedScreen),
     );
   }
+}
+
+class MotionPageRoute<T> extends MaterialPageRoute<T> {
+  MotionPageRoute({required super.builder, super.settings});
+
+  bool get _reduced =>
+      ReadingPreferences.instance.reducedMotion ||
+      WidgetsBinding
+          .instance
+          .platformDispatcher
+          .accessibilityFeatures
+          .disableAnimations;
+
+  @override
+  Duration get transitionDuration =>
+      _reduced ? Duration.zero : AppMotion.standard;
+
+  @override
+  Duration get reverseTransitionDuration =>
+      _reduced ? Duration.zero : AppMotion.standard;
 }

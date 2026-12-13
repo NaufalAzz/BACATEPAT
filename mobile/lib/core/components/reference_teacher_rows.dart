@@ -3,6 +3,7 @@ import '../../core/theme/theme_palette.dart';
 import 'package:flutter/material.dart';
 
 import 'reference_design.dart';
+import '../motion/app_motion.dart';
 
 class ReferencePersonRow extends StatelessWidget {
   const ReferencePersonRow({
@@ -21,119 +22,127 @@ class ReferencePersonRow extends StatelessWidget {
   final int? score;
   final VoidCallback onTap, onEdit, onStatus;
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 12),
-    child: Material(
-      color: ThemePalette.of(context).fill(ThemePalette.of(context).surface),
-      borderRadius: ReferenceDesign.tileRadius,
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 16, 8, 16),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              CircleAvatar(
-                radius: 20,
-                backgroundColor: support
-                    ? ThemePalette.of(context)
-                          .fill(ThemePalette.of(context).coralSoft)
-                    : ThemePalette.of(context)
-                          .fill(ReferenceDesign.teacherTile),
-                child: Text(
-                  name.split(' ').map((p) => p.characters.first).take(2).join(),
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w800,
-                    color: ThemePalette.of(context)
-                        .resolve(ReferenceDesign.teacherDeep),
+  Widget build(BuildContext context) => MotionPress(
+    child: Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Material(
+        color: ThemePalette.of(context).fill(ThemePalette.of(context).surface),
+        borderRadius: ReferenceDesign.tileRadius,
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 8, 16),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CircleAvatar(
+                  radius: 20,
+                  backgroundColor: support
+                      ? ThemePalette.of(context)
+                            .fill(ThemePalette.of(context).coralSoft)
+                      : ThemePalette.of(context)
+                            .fill(ReferenceDesign.teacherTile),
+                  child: Text(
+                    name
+                        .split(' ')
+                        .map((p) => p.characters.first)
+                        .take(2)
+                        .join(),
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w800,
+                      color: ThemePalette.of(context)
+                          .resolve(ReferenceDesign.teacherDeep),
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            name,
-                            style: const TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w700,
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              name,
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
                           ),
+                          PopupMenuButton<String>(
+                            tooltip: 'Aksi siswa',
+                            padding: EdgeInsets.zero,
+                            iconSize: 18,
+                            icon: Icon(
+                              Icons.arrow_forward,
+                              size: 18,
+                              color: ThemePalette.of(context)
+                                  .resolve(ReferenceDesign.teacher),
+                            ),
+                            onSelected: (value) =>
+                                value == 'edit' ? onEdit() : onStatus(),
+                            itemBuilder: (_) => [
+                              const PopupMenuItem(
+                                value: 'edit',
+                                child: Text('Ubah data'),
+                              ),
+                              PopupMenuItem(
+                                value: 'status',
+                                child: Text(
+                                  active ? 'Nonaktifkan' : 'Aktifkan',
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                      Text(
+                        support ? '$subtitle · perlu pendampingan' : subtitle,
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          color: ThemePalette.of(context)
+                              .resolve(ReferenceDesign.teacherBody),
                         ),
-                        PopupMenuButton<String>(
-                          tooltip: 'Aksi siswa',
-                          padding: EdgeInsets.zero,
-                          iconSize: 18,
-                          icon: Icon(
-                            Icons.arrow_forward,
-                            size: 18,
-                            color: ThemePalette.of(context)
-                                .resolve(ReferenceDesign.teacher),
-                          ),
-                          onSelected: (value) =>
-                              value == 'edit' ? onEdit() : onStatus(),
-                          itemBuilder: (_) => [
-                            const PopupMenuItem(
-                              value: 'edit',
-                              child: Text('Ubah data'),
+                      ),
+                      if (score != null) ...[
+                        const SizedBox(height: 14),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(3),
+                                child: LinearProgressIndicator(
+                                  value: score! / 100,
+                                  minHeight: 4,
+                                  color: ThemePalette.of(context)
+                                      .resolve(ReferenceDesign.teacher),
+                                  backgroundColor: ThemePalette.of(context)
+                                      .fill(ReferenceDesign.teacherCanvas),
+                                ),
+                              ),
                             ),
-                            PopupMenuItem(
-                              value: 'status',
-                              child: Text(active ? 'Nonaktifkan' : 'Aktifkan'),
+                            const SizedBox(width: 10),
+                            Text(
+                              '$score%',
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                                color: ThemePalette.of(context)
+                                    .resolve(ReferenceDesign.teacherBody),
+                              ),
                             ),
                           ],
                         ),
                       ],
-                    ),
-                    Text(
-                      support ? '$subtitle · perlu pendampingan' : subtitle,
-                      style: TextStyle(
-                        fontSize: 12.5,
-                        color: ThemePalette.of(context)
-                            .resolve(ReferenceDesign.teacherBody),
-                      ),
-                    ),
-                    if (score != null) ...[
-                      const SizedBox(height: 14),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(3),
-                              child: LinearProgressIndicator(
-                                value: score! / 100,
-                                minHeight: 4,
-                                color: ThemePalette.of(context)
-                                    .resolve(ReferenceDesign.teacher),
-                                backgroundColor: ThemePalette.of(context)
-                                    .fill(ReferenceDesign.teacherCanvas),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Text(
-                            '$score%',
-                            style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w700,
-                              color: ThemePalette.of(context)
-                                  .resolve(ReferenceDesign.teacherBody),
-                            ),
-                          ),
-                        ],
-                      ),
                     ],
-                  ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

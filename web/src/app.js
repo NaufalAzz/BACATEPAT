@@ -11,6 +11,7 @@ import {teacherPage,teacherForm,reviewPage} from './teacher.js';
 import {teacherSections,teacherNavKey} from './teacher-navigation.js';
 import {showSignature} from './welcome-motion.js';
 import {installStickyHeader} from './sticky-header.js';
+import './living-world.js';
 import {soundEffects} from './sound-runtime.js';
 const app=document.querySelector('#app'),dialog=document.querySelector('#dialog');
 const cfg=await fetch('/config.json').then(r=>{if(!r.ok)throw Error();return r.json();}).then(c=>{if(typeof c.apiBase!=='string'||!c.apiBase)throw Error();return c;}).catch(()=>null);

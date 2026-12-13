@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'dart:typed_data';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:video_player/video_player.dart';
 import '../../app/learning_route_observer.dart';
@@ -16,8 +18,22 @@ import 'youtube_url.dart';
 import 'youtube_embed_native.dart' if (dart.library.js_interop) 'youtube_embed_web.dart';
 import 'private_document_native.dart' if (dart.library.js_interop) 'private_document_web.dart';
 import 'material_animation.dart';
+import '../teacher/teacher_demo_store.dart';
+import '../student/student_demo_store.dart';
 
 const libraryAspects = {'huruf':'Huruf','suku_kata':'Suku Kata','kata':'Kata','kalimat':'Kalimat'};
+Map<String,int> materialPathProgress(List<Map<String,dynamic>> path,{String aspect='',int? level}){
+  final rows=path.where((m)=>(aspect.isEmpty||m['aspect_code']==aspect)&&(level==null||m['level']==level)).toList();
+  return {'completed':rows.where((m)=>m['completed_at']!=null).length,'total':rows.length};
+}
+Map<String,dynamic>? nextMaterialInPath(List<Map<String,dynamic>> path,int currentId,{String aspect=''}){
+  final rows=path.where((m)=>aspect.isEmpty||m['aspect_code']==aspect).toList();
+  final index=rows.indexWhere((m)=>m['id']==currentId);
+  final rotated=[...rows.skip(index+1),...rows.take(index+1)];
+  for(final m in rotated){if(m['completed_at']==null)return m;}
+  return null;
+}
+bool readingCompletionEligible(bool engaged,bool reachedEnd,Duration elapsed)=>engaged&&reachedEnd&&elapsed>=const Duration(seconds:12);
 List<Map<String,dynamic>> materialBlocks(Map<String,dynamic> material) {
   final raw = material['content_blocks'];
   return raw == null ? [{'jenis':'text','teks':material['content'] ?? ''}] : List<Map<String,dynamic>>.from(raw is String ? jsonDecode(raw) as List : raw as List);
@@ -38,45 +54,160 @@ class MaterialLibraryPage extends StatefulWidget {
 }
 class _LibraryState extends State<MaterialLibraryPage> {
   final query=TextEditingController();
-  String aspect='',error='';int page=1,serial=0;bool busy=true,more=false;
-  List<Map<String,dynamic>> items=[];
-  @override void initState(){super.initState();unawaited(load());}
+  String aspect='',error='',status='',order='terbaru';int page=1,serial=0,total=0;bool busy=true,more=false,compact=false;
+  int? level,classId;
+  final collapsedLevels=<int>{};
+  final categoryCounts=<String,int>{};
+  List<Map<String,dynamic>> items=[],path=[];
+  @override void initState(){super.initState();unawaited(load());if(!widget.teacher)unawaited(_restoreView());}
+  Future<void> _restoreView() async {try{final value=await const FlutterSecureStorage().read(key:'bacatepat.material-view');if(mounted&&value!=null)setState(()=>compact=value=='list');}catch(_){}}
+  Future<void> _saveView(bool list) async {try{await const FlutterSecureStorage().write(key:'bacatepat.material-view',value:list?'list':'path');}catch(_){}}
+  void _toggleView(){setState(()=>compact=!compact);if(!widget.teacher)unawaited(_saveView(compact));}
   @override void dispose(){serial++;query.dispose();super.dispose();}
   Future<void> load() async {
     final ticket=++serial;setState((){busy=true;error='';});
-    try {final params=Uri(queryParameters:{'page':'$page',if(query.text.trim().isNotEmpty)'q':query.text.trim(),if(aspect.isNotEmpty)'aspek':aspect}).query;
+    try {final params=Uri(queryParameters:{'page':'$page',if(query.text.trim().isNotEmpty)'q':query.text.trim(),if(aspect.isNotEmpty)'aspek':aspect,if(widget.teacher&&status.isNotEmpty)'status':status,if(widget.teacher&&level!=null)'tingkat':'$level',if(widget.teacher&&classId!=null)'kelas_id':'$classId',if(widget.teacher)'urut':order}).query;
       final data=await LearningSession.api.request('${widget.teacher?'guru':'siswa'}/materi?$params');
       if(!mounted||ticket!=serial)return;
-      setState((){items=List<Map<String,dynamic>>.from(data['data'] as List);more=data['next_page_url']!=null;});
+      setState((){items=List<Map<String,dynamic>>.from(data['data'] as List);if(!widget.teacher){path=List<Map<String,dynamic>>.from(data['path'] as List? ?? []);for(final code in libraryAspects.keys){categoryCounts[code]=path.where((m)=>m['aspect_code']==code).length;}}more=data['next_page_url']!=null;total=(data['total'] as num?)?.toInt()??items.length;});
     }catch(e){if(mounted&&ticket==serial)setState(()=>error='$e');}
     finally{if(mounted&&ticket==serial)setState(()=>busy=false);}
   }
-  @override Widget build(BuildContext context)=>ListView(padding:const EdgeInsets.all(22),children:[
-    Text(widget.teacher?'Materi Pembelajaran':'Materi Belajar',style:Theme.of(context).textTheme.headlineMedium),
-    const SizedBox(height:8),const Text('Baca, dengarkan, lalu temukan hal baru. Materi dapat dipelajari tanpa memulai latihan.'),
-    if(widget.teacher)Align(alignment:Alignment.centerLeft,child:FilledButton.icon(onPressed:()=>Navigator.pushNamed(context,'/guru/materi/tambah'),icon:const Icon(Icons.add),label:const Text('Materi baru'))),
-    const SizedBox(height:20),TextField(controller:query,onSubmitted:(_){page=1;load();},decoration:InputDecoration(labelText:'Cari bacaan',suffixIcon:IconButton(onPressed:(){page=1;load();},icon:const Icon(Icons.search)))),
-    const SizedBox(height:12),Wrap(spacing:8,runSpacing:8,children:[for(final entry in {'':'Semua',...libraryAspects}.entries)ChoiceChip(label:Text(entry.value),selected:aspect==entry.key,onSelected:(_){aspect=entry.key;page=1;load();})]),
-    if(busy)const Padding(padding:EdgeInsets.all(24),child:Center(child:CircularProgressIndicator()))
-    else if(error.isNotEmpty)...[Text(error),TextButton(onPressed:load,child:const Text('Coba lagi'))]
-    else if(items.isEmpty)const Padding(padding:EdgeInsets.symmetric(vertical:32),child:Text('Belum ada materi yang sesuai.'))
-    else for(final m in items)...[const Divider(),ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.menu_book_rounded),title:Text('${m['title']}'),subtitle:Text('${libraryAspects[m['aspect_code']]} · Tingkat ${m['level']}\n${m['description']??''}'),trailing:const Icon(Icons.arrow_forward_rounded),onTap:()=>Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>MaterialReadingPage(id:m['id'] as int,teacher:widget.teacher))))],
-    Wrap(alignment:WrapAlignment.spaceBetween,crossAxisAlignment:WrapCrossAlignment.center,spacing:8,runSpacing:6,children:[TextButton(onPressed:page>1&&!busy?(){page--;load();}:null,child:const Text('Sebelumnya')),Text('Halaman $page'),TextButton(onPressed:more&&!busy?(){page++;load();}:null,child:const Text('Berikutnya'))]),
-  ]);
+  void _selectAspect(String value){aspect=value;page=1;load();}
+  Widget _categoryTile(BuildContext context,String code,String label){
+    final scheme=Theme.of(context).colorScheme;
+    final index=libraryAspects.keys.toList().indexOf(code);
+    final fills=[scheme.primaryContainer,scheme.secondaryContainer,scheme.tertiaryContainer,scheme.surfaceContainerHighest];
+    final inks=[scheme.onPrimaryContainer,scheme.onSecondaryContainer,scheme.onTertiaryContainer,scheme.onSurface];
+    final marks=['Aa','ba','buku','Ayo'];
+    final count=categoryCounts[code];
+    const shape=BorderRadius.only(topLeft:Radius.circular(10),topRight:Radius.circular(25),bottomLeft:Radius.circular(10),bottomRight:Radius.circular(10));
+    return Semantics(
+      button:true,selected:aspect==code,label:'$label, ${count==null?'jumlah belum tersedia':'$count materi'}',
+      child:Material(
+        color:fills[index],
+        shape:RoundedRectangleBorder(borderRadius:shape,side:BorderSide(color:aspect==code?scheme.primary:Colors.transparent,width:2)),
+        child:InkWell(
+          borderRadius:shape,onTap:()=>_selectAspect(code),
+          child:Padding(
+            padding:const EdgeInsets.all(12),
+            child:Row(children:[
+              Text(marks[index],style:TextStyle(fontSize:index==2?16:23,fontWeight:FontWeight.w800,color:inks[index])),
+              const SizedBox(width:10),
+              Expanded(child:Column(mainAxisAlignment:MainAxisAlignment.center,crossAxisAlignment:CrossAxisAlignment.start,children:[
+                Text(label,maxLines:1,overflow:TextOverflow.ellipsis,style:TextStyle(fontWeight:FontWeight.w700,color:inks[index])),
+                Text(count==null?'Memuat jumlah…':'$count materi',style:TextStyle(fontSize:12,color:inks[index])),
+              ])),
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
+  Widget _materialTile(Map<String,dynamic> m){
+    final code='${m['aspect_code']}',completed=m['completed_at']!=null;
+    final label=libraryAspects[code]??code;
+    return Card(
+      margin:EdgeInsets.zero,
+      child: InkWell(
+        borderRadius:BorderRadius.circular(16),
+        onTap:()=>Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>MaterialReadingPage(id:m['id'] as int,teacher:widget.teacher))).then((_){if(mounted)load();}),
+        child:Padding(padding:const EdgeInsets.all(14),child:Row(children:[
+          Container(width:56,height:56,alignment:Alignment.center,decoration:BoxDecoration(color:Theme.of(context).colorScheme.primaryContainer,borderRadius:const BorderRadius.only(topLeft:Radius.circular(8),topRight:Radius.circular(20),bottomLeft:Radius.circular(8),bottomRight:Radius.circular(8))),child:Text(const {'huruf':'Aa','suku_kata':'ba','kata':'buku','kalimat':'Ayo' }[code]??'Aa',style:TextStyle(fontSize:code=='kata'?17:23,fontWeight:FontWeight.w800,color:Theme.of(context).colorScheme.onPrimaryContainer))),
+          const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text('${m['title']}',maxLines:2,overflow:TextOverflow.ellipsis,style:Theme.of(context).textTheme.titleMedium),const SizedBox(height:3),Text('$label · Tingkat ${m['level']}${widget.teacher?' · ${const {'active':'Aktif','draft':'Draf','archived':'Arsip'}[m['status']]??m['status']}':completed?' · Sudah dipelajari':''}',style:Theme.of(context).textTheme.bodySmall)])),
+          const SizedBox(width:6),Icon(completed&&!widget.teacher?Icons.check_circle_outline:Icons.chevron_right_rounded),
+        ])),
+      ),
+    );
+  }
+  bool _practiced(Map<String,dynamic> m)=>StudentDemoStore.instance.practiceHistory.any((attempt)=>attempt.materialId==m['id']);
+  bool _recommended(Map<String,dynamic> m)=>nextMaterialInPath(path,0,aspect:aspect)?['id']==m['id'];
+  void _openStudentMaterial(Map<String,dynamic> m)=>Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>MaterialReadingPage(id:m['id'] as int,aspect:aspect))).then((_){if(mounted)load();});
+  Widget _studentCard(Map<String,dynamic> m,{bool catalog=false}){
+    final scheme=Theme.of(context).colorScheme,completed=m['completed_at']!=null,practiced=_practiced(m),code='${m['aspect_code']}';
+    final description='${m['description']??''}'.trim();
+    final label=completed?'Sudah dipelajari':practiced?'Pernah dilatih':null;
+    final next=completed&&!catalog?nextMaterialInPath(path,m['id'] as int,aspect:aspect):null;
+    final action=completed?(catalog?'Pelajari lagi':next==null?'Coba latihan':'Materi selanjutnya'):practiced?'Buka materi':'Mulai belajar';
+    final minutes=(m['estimated_minutes'] as num?)?.toInt();
+    return Card(margin:EdgeInsets.zero,clipBehavior:Clip.antiAlias,shape:RoundedRectangleBorder(borderRadius:const BorderRadius.only(topLeft:Radius.circular(9),topRight:Radius.circular(20),bottomLeft:Radius.circular(9),bottomRight:Radius.circular(9)),side:BorderSide(color:!catalog&&_recommended(m)?scheme.primary:scheme.outlineVariant)),child:InkWell(
+      onTap:()=>_openStudentMaterial(m),
+      child:Padding(padding:EdgeInsets.symmetric(horizontal:catalog?12:15,vertical:catalog?11:15),child:Builder(builder:(context){
+        final narrow=MediaQuery.sizeOf(context).width<700;
+        final thumb=Container(width:catalog?44:52,height:catalog?44:52,alignment:Alignment.center,decoration:BoxDecoration(color:scheme.primaryContainer,borderRadius:const BorderRadius.only(topLeft:Radius.circular(9),topRight:Radius.circular(20),bottomLeft:Radius.circular(9),bottomRight:Radius.circular(9))),child:Text(const {'huruf':'Aa','suku_kata':'ba','kata':'buku','kalimat':'Ayo'}[code]??'Aa',style:TextStyle(fontSize:code=='kata'||code=='kalimat'?15:21,fontWeight:FontWeight.w800,color:scheme.onPrimaryContainer)));
+        final copy=Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisSize:MainAxisSize.min,children:[Text('${m['title']}',maxLines:2,overflow:TextOverflow.ellipsis,style:Theme.of(context).textTheme.titleMedium),if(description.isNotEmpty)...[const SizedBox(height:3),Text(description,maxLines:2,overflow:TextOverflow.ellipsis,style:Theme.of(context).textTheme.bodySmall)],const SizedBox(height:5),Text('${libraryAspects[code]??'Materi'} · Tingkat ${m['level']??1}${minutes!=null?' · $minutes menit':''}',style:Theme.of(context).textTheme.labelSmall?.copyWith(color:scheme.onSurfaceVariant))]);
+        final state=label==null?const SizedBox.shrink():Container(padding:const EdgeInsets.symmetric(horizontal:9,vertical:5),decoration:BoxDecoration(color:completed?scheme.primaryContainer:scheme.surfaceContainerHighest,borderRadius:BorderRadius.circular(18),border:Border.all(color:completed?scheme.primary:scheme.outlineVariant)),child:Row(mainAxisSize:MainAxisSize.min,children:[Icon(completed?Icons.check_rounded:Icons.track_changes_rounded,size:15),const SizedBox(width:4),Text(label,style:Theme.of(context).textTheme.labelSmall)]));
+        final actionLabel=InkWell(onTap:(){if(next!=null){_openStudentMaterial(next);}else if(completed&&!catalog){Navigator.pushNamed(context,'/siswa/latihan');}else{_openStudentMaterial(m);}},borderRadius:BorderRadius.circular(17),child:Container(constraints:const BoxConstraints(minHeight:44),padding:const EdgeInsets.symmetric(horizontal:12),decoration:BoxDecoration(color:scheme.primary,borderRadius:const BorderRadius.only(topLeft:Radius.circular(9),topRight:Radius.circular(17),bottomLeft:Radius.circular(9),bottomRight:Radius.circular(9))),child:Row(mainAxisSize:MainAxisSize.min,mainAxisAlignment:MainAxisAlignment.center,children:[Text(action,style:Theme.of(context).textTheme.labelMedium?.copyWith(color:scheme.onPrimary,fontWeight:FontWeight.w700)),const SizedBox(width:5),Icon(Icons.arrow_forward_rounded,size:17,color:scheme.onPrimary)])));
+        if(narrow)return Column(crossAxisAlignment:CrossAxisAlignment.start,mainAxisSize:MainAxisSize.min,children:[Row(crossAxisAlignment:CrossAxisAlignment.start,children:[thumb,const SizedBox(width:10),Expanded(child:copy)]),const SizedBox(height:10),Wrap(spacing:9,runSpacing:8,crossAxisAlignment:WrapCrossAlignment.center,children:[if(label!=null)state,actionLabel])]);
+        return Row(children:[thumb,const SizedBox(width:13),Expanded(child:copy),const SizedBox(width:12),Column(crossAxisAlignment:CrossAxisAlignment.end,mainAxisSize:MainAxisSize.min,children:[if(label!=null)...[state,const SizedBox(height:7)],actionLabel])]);
+      })),
+    ));
+  }
+  Widget _studentLevel(int level,List<Map<String,dynamic>> rows){
+    final scheme=Theme.of(context).colorScheme,stat=materialPathProgress(path,aspect:aspect,level:level),completed=stat['completed']!,count=stat['total']!,open=!collapsedLevels.contains(level);
+    final heading=const {1:'Dasar',2:'Menengah',3:'Lanjutan'}[level]!;
+    final description=const {1:'Mulai dari bentuk dan bunyi yang paling dasar.',2:'Gabungkan yang sudah kamu kenal untuk membaca lebih lancar.',3:'Baca dan pahami materi yang lebih panjang.'}[level]!;
+    return Padding(padding:const EdgeInsets.only(top:18),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+      Material(color:scheme.primaryContainer,borderRadius:const BorderRadius.only(topLeft:Radius.circular(10),topRight:Radius.circular(23),bottomLeft:Radius.circular(10),bottomRight:Radius.circular(10)),child:InkWell(borderRadius:BorderRadius.circular(10),onTap:()=>setState((){if(open){collapsedLevels.add(level);}else{collapsedLevels.remove(level);}}),child:Padding(padding:const EdgeInsets.all(14),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Row(children:[Expanded(child:Text('Tingkat $level · $heading',style:Theme.of(context).textTheme.titleLarge?.copyWith(color:scheme.onPrimaryContainer))),Icon(open?Icons.expand_less:Icons.expand_more,color:scheme.onPrimaryContainer)]),const SizedBox(height:3),Text('$completed dari $count materi selesai pada tingkat ini',style:Theme.of(context).textTheme.bodySmall?.copyWith(color:scheme.onPrimaryContainer)),const SizedBox(height:9),LinearProgressIndicator(value:count==0?0:completed/count,minHeight:6,borderRadius:BorderRadius.circular(6),semanticsLabel:'Tingkat $level, $completed dari $count materi selesai')])))),
+      if(open)...[Padding(padding:const EdgeInsets.fromLTRB(8,12,8,7),child:Text(description,style:Theme.of(context).textTheme.bodySmall)),for(var i=0;i<rows.length;i++)IntrinsicHeight(child:Row(crossAxisAlignment:CrossAxisAlignment.stretch,children:[SizedBox(width:42,child:Column(children:[Expanded(child:Container(width:2,color:i==0?Colors.transparent:scheme.outlineVariant)),Container(width:33,height:33,alignment:Alignment.center,decoration:BoxDecoration(shape:BoxShape.circle,color:rows[i]['completed_at']!=null?scheme.primary:scheme.surface,border:Border.all(color:rows[i]['completed_at']!=null||_recommended(rows[i])||_practiced(rows[i])?scheme.primary:scheme.outline,width:2)),child:rows[i]['completed_at']!=null?Icon(Icons.check_rounded,size:18,color:scheme.onPrimary):_practiced(rows[i])?Icon(Icons.track_changes_rounded,size:17,color:scheme.primary):Text('${i+1}',style:Theme.of(context).textTheme.labelMedium)),Expanded(child:Container(width:2,color:i==rows.length-1?Colors.transparent:scheme.outlineVariant))])),Expanded(child:Padding(padding:const EdgeInsets.symmetric(vertical:5),child:_studentCard(rows[i])))]))]
+    ]));
+  }
+  @override Widget build(BuildContext context){
+    final colors=Theme.of(context).colorScheme;
+    final recent=StudentDemoStore.instance.practiceHistory;
+    Map<String,dynamic>? continueItem;
+    if(!widget.teacher&&page==1&&query.text.isEmpty&&aspect.isEmpty){
+      for(final attempt in recent){for(final item in items){if(item['id']==attempt.materialId){continueItem=item;break;}}if(continueItem!=null)break;}
+    }
+    return LayoutBuilder(builder:(context,constraints)=>ListView(padding:EdgeInsets.symmetric(horizontal:constraints.maxWidth<500?16:24,vertical:20),children:[
+      Row(children:[Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(widget.teacher?'Perpustakaan konten':'Baca dan temukan',style:Theme.of(context).textTheme.labelLarge?.copyWith(color:colors.primary)),const SizedBox(height:4),Text(widget.teacher?'Materi Pembelajaran':'Materi Belajar',style:Theme.of(context).textTheme.headlineMedium)])),if(widget.teacher)FilledButton.icon(onPressed:()=>Navigator.pushNamed(context,'/guru/materi/tambah').then((_){if(mounted)load();}),icon:const Icon(Icons.add),label:const Text('Materi baru'))]),
+      const SizedBox(height:8),Text(widget.teacher?'Cari dan kelola bacaan menurut aspek dan tingkat.':'Pilih bacaan yang tersedia untuk kelasmu. Kamu bebas memulai dari tahap mana pun.'),
+      if(continueItem!=null)...[const SizedBox(height:16),Card(child:ListTile(title:Text('Terakhir dilatih · ${continueItem['title']}'),subtitle:const Text('Buka kembali bacaan ini'),trailing:const Icon(Icons.arrow_forward_rounded),onTap:()=>Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>MaterialReadingPage(id:continueItem!['id'] as int))).then((_){if(mounted)load();})))],
+      if(widget.teacher)...[const SizedBox(height:14),Wrap(spacing:18,runSpacing:8,children:[for(final entry in {'Semua':TeacherDemoStore.instance.materials.length,'Aktif':TeacherDemoStore.instance.materials.where((m)=>m.status=='aktif').length,'Draf':TeacherDemoStore.instance.materials.where((m)=>m.status=='draf').length,'Arsip':TeacherDemoStore.instance.materials.where((m)=>m.status=='arsip').length}.entries)Text('${entry.value} ${entry.key}',style:Theme.of(context).textTheme.labelLarge)])],
+      const SizedBox(height:20),TextField(controller:query,onSubmitted:(_){page=1;load();},decoration:InputDecoration(labelText:'Cari bacaan',suffixIcon:IconButton(tooltip:'Cari materi',onPressed:(){page=1;load();},icon:const Icon(Icons.search)))),
+      const SizedBox(height:16),if(!widget.teacher)...[Text('Jelajahi aspek',style:Theme.of(context).textTheme.titleLarge),const SizedBox(height:10),GridView.count(shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),crossAxisCount:constraints.maxWidth>=700?4:2,mainAxisSpacing:10,crossAxisSpacing:10,childAspectRatio:constraints.maxWidth<430?1.7:constraints.maxWidth<700?2.1:2.5,children:[for(final entry in libraryAspects.entries)_categoryTile(context,entry.key,entry.value)]),const SizedBox(height:10),TextButton.icon(onPressed:aspect.isEmpty?null:()=>_selectAspect(''),icon:const Icon(Icons.view_list_rounded),label:const Text('Semua materi'))]
+      else Wrap(spacing:8,runSpacing:8,children:[for(final entry in {'':'Semua',...libraryAspects}.entries)ChoiceChip(label:Text(entry.value),selected:aspect==entry.key,onSelected:(_)=>_selectAspect(entry.key))]),
+      if(widget.teacher)...[const SizedBox(height:12),Wrap(spacing:12,runSpacing:8,children:[DropdownButton<String>(value:status,items:const [DropdownMenuItem(value:'',child:Text('Semua status')),DropdownMenuItem(value:'aktif',child:Text('Aktif')),DropdownMenuItem(value:'draft',child:Text('Draf')),DropdownMenuItem(value:'arsip',child:Text('Arsip'))],onChanged:(v){status=v??'';page=1;load();}),DropdownButton<int?>(value:level,items:const [DropdownMenuItem(value:null,child:Text('Semua tingkat')),DropdownMenuItem(value:1,child:Text('Tingkat 1')),DropdownMenuItem(value:2,child:Text('Tingkat 2')),DropdownMenuItem(value:3,child:Text('Tingkat 3'))],onChanged:(v){level=v;page=1;load();}),DropdownButton<int?>(value:classId,items:[const DropdownMenuItem(value:null,child:Text('Semua kelas')),for(final room in TeacherDemoStore.instance.accessibleClasses) DropdownMenuItem(value:room.id,child:Text(room.name))],onChanged:(v){classId=v;page=1;load();}),DropdownButton<String>(value:order,items:const [DropdownMenuItem(value:'terbaru',child:Text('Terbaru')),DropdownMenuItem(value:'terlama',child:Text('Terlama')),DropdownMenuItem(value:'judul_az',child:Text('Judul A–Z')),DropdownMenuItem(value:'judul_za',child:Text('Judul Z–A'))],onChanged:(v){order=v??'terbaru';page=1;load();})])],
+      if(widget.teacher&&(aspect.isNotEmpty||status.isNotEmpty||level!=null||classId!=null||query.text.isNotEmpty))Align(alignment:Alignment.centerLeft,child:TextButton(onPressed:(){aspect='';status='';level=null;classId=null;query.clear();page=1;load();},child:const Text('Atur ulang filter'))),
+      const SizedBox(height:18),Text('$total materi${widget.teacher?' milik Anda':' tersedia'}${!widget.teacher&&items.isNotEmpty?' · ${items.where((m)=>m['completed_at']!=null).length} selesai di halaman ini':''}',style:Theme.of(context).textTheme.titleMedium),
+      if(!widget.teacher)...[const SizedBox(height:8),SegmentedButton<bool>(segments:const [ButtonSegment(value:false,icon:Icon(Icons.route_rounded),label:Text('Jalur')),ButtonSegment(value:true,icon:Icon(Icons.view_list_rounded),label:Text('Daftar'))],selected:{compact},onSelectionChanged:(_){_toggleView();})]
+      else Align(alignment:Alignment.centerRight,child:IconButton(tooltip:compact?'Tampilan grid':'Tampilan daftar',onPressed:_toggleView,icon:Icon(compact?Icons.grid_view_rounded:Icons.view_list_outlined))),
+      if(!widget.teacher&&!compact&&path.isNotEmpty&&nextMaterialInPath(path,0,aspect:aspect)==null)Padding(padding:const EdgeInsets.only(top:12),child:Wrap(crossAxisAlignment:WrapCrossAlignment.center,spacing:8,children:[const Text('Semua materi tersedia sudah dipelajari.'),TextButton(onPressed:()=>Navigator.pushNamed(context,'/siswa/latihan'),child:const Text('Coba latihan'))])),
+      if(busy)const Padding(padding:EdgeInsets.all(24),child:Center(child:CircularProgressIndicator()))
+      else if(error.isNotEmpty)...[Text(error),TextButton(onPressed:load,child:const Text('Coba lagi'))]
+      else if(items.isEmpty)const Padding(padding:EdgeInsets.symmetric(vertical:32),child:Text('Belum ada materi yang sesuai. Coba ubah pencarian atau filter.'))
+      else if(widget.teacher&&!compact) Padding(padding:const EdgeInsets.only(top:8),child:GridView.builder(shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),itemCount:items.length,gridDelegate:SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount:constraints.maxWidth>=900?2:1,mainAxisExtent:100,mainAxisSpacing:10,crossAxisSpacing:12),itemBuilder:(context,index)=>_materialTile(items[index])))
+      else if(widget.teacher) ...[for(final m in items)...[const SizedBox(height:8),_materialTile(m)]]
+      else if(compact) ...[for(final m in items)...[const SizedBox(height:8),_studentCard(m,catalog:true)]]
+      else for(final level in [1,2,3]) if(items.any((m)=>m['level']==level)) _studentLevel(level,items.where((m)=>m['level']==level).toList()),
+      if(page>1||more)...[const SizedBox(height:12),Wrap(alignment:WrapAlignment.spaceBetween,crossAxisAlignment:WrapCrossAlignment.center,spacing:8,runSpacing:6,children:[TextButton(onPressed:page>1&&!busy?(){page--;load();}:null,child:const Text('Sebelumnya')),Text('Halaman $page'),TextButton(onPressed:more&&!busy?(){page++;load();}:null,child:const Text('Berikutnya'))])],
+    ]));
+  }
 }
 
 class MaterialReadingPage extends StatefulWidget {
-  const MaterialReadingPage({super.key,required this.id,this.teacher=false});
-  final int id;final bool teacher;
+  const MaterialReadingPage({super.key,required this.id,this.teacher=false,this.aspect=''});
+  final int id;final bool teacher;final String aspect;
   @override State<MaterialReadingPage> createState()=>_ReadingState();
 }
 class _ReadingState extends State<MaterialReadingPage> {
-  Map<String,dynamic>? material;String error='',audioStatus='checking';bool saving=false;
+  Map<String,dynamic>? material;List<Map<String,dynamic>> path=[];String error='',audioStatus='checking';bool saving=false;
+  final readerScroll=ScrollController();Timer? readingTimer;DateTime? openedAt;bool readToEnd=false,userScrolled=false;
   @override void initState(){super.initState();load();}
-  Future<void> load() async {try{final r=await LearningSession.api.request('${widget.teacher?'guru':'siswa'}/materi/${widget.id}');if(!mounted)return;setState((){material=Map<String,dynamic>.from(r['data'] as Map);error='';audioStatus='checking';});try{final audio=await LearningSession.api.request('learning-audio/material/${widget.id}/content');if(mounted)setState(()=>audioStatus='${(audio['data'] as Map)['status']}');}catch(_){if(mounted)setState(()=>audioStatus='unavailable');}}catch(e){if(mounted)setState(()=>error='$e');}}
+  @override void dispose(){readingTimer?.cancel();readerScroll.dispose();super.dispose();}
+  void _checkReading(){if(widget.teacher||material?['completed_at']!=null||saving||openedAt==null)return;if(readingCompletionEligible(userScrolled,readToEnd,DateTime.now().difference(openedAt!)))unawaited(finish());}
+  bool _onReaderScroll(ScrollNotification notice){
+    if(notice.depth!=0)return false;
+    if(notice is ScrollUpdateNotification && notice.dragDetails!=null)userScrolled=true;
+    if(notice is UserScrollNotification && notice.direction!=ScrollDirection.idle)userScrolled=true;
+    if(notice.metrics.maxScrollExtent>100&&notice.metrics.pixels>=notice.metrics.maxScrollExtent-32)readToEnd=true;
+    _checkReading();return false;
+  }
+  Future<void> load() async {try{final r=await LearningSession.api.request('${widget.teacher?'guru':'siswa'}/materi/${widget.id}');if(!mounted)return;readingTimer?.cancel();openedAt=DateTime.now();readToEnd=false;userScrolled=false;setState((){material=Map<String,dynamic>.from(r['data'] as Map);path=List<Map<String,dynamic>>.from(r['path'] as List? ?? []);error='';audioStatus='checking';});if(!widget.teacher&&material?['completed_at']==null)readingTimer=Timer.periodic(const Duration(seconds:1),(_)=>_checkReading());try{final audio=await LearningSession.api.request('learning-audio/material/${widget.id}/content');if(mounted)setState(()=>audioStatus='${(audio['data'] as Map)['status']}');}catch(_){if(mounted)setState(()=>audioStatus='unavailable');}}catch(e){if(mounted)setState(()=>error='$e');}}
   Future<void> finish() async {
+    if(saving||material?['completed_at']!=null)return;
     setState(()=>saving=true);
-    try{await LearningSession.api.request('siswa/materi/${widget.id}/selesai',body:{});if(mounted)setState(()=>material!['completed_at']=DateTime.now().toIso8601String());}
+    try{final result=await LearningSession.api.request('siswa/materi/${widget.id}/selesai',body:{});if(mounted){final completedAt=result['completed_at'];setState((){material!['completed_at']=completedAt;final entry=path.where((m)=>m['id']==widget.id);if(entry.isNotEmpty)entry.first['completed_at']=completedAt;});readingTimer?.cancel();}}
     catch(e){if(mounted)setState(()=>error='$e');}finally{if(mounted)setState(()=>saving=false);}
   }
   @override Widget build(BuildContext context){
@@ -84,7 +215,7 @@ class _ReadingState extends State<MaterialReadingPage> {
     final blocks=m==null?<Map<String,dynamic>>[]:materialBlocks(m);
     return Scaffold(appBar:AppBar(title:const Text('Materi belajar'),actions:const[AudioSettingsButton(),ThemeToggle()]),body:SafeArea(child:m==null
       ?Center(child:error.isEmpty?const CircularProgressIndicator():TextButton(onPressed:load,child:Text('$error\nCoba lagi')))
-      :ListView(padding:EdgeInsets.symmetric(horizontal:MediaQuery.sizeOf(context).width>1020?(MediaQuery.sizeOf(context).width-960)/2:22,vertical:22),children:[
+      :NotificationListener<ScrollNotification>(onNotification:_onReaderScroll,child:ListView(controller:readerScroll,padding:EdgeInsets.symmetric(horizontal:MediaQuery.sizeOf(context).width>1020?(MediaQuery.sizeOf(context).width-960)/2:22,vertical:22),children:[
         MaterialIntroduction(material:m),
         if(m['cover_attachment_id']!=null)MaterialContentBlock(block:{'jenis':'image','lampiran_id':m['cover_attachment_id']}),
         if(audioStatus=='ready')LearningNarrationButton(path:'learning-audio/material/${widget.id}/content')
@@ -96,14 +227,17 @@ class _ReadingState extends State<MaterialReadingPage> {
         if(widget.teacher)FilledButton(onPressed:()=>Navigator.pushNamed(context,'/guru/materi/tambah',arguments:widget.id).then((_)=>load()),child:const Text('Ubah materi'))
         else LayoutBuilder(builder:(context,constraints){
           final hasPractice=m['practice_available']==true;
+          final next=m['completed_at']==null?null:nextMaterialInPath(path,widget.id,aspect:widget.aspect);
           final stacked=constraints.maxWidth<520;
-          final buttonWidth=stacked||!hasPractice?constraints.maxWidth:(constraints.maxWidth-12)/2;
+          final buttonWidth=stacked||!hasPractice&&next==null?constraints.maxWidth:(constraints.maxWidth-12)/2;
           return Wrap(spacing:12,runSpacing:12,children:[
-            SizedBox(width:buttonWidth,child:FilledButton(onPressed:saving||m['completed_at']!=null?null:finish,child:Text(saving?'Menyimpan…':m['completed_at']!=null?'Sudah dipelajari':'Selesai belajar'))),
+            if(m['completed_at']!=null)SizedBox(width:buttonWidth,child:FilledButton(onPressed:next==null?()=>Navigator.pushNamed(context,'/siswa/latihan'):()=>Navigator.pushReplacement(context,MaterialPageRoute<void>(builder:(_)=>MaterialReadingPage(id:next['id'] as int,aspect:widget.aspect))),child:Text(next==null?'Coba latihan':'Materi selanjutnya'))),
+            if(m['completed_at']==null)SizedBox(width:buttonWidth,child:FilledButton(onPressed:saving?null:finish,child:Text(saving?'Menyimpan…':'Selesai belajar')))
+            else SizedBox(width:buttonWidth,child:Align(alignment:Alignment.centerLeft,child:Chip(avatar:const Icon(Icons.check_rounded,size:18),label:const Text('Sudah dipelajari')))),
             if(hasPractice)SizedBox(width:buttonWidth,child:OutlinedButton(onPressed:()=>Navigator.pushNamed(context,'/siswa/latihan/materi',arguments:widget.id),child:const Text('Coba latihan terkait'))),
           ]);
         }),
-      ])));
+      ]))));
   }
 }
 

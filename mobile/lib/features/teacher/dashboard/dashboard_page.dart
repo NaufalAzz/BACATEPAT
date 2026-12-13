@@ -2,6 +2,8 @@ import '../../../core/theme/theme_palette.dart';
 
 import 'package:flutter/material.dart';
 
+import '../../../core/motion/app_motion.dart';
+
 import '../../../app/app_session.dart';
 import '../../../core/components/reference_design.dart';
 import '../../../core/theme/app_tokens.dart';
@@ -567,7 +569,9 @@ class _PendingRecordingNotice extends StatelessWidget {
     padding: const EdgeInsets.all(AppTokens.space16),
     decoration: BoxDecoration(
       color: ThemePalette.of(context).fill(ThemePalette.of(context).sunshine),
-      border: Border.all(color: ThemePalette.of(context).strokeTone(0xFFEBD78D)),
+      border: Border.all(
+        color: ThemePalette.of(context).strokeTone(0xFFEBD78D),
+      ),
       borderRadius: BorderRadius.circular(AppTokens.radiusXLarge),
     ),
     child: Column(
@@ -1290,13 +1294,22 @@ class _ClassStep extends StatelessWidget {
                       Expanded(
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(3),
-                          child: LinearProgressIndicator(
-                            value: score / 100,
-                            minHeight: 4,
-                            color: ThemePalette.of(context)
-                                .resolve(ReferenceDesign.teacher),
-                            backgroundColor: ThemePalette.of(context)
-                                .fill(ThemePalette.of(context).surface),
+                          child: TweenAnimationBuilder<double>(
+                            tween: Tween(end: (score / 100).clamp(0.0, 1.0)),
+                            duration: AppMotion.duration(
+                              context,
+                              AppMotion.entrance,
+                            ),
+                            curve: AppMotion.curve,
+                            builder: (context, progress, _) =>
+                                LinearProgressIndicator(
+                                  value: progress,
+                                  minHeight: 4,
+                                  color: ThemePalette.of(context)
+                                      .resolve(ReferenceDesign.teacher),
+                                  backgroundColor: ThemePalette.of(context)
+                                      .fill(ThemePalette.of(context).surface),
+                                ),
                           ),
                         ),
                       ),

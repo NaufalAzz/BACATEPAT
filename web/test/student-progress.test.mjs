@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {progressRecords,progressScore,progressPositions,progressPlot,studyDays,studentProgressHTML} from '../src/student-progress.js';
+import {progressRecords,progressScore,progressPositions,progressPeriod,progressPlot,progressLabelIndices,progressPointLabel,studyDays,studentProgressHTML} from '../src/student-progress.js';
 
 test('progress preserves measured zero, rejects missing and invalid percentages, and sorts actual timestamps',()=>{
   const response={aspek:{huruf:[{id:3,skor:'72.00',tanggal:'2026-12-08 10:00:00'},{id:1,skor:0,tanggal:'2026-12-01 09:00:00'},{id:2,skor:null,tanggal:'2026-12-02'}],kata:[{id:4,skor:100,tanggal:'2026-12-05'},{id:5,skor:70,tanggal:'invalid'}],kalimat:[{skor:101,tanggal:'2026-12-08'}]}};
@@ -11,21 +11,52 @@ test('progress preserves measured zero, rejects missing and invalid percentages,
   assert.equal(progressScore('0.00'),0);
 });
 
-test('timeline uses elapsed time and a fixed percentage scale, not equal spacing or observed maxima',()=>{
+test('attempt order separates close timestamps on a fixed 0–100 percentage scale',()=>{
   const rows=progressRecords({aspek:{kata:[{skor:0,tanggal:'2026-12-01'},{skor:50,tanggal:'2026-12-02'},{skor:75,tanggal:'2026-12-05'}]}});
-  assert.deepEqual(progressPositions(rows).map(p=>[p.x,p.y]),[[4,100],[27,50],[96,25]]);
+  assert.deepEqual(progressPositions(rows).map(p=>[p.x,p.y]),[[4,100],[50,50],[96,25]]);
   const html=progressPlot(rows,'kata');
-  assert.match(html,/100%/);assert.match(html,/0%/);assert.match(html,/data-score="0"/);
+  assert.match(html,/100%/);assert.match(html,/0%/);assert.match(html,/aria-label="Percobaan ke-1 · Nilai 0%/);
   assert.match(html,/<td>75%<\/td>/);
+  assert.match(html,/>Ke-1<\/text>/);
+  assert.match(html,/Urutan latihan/);
+  assert.match(html,/Total: 3 percobaan latihan/);
+  assert.doesNotMatch(html,/<small>\d+ Des<\/small>/);
 });
 
-test('single and simultaneous observations do not invent a trend; missing observations have an empty state',()=>{
+test('attempt labels adapt to plot width without dropping points or repeated dates',()=>{
+  assert.deepEqual(progressLabelIndices(4,500),[0,1,2,3]);
+  assert.deepEqual(progressLabelIndices(24,260),[0,6,12,17,23]);
+  assert.equal(progressLabelIndices(24,1000).length,19);
+  const same=new Date('2026-12-08T17:19:00');
+  const rows=Array.from({length:24},(_,i)=>({score:i%2?100:0,date:same,id:i,aspect:'huruf'}));
+  const html=progressPlot(rows,'huruf');
+  assert.equal((html.match(/data-progress-point=/g)||[]).length,24);
+  assert.equal((html.match(/<tr><td>/g)||[]).length,24);
+  assert.match(html,/Total: 24 percobaan latihan/);
+  assert.equal(progressPointLabel(4,rows[3]),'Percobaan ke-4 · Nilai 100% · 8 Desember 2026, 17.19');
+});
+
+test('single result uses a compact score ring; simultaneous attempts remain separate',()=>{
   const rows=progressRecords({aspek:{huruf:[{skor:0,tanggal:'2026-12-08'}]}});
   assert.equal(progressPositions(rows)[0].x,50);
   assert.doesNotMatch(progressPlot(rows,'huruf'),/<polyline/);
-  assert.match(progressPlot(rows,'huruf'),/Baru satu hasil/);
-  assert.doesNotMatch(progressPlot([...rows,{...rows[0],score:50}],'huruf'),/<polyline/);
+  assert.match(progressPlot(rows,'huruf'),/sp-single/);
+  assert.match(progressPlot(rows,'huruf'),/stroke-dasharray="0 100"/);
+  assert.match(progressPlot([...rows,{...rows[0],score:50}],'huruf'),/<polyline/);
+  assert.deepEqual(progressPositions([...rows,{...rows[0],score:50}]).map(p=>p.x),[4,96]);
   assert.match(progressPlot([],'huruf'),/Belum ada hasil Huruf/);
+});
+
+test('period boundaries retain valid zero and long histories cap plot without hiding detail',()=>{
+  const now=new Date('2026-12-13T12:00:00');
+  const rows=progressRecords({aspek:{huruf:[{skor:0,tanggal:'2026-12-07 09:00:00'},{skor:95,tanggal:'2026-12-08 09:00:00'},{skor:100,tanggal:'2026-11-01 09:00:00'}]}});
+  assert.deepEqual(progressPeriod(rows,'7',now).map(p=>p.score),[0,95]);
+  assert.equal(progressPeriod(rows,'30',now).length,2);
+  assert.equal(progressPeriod(rows,'all',now).length,3);
+  const long=Array.from({length:40},(_,i)=>({...rows[0],score:i%2?100:0,date:new Date(2026,11,i+1)}));
+  const html=progressPlot(long,'huruf');
+  assert.equal((html.match(/data-progress-point=/g)||[]).length,24);
+  assert.equal((html.match(/<tr><td>/g)||[]).length,40);
 });
 
 test('study durations use seven actual calendar days and distinguish zero-duration sessions from no sessions',()=>{
@@ -55,4 +86,11 @@ test('chart positions and score widths remain compatible with the existing restr
   assert.match(html,/<circle class="sp-point" cx="4%" cy="100%"/);
   assert.match(html,/<rect width="72" height="6"/);
   assert.match(html,/<rect width="0" height="6"/);
+});
+
+test('pending recordings are announced without becoming zero-score observations',()=>{
+  const html=studentProgressHTML({data:{practice:[],recordings:[{status:'uploaded'}]}},{aspek:{}});
+  assert.match(html,/1 rekaman menunggu penilaian guru/);
+  assert.match(html,/Belum ada hasil Huruf/);
+  assert.doesNotMatch(html,/Percobaan ke-1 · Nilai 0%/);
 });

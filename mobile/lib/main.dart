@@ -1,4 +1,5 @@
 import 'core/theme/theme_preferences.dart';
+import 'core/components/reference_design.dart';
 import 'app/app_session.dart';
 import 'app/navigation_plan.dart';
 
@@ -18,6 +19,7 @@ Future<void> main() async {
     }
   }
   await ThemePreferences.instance.load();
+  await ReadingPreferences.instance.load();
   ThemePreferences.instance.setTeacher(AppSession.role == AppRole.teacher);
   runApp(const BacaTepatApp());
 }

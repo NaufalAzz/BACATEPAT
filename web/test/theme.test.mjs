@@ -47,14 +47,14 @@ test('dark role illustrations, action ink and field boundaries remain distinguis
 
 test('soft dark surfaces and role actions remain distinct',()=>{
  const student=darkTokens(false),teacher=darkTokens(true);
- assert.equal(student['--surface-shell'],'#151e2c');
- assert.equal(student['--surface-card'],'#1b2430');
- assert.equal(student['--surface-raised'],'#2b3b4e');
- assert.equal(teacher['--surface-shell'],'#131e30');
- assert.equal(teacher['--surface-card'],'#1e293b');
- assert.equal(teacher['--surface-raised'],'#2d3e55');
- assert.equal(student['--theme-accent'],'#7cc6b6');
- assert.equal(teacher['--theme-accent'],'#7ba9e0');
+ assert.equal(student['--surface-shell'],'#19232e');
+ assert.equal(student['--surface-card'],'#202c37');
+ assert.equal(student['--surface-raised'],'#283642');
+ assert.equal(teacher['--surface-shell'],'#192536');
+ assert.equal(teacher['--surface-card'],'#202c3b');
+ assert.equal(teacher['--surface-raised'],'#2a3a4d');
+ assert.equal(student['--theme-accent'],'#a4c7b2');
+ assert.equal(teacher['--theme-accent'],'#adc8e1');
  assert.ok(contrast(student['--action-fill'],student['--action-ink'])>=4.5);
  assert.ok(contrast(teacher['--action-fill'],teacher['--action-ink'])>=4.5);
  for(const t of [student,teacher]){
@@ -62,4 +62,19 @@ test('soft dark surfaces and role actions remain distinct',()=>{
   assert.ok(contrast(t['--action-pressed-fill'],t['--action-ink'])>=4.5);
   assert.ok(contrast(t['--interactive-accent'],t['--interactive-hover'])>=4.5);
  }
+});
+
+test('dark featured panels keep readable copy and primary actions',()=>{
+ const css=readFileSync(new URL('../src/styles.css',import.meta.url),'utf8');
+ for(const teacher of [false,true]){
+  const t=darkTokens(teacher);
+  assert.ok(contrast(t['--feature-heading'],t['--feature-surface'])>=4.5);
+  assert.ok(contrast(t['--feature-copy'],t['--feature-surface'])>=4.5);
+  assert.ok(contrast(t['--feature-gold'],t['--feature-surface'])>=4.5);
+  assert.ok(contrast(t['--feature-action-ink'],t['--feature-action'])>=4.5);
+ }
+ for(const panel of ['.hero','.journal-hero','.voice-reading-hero','.voice-entry-banner','.exercise-audio-main','.t-info-card','.t-rec']){
+  assert.ok(css.includes(panel),panel);
+ }
+ assert.match(css,/:root\[data-theme="dark"\] \.hero \.btn\{background:var\(--feature-action\)/);
 });

@@ -11,6 +11,7 @@ import '../core/api/learning_session.dart';
 import 'navigation_plan.dart';
 import 'learning_route_observer.dart';
 import '../core/components/reference_design.dart';
+import '../core/components/living_world.dart';
 
 final _themeRoleObserver = ThemeRoleObserver();
 
@@ -20,7 +21,10 @@ class BacaTepatApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: ThemePreferences.instance,
+      listenable: Listenable.merge([
+        ThemePreferences.instance,
+        ReadingPreferences.instance,
+      ]),
       builder: (context, _) => MaterialApp(
         title: 'BacaTepat',
         debugShowCheckedModeBanner: false,
@@ -44,7 +48,10 @@ class BacaTepatApp extends StatelessWidget {
                     .disableAnimations ||
                 ReadingPreferences.instance.reducedMotion
             ? Duration.zero
+            : ThemePreferences.instance.cinematicTransition
+            ? const Duration(milliseconds: 1100)
             : const Duration(milliseconds: 160),
+        themeAnimationCurve: Curves.easeInOutCubic,
         builder: (context, child) => ListenableBuilder(
           listenable: ReadingPreferences.instance,
           builder: (context, _) {
@@ -60,7 +67,7 @@ class BacaTepatApp extends StatelessWidget {
                     ? TextScaler.linear(media.textScaler.scale(16) / 16 * 1.12)
                     : media.textScaler,
               ),
-              child: child!,
+              child: LivingWorld(child: child!),
             );
           },
         ),

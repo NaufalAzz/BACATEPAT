@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../api/learning_session.dart';
+import '../motion/app_motion.dart';
 
 class AccountRefresh extends StatefulWidget {
   const AccountRefresh({required this.child, super.key});
@@ -34,7 +35,7 @@ class _AccountRefreshState extends State<AccountRefresh> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const LinearProgressIndicator(minHeight: 3),
+                  AppMotion.loading(context, linear: true),
                   const SizedBox(height: 20),
                   Text(
                     'Memuat halaman…',

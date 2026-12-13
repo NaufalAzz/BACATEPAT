@@ -3,6 +3,7 @@ import '../../core/theme/theme_palette.dart';
 import 'package:flutter/material.dart';
 
 import '../api/bacatepat_api.dart';
+import '../motion/app_motion.dart';
 
 bool _running = false;
 
@@ -24,7 +25,7 @@ Future<bool> apiAction(
             child: Semantics(
               label: 'Menyimpan perubahan',
               liveRegion: true,
-              child: CircularProgressIndicator(),
+              child: AppMotion.loading(context),
             ),
           ),
         ],

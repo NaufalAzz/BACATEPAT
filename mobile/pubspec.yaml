@@ -93,6 +93,7 @@ flutter:
     - assets/illustrations/
     - assets/icons/
     - assets/audio/
+    - assets/audio/sfx/
     - assets/audio/alphabet/
     - assets/audio/alphabet/teacher/
     - assets/audio/alphabet/letters/

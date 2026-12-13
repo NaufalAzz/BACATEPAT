@@ -283,7 +283,7 @@ body.teacher .hint{background:var(--fill-tint);border-color:var(--accent)}
 .question-student-preview.question-preview-expanded{position:fixed;inset:16px;z-index:1000;overflow:auto;max-width:1100px;max-height:calc(100dvh - 32px);margin:auto;box-shadow:0 0 0 100vmax rgba(10,22,27,.72);border:1px solid var(--line)}.question-preview-expanded .exercise-layout{grid-template-columns:repeat(2,minmax(0,1fr))}.question-preview-dialog [data-preview-expand]{display:none}
 .question-preview-note [data-preview-reset]{margin-left:0}
 @media(max-width:700px){.question-student-preview.question-preview-expanded{inset:0;max-height:100dvh;border-radius:0}.question-preview-expanded .exercise-layout{grid-template-columns:1fr}}
-:root[data-theme="dark"] .question-student-preview{--bg:#1b2430;--accent:#7cc6b6;--deep:#e3f0ea;--line:#334155;--fill-paper:#243140;--fill-soft:#243140;--text:#f3f4f6}
+:root[data-theme="dark"] .question-student-preview{--bg:#202c37;--accent:#a4c7b2;--deep:#e7ede9;--line:#33434d;--fill-paper:#202c37;--fill-soft:#213830;--text:#e7ede9}
 @media(max-width:1100px){.question-editor-layout{display:block}.question-preview-desktop{display:none}.question-preview-mobile{display:inline-flex!important;margin:12px 0 18px}.t-question-row .t-row{padding-right:104px}}
 @media(max-width:600px){.t-question-row .t-row{padding-right:94px}.t-question-preview-link{right:8px;font-size:13px}.t-question-extra-filters label{min-width:calc(50% - 6px)}.question-student-preview{padding:16px}.question-student-preview .options{grid-template-columns:1fr}}
 .t-q{display:flex;gap:14px;align-items:flex-start;min-width:0}
@@ -731,3 +731,58 @@ body.header-scrolled .shell>.topbar{box-shadow:0 4px 12px rgb(18 42 60 / 9%)}
 :root[data-theme="dark"] body.header-scrolled .shell>.topbar{box-shadow:0 4px 12px rgb(0 0 0 / 22%)}
 .shell .content [id]{scroll-margin-top:90px}
 @media(max-width:740px){.shell .content [id]{scroll-margin-top:78px}}
+.t-library-summary{display:flex;gap:0;flex-wrap:wrap;border-block:1px solid var(--line);margin:20px 0;padding:14px 0}.t-library-summary span{display:grid;gap:3px;min-width:105px;padding:5px 20px;border-right:1px solid var(--line);font-size:13px;color:var(--muted)}.t-library-summary span:first-child{padding-left:0}.t-library-summary span:last-child{border-right:0}.t-library-summary strong{font-size:24px;line-height:1;color:var(--deep)}.t-library-filters{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:14px 0 20px}.t-library-filters label{font-size:13px;min-width:148px}.t-library-filters select{display:block;width:100%;min-height:46px;margin-top:5px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--fill-paper)}.t-library-view{display:flex;gap:3px;border:1px solid var(--line);border-radius:10px;padding:3px}.t-library-view button{min-height:40px;padding:8px 13px;border-radius:7px}.t-library-view button[aria-pressed=true]{background:var(--fill-soft);color:var(--deep);font-weight:700}.t-materials.is-list{grid-template-columns:1fr}.t-materials.is-list .t-material{min-height:86px}@media(max-width:640px){.t-library-summary span{min-width:74px;padding-inline:12px}.t-library-filters label{flex:1 1 140px}.t-library-view{margin-left:0}}
+.t-question-categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0}.t-question-categories button{display:grid;grid-template-columns:36px 1fr auto;gap:8px;align-items:center;min-height:54px;padding:9px 11px;background:var(--fill-paper);border:1px solid var(--line);border-radius:9px;text-align:left;color:var(--deep)}.t-question-categories button:hover,.t-question-categories button[aria-pressed=true]{background:var(--fill-soft);border-color:var(--accent)}.t-question-categories button>span{display:grid;place-items:center;min-height:34px;background:var(--fill-tint);border-radius:7px;font-size:13px;font-weight:800;color:var(--accent)}.t-question-categories button>strong{font-size:13px}.t-question-categories button>small{font-size:12px}@media(max-width:1050px){.t-question-categories{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:680px){.t-question-categories{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:380px){.t-question-categories{grid-template-columns:1fr}}
+
+:root[data-theme="dark"] :is(.hero,.journal-hero,.voice-reading-hero,.voice-entry-banner,.prep-art,.exercise-audio-main){background:var(--feature-surface);color:var(--feature-heading)}
+:root[data-theme="dark"] :is(.hero,.journal-hero,.voice-reading-hero,.voice-entry-banner,.exercise-audio-main) :is(h1,h2,h3,strong){color:var(--feature-heading)}
+:root[data-theme="dark"] .hero p,:root[data-theme="dark"] .journal-hero p,:root[data-theme="dark"] .voice-reading-hero p,:root[data-theme="dark"] .voice-entry-banner small{color:var(--feature-copy)}
+:root[data-theme="dark"] :is(.hero,.journal-hero,.voice-reading-hero,.voice-entry-banner) .eyebrow{color:var(--feature-gold)}
+:root[data-theme="dark"] .hero .btn{background:var(--feature-action);color:var(--feature-action-ink);border-color:var(--feature-action)}
+:root[data-theme="dark"] .hero .btn:hover:not(:disabled){background:#b3d3c1;border-color:#b3d3c1;color:var(--feature-action-ink)}
+:root[data-theme="dark"] .hero .btn:active:not(:disabled){background:#92b7a3;border-color:#92b7a3}
+:root[data-theme="dark"][data-role="teacher"] :is(.t-info-card,.t-rec){background:var(--feature-surface);color:var(--feature-heading)}
+:root[data-theme="dark"][data-role="teacher"] :is(.t-info-card,.t-rec) :is(h2,h3,a){color:var(--feature-heading)}
+:root[data-theme="dark"][data-role="teacher"] :is(.t-info-card,.t-rec) p{color:var(--feature-copy)}
+
+.student-progress-page .sp-periods{display:flex;flex-wrap:wrap;gap:7px;margin-top:17px}
+.student-progress-page .sp-periods button{min-height:44px;padding:7px 13px;border:1px solid var(--line);border-radius:12px;background:var(--fill-paper);color:var(--deep);font:inherit;font-size:12px;cursor:pointer}
+.student-progress-page .sp-periods button:hover{background:var(--fill-soft)}
+.student-progress-page .sp-periods button[aria-pressed=true]{border-color:var(--sp-color);background:var(--fill-sp-soft);color:var(--sp-color);font-weight:700}
+.student-progress-page .sp-legend{margin:17px 0 14px}
+.student-progress-page .sp-plot .sp-lines polygon{fill:var(--sp-color);opacity:.1;stroke:none}
+.student-progress-page .sp-plot .sp-lines polyline{fill:none;stroke:var(--sp-color);stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.student-progress-page .sp-markers{overflow:visible}
+.student-progress-page .sp-point{cursor:pointer;fill:var(--fill-paper);stroke:var(--sp-color);stroke-width:2.5px;transition:r .15s,fill .15s}
+.student-progress-page .sp-point:hover,.student-progress-page .sp-point:focus,.student-progress-page .sp-point.selected{fill:var(--sp-color);r:8;outline:none}
+.student-progress-page svg.sp-date-labels{display:block;width:100%;height:27px;padding:7px 0 0;overflow:visible}
+.student-progress-page .sp-date-labels text{fill:var(--deep);font-family:Arimo,Arial,sans-serif;font-size:11px;font-weight:700}
+.student-progress-page .sp-chart-axis{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px}
+.student-progress-page .sp-chart-axis strong{color:var(--deep);font-size:12px}
+.student-progress-page .sp-chart-axis small{color:var(--muted)}
+.student-progress-page .sp-chart-axis,.student-progress-page .sp-point-detail{margin:9px 0 0 46px;font-size:11px;color:var(--muted)}
+.student-progress-page .sp-point-detail{min-height:25px;color:var(--deep);font-weight:600}
+.student-progress-page .sp-single{display:flex;align-items:center;gap:22px;margin:8px 0 16px;padding:14px 20px;background:var(--fill-sp-soft);border-radius:18px 34px 18px 18px}
+.student-progress-page .sp-single svg{width:102px;height:102px;flex:none;overflow:visible}
+.student-progress-page .sp-ring-track,.student-progress-page .sp-ring-fill{fill:none;stroke-width:9}
+.student-progress-page .sp-ring-track{stroke:var(--line)}
+.student-progress-page .sp-ring-fill{stroke:var(--sp-color);stroke-linecap:round;transform:rotate(-90deg);transform-origin:center}
+.student-progress-page .sp-single strong{display:block;font-size:30px;color:var(--sp-color)}
+.student-progress-page .sp-single p{margin:3px 0;color:var(--deep);font-size:13px;font-weight:600}
+.student-progress-page .sp-single small{color:var(--muted);font-size:12px}
+.student-progress-page .sp-chart-empty{min-height:190px;padding:16px 8px}
+.student-progress-page .sp-chart-empty .btn{margin-top:4px;min-height:44px}
+.student-progress-page .sp-pending{margin:0 0 16px;padding:12px 16px;border-radius:12px;background:var(--fill-palette-sand-059);color:var(--deep);font-size:13px;line-height:1.5}
+@media(max-width:600px){.student-progress-page .sp-single{gap:14px;padding:12px}.student-progress-page .sp-single svg{width:84px;height:84px}.student-progress-page .sp-date-labels span:nth-child(even){display:none}}
+@media(prefers-reduced-motion:reduce){.student-progress-page .sp-point{transition:none}}
+body.reduced-motion .student-progress-page .sp-point{transition:none}
+
+:root[data-theme="dark"] body:not(.teacher) :is(.fullpage,.practice-prep) .fullbar{background:transparent}
+:root[data-theme="dark"] body:not(.teacher) .exercise-footer{background:transparent}
+:root[data-theme="dark"] body:not(.teacher) .exercise .exercise-audio-main{background:var(--exercise-audio-surface);color:var(--feature-heading)}
+:root[data-theme="dark"] body:not(.teacher) .exercise .exercise-audio-main:hover:not(:disabled){background:var(--exercise-audio-hover)}
+:root[data-theme="dark"] body:not(.teacher) .exercise .exercise-audio-main :is(strong,small){color:var(--feature-heading)}
+:root[data-theme="dark"] body:not(.teacher) .exercise-prompt>[data-narration] .btn:first-child{background:var(--exercise-audio-surface);border-color:var(--exercise-audio-surface);color:var(--feature-heading)}
+:root[data-theme="dark"] body:not(.teacher) .exercise-prompt>[data-narration] .btn:first-child:hover:not(:disabled){background:var(--exercise-audio-hover);border-color:var(--exercise-audio-hover)}
+.exercise .exercise-feedback:not(:empty){width:fit-content;max-width:100%;margin-top:18px;border-radius:12px;line-height:1.5}
+.recommended > .btn.wide{margin-top:20px}

@@ -34,6 +34,7 @@ class _QuestionsPageState extends State<QuestionsPage> {
   Timer? _searchTimer;
   List<DemoQuestion> _remoteQuestions = [];
   Map<String, int> _counts = {};
+  Map<String, int> _typeCounts = {};
   @override
   void initState() {
     super.initState();
@@ -93,6 +94,8 @@ class _QuestionsPageState extends State<QuestionsPage> {
           for (final status in ['draft', 'approved', 'rejected', 'inactive'])
             status: (rawCounts[status] as num?)?.toInt() ?? 0,
         };
+        final rawTypes = Map<String, dynamic>.from(result['type_counts'] as Map? ?? {});
+        _typeCounts = {for (final key in structuredQuestionTypes.keys) key:(rawTypes[key] as num?)?.toInt() ?? 0};
         _loading = false;
       });
     } catch (e) {
@@ -214,6 +217,17 @@ class _QuestionsPageState extends State<QuestionsPage> {
             ),
           ],
         ),
+        const SizedBox(height: 16),
+        Text('Jelajahi jenis soal',style:Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: 8),
+        Wrap(spacing: 8,runSpacing: 8,children:[
+          for(final entry in structuredQuestionTypes.entries)
+            ChoiceChip(
+              label: Text('${entry.value.$2}${LearningSession.enabled ? ' (${_typeCounts[entry.key] ?? 0})' : ''}'),
+              selected: _type == entry.value.$2,
+              onSelected: (_) {setState(() => _type = _type == entry.value.$2 ? 'Semua tipe' : entry.value.$2);_load(resetPage:true);},
+            ),
+        ]),
         const SizedBox(height: 16),
         Wrap(
           spacing: 8,

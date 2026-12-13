@@ -20,6 +20,80 @@ void main() {
     },
   );
 
+  test(
+    'attempt geometry separates identical timestamps and keeps 0–100 fixed',
+    () {
+      final stamp = DateTime(2026, 12, 8, 9);
+      final points = [
+        MasteryPoint(recordedAt: stamp, score: 0),
+        MasteryPoint(recordedAt: stamp, score: 100),
+        MasteryPoint(recordedAt: stamp, score: 50),
+      ];
+      final positions = studentChartPositions(points);
+      expect(positions[0].dx, closeTo(.04, 1e-9));
+      expect(positions[1].dx, closeTo(.5, 1e-9));
+      expect(positions[2].dx, closeTo(.96, 1e-9));
+      expect(positions.map((point) => point.dy), [1, 0, .5]);
+      expect(studentChartPeriod(points, 'all', stamp).length, 3);
+    },
+  );
+
+  test(
+    'attempt labels thin on narrow plots while retaining every observation',
+    () {
+      expect(studentChartLabelIndices(4, 500), [0, 1, 2, 3]);
+      expect(studentChartLabelIndices(24, 260), [0, 6, 12, 17, 23]);
+      expect(studentChartLabelIndices(24, 1000).length, 19);
+      expect(
+        studentChartPointLabel(
+          4,
+          MasteryPoint(recordedAt: DateTime(2026, 12, 8, 17, 19), score: 100),
+        ),
+        'Percobaan ke-4 · Nilai 100% · 8 Desember 2026, 17.19',
+      );
+    },
+  );
+
+  testWidgets('multiple results show attempt order and point details on tap', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final stamp = DateTime(2026, 12, 8, 17, 19);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: StudentProgressChart(
+              points: [
+                for (final score in [0, 30, 60, 100])
+                  MasteryPoint(recordedAt: stamp, score: score),
+              ],
+              aspectLabel: 'Huruf',
+              color: Colors.teal,
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(find.text('Urutan latihan'), findsOneWidget);
+    expect(find.text('Total: 4 percobaan latihan'), findsOneWidget);
+    for (var i = 1; i <= 4; i++) {
+      expect(find.text('Ke-$i'), findsOneWidget);
+    }
+    final chart = find.byKey(const ValueKey('student-mastery-history-chart'));
+    final rect = tester.getRect(chart);
+    await tester.tapAt(Offset(rect.left + rect.width * .96, rect.top + 7));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Percobaan ke-4 · Nilai 100% · 8 Desember 2026, 17.19'),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets(
     'single zero observation has a truthful limited-history state and readable values',
     (tester) async {
@@ -43,6 +117,33 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('8 Des 2026 · 09:00'), findsOneWidget);
       expect(find.text('0%'), findsNWidgets(2));
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'single high score and dark reduced-motion chart remain readable',
+    (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ThemeData.dark(),
+          home: MediaQuery(
+            data: const MediaQueryData(disableAnimations: true),
+            child: Scaffold(
+              body: StudentProgressChart(
+                points: [
+                  MasteryPoint(recordedAt: DateTime(2026, 12, 8), score: 95),
+                ],
+                aspectLabel: 'Kata',
+                color: Colors.teal,
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(find.text('95%'), findsOneWidget);
+      expect(find.textContaining('Baru satu hasil'), findsOneWidget);
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
@@ -189,8 +290,10 @@ void main() {
           ),
         ),
       );
-      expect(find.text('8 Des 2025'), findsOneWidget);
-      expect(find.text('8 Des 2026'), findsOneWidget);
+      await tester.tap(find.text('Lihat 2 hasil belajar'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('8 Des 2025'), findsOneWidget);
+      expect(find.textContaining('8 Des 2026'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

@@ -84,6 +84,7 @@ enum AttemptQuestions: string
         $snapshots = DB::table($this->value.'_attempt_answers')->where($this->value.'_attempt_id', $id)->get()->keyBy('id');
         foreach ($answers as $answer) {
             $stored = $snapshots->get($answer->id);
+            $answer->stimulus = StudentQuestionText::stimulus($answer->stimulus, $answer->tipe);
             $answer->penilaian = QuestionAssessment::publicRules(json_decode($stored->assessment_snapshot ?? '{}',true),$answer->tipe);
             $answer->jawaban = $stored->response_text ?? $answer->jawaban;
             $answer->versi = $stored->response_version ?? 0;

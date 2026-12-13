@@ -57,8 +57,7 @@ class _RoleSelectionPageState extends State<RoleSelectionPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: ThemePalette.of(context)
-        .fill(ThemePalette.of(context).background),
+    backgroundColor: Colors.transparent,
     body: Stack(
       fit: StackFit.expand,
       children: [

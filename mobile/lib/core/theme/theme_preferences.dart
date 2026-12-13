@@ -12,9 +12,19 @@ class ThemePreferences extends ChangeNotifier {
   final Future<String?> Function() _read;
   final Future<void> Function(String) _write;
   Future<void> _saving = Future.value();
+  DateTime? _lastToggle;
+  bool get cinematicTransition {
+    final elapsed = _lastToggle == null
+        ? null
+        : DateTime.now().difference(_lastToggle!);
+    return elapsed != null &&
+        !elapsed.isNegative &&
+        elapsed < const Duration(milliseconds: 1200);
+  }
   bool dark = false;
   bool teacher = false;
   Future<void> load() async {
+    _lastToggle = null;
     try {
       dark = await _read() == 'dark';
     } catch (_) {
@@ -24,6 +34,7 @@ class ThemePreferences extends ChangeNotifier {
 
   void toggle() {
     dark = !dark;
+    _lastToggle = DateTime.now();
     final value = dark ? 'dark' : 'light';
     notifyListeners();
     _saving = _saving.then((_) async {
@@ -42,4 +53,5 @@ class ThemePreferences extends ChangeNotifier {
   }
 
   Future<void> get saved => _saving;
+
 }

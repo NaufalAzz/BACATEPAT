@@ -40,6 +40,7 @@ html[data-theme="dark"] .exercise-complete.result-excellent{--result-accent:#a8d
 html[data-theme="dark"] .exercise-complete.result-moderate{--result-accent:#f0c674;--result-wash:#40372c;--result-line:#69563a;--result-ink:#f7e6bd}
 html[data-theme="dark"] .exercise-complete.result-needs{--result-accent:#e2aa91;--result-wash:#3c3233;--result-line:#6b5251;--result-ink:#f2d5c5}
 html[data-theme="dark"] .exercise-complete.result-pending,html[data-theme="dark"] .exercise-complete.result-unavailable{--result-accent:#a8c4d4;--result-wash:#283844;--result-line:#496073;--result-ink:#e7f0f4}
+html[data-theme="dark"] .exercise-complete{background:transparent}
 html[data-theme="dark"] .exercise-complete .completion-actions .btn.primary{color:#17252a}
 @media(max-width:620px){.exercise-complete .completion-hero{gap:16px;padding:25px 22px;border-radius:12px 38px 12px 12px}.exercise-complete .completion-art{width:150px;height:142px}.exercise-complete .completion-result{grid-template-columns:1fr;padding:21px}.exercise-complete .completion-score{min-height:90px;padding-bottom:16px}.exercise-complete .completion-actions .btn{width:100%}.result-action-error{text-align:center}}
 @media(prefers-reduced-motion:reduce){.result-excellent .completion-art .art-accent{animation:none}}

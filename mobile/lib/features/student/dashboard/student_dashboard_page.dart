@@ -34,7 +34,7 @@ class StudentDashboardPage extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(20, 34, 20, AppTokens.space24),
           children: [
             _Greeting(name: student.studentName, className: student.className),
-            if(LearningSession.enabled)const AssignmentReminder(),
+            if (LearningSession.enabled) const AssignmentReminder(),
             const SizedBox(height: 28),
             ReferenceLetterFeature(
               home: true,
@@ -232,7 +232,9 @@ class _VoiceReadingEntry extends StatelessWidget {
               .length
         : null;
     return Material(
-      color: ThemePalette.of(context).fillTone(0xFF176F63),
+      color: ThemePalette.of(context).dark
+          ? ThemePalette.of(context).featuredSurface
+          : ThemePalette.of(context).fillTone(0xFF176F63),
       borderRadius: const BorderRadius.only(
         topLeft: Radius.circular(18),
         topRight: Radius.circular(34),
@@ -253,7 +255,9 @@ class _VoiceReadingEntry extends StatelessWidget {
             children: [
               Icon(
                 Icons.mic_none_rounded,
-                color: ThemePalette.of(context).tone(0xFFFFF0B8),
+                color: ThemePalette.of(context).dark
+                    ? ThemePalette.of(context).featuredGold
+                    : ThemePalette.of(context).tone(0xFFFFF0B8),
                 size: 26,
               ),
               const SizedBox(width: 14),
@@ -264,7 +268,9 @@ class _VoiceReadingEntry extends StatelessWidget {
                     Text(
                       'Baca dengan Suara',
                       style: TextStyle(
-                        color: ThemePalette.of(context).tone(0xFFFFFFFF),
+                        color: ThemePalette.of(context).dark
+                            ? ThemePalette.of(context).featuredHeading
+                            : ThemePalette.of(context).tone(0xFFFFFFFF),
                         fontWeight: FontWeight.w700,
                         fontSize: 16,
                       ),
@@ -277,7 +283,9 @@ class _VoiceReadingEntry extends StatelessWidget {
                           ? 'Belum ada bacaan yang ditugaskan Guru.'
                           : '$available materi dengan bacaan untukmu',
                       style: TextStyle(
-                        color: ThemePalette.of(context).tone(0xFFD5EEE6),
+                        color: ThemePalette.of(context).dark
+                            ? ThemePalette.of(context).featuredCopy
+                            : ThemePalette.of(context).tone(0xFFD5EEE6),
                         fontSize: 11.5,
                       ),
                     ),
@@ -286,7 +294,9 @@ class _VoiceReadingEntry extends StatelessWidget {
               ),
               Icon(
                 Icons.arrow_forward_rounded,
-                color: ThemePalette.of(context).tone(0xFFFFF0B8),
+                color: ThemePalette.of(context).dark
+                    ? ThemePalette.of(context).featuredGold
+                    : ThemePalette.of(context).tone(0xFFFFF0B8),
                 size: 21,
               ),
             ],
@@ -432,7 +442,9 @@ class _Recommendation extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     decoration: BoxDecoration(
-      color: ThemePalette.of(context).fill(ThemePalette.of(context).primary),
+      color: ThemePalette.of(context).dark
+          ? ThemePalette.of(context).featuredSurface
+          : ThemePalette.of(context).fill(ThemePalette.of(context).primary),
       borderRadius: BorderRadius.circular(AppTokens.radiusXLarge),
     ),
     padding: const EdgeInsets.all(AppTokens.space20),
@@ -464,7 +476,9 @@ class _Recommendation extends StatelessWidget {
               '${aspectLabel(material.aspect)} · Tingkat ${material.level}',
               style: TextStyle(
                 fontSize: 11.5,
-                color: ThemePalette.of(context).resolve(Colors.white70),
+                color: ThemePalette.of(context).dark
+                    ? ThemePalette.of(context).featuredCopy
+                    : ThemePalette.of(context).resolve(Colors.white70),
               ),
             ),
             const SizedBox(height: 2),
@@ -476,7 +490,9 @@ class _Recommendation extends StatelessWidget {
                   fontSize: 22,
                   height: 1.25,
                   fontWeight: FontWeight.w400,
-                  color: Color(0xFFFFFFFF),
+                  color: ThemePalette.of(context).dark
+                      ? ThemePalette.of(context).featuredHeading
+                      : const Color(0xFFFFFFFF),
                 ),
               ),
             ),
@@ -493,7 +509,9 @@ class _Recommendation extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 11.5,
                         height: 1.4,
-                        color: ThemePalette.of(context).resolve(Colors.white70),
+                        color: ThemePalette.of(context).dark
+                            ? ThemePalette.of(context).featuredCopy
+                            : ThemePalette.of(context).resolve(Colors.white70),
                       ),
                     ),
                   ),
@@ -503,7 +521,9 @@ class _Recommendation extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFFFFFFFF),
+                      color: ThemePalette.of(context).dark
+                          ? ThemePalette.of(context).featuredHeading
+                          : const Color(0xFFFFFFFF),
                     ),
                   ),
                 ],
@@ -530,21 +550,27 @@ class _Recommendation extends StatelessWidget {
               icon: Icon(
                 Icons.play_arrow_rounded,
                 size: 18,
-                color: ThemePalette.of(context).primary,
+                color: ThemePalette.of(context).dark
+                    ? ThemePalette.of(context).featuredActionInk
+                    : ThemePalette.of(context).primary,
               ),
               label: Text(
                 'Lanjut membaca',
                 style: TextStyle(
                   fontSize: 12.5,
                   fontWeight: FontWeight.w800,
-                  color: ThemePalette.of(context).primary,
+                  color: ThemePalette.of(context).dark
+                      ? ThemePalette.of(context).featuredActionInk
+                      : ThemePalette.of(context).primary,
                 ),
               ),
               style: FilledButton.styleFrom(
                 foregroundColor: ThemePalette.of(context).dark
-                    ? ThemePalette.of(context).text
+                    ? ThemePalette.of(context).featuredActionInk
                     : null,
-                backgroundColor: ThemePalette.of(context).fillTone(0xFFFFFFFF),
+                backgroundColor: ThemePalette.of(context).dark
+                    ? ThemePalette.of(context).featuredAction
+                    : ThemePalette.of(context).fillTone(0xFFFFFFFF),
                 minimumSize: const Size(0, 40),
                 padding: const EdgeInsets.symmetric(
                   horizontal: AppTokens.space16,
@@ -564,15 +590,21 @@ class _Recommendation extends StatelessWidget {
             children: [
               _WordSticker(
                 word: 'buku',
-                background: Color(0xFFFFFFFF),
-                foreground: ThemePalette.of(context).text,
+                background: ThemePalette.of(context).dark
+                    ? ThemePalette.of(context).featuredAction
+                    : const Color(0xFFFFFFFF),
+                foreground: ThemePalette.of(context).dark
+                    ? ThemePalette.of(context).featuredActionInk
+                    : ThemePalette.of(context).text,
                 angle: 0.1,
               ),
               const SizedBox(height: AppTokens.space6),
               _WordSticker(
                 word: 'meja',
                 background: ThemePalette.of(context).accent,
-                foreground: ThemePalette.of(context).text,
+                foreground: ThemePalette.of(context).dark
+                    ? ThemePalette.of(context).featuredActionInk
+                    : ThemePalette.of(context).text,
                 angle: -0.08,
               ),
               const SizedBox(height: AppTokens.space6),
@@ -644,7 +676,9 @@ class _NoRecommendation extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.all(AppTokens.space20),
     decoration: BoxDecoration(
-      color: ThemePalette.of(context).fill(ThemePalette.of(context).primary),
+      color: ThemePalette.of(context).dark
+          ? ThemePalette.of(context).featuredSurface
+          : ThemePalette.of(context).fill(ThemePalette.of(context).primary),
       borderRadius: BorderRadius.circular(AppTokens.radiusXLarge),
     ),
     child: Column(
@@ -666,7 +700,9 @@ class _NoRecommendation extends StatelessWidget {
             fontSize: 20,
             height: 1.3,
             fontWeight: FontWeight.w600,
-            color: Color(0xFFFFFFFF),
+            color: ThemePalette.of(context).dark
+                ? ThemePalette.of(context).featuredHeading
+                : const Color(0xFFFFFFFF),
           ),
         ),
         const SizedBox(height: AppTokens.space16),
@@ -675,21 +711,27 @@ class _NoRecommendation extends StatelessWidget {
           icon: Icon(
             Icons.arrow_forward_rounded,
             size: 18,
-            color: ThemePalette.of(context).primary,
+            color: ThemePalette.of(context).dark
+                ? ThemePalette.of(context).featuredActionInk
+                : ThemePalette.of(context).primary,
           ),
           label: Text(
             buttonLabel,
             style: TextStyle(
               fontSize: 12.5,
               fontWeight: FontWeight.w800,
-              color: ThemePalette.of(context).primary,
+              color: ThemePalette.of(context).dark
+                  ? ThemePalette.of(context).featuredActionInk
+                  : ThemePalette.of(context).primary,
             ),
           ),
           style: FilledButton.styleFrom(
             foregroundColor: ThemePalette.of(context).dark
-                ? ThemePalette.of(context).text
+                ? ThemePalette.of(context).featuredActionInk
                 : null,
-            backgroundColor: ThemePalette.of(context).fillTone(0xFFFFFFFF),
+            backgroundColor: ThemePalette.of(context).dark
+                ? ThemePalette.of(context).featuredAction
+                : ThemePalette.of(context).fillTone(0xFFFFFFFF),
             minimumSize: const Size(0, 40),
             padding: const EdgeInsets.symmetric(horizontal: AppTokens.space16),
             shape: RoundedRectangleBorder(

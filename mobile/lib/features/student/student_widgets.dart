@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_tokens.dart';
 import '../../core/components/reference_design.dart';
+import '../../core/motion/app_motion.dart';
 
 abstract final class StudentColors {
   static const mint = AppTokens.mint;
@@ -126,47 +127,49 @@ class StudentAction extends StatelessWidget {
   final bool expanded;
 
   @override
-  Widget build(BuildContext context) => FilledButton.icon(
-    onPressed: onPressed,
-    icon: Icon(
-      icon,
-      color: ThemePalette.of(context).dark
-          ? ThemePalette.of(context).onPrimaryAction
-          : iconColor == null
-          ? null
-          : ThemePalette.of(context).resolve(iconColor!),
-      size: 20,
-    ),
-    label: Text(
-      label,
-      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+  Widget build(BuildContext context) => MotionPress(
+    child: FilledButton.icon(
+      onPressed: onPressed,
+      icon: Icon(
+        icon,
         color: ThemePalette.of(context).dark
             ? ThemePalette.of(context).onPrimaryAction
+            : iconColor == null
+            ? null
+            : ThemePalette.of(context).resolve(iconColor!),
+        size: 20,
+      ),
+      label: Text(
+        label,
+        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+          color: ThemePalette.of(context).dark
+              ? ThemePalette.of(context).onPrimaryAction
+              : textColor == null
+              ? ThemePalette.of(context).surface
+              : ThemePalette.of(context).resolve(textColor!),
+          fontWeight: FontWeight.w700,
+          fontSize: 14,
+        ),
+      ),
+      style: FilledButton.styleFrom(
+        minimumSize: Size(
+          expanded ? double.infinity : AppTokens.minimumTouchTarget,
+          AppTokens.studentButtonHeight,
+        ),
+        backgroundColor: ThemePalette.of(context).actionFill(color),
+        foregroundColor: ThemePalette.of(context).dark
+            ? ThemePalette.of(context).onPrimaryAction
             : textColor == null
-            ? ThemePalette.of(context).surface
+            ? ThemePalette.of(context).onAccent
             : ThemePalette.of(context).resolve(textColor!),
-        fontWeight: FontWeight.w700,
-        fontSize: 14,
-      ),
-    ),
-    style: FilledButton.styleFrom(
-      minimumSize: Size(
-        expanded ? double.infinity : AppTokens.minimumTouchTarget,
-        AppTokens.studentButtonHeight,
-      ),
-      backgroundColor: ThemePalette.of(context).actionFill(color),
-      foregroundColor: ThemePalette.of(context).dark
-          ? ThemePalette.of(context).onPrimaryAction
-          : textColor == null
-          ? ThemePalette.of(context).onAccent
-          : ThemePalette.of(context).resolve(textColor!),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppTokens.radiusMedium),
-      ),
-      elevation: 0,
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppTokens.space20,
-        vertical: AppTokens.space12,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppTokens.radiusMedium),
+        ),
+        elevation: 0,
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppTokens.space20,
+          vertical: AppTokens.space12,
+        ),
       ),
     ),
   );
@@ -270,7 +273,7 @@ class StudentChoiceTile extends StatelessWidget {
               )
             : BorderRadius.circular(AppTokens.radiusLarge),
         child: AnimatedContainer(
-          duration: AppTokens.durationFast,
+          duration: AppMotion.duration(context, AppMotion.quick),
           height: largeVisual ? 122 : 80,
           alignment: Alignment.center,
           decoration: BoxDecoration(
@@ -413,11 +416,16 @@ class StudentProgressBar extends StatelessWidget {
           flex: 7,
           child: ClipRRect(
             borderRadius: BorderRadius.circular(AppTokens.radiusRound),
-            child: LinearProgressIndicator(
-              value: (value / max).clamp(0.0, 1.0),
-              minHeight: height,
-              backgroundColor: ThemePalette.of(context).fillTone(0xFFE9EEEC),
-              color: _progressColor(context),
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(end: max > 0 ? (value / max).clamp(0.0, 1.0) : 0),
+              duration: AppMotion.duration(context, AppMotion.entrance),
+              curve: AppMotion.curve,
+              builder: (context, progress, _) => LinearProgressIndicator(
+                value: progress,
+                minHeight: height,
+                backgroundColor: ThemePalette.of(context).fillTone(0xFFE9EEEC),
+                color: _progressColor(context),
+              ),
             ),
           ),
         ),

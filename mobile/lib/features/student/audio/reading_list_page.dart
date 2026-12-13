@@ -136,7 +136,9 @@ class _ReadingHero extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     decoration: BoxDecoration(
-      color: ThemePalette.of(context).fillTone(0xFF176F63),
+      color: ThemePalette.of(context).dark
+          ? ThemePalette.of(context).featuredSurface
+          : ThemePalette.of(context).fillTone(0xFF176F63),
       borderRadius: BorderRadius.only(
         topLeft: Radius.circular(14),
         topRight: Radius.circular(54),

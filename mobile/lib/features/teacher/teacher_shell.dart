@@ -119,8 +119,7 @@ class TeacherShell extends StatelessWidget {
         colorScheme: Theme.of(context).colorScheme.copyWith(
           primary: ThemePalette.of(context).resolve(ReferenceDesign.teacher),
         ),
-        scaffoldBackgroundColor: ThemePalette.of(context)
-            .fill(ReferenceDesign.teacherCanvas),
+        scaffoldBackgroundColor: Colors.transparent,
         textButtonTheme: TextButtonThemeData(
           style: Theme.of(context).textButtonTheme.style?.copyWith(
             foregroundColor: WidgetStatePropertyAll(
@@ -150,6 +149,7 @@ class TeacherShell extends StatelessWidget {
       ),
       child: Builder(
         builder: (context) => Scaffold(
+          backgroundColor: Colors.transparent,
           appBar:
               [
                 'G4',
@@ -287,7 +287,12 @@ class TeacherShell extends StatelessWidget {
             ),
             const SizedBox(height: 26),
             for (final item in const [
-              ('G20', 'Tugas kelas', 'Kelola tugas dan penilaian', Icons.assignment_outlined),
+              (
+                'G20',
+                'Tugas kelas',
+                'Kelola tugas dan penilaian',
+                Icons.assignment_outlined,
+              ),
               (
                 'G11',
                 'Tes diagnostik',

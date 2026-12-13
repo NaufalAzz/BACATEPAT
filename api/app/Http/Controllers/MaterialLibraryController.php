@@ -10,6 +10,19 @@ use Illuminate\Support\Str;
 
 class MaterialLibraryController
 {
+    private function path(int $student)
+    {
+        return app(MaterialLibrary::class)->accessible($student)
+            ->leftJoin('material_completions as completion', function ($join) use ($student) {
+                $join->on('completion.material_id', '=', 'materials.id')->where('completion.student_id', $student);
+            })
+            ->select('materials.id', 'materials.aspect_code', 'materials.level', 'materials.title', 'materials.estimated_minutes', 'completion.completed_at')
+            ->orderBy('materials.level')
+            ->orderByRaw("CASE materials.aspect_code WHEN 'huruf' THEN 1 WHEN 'suku_kata' THEN 2 WHEN 'kata' THEN 3 WHEN 'kalimat' THEN 4 ELSE 5 END")
+            ->orderByRaw('CASE WHEN materials.estimated_minutes IS NULL THEN 1 ELSE 0 END')
+            ->orderBy('materials.estimated_minutes')->orderBy('materials.title')->orderBy('materials.id')->get();
+    }
+
     private function student(Request $r): int
     {
         return DB::table('students')->where('user_id',$r->user()->id)->where('status','aktif')->firstOrFail()->id;
@@ -18,10 +31,21 @@ class MaterialLibraryController
     public function index(Request $r)
     {
         $data=$r->validate(['q'=>'sometimes|string|max:150','aspek'=>'sometimes|exists:learning_aspects,code']);
-        return app(MaterialLibrary::class)->accessible($this->student($r))
+        $student = $this->student($r);
+        $page = app(MaterialLibrary::class)->accessible($student)
+            ->select('materials.*')
+            ->selectSub(DB::table('material_completions')
+                ->select('completed_at')
+                ->whereColumn('material_id', 'materials.id')
+                ->where('student_id', $student)
+                ->limit(1), 'completed_at')
             ->when($data['q']??null,fn($q,$text)=>$q->where('title','like','%'.$text.'%'))
             ->when($data['aspek']??null,fn($q,$aspect)=>$q->where('aspect_code',$aspect))
-            ->orderBy('title')->paginate(30);
+            ->orderBy('materials.level')
+            ->orderByRaw("CASE materials.aspect_code WHEN 'huruf' THEN 1 WHEN 'suku_kata' THEN 2 WHEN 'kata' THEN 3 WHEN 'kalimat' THEN 4 ELSE 5 END")
+            ->orderByRaw('CASE WHEN materials.estimated_minutes IS NULL THEN 1 ELSE 0 END')
+            ->orderBy('materials.estimated_minutes')->orderBy('materials.title')->orderBy('materials.id')->paginate(30);
+        return response()->json(array_merge($page->toArray(), ['path' => $this->path($student)]));
     }
 
     public function show(Request $r, int $id)
@@ -30,15 +54,15 @@ class MaterialLibraryController
         $material=app(MaterialLibrary::class)->accessible($student)->where('id',$id)->firstOrFail();
         $material->completed_at=DB::table('material_completions')->where('material_id',$id)->where('student_id',$student)->value('completed_at');
         $material->practice_available=DB::table('questions')->where('material_id',$id)->where('aspect_code',$material->aspect_code)->where('level',$material->level)->where('review_status','approved')->whereIn('usage_scope',['practice','both'])->exists();
-        return ['data'=>$material];
+        return ['data'=>$material, 'path'=>$this->path($student)];
     }
 
     public function complete(Request $r, int $id)
     {
         $student=$this->student($r);
         app(MaterialLibrary::class)->accessible($student)->where('id',$id)->firstOrFail();
-        DB::table('material_completions')->insertOrIgnore(['material_id'=>$id,'student_id'=>$student,'completed_at'=>now()]);
-        return ['success'=>true];
+        $created=DB::table('material_completions')->insertOrIgnore(['material_id'=>$id,'student_id'=>$student,'completed_at'=>now()])===1;
+        return ['success'=>true,'newly_completed'=>$created,'completed_at'=>DB::table('material_completions')->where('material_id',$id)->where('student_id',$student)->value('completed_at')];
     }
 
     public function upload(Request $r)

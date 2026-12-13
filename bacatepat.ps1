@@ -2,6 +2,7 @@ param(
     [ValidateSet('start','stop','status','check','restart')][string]$Action = 'start',
     [ValidateSet('none','chrome','edge','android')][string]$Mobile = 'none',
     [ValidateSet('usb','lan')][string]$Connection = 'usb',
+    [switch]$LAN,
     [string]$DeviceId,
     [string]$LanAddress,
     [ValidateRange(1024,65535)][int]$ApiPort = 8000,
@@ -31,11 +32,14 @@ try {
         if ($WebPort -eq 5174 -and $previousSettings.webPort) { $WebPort = [int]$previousSettings.webPort }
         if ($MobilePort -eq 5175 -and $previousSettings.mobilePort) { $MobilePort = [int]$previousSettings.mobilePort }
     }
+    if ($LAN) { $Connection = 'lan' }
     $running = $state -and (Test-OwnedProcess $state.owner)
     if ($Action -eq 'status') {
         if (!$running) { Write-Output 'BACATEPAT: STOPPED'; exit 0 }
         Write-Output "BACATEPAT: $($state.status); Gemini $($state.generation)"
         foreach ($service in $state.services) { Write-Output "$($service.name): $(if(Test-OwnedProcess $service){'RUNNING'}else{'STOPPED'}) $($service.url)" }
+        $savedSettings=Get-Content -LiteralPath (Join-Path $runtime 'settings.json') -Raw -ErrorAction SilentlyContinue | ConvertFrom-Json
+        if ($savedSettings.connection -eq 'lan') { Write-Output "LAN APK API: http://$($savedSettings.mobileHost):$($savedSettings.apiPort)/api/v1" }
         exit 0
     }
     if ($Action -eq 'stop') {
@@ -98,12 +102,17 @@ try {
         }
     }
     $adb = ''; $device = ''; $apiBind = '127.0.0.1'; $mobileHost = '127.0.0.1'
+    if ($Connection -eq 'lan') {
+        $mobileHost=Resolve-LanAddress $LanAddress
+        Test-PrivateLanProfile $mobileHost
+        $apiBind=$mobileHost
+        Write-Output "LAN: $mobileHost; API hanya di antarmuka ini. MySQL tetap lokal."
+    } elseif ($LanAddress) { throw '-LanAddress hanya berlaku bersama -LAN atau -Connection lan.' }
     if ($Mobile -eq 'android') {
         $adb = Resolve-Adb $root
         $devices = @(ConvertFrom-AdbDevices (Invoke-Adb $adb @('devices','-l')))
         $device = Select-AndroidDevice $devices $DeviceId
-        if ($Connection -eq 'lan') { $mobileHost=Resolve-LanAddress $LanAddress; $apiBind='0.0.0.0' }
-        Write-Output "Android: $device; koneksi $Connection"
+        Write-Output "Android: $device via $(Get-AndroidTransport $device); API $(if($Connection -eq 'lan'){'LAN'}else{'ADB reverse'})"
     }
     $ports = @($ApiPort,$WebPort)
     if ($Mobile -in @('chrome','edge')) { $ports += $MobilePort }
@@ -150,6 +159,11 @@ try {
             $started = if(Test-Path $statePath){Get-Content $statePath -Raw | ConvertFrom-Json}else{$null}
             if ($started -and $started.owner.id -eq $supervisor.Id -and $started.status -eq 'ready') {
                 foreach ($service in $started.services) { Write-Output "$($service.name): RUNNING $($service.url)" }
+                if ($Connection -eq 'lan') {
+                    $lanApi="http://$($mobileHost):$ApiPort/api/v1"
+                    Write-Output "APK LAN API: $lanApi"
+                    Write-Output "Debug APK: flutter build apk --debug --dart-define=API_BASE_URL=$lanApi (jalankan dari mobile; build ulang bila IP berubah)."
+                }
                 Write-Output 'Shutdown: .\bacatepat.ps1 stop'; exit 0
             }
         } while ((Get-Date) -lt $deadline)

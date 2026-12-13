@@ -36,15 +36,17 @@ class StudentShell extends StatelessWidget {
               : original,
         ),
         child: Scaffold(
-          backgroundColor: ThemePalette.of(context)
-              .fill(ThemePalette.of(context).background),
+          backgroundColor: Colors.transparent,
           appBar: ['S6', 'S11'].contains(id)
               ? null
               : AppBar(
                   toolbarHeight: 88,
                   titleSpacing: 22,
-                  backgroundColor: ThemePalette.of(context)
-                      .fill(ThemePalette.of(context).background),
+                  backgroundColor: ThemePalette.of(context).dark &&
+                          ['S3', 'S7', 'S12'].contains(id)
+                      ? Colors.transparent
+                      : ThemePalette.of(context)
+                          .fill(ThemePalette.of(context).background),
                   surfaceTintColor: Colors.transparent,
                   scrolledUnderElevation: 0,
                   automaticallyImplyLeading: !primary,

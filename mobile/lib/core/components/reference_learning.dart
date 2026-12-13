@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_tokens.dart';
 import 'reference_design.dart';
+import '../motion/app_motion.dart';
 
 class ReferenceLearningTile extends StatelessWidget {
   const ReferenceLearningTile({
@@ -26,106 +27,108 @@ class ReferenceLearningTile extends StatelessWidget {
   final Widget? trailing;
   final bool teacher;
   @override
-  Widget build(BuildContext context) => Material(
-    color: teacher
-        ? Colors.transparent
-        : ThemePalette.of(context).fill(ThemePalette.of(context).surface),
-    shape: teacher
-        ? Border(
-            bottom: BorderSide(
-              color: ThemePalette.of(context)
-                  .stroke(ReferenceDesign.teacherHairline),
+  Widget build(BuildContext context) => MotionPress(
+    child: Material(
+      color: teacher
+          ? Colors.transparent
+          : ThemePalette.of(context).fill(ThemePalette.of(context).surface),
+      shape: teacher
+          ? Border(
+              bottom: BorderSide(
+                color: ThemePalette.of(context)
+                    .stroke(ReferenceDesign.teacherHairline),
+              ),
+            )
+          : RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+              side: BorderSide(color: ThemePalette.of(context).outline),
             ),
-          )
-        : RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-            side: BorderSide(color: ThemePalette.of(context).outline),
-          ),
-    child: InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(14),
-      child: Padding(
-        padding: EdgeInsets.all(teacher ? 16 : 13),
-        child: Row(
-          children: [
-            Container(
-              width: teacher ? 54 : 66,
-              height: teacher ? 58 : 72,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: ThemePalette.of(context).fill(tint),
-                borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(10),
-                  topRight: Radius.circular(26),
-                  bottomLeft: Radius.circular(10),
-                  bottomRight: Radius.circular(10),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(14),
+        child: Padding(
+          padding: EdgeInsets.all(teacher ? 16 : 13),
+          child: Row(
+            children: [
+              Container(
+                width: teacher ? 54 : 66,
+                height: teacher ? 58 : 72,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: ThemePalette.of(context).fill(tint),
+                  borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(10),
+                    topRight: Radius.circular(26),
+                    bottomLeft: Radius.circular(10),
+                    bottomRight: Radius.circular(10),
+                  ),
+                ),
+                child: Text(
+                  glyph,
+                  style: const TextStyle(
+                    fontSize: 26,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
               ),
-              child: Text(
-                glyph,
-                style: const TextStyle(
-                  fontSize: 26,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (eyebrow != null) ...[
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (eyebrow != null) ...[
+                      Text(
+                        eyebrow!.toUpperCase(),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 9.5,
+                          letterSpacing: 0.9,
+                          fontWeight: FontWeight.w700,
+                          color: ThemePalette.of(context)
+                              .resolve(ReferenceDesign.teacherBody),
+                        ),
+                      ),
+                      const SizedBox(height: 5),
+                    ],
                     Text(
-                      eyebrow!.toUpperCase(),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 9.5,
-                        letterSpacing: 0.9,
+                      title,
+                      style: const TextStyle(
+                        fontSize: 16,
                         fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      subtitle,
+                      style: TextStyle(
+                        fontSize: 13,
                         color: ThemePalette.of(context)
                             .resolve(ReferenceDesign.teacherBody),
                       ),
                     ),
-                    const SizedBox(height: 5),
+                    if (progress != null) ...[
+                      const SizedBox(height: 10),
+                      LinearProgressIndicator(
+                        value: progress!.clamp(0, 1),
+                        minHeight: 4,
+                        color: ThemePalette.of(context).primary,
+                        backgroundColor: ThemePalette.of(context).outline,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ],
                   ],
-                  Text(
-                    title,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    subtitle,
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: ThemePalette.of(context)
-                          .resolve(ReferenceDesign.teacherBody),
-                    ),
-                  ),
-                  if (progress != null) ...[
-                    const SizedBox(height: 10),
-                    LinearProgressIndicator(
-                      value: progress!.clamp(0, 1),
-                      minHeight: 4,
-                      color: ThemePalette.of(context).primary,
-                      backgroundColor: ThemePalette.of(context).outline,
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-            const SizedBox(width: 9),
-            trailing ??
-                Icon(
-                  Icons.arrow_forward,
-                  color: ThemePalette.of(context).mutedText,
-                  size: 20,
                 ),
-          ],
+              ),
+              const SizedBox(width: 9),
+              trailing ??
+                  Icon(
+                    Icons.arrow_forward,
+                    color: ThemePalette.of(context).mutedText,
+                    size: 20,
+                  ),
+            ],
+          ),
         ),
       ),
     ),
