@@ -19,9 +19,11 @@ class PracticeController
         $student = $this->student($request);
         $teacher = DB::table('classes')->where('id', $student->current_class_id)->value('teacher_id');
         $materials = DB::table('materials as m')->whereIn('m.id', app(\App\Services\MaterialLibrary::class)->accessible($student->id)->select('id'))
-            ->whereExists(function ($q) {
+            ->whereExists(function ($q) use ($teacher, $student) {
                 $q->selectRaw('1')->from('questions as q')->whereColumn('q.material_id', 'm.id')->whereColumn('q.aspect_code', 'm.aspect_code')
-                    ->whereColumn('q.level', 'm.level')->where('q.review_status', 'approved')->whereIn('q.usage_scope', ['practice', 'both']);
+                    ->whereColumn('q.level', 'm.level')->where('q.teacher_id', $teacher)
+                    ->where('q.review_status', 'approved')->whereIn('q.usage_scope', ['practice', 'both'])
+                    ->when(! $student->parent_consent, fn ($query) => $query->where('q.question_type', '!=', 'oral_reading'));
             })->orderBy('m.title')->paginate(30, ['m.id as materi_id', 'm.title as judul', 'm.content as konten', 'm.aspect_code as aspek', 'm.level as tingkat']);
 
         return $materials;
@@ -37,6 +39,7 @@ class PracticeController
 
         return DB::transaction(function () use ($request, $data, $oralReadingOnly) {
             $student = $this->student($request);
+            abort_if($oralReadingOnly && ! $student->parent_consent, 403, 'Persetujuan wali diperlukan untuk latihan baca lisan.');
             $teacher = DB::table('classes')->where('id', $student->current_class_id)->value('teacher_id');
             $material = app(\App\Services\MaterialLibrary::class)->accessible($student->id)->where('id', $data['materi_id'])->firstOrFail();
             $attempts = DB::table('practice_attempts')->where('student_id', $student->id)->where('material_id', $material->id);
@@ -67,6 +70,12 @@ class PracticeController
                             ->whereIn('available_other_questions.usage_scope', ['both', 'practice'])
                             ->where('available_other_questions.question_type', '!=', 'oral_reading'));
                 });
+                if (! $student->parent_consent) {
+                    $runningQuery->whereNotExists(fn ($query) => $query->selectRaw('1')
+                        ->from('practice_attempt_answers as oral_answers')
+                        ->whereColumn('oral_answers.practice_attempt_id', 'practice_attempts.id')
+                        ->where('oral_answers.question_type', 'oral_reading'));
+                }
             }
             $running = $runningQuery->value('id');
             if ($running) {
@@ -76,6 +85,7 @@ class PracticeController
                 ->where('aspect_code', $material->aspect_code)->where('level', $material->level)->where('review_status', 'approved')
                 ->whereIn('usage_scope', ['both', 'practice'])
                 ->when($oralReadingOnly, fn ($query) => $query->where('question_type', 'oral_reading'))
+                ->when(! $student->parent_consent, fn ($query) => $query->where('question_type', '!=', 'oral_reading'))
                 ->orderBy('id')->get();
             abort_if($questions->isEmpty(), 422, 'Belum ada soal latihan yang disetujui.');
             $recommendation = DB::table('recommendations')->where('student_id', $student->id)->where('class_id', $student->current_class_id)

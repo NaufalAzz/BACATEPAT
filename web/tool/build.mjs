@@ -1,4 +1,4 @@
-import {cp, mkdir, readFile, writeFile, readdir, stat} from 'node:fs/promises';
+import {cp, mkdir, readFile, writeFile, readdir, stat, rm} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
@@ -28,6 +28,8 @@ export function config(env=process.env) {
     for(const [key,value] of [['PUBLIC_SITE_URL',env.PUBLIC_SITE_URL],['PUBLIC_API_BASE',base]]) {
       let u;try{u=new URL(value);}catch{throw Error(`${key} wajib berupa URL HTTPS production.`);}
       if(u.protocol!=='https:'||/^(localhost|127\.|0\.|\[::1\])/.test(u.hostname)||u.username||u.password||u.search||u.hash) throw Error(`${key} production tidak valid.`);
+      if(key==='PUBLIC_SITE_URL'&&u.pathname!=='/')throw Error('PUBLIC_SITE_URL harus menunjuk root website; aset menggunakan path absolut.');
+      if(key==='PUBLIC_API_BASE'&&u.pathname.replace(/\/$/,'')!=='/api/v1')throw Error('PUBLIC_API_BASE harus berakhir tepat pada /api/v1.');
     }
   }
   return {apiBase:base, environment:env.APP_ENV||'development'};
@@ -44,5 +46,14 @@ if(process.argv[1]===fileURLToPath(import.meta.url)) {
   const hashes=await assets(dist);
   await writeFile(path.join(dist,'config.json'),JSON.stringify(cfg));
   await writeFile(path.join(dist,'asset-version.json'),JSON.stringify({codeVersion,version:createHash('sha256').update(JSON.stringify(hashes)).digest('hex')}));
+  const oldBundles=(await readdir(dist,{withFileTypes:true}))
+    .filter(entry=>entry.isDirectory()&&/^src-[a-f0-9]{16}$/.test(entry.name)&&entry.name!==bundle);
+  const previous=await Promise.all(oldBundles.map(async entry=>({name:entry.name,modified:(await stat(path.join(dist,entry.name))).mtimeMs})));
+  previous.sort((a,b)=>b.modified-a.modified);
+  for(const entry of previous.slice(1)){
+    const oldBundle=path.resolve(dist,entry.name);
+    if(!oldBundle.startsWith(dist+path.sep))throw Error('Invalid build bundle path.');
+    await rm(oldBundle,{recursive:true,force:true});
+  }
   console.log(`Build selesai: dist; ${Object.keys(hashes).length} MP3 identik. Public release HOLD.`);
 }

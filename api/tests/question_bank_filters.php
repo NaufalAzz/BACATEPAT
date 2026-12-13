@@ -19,6 +19,8 @@ if (getenv('BACATEPAT_INTEGRATION_TEST') !== '1' || !str_contains(DB::connection
 config(['cache.default' => 'array', 'learning_audio.enabled' => false, 'services.learning_ai.key' => null]);
 Http::preventStrayRequests();
 $checks = 0;
+$studentDataBaseline = collect(['practice_attempts', 'diagnostic_attempts', 'voice_recordings', 'material_completions'])
+    ->mapWithKeys(fn ($table) => [$table => DB::table($table)->count()]);
 DB::beginTransaction();
 try {
     $users = [];
@@ -110,7 +112,7 @@ try {
     $student = $call('student', 'GET', 'guru/soal', [], 403);
     if (count($call('other', 'GET', 'guru/soal')['data']) !== 0) throw new RuntimeException('Cross-teacher question leaked.');
     foreach (['practice_attempts', 'diagnostic_attempts', 'voice_recordings', 'material_completions'] as $table) {
-        if (DB::table($table)->exists()) throw new RuntimeException('Teacher question workflow created student data in '.$table);
+        if (DB::table($table)->count() !== $studentDataBaseline[$table]) throw new RuntimeException('Teacher question workflow created student data in '.$table);
     }
     echo "PASS: $checks focused API checks across eight question types, filters, status counts, ownership, and role access.\n";
 } finally {

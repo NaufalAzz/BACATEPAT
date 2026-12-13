@@ -7,6 +7,7 @@ import '../../../core/theme/app_tokens.dart';
 import '../../teacher/teacher_demo_store.dart';
 import '../student_demo_store.dart';
 import '../student_widgets.dart';
+import '../adaptive_learning_card.dart';
 import '../../../core/components/reference_design.dart';
 import '../../../core/components/reference_learning.dart';
 import '../../../core/api/learning_session.dart';
@@ -35,6 +36,8 @@ class StudentDashboardPage extends StatelessWidget {
           children: [
             _Greeting(name: student.studentName, className: student.className),
             if (LearningSession.enabled) const AssignmentReminder(),
+            if (LearningSession.enabled)
+              AdaptiveLearningCard(key: ValueKey('adaptive-${recommendation?.id ?? 0}-${student.activities.length}')),
             const SizedBox(height: 28),
             ReferenceLetterFeature(
               home: true,

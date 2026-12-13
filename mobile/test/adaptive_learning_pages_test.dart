@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/app/app_session.dart';
 import 'package:mobile/features/student/dashboard/student_dashboard_page.dart';
+import 'package:mobile/features/student/adaptive_learning_card.dart';
 import 'package:mobile/features/student/mastery_history_chart.dart';
 import 'package:mobile/features/student/progress/student_progress_page.dart';
 import 'package:mobile/features/student/progress/student_progress_chart.dart';
@@ -17,6 +18,25 @@ void main() {
   setUp(() {
     student.resetForTests();
     AppSession.startStudent(user: 101, student: 1);
+  });
+
+  testWidgets('mistake review shows finalized aspect guidance and pending state', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: Scaffold(body: SingleChildScrollView(
+      child: AdaptiveMistakeReviewSection(review: {
+        'pending': false,
+        'items': [
+          {'aspect': 'huruf', 'label': 'Huruf awal kata', 'count': 2,
+           'material_id': 42, 'practice_available': true},
+        ],
+      }),
+    ))));
+    expect(find.text('Ayo Belajar Lagi'), findsOneWidget);
+    expect(find.text('Huruf awal kata'), findsOneWidget);
+    expect(find.text('Coba latihan'), findsOneWidget);
+    await tester.pumpWidget(const MaterialApp(home: Scaffold(body:
+      AdaptiveMistakeReviewSection(review: {'pending': true, 'items': []}))));
+    expect(find.textContaining('Penilaian masih ditunggu'), findsOneWidget);
+    expect(find.text('Coba latihan'), findsNothing);
   });
 
   testWidgets('student dashboard recommends only after complete diagnostic', (

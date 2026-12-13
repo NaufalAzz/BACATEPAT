@@ -53,7 +53,12 @@ class MaterialLibraryController
         $student=$this->student($r);
         $material=app(MaterialLibrary::class)->accessible($student)->where('id',$id)->firstOrFail();
         $material->completed_at=DB::table('material_completions')->where('material_id',$id)->where('student_id',$student)->value('completed_at');
-        $material->practice_available=DB::table('questions')->where('material_id',$id)->where('aspect_code',$material->aspect_code)->where('level',$material->level)->where('review_status','approved')->whereIn('usage_scope',['practice','both'])->exists();
+        $studentRow=DB::table('students')->find($student);
+        $teacher=DB::table('classes')->where('id',$studentRow->current_class_id)->value('teacher_id');
+        $material->practice_available=DB::table('questions')->where('material_id',$id)->where('teacher_id',$teacher)
+            ->where('aspect_code',$material->aspect_code)->where('level',$material->level)
+            ->where('review_status','approved')->whereIn('usage_scope',['practice','both'])
+            ->when(! $studentRow->parent_consent,fn($q)=>$q->where('question_type','!=','oral_reading'))->exists();
         return ['data'=>$material, 'path'=>$this->path($student)];
     }
 

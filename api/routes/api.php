@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ActivityController;
+use App\Http\Controllers\AdaptiveLearningController;
 use App\Http\Controllers\AiDraftController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ClassController;
@@ -29,6 +30,7 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
     Route::put('auth/password', [AuthController::class, 'password'])->middleware(RequireRole::class.':guru');
 
     Route::prefix('guru')->middleware(RequireRole::class.':guru')->group(function () {
+        Route::get('siswa/{id}/adaptif', [AdaptiveLearningController::class, 'teacher']);
         Route::get('tugas', [\App\Http\Controllers\AssignmentController::class, 'index']);
         Route::post('tugas', [\App\Http\Controllers\AssignmentController::class, 'save']);
         Route::get('tugas/{id}', [\App\Http\Controllers\AssignmentController::class, 'show']);
@@ -105,6 +107,7 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
     });
 
     Route::prefix('siswa')->middleware(RequireRole::class.':siswa')->group(function () {
+        Route::get('adaptif', [AdaptiveLearningController::class, 'student']);
         Route::get('tugas', [\App\Http\Controllers\AssignmentController::class, 'index']);
         Route::get('tugas/{id}', [\App\Http\Controllers\AssignmentController::class, 'show']);
         Route::post('tugas/{id}/mulai', [\App\Http\Controllers\AssignmentController::class, 'start']);

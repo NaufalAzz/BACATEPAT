@@ -1,6 +1,8 @@
 dist/
 .cache/
 .env
+.env.*
+!.env.*.example
 node_modules/
 review/fixture.json
 __pycache__/

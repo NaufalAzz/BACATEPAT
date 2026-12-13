@@ -2,6 +2,7 @@ import {questionLabel} from './question-bank.js';
 import {narrationControl,bindNarration} from './narration.js';
 import {escape as esc,img,arrow,link,empty,errorHTML,button,aspect,field,textarea,select,checkbox,formHTML,bindForm,submitButton,initials} from './ui.js';
 import {profileHTML,bindProfile} from './profile.js';
+import {adaptiveTeacherHTML} from './adaptive-learning.js';
 const endpoint={siswa:'siswa',kelas:'kelas',materi:'materi',soal:'soal',diagnostik:'diagnostik'};
 const order=['huruf','suku_kata','kata','kalimat'];
 const searchIcon='<svg class="t-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg>';
@@ -172,18 +173,19 @@ export async function teacherPage(ctx,render){const [,,page,idStr]=ctx.route.spl
     const s=(await ctx.api.get(`guru/siswa/${id}`)).data;
     if(!ctx.isCurrent(pageEpoch))return;
     const cls=className(d,s.current_class_id);const score=masteryScore(d,s.id);const rows=latestMastery(d,s.id);
-    const [practiceResult,diagnosticResult,evaluationResult]=await Promise.allSettled([ctx.api.get(`guru/siswa/${id}/latihan`),ctx.api.get(`guru/siswa/${id}/diagnostik`),ctx.api.get(`guru/siswa/${id}/evaluasi`)]);
+    const [practiceResult,diagnosticResult,evaluationResult,adaptiveResult]=await Promise.allSettled([ctx.api.get(`guru/siswa/${id}/latihan`),ctx.api.get(`guru/siswa/${id}/diagnostik`),ctx.api.get(`guru/siswa/${id}/evaluasi`),ctx.api.get(`guru/siswa/${id}/adaptif`)]);
     if(!ctx.isCurrent(pageEpoch))return;
     const practice=practiceResult.status==='fulfilled'?(practiceResult.value.data||[]):[];
     const diagnostics=diagnosticResult.status==='fulfilled'?(diagnosticResult.value.data||[]):[];
     const evaluations=evaluationResult.status==='fulfilled'?(evaluationResult.value.data||[]):[];
+    const adaptive=adaptiveResult.status==='fulfilled'?adaptiveResult.value.data:null;
     const failedSources=[['Riwayat latihan',practiceResult],['hasil diagnostik',diagnosticResult],['penilaian guru',evaluationResult]].filter(([,result])=>result.status==='rejected').map(([title])=>title);
     const tabRows={practice,diagnostics,evaluations,records:d.recordings,historyUnavailable:failedSources.length===3,historyWarning:failedSources.length?`Sebagian data tidak dapat dimuat: ${failedSources.join(', ')}.`:''};
     const tabState={tab:'ringkasan',period:'30',aspect:'all',activity:'all'};
     const tabContentHTML=()=>`${tabRows.historyWarning?`<p class="t-detail-source-warning" role="status">${esc(tabRows.historyWarning)}</p>`:''}${detailTabMarkup(tabState.tab,s,d,tabRows,tabState)}`;
     render(`<div class="t-page">${detailHead('Profil belajar siswa',s.nama,`${cls?`Kelas ${cls} · `:''}${s.student_number?`NIS ${s.student_number} · `:''}Akun ${s.status}`, '/guru/siswa', link(detailForm('siswa',id),'Ubah profil','btn outline'))}
       <div class="t-banner"><span class="t-avatar">${esc(initials(s.nama))}<i class="dot"></i></span><div><p class="t-banner-label">Tahap membaca saat ini</p><strong>${esc(stageOf(d,s.id)||'Belum ada pengamatan')}</strong><small>Terakhir belajar ${esc((Object.values(rows).sort((a,b)=>b.id-a.id)[0]?.recorded_at)||'belum ada catatan')}</small></div><div class="t-score"><span class="t-banner-label">Penguasaan</span><b>${score==null?'—':`${score}%`}</b><small>${score==null?'Belum ada data':'Rata-rata aspek terbaru'}</small></div></div>
-      ${studentActionsMarkup(s)}
+      ${studentActionsMarkup(s)}${adaptiveTeacherHTML(adaptive)}
       <div class="t-student-tabs" role="tablist" aria-label="Informasi belajar siswa">${[['ringkasan','Ringkasan'],['perkembangan','Perkembangan'],['riwayat','Riwayat Belajar'],['penilaian','Penilaian Guru']].map(([key,title])=>`<button type="button" role="tab" data-student-tab="${key}" aria-selected="${key==='ringkasan'}">${title}</button>`).join('')}</div><section class="t-student-tab-content" id="student-tab-content" role="tabpanel" aria-live="polite">${tabContentHTML()}</section></div>`);
     const detailRoot=document.querySelector('#main .t-page');
     if(!detailRoot)throw Error('Halaman detail siswa tidak berhasil dirender.');
@@ -198,7 +200,7 @@ export async function teacherPage(ctx,render){const [,,page,idStr]=ctx.route.spl
     requiredAction('reset').onclick=()=>{ctx.modal('Reset kata sandi',formHTML(field('password_baru','Kata sandi baru','','password','required minlength="8" maxlength="72" autocomplete="new-password"')));bindForm(document.querySelector('dialog form'),x=>ctx.api.post(`guru/siswa/${id}/reset-password`,x),{after:()=>{document.querySelector('dialog').close();ctx.notice('Kata sandi diperbarui.');}});};
     requiredAction('consent').onclick=()=>{ctx.modal('Persetujuan wali',formHTML(`<p>Catat hanya berdasarkan persetujuan wali yang benar-benar diperoleh. Mencabut izin menutup akses rekaman.</p>${checkbox('parent','Wali mengizinkan perekaman dan penilaian guru',s.parent_consent)}${checkbox('ai','Wali mengizinkan pemrosesan AI',s.ai_consent)}`));bindForm(document.querySelector('dialog form'),(x,f)=>ctx.api.put(`guru/siswa/${id}/persetujuan`,{persetujuan_wali:f.elements.parent.checked,persetujuan_ai:f.elements.ai.checked}),{after:()=>{document.querySelector('dialog').close();ctx.navigate(ctx.route);}});};
     requiredAction('support').onclick=()=>action(ctx,()=>ctx.api.patch(`guru/siswa/${id}/pendampingan`,{perlu_pendampingan:!s.teacher_support_required}));
-    detailRoot.querySelector('[data-action=recommend]')?.addEventListener('click',e=>{e.preventDefault();ctx.modal('Rekomendasi materi',formHTML(select('materi_id','Materi',d.materials.filter(x=>x.status==='active').map(x=>[x.id,x.title]))+textarea('alasan','Alasan','','required maxlength="500"')));bindForm(document.querySelector('dialog form'),x=>ctx.api.put(`guru/siswa/${id}/rekomendasi`,{...x,materi_id:Number(x.materi_id)}),{after:()=>{document.querySelector('dialog').close();ctx.notice('Rekomendasi tersimpan.');}});});
+    detailRoot.querySelector('[data-action=recommend]')?.addEventListener('click',e=>{e.preventDefault();ctx.modal('Rekomendasi materi',formHTML(select('materi_id','Materi',d.materials.filter(x=>x.status==='active').map(x=>[x.id,x.title]))+textarea('alasan','Alasan','','required maxlength="500"')));bindForm(document.querySelector('dialog form'),x=>ctx.api.put(`guru/siswa/${id}/rekomendasi`,{...x,materi_id:Number(x.materi_id)}),{after:()=>{document.querySelector('dialog').close();ctx.notice('Rekomendasi tersimpan.');ctx.navigate(ctx.route);}});});
     requiredAction('student-report').onclick=()=>download(ctx,`guru/laporan/siswa/${id}`,`siswa-${id}.pdf`);
     requiredAction('student-history').onclick=()=>{tabState.tab='riwayat';drawStudentTab();detailRoot.querySelector('.t-student-tabs').scrollIntoView({block:'nearest',behavior:'smooth'});};
     requiredAction('student-eval').onclick=()=>{tabState.tab='penilaian';drawStudentTab();detailRoot.querySelector('.t-student-tabs').scrollIntoView({block:'nearest',behavior:'smooth'});};return;

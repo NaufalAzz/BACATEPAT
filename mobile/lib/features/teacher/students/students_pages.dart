@@ -13,6 +13,7 @@ import '../../../core/audio/recording_service.dart' show RecordingService;
 import '../../../core/theme/app_tokens.dart';
 import '../../../app/app_session.dart';
 import '../../student/student_demo_store.dart';
+import '../../student/adaptive_learning_card.dart';
 import '../teacher_demo_store.dart';
 import '../teacher_widgets.dart';
 import '../../../core/components/reference_design.dart';
@@ -986,6 +987,7 @@ class StudentDetailPage extends StatelessWidget {
             _StudentBanner(student: student, latestMastery: latestMastery),
             const SizedBox(height: 16),
             _StudentActionSection(student: student),
+            AdaptiveLearningCard(key: ValueKey('adaptive-${student.id}-${recommendation?.id ?? 0}'), studentId: student.id),
             const SizedBox(height: 18),
             _StudentDetailTabs(
               student: student,

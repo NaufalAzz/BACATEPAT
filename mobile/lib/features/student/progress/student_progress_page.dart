@@ -8,6 +8,7 @@ import '../../teacher/teacher_demo_store.dart';
 import '../mastery_history_chart.dart';
 import '../student_demo_store.dart';
 import '../student_widgets.dart';
+import '../adaptive_learning_card.dart';
 import 'student_progress_chart.dart';
 
 String _progressAspectLabel(String code) =>
@@ -146,6 +147,7 @@ class _StudentProgressPageState extends State<StudentProgressPage> {
                   height: 1.5,
                 ),
               ),
+              AdaptiveLearningCard(key: ValueKey('adaptive-progress-${store.masteryHistory.length}'), compact: true, showMistakes: true),
               if (pendingRecordings > 0) ...[
                 const SizedBox(height: 12),
                 Semantics(

@@ -22,13 +22,27 @@ class AssignmentController
                 ->orderByRaw('deadline_at IS NULL')->orderBy('deadline_at');
         }
         $rows = $query->orderByDesc('id')->paginate($upcoming ? 3 : 30);
+        $items = collect($rows->items());
+        $ids = $items->pluck('id');
+        $questionCounts = DB::table('assignment_questions')->whereIn('assignment_id', $ids)
+            ->select('assignment_id')->selectRaw('COUNT(*) as total')->groupBy('assignment_id')->pluck('total', 'assignment_id');
+        $teacherNames = DB::table('users')->whereIn('id', $items->pluck('teacher_id')->unique())->pluck('name', 'id');
+        $attemptCounts = collect();
+        $latestAttempts = collect();
+        if (!$teacher) {
+            $attemptCounts = DB::table('practice_attempts')->where('student_id', $student->id)
+                ->whereIn('assignment_id', $ids)->select('assignment_id')
+                ->selectRaw('COUNT(*) as total, MAX(id) as latest_id')->groupBy('assignment_id')->get()->keyBy('assignment_id');
+            $latestAttempts = DB::table('practice_attempts')->whereIn('id', $attemptCounts->pluck('latest_id'))
+                ->get(['id', 'status', 'score', 'started_at', 'finished_at', 'is_late', 'expires_at'])->keyBy('id');
+        }
         foreach ($rows as $row) {
-            $row->question_count = DB::table('assignment_questions')->where('assignment_id', $row->id)->count();
-            $row->teacher_name = DB::table('users')->where('id', $row->teacher_id)->value('name');
+            $row->question_count = (int) ($questionCounts[$row->id] ?? 0);
+            $row->teacher_name = $teacherNames[$row->teacher_id] ?? null;
             if (!$teacher) {
-                $attempts = DB::table('practice_attempts')->where('assignment_id', $row->id)->where('student_id', $student->id);
-                $row->used_attempts = $attempts->count();
-                $row->latest_attempt = $attempts->orderByDesc('id')->first(['id', 'status', 'score', 'started_at', 'finished_at', 'is_late', 'expires_at']);
+                $attempt = $attemptCounts[$row->id] ?? null;
+                $row->used_attempts = (int) ($attempt->total ?? 0);
+                $row->latest_attempt = $attempt ? ($latestAttempts[$attempt->latest_id] ?? null) : null;
             }
         }
         return $rows;

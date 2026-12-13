@@ -15,6 +15,7 @@ import '../../core/feedback/feedback_manager.dart';
 import '../../core/components/audio_settings_button.dart';
 import '../../core/components/theme_toggle.dart';
 import '../student/learning_narration_button.dart';
+import '../student/adaptive_learning_card.dart';
 import 'youtube_url.dart';
 import 'youtube_embed_native.dart' if (dart.library.js_interop) 'youtube_embed_web.dart';
 import 'private_document_native.dart' if (dart.library.js_interop) 'private_document_web.dart';
@@ -60,7 +61,9 @@ class _LibraryState extends State<MaterialLibraryPage> {
   final collapsedLevels=<int>{};
   final categoryCounts=<String,int>{};
   List<Map<String,dynamic>> items=[],path=[];
-  @override void initState(){super.initState();unawaited(load());if(!widget.teacher)unawaited(_restoreView());}
+  int? adaptiveMaterialId;
+  @override void initState(){super.initState();unawaited(load());if(!widget.teacher){unawaited(_restoreView());unawaited(_loadAdaptive());}}
+  Future<void> _loadAdaptive() async {if(!LearningSession.enabled)return;try{final response=await LearningSession.api.request('siswa/adaptif');final recommendation=response['data']?['recommendation'];if(mounted)setState(()=>adaptiveMaterialId=(recommendation is Map && recommendation['material_id'] is num)?(recommendation['material_id'] as num).toInt():null);}catch(_){}}
   Future<void> _restoreView() async {try{final value=await const FlutterSecureStorage().read(key:'bacatepat.material-view');if(mounted&&value!=null)setState(()=>compact=value=='list');}catch(_){}}
   Future<void> _saveView(bool list) async {try{await const FlutterSecureStorage().write(key:'bacatepat.material-view',value:list?'list':'path');}catch(_){}}
   void _toggleView(){setState(()=>compact=!compact);if(!widget.teacher)unawaited(_saveView(compact));}
@@ -122,8 +125,8 @@ class _LibraryState extends State<MaterialLibraryPage> {
     );
   }
   bool _practiced(Map<String,dynamic> m)=>StudentDemoStore.instance.practiceHistory.any((attempt)=>attempt.materialId==m['id']);
-  bool _recommended(Map<String,dynamic> m)=>nextMaterialInPath(path,0,aspect:aspect)?['id']==m['id'];
-  void _openStudentMaterial(Map<String,dynamic> m)=>Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>MaterialReadingPage(id:m['id'] as int,aspect:aspect))).then((_){if(mounted)load();});
+  bool _recommended(Map<String,dynamic> m)=>adaptiveMaterialId!=null&&path.any((item)=>item['id']==adaptiveMaterialId&& (aspect.isEmpty||item['aspect_code']==aspect))?adaptiveMaterialId==m['id']:nextMaterialInPath(path,0,aspect:aspect)?['id']==m['id'];
+  void _openStudentMaterial(Map<String,dynamic> m)=>Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>MaterialReadingPage(id:m['id'] as int,aspect:aspect))).then((_){if(mounted){load();unawaited(_loadAdaptive());}});
   Widget _studentCard(Map<String,dynamic> m,{bool catalog=false}){
     final scheme=Theme.of(context).colorScheme,completed=m['completed_at']!=null,practiced=_practiced(m),code='${m['aspect_code']}';
     final description='${m['description']??''}'.trim();
@@ -163,6 +166,7 @@ class _LibraryState extends State<MaterialLibraryPage> {
     return LayoutBuilder(builder:(context,constraints)=>ListView(padding:EdgeInsets.symmetric(horizontal:constraints.maxWidth<500?16:24,vertical:20),children:[
       Row(children:[Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(widget.teacher?'Perpustakaan konten':'Baca dan temukan',style:Theme.of(context).textTheme.labelLarge?.copyWith(color:colors.primary)),const SizedBox(height:4),Text(widget.teacher?'Materi Pembelajaran':'Materi Belajar',style:Theme.of(context).textTheme.headlineMedium)])),if(widget.teacher)FilledButton.icon(onPressed:()=>Navigator.pushNamed(context,'/guru/materi/tambah').then((_){if(mounted)load();}),icon:const Icon(Icons.add),label:const Text('Materi baru'))]),
       const SizedBox(height:8),Text(widget.teacher?'Cari dan kelola bacaan menurut aspek dan tingkat.':'Pilih bacaan yang tersedia untuk kelasmu. Kamu bebas memulai dari tahap mana pun.'),
+      if(!widget.teacher)const AdaptiveLearningCard(compact:true),
       if(continueItem!=null)...[const SizedBox(height:16),Card(child:ListTile(title:Text('Terakhir dilatih · ${continueItem['title']}'),subtitle:const Text('Buka kembali bacaan ini'),trailing:const Icon(Icons.arrow_forward_rounded),onTap:()=>Navigator.push(context,MaterialPageRoute<void>(builder:(_)=>MaterialReadingPage(id:continueItem!['id'] as int))).then((_){if(mounted)load();})))],
       if(widget.teacher)...[const SizedBox(height:14),Wrap(spacing:18,runSpacing:8,children:[for(final entry in {'Semua':TeacherDemoStore.instance.materials.length,'Aktif':TeacherDemoStore.instance.materials.where((m)=>m.status=='aktif').length,'Draf':TeacherDemoStore.instance.materials.where((m)=>m.status=='draf').length,'Arsip':TeacherDemoStore.instance.materials.where((m)=>m.status=='arsip').length}.entries)Text('${entry.value} ${entry.key}',style:Theme.of(context).textTheme.labelLarge)])],
       const SizedBox(height:20),TextField(controller:query,onSubmitted:(_){page=1;load();},decoration:InputDecoration(labelText:'Cari bacaan',suffixIcon:IconButton(tooltip:'Cari materi',onPressed:(){page=1;load();},icon:const Icon(Icons.search)))),
