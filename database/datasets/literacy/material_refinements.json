@@ -2556,14 +2556,14 @@
       "blocks": [
         {
           "jenis": "text",
-          "teks": "Perhatikan benda di meja, lalu cocokkan dengan nama tertulisnya. Nama benda membantu kita menyampaikan apa yang dibutuhkan. Jangan hanya memilih kata paling pendek; baca semua huruf sebelum mencocokkannya.",
+          "teks": "Amati nama bagian tubuh: mata, telinga, tangan, dan kaki. Baca setiap kata sampai akhir, lalu hubungkan dengan kegunaannya. Mata membantu melihat, sedangkan telinga membantu mendengar.",
           "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
           "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku.",
           "keterangan": "Pahami dulu"
         },
         {
           "jenis": "text",
-          "teks": "Contoh dan pembahasan\nBuku memuat tulisan atau gambar. Pensil digunakan untuk menulis. Penghapus membantu menghapus tulisan pensil. Ketiga kata menyebut benda yang berbeda.",
+          "teks": "Contoh dan pembahasan\nMata membantu melihat. Telinga membantu mendengar. Tangan digunakan untuk memegang benda. Setiap kata menyebut bagian tubuh dengan fungsi yang berbeda.",
           "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
           "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku.",
           "keterangan": "Lihat contoh"
@@ -2571,38 +2571,33 @@
         {
           "jenis": "animation",
           "animation_type": "kata",
-          "keterangan": "Kata dan kegunaannya",
+          "keterangan": "Baca kata mata dan kegunaannya",
           "steps": [
             {
-              "caption": "Buku memuat tulisan atau gambar.",
+              "caption": "Baca ma lalu ta.",
               "parts": [
-                "bu",
-                "ku",
-                "buku"
+                "ma",
+                "ta"
               ],
-              "focus": 2,
-              "illustration": "buku",
-              "audio_path": "assets/audio/alphabet/words/b.mp3"
+              "focus": 0,
+              "illustration": "mata"
             },
             {
-              "caption": "Pensil digunakan untuk menulis.",
-              "parts": [
-                "pen",
-                "sil",
-                "pensil"
-              ],
-              "focus": 2,
-              "illustration": "pensil"
-            },
-            {
-              "caption": "Mata digunakan untuk melihat.",
+              "caption": "Gabungkan ma dan ta menjadi mata.",
               "parts": [
                 "ma",
                 "ta",
                 "mata"
               ],
-              "focus": 2,
-              "illustration": "mata"
+              "focus": 2
+            },
+            {
+              "caption": "Mata membantu kita melihat.",
+              "parts": [
+                "mata",
+                "melihat"
+              ],
+              "focus": 0
             }
           ],
           "atribusi": "Animasi pembelajaran orisinal BACATEPAT berdasarkan materi ini."
@@ -2623,7 +2618,7 @@
         },
         {
           "jenis": "text",
-          "teks": "Lihat meja di sekitarmu. Baca kata buku dan pensil, lalu tunjuk benda yang cocok. Jika bendanya tidak ada, bayangkan kegunaannya dan ceritakan.",
+          "teks": "Baca kata mata dan telinga, lalu hubungkan dengan kegunaannya. Jika nyaman, tunjuk bagian tubuhmu sendiri; jangan menyentuh tubuh teman.",
           "keterangan": "Lihat pola",
           "atribusi": "Contoh orisinal BACATEPAT."
         },
@@ -3065,14 +3060,14 @@
       "blocks": [
         {
           "jenis": "text",
-          "teks": "Baca nama hewan dengan melihat setiap suku katanya. Ciri yang disebut dalam bacaan membantu mengenalinya. Gunakan ciri yang cukup jelas agar satu pertanyaan tidak memiliki banyak jawaban yang sama-sama benar.",
+          "teks": "Daftar memuat beberapa kata dalam urutan. Bacalah nama benda dari entri pertama sampai terakhir. Pindahkan perhatian ke entri berikutnya agar tidak ada kata yang terlewat.",
           "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
           "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku.",
           "keterangan": "Pahami dulu"
         },
         {
           "jenis": "text",
-          "teks": "Contoh dan pembahasan\nIkan hidup di air dan bernapas dengan insang. Kucing mempunyai kumis dan biasa mengeong. Ayam mempunyai paruh dan dua kaki.",
+          "teks": "Contoh dan pembahasan\nDaftar benda: buku, pensil, tas. Baca buku terlebih dahulu, lalu pensil, kemudian tas. Setelah selesai, periksa apakah ketiga kata sudah dibaca.",
           "sumber": "https://repositori.kemendikdasmen.go.id/35908/",
           "atribusi": "Teks dan soal orisinal BACATEPAT. Rujukan cakupan: Sofie Dewayani, Panduan Guru Bahasa Indonesia: Aku Bisa!, edisi revisi 2023. Bukan kutipan buku.",
           "keterangan": "Lihat contoh"
@@ -3180,33 +3175,36 @@
         {
           "jenis": "animation",
           "animation_type": "kalimat",
-          "keterangan": "Cari jawaban dalam bacaan",
+          "keterangan": "Cari tempat dalam bacaan",
           "steps": [
             {
-              "caption": "Baca kegiatan Ayah.",
+              "caption": "Baca: Dina membaca di teras.",
               "parts": [
-                "Ayah",
-                "memasak."
+                "Dina",
+                "membaca",
+                "di",
+                "teras."
               ],
-              "focus": 1
+              "focus": 3
             },
             {
-              "caption": "Pertanyaan: Apa yang dilakukan Ayah?",
+              "caption": "Pertanyaan: Di mana Dina membaca?",
               "parts": [
-                "Apa",
-                "yang",
-                "dilakukan",
-                "Ayah?"
+                "Di mana",
+                "Dina",
+                "membaca?"
               ],
-              "focus": 2
+              "focus": 0
             },
             {
-              "caption": "Jawab dari kalimat: Ayah memasak.",
+              "caption": "Tempat Dina membaca adalah teras.",
               "parts": [
-                "Ayah",
-                "memasak."
+                "Dina",
+                "membaca",
+                "di",
+                "teras."
               ],
-              "focus": 1
+              "focus": 3
             }
           ],
           "atribusi": "Animasi pembelajaran orisinal BACATEPAT berdasarkan materi ini."
@@ -3227,7 +3225,7 @@
         },
         {
           "jenis": "text",
-          "teks": "Baca: Ayah memasak. Apa yang dilakukan Ayah? Jawab dengan mencari kata memasak dalam kalimat, bukan menebak dari gambar.",
+          "teks": "Baca: Ayah memasak di dapur. Di mana Ayah memasak? Cari kata dapur dalam kalimat; itulah tempatnya.",
           "keterangan": "Lihat pola",
           "atribusi": "Contoh orisinal BACATEPAT."
         },

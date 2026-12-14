@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {progressRecords,progressScore,progressPositions,progressPeriod,progressPlot,progressLabelIndices,progressPointLabel,studyDays,studentProgressHTML} from '../src/student-progress.js';
+import {progressRecords,progressScore,progressPositions,progressPeriod,progressPlot,progressLabelIndices,progressPointLabel,studyDays,studentProgressHTML,journalScoreMarkup} from '../src/student-progress.js';
 
 test('progress preserves measured zero, rejects missing and invalid percentages, and sorts actual timestamps',()=>{
   const response={aspek:{huruf:[{id:3,skor:'72.00',tanggal:'2026-12-08 10:00:00'},{id:1,skor:0,tanggal:'2026-12-01 09:00:00'},{id:2,skor:null,tanggal:'2026-12-02'}],kata:[{id:4,skor:100,tanggal:'2026-12-05'},{id:5,skor:70,tanggal:'invalid'}],kalimat:[{skor:101,tanggal:'2026-12-08'}]}};
@@ -47,6 +47,15 @@ test('single result uses a compact score ring; simultaneous attempts remain sepa
   assert.match(progressPlot([],'huruf'),/Belum ada hasil Huruf/);
 });
 
+test('empty aspect charts reuse the learning illustrations without inventing scores',()=>{
+  for(const code of ['huruf','suku_kata','kata','kalimat']){
+    const html=progressPlot([],code);
+    assert.match(html,new RegExp(`class="sp-chart-empty aspect-visual" data-aspect="${code}"`));
+    assert.match(html,/<svg class="journey-illustration"/);
+    assert.doesNotMatch(html,/sp-ring-fill|sp-point|Nilai 0%/);
+  }
+});
+
 test('period boundaries retain valid zero and long histories cap plot without hiding detail',()=>{
   const now=new Date('2026-12-13T12:00:00');
   const rows=progressRecords({aspek:{huruf:[{skor:0,tanggal:'2026-12-07 09:00:00'},{skor:95,tanggal:'2026-12-08 09:00:00'},{skor:100,tanggal:'2026-11-01 09:00:00'}]}});
@@ -86,6 +95,16 @@ test('chart positions and score widths remain compatible with the existing restr
   assert.match(html,/<circle class="sp-point" cx="4%" cy="100%"/);
   assert.match(html,/<rect width="72" height="6"/);
   assert.match(html,/<rect width="0" height="6"/);
+});
+
+test('journal score bar preserves zero and pending states without CSP-blocked inline styles',()=>{
+  for(const [score,width,label] of [[0,0,'0%'],[12.5,12.5,'12.5%'],[100,100,'100%'],[null,0,'—']]){
+    const html=journalScoreMarkup(score);
+    assert.match(html,new RegExp(`class="journal-score-track-fill" width="${width}"`));
+    assert.ok(html.includes(`<b>${label}</b>`));
+    assert.doesNotMatch(html,/style="/);
+  }
+  assert.match(journalScoreMarkup('not-a-score'),/<b>—<\/b>/);
 });
 
 test('pending recordings are announced without becoming zero-score observations',()=>{

@@ -24,12 +24,14 @@ export function resultCounts(result,questions,graded){if(resultState(result)==='
 
 function aspectScores(value){if(!value||typeof value!=='object'||Array.isArray(value))return '';const labels={huruf:'Huruf',suku_kata:'Suku Kata',kata:'Kata',kalimat:'Kalimat'};const rows=Object.entries(value).filter(([key,score])=>labels[key]&&score!==null&&score!==''&&Number.isFinite(Number(score))&&Number(score)>=0&&Number(score)<=100);return rows.length?`<div class="result-aspects"><strong>Nilai per aspek</strong><ul>${rows.map(([key,score])=>`<li><span>${labels[key]}</span><b>${Number(score).toLocaleString('id-ID',{maximumFractionDigits:2})}%</b></li>`).join('')}</ul></div>`:'';}
 
+function scoreRing(value){return `<svg class="completion-score-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="completion-score-track" cx="60" cy="60" r="51"/><circle class="completion-score-fill" cx="60" cy="60" r="51" pathLength="100" stroke-dasharray="${Number(value)} 100"/></svg>`;}
+
 export function exerciseResultHTML({result,questions=[],graded=new Map(),kind='latihan',material=null,canRetry=false}){const state=resultState(result),content=copy[state],numeric=state!=='pending'&&state!=='unavailable',score=numeric?Number(result.skor).toLocaleString('id-ID',{maximumFractionDigits:2}):null,counts=resultCounts(result,questions,graded),pendingCount=questions.filter(q=>q.tipe==='essay'||q.tipe==='oral_reading').length,materialPath=material?`/siswa/materi/${material.id}`:'/siswa/materi',retryAllowed=canRetry&&kind==='latihan'&&material?.status==='active';let primary,secondary;
   if(state==='excellent'){primary=link('/siswa/kemajuan','Lihat kemajuan belajar','btn primary');secondary=link('/siswa/beranda','Kembali ke beranda','btn outline');}
   else if(state==='pending'){primary=link('/siswa/riwayat','Lihat status penilaian','btn primary');secondary=link('/siswa/beranda','Kembali ke beranda','btn outline');}
   else if(state==='moderate'||state==='needs'){primary=retryAllowed?`<button type="button" class="btn primary" data-action="result-retry">${state==='moderate'?'Coba lagi':'Ulangi latihan'}</button>`:link(materialPath,'Pelajari kembali materi','btn primary');secondary=link(state==='needs'?materialPath:'/siswa/kemajuan',state==='needs'?(retryAllowed?'Pelajari kembali materi':'Lihat kemajuan belajar'):'Lihat kemajuan belajar','btn outline');}
   else{primary=link('/siswa/riwayat','Lihat riwayat belajar','btn primary');secondary=link('/siswa/beranda','Kembali ke beranda','btn outline');}
-  return `<main id="main" class="fullpage exercise-complete result-${state}"><div class="exercise-complete-inner">${fullHeader('/siswa/beranda',kind==='diagnostik'?'Tes selesai':'Latihan selesai')}<section class="completion-hero"><div class="completion-art" aria-hidden="true">${art[state]}</div><div class="completion-copy"><p class="eyebrow">${content.eyebrow}</p><h1>${content.title}</h1><p>${content.description}</p></div></section><section class="completion-result" aria-label="Hasil ${kind==='diagnostik'?'tes':'latihan'}"><div class="completion-score ${numeric?'':'unavailable'}"><strong>${numeric?`${score}<small>%</small>`:'—'}</strong><span>${numeric?'Nilai akhir':'Nilai belum tersedia'}</span></div><div class="completion-result-copy"><p class="eyebrow">${state==='pending'?'SEDANG DINILAI':'HASIL BELAJAR'}</p><h2>${content.heading}</h2><p>${content.tip}</p>${counts?`<div class="result-counts"><span><b>${counts.correct}</b> jawaban tepat</span><span><b>${counts.incorrect}</b> jawaban belum tepat</span></div>`:state==='pending'?`<p class="result-count-note">${pendingCount?`${pendingCount} bacaan atau jawaban menunggu penilaian guru.`:'Menunggu penilaian guru.'}</p>`:'<p class="result-count-note">Rincian jawaban belum tersedia untuk ditampilkan.</p>'}${aspectScores(result?.skor)}</div></section><div class="completion-actions">${primary}${secondary}</div><p class="result-action-error" role="status"></p></div></main>`;}
+  return `<main id="main" class="fullpage exercise-complete result-${state}"><div class="exercise-complete-inner">${fullHeader('/siswa/beranda',kind==='diagnostik'?'Tes selesai':'Latihan selesai')}<section class="completion-hero"><div class="completion-art" aria-hidden="true">${art[state]}</div><div class="completion-copy"><p class="eyebrow">${content.eyebrow}</p><h1>${content.title}</h1><p>${content.description}</p></div></section><section class="completion-result" aria-label="Hasil ${kind==='diagnostik'?'tes':'latihan'}"><div class="completion-score ${numeric?'has-ring':'unavailable'}">${numeric?scoreRing(result.skor):''}<strong>${numeric?`${score}<small>%</small>`:'—'}</strong><span>${numeric?'Nilai akhir':'Nilai belum tersedia'}</span></div><div class="completion-result-copy"><p class="eyebrow">${state==='pending'?'SEDANG DINILAI':'HASIL BELAJAR'}</p><h2>${content.heading}</h2><p>${content.tip}</p>${counts?`<div class="result-counts"><span><b>${counts.correct}</b> jawaban tepat</span><span><b>${counts.incorrect}</b> jawaban belum tepat</span></div>`:state==='pending'?`<p class="result-count-note">${pendingCount?`${pendingCount} bacaan atau jawaban menunggu penilaian guru.`:'Menunggu penilaian guru.'}</p>`:'<p class="result-count-note">Rincian jawaban belum tersedia untuk ditampilkan.</p>'}${aspectScores(result?.skor)}</div></section><div class="completion-actions">${primary}${secondary}</div><p class="result-action-error" role="status"></p></div></main>`;}
 
 export function resultSound(state){return {excellent:'exercise',moderate:'save',needs:'notification',pending:'notification'}[state]||null;}
 
@@ -40,13 +42,15 @@ export async function finishExercise(app,ctx,{ref,snapshot,graded,storage=global
   storage.removeItem('bacatepat.attempt');
   const material=ctx.data?.materials?.find(item=>Number(item.id)===Number(ref.materialId));
   const canRetry=ref.kind==='latihan'&&!!material&&material.status==='active'&&result.status!=='waiting_teacher';
-  const resultKey=`${ref.kind}:${ref.id}`;
-  if(storage.getItem('bacatepat.last-result-sound')!==resultKey){
-    storage.setItem('bacatepat.last-result-sound',resultKey);
+  const resultKey=`bacatepat.result-feedback:${ref.kind}:${ref.id}`;
+  const freshResult=storage.getItem(resultKey)!=='shown'&&storage.getItem('bacatepat.last-result-sound')!==`${ref.kind}:${ref.id}`;
+  app.innerHTML=exerciseResultHTML({result,questions:snapshot.soal,graded,kind:ref.kind,material,canRetry});
+  if(freshResult&&resultState(result)!=='unavailable')app.querySelector('.exercise-complete')?.classList.add('motion-new-result');
+  if(freshResult){
+    storage.setItem(resultKey,'shown');
     const cue=resultSound(resultState(result));
     if(cue){effects.stop();effects.event(cue);}
   }
-  app.innerHTML=exerciseResultHTML({result,questions:snapshot.soal,graded,kind:ref.kind,material,canRetry});
   app.querySelector('[data-action=result-retry]')?.addEventListener('click',async event=>{
     const control=event.currentTarget;
     control.disabled=true;

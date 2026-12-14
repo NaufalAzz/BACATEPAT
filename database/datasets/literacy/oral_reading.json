@@ -14,7 +14,7 @@
         "tipe": "baca_lisan",
         "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: a i u e o",
         "teks_target": "a i u e o",
-        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "petunjuk": "Baca teks dengan jelas. Kamu boleh mencoba kembali sebelum mengirim.",
         "penilaian": {
           "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
           "skor_maksimal": 100
@@ -34,7 +34,7 @@
         "tipe": "baca_lisan",
         "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: A a M m S s",
         "teks_target": "A a M m S s",
-        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "petunjuk": "Baca teks dengan jelas. Kamu boleh mencoba kembali sebelum mengirim.",
         "penilaian": {
           "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
           "skor_maksimal": 100
@@ -54,7 +54,7 @@
         "tipe": "baca_lisan",
         "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: ba da buku dadu",
         "teks_target": "ba da buku dadu",
-        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "petunjuk": "Baca teks dengan jelas. Kamu boleh mencoba kembali sebelum mengirim.",
         "penilaian": {
           "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
           "skor_maksimal": 100
@@ -74,7 +74,7 @@
         "tipe": "baca_lisan",
         "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: pa pi pu payung",
         "teks_target": "pa pi pu payung",
-        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "petunjuk": "Baca teks dengan jelas. Kamu boleh mencoba kembali sebelum mengirim.",
         "penilaian": {
           "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
           "skor_maksimal": 100
@@ -94,7 +94,7 @@
         "tipe": "baca_lisan",
         "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: ma na mama nasi",
         "teks_target": "ma na mama nasi",
-        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "petunjuk": "Baca teks dengan jelas. Kamu boleh mencoba kembali sebelum mengirim.",
         "penilaian": {
           "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
           "skor_maksimal": 100
@@ -114,7 +114,7 @@
         "tipe": "baca_lisan",
         "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: tas meja roti",
         "teks_target": "tas meja roti",
-        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "petunjuk": "Baca teks dengan jelas. Kamu boleh mencoba kembali sebelum mengirim.",
         "penilaian": {
           "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
           "skor_maksimal": 100
@@ -134,7 +134,7 @@
         "tipe": "baca_lisan",
         "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: bus botol atap",
         "teks_target": "bus botol atap",
-        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "petunjuk": "Baca teks dengan jelas. Kamu boleh mencoba kembali sebelum mengirim.",
         "penilaian": {
           "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
           "skor_maksimal": 100
@@ -154,7 +154,7 @@
         "tipe": "baca_lisan",
         "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: pita peta bola",
         "teks_target": "pita peta bola",
-        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "petunjuk": "Baca teks dengan jelas. Kamu boleh mencoba kembali sebelum mengirim.",
         "penilaian": {
           "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
           "skor_maksimal": 100
@@ -174,7 +174,7 @@
         "tipe": "baca_lisan",
         "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: Sari Bima Lani",
         "teks_target": "Sari Bima Lani",
-        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "petunjuk": "Baca teks dengan jelas. Kamu boleh mencoba kembali sebelum mengirim.",
         "penilaian": {
           "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
           "skor_maksimal": 100
@@ -194,7 +194,7 @@
         "tipe": "baca_lisan",
         "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: taman teman buku bukti",
         "teks_target": "taman teman buku bukti",
-        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "petunjuk": "Baca teks dengan jelas. Kamu boleh mencoba kembali sebelum mengirim.",
         "penilaian": {
           "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
           "skor_maksimal": 100
@@ -214,7 +214,7 @@
         "tipe": "baca_lisan",
         "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: ba bi bu baju buku",
         "teks_target": "ba bi bu baju buku",
-        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "petunjuk": "Baca teks dengan jelas. Kamu boleh mencoba kembali sebelum mengirim.",
         "penilaian": {
           "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
           "skor_maksimal": 100
@@ -234,7 +234,7 @@
         "tipe": "baca_lisan",
         "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: ma mi mu mata madu",
         "teks_target": "ma mi mu mata madu",
-        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "petunjuk": "Baca teks dengan jelas. Kamu boleh mencoba kembali sebelum mengirim.",
         "penilaian": {
           "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
           "skor_maksimal": 100
@@ -254,7 +254,7 @@
         "tipe": "baca_lisan",
         "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: sa si su sapu siku",
         "teks_target": "sa si su sapu siku",
-        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "petunjuk": "Baca teks dengan jelas. Kamu boleh mencoba kembali sebelum mengirim.",
         "penilaian": {
           "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
           "skor_maksimal": 100
@@ -274,7 +274,7 @@
         "tipe": "baca_lisan",
         "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: ka ki ku kaki kayu",
         "teks_target": "ka ki ku kaki kayu",
-        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "petunjuk": "Baca teks dengan jelas. Kamu boleh mencoba kembali sebelum mengirim.",
         "penilaian": {
           "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
           "skor_maksimal": 100
@@ -414,7 +414,7 @@
         "tipe": "baca_lisan",
         "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: buku pensil penghapus",
         "teks_target": "buku pensil penghapus",
-        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "petunjuk": "Baca teks dengan jelas. Kamu boleh mencoba kembali sebelum mengirim.",
         "penilaian": {
           "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
           "skor_maksimal": 100
@@ -434,7 +434,7 @@
         "tipe": "baca_lisan",
         "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: mata telinga tangan kaki",
         "teks_target": "mata telinga tangan kaki",
-        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "petunjuk": "Baca teks dengan jelas. Kamu boleh mencoba kembali sebelum mengirim.",
         "penilaian": {
           "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
           "skor_maksimal": 100
@@ -454,7 +454,7 @@
         "tipe": "baca_lisan",
         "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: membaca menulis menyapu",
         "teks_target": "membaca menulis menyapu",
-        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "petunjuk": "Baca teks dengan jelas. Kamu boleh mencoba kembali sebelum mengirim.",
         "penilaian": {
           "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
           "skor_maksimal": 100
@@ -474,7 +474,7 @@
         "tipe": "baca_lisan",
         "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: halus kasar besar kecil",
         "teks_target": "halus kasar besar kecil",
-        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "petunjuk": "Baca teks dengan jelas. Kamu boleh mencoba kembali sebelum mengirim.",
         "penilaian": {
           "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
           "skor_maksimal": 100
@@ -494,7 +494,7 @@
         "tipe": "baca_lisan",
         "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: terbuka tertutup penuh kosong",
         "teks_target": "terbuka tertutup penuh kosong",
-        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "petunjuk": "Baca teks dengan jelas. Kamu boleh mencoba kembali sebelum mengirim.",
         "penilaian": {
           "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
           "skor_maksimal": 100
@@ -514,7 +514,7 @@
         "tipe": "baca_lisan",
         "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: ikan kucing ayam",
         "teks_target": "ikan kucing ayam",
-        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "petunjuk": "Baca teks dengan jelas. Kamu boleh mencoba kembali sebelum mengirim.",
         "penilaian": {
           "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
           "skor_maksimal": 100
@@ -534,7 +534,7 @@
         "tipe": "baca_lisan",
         "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: pisang jeruk pepaya",
         "teks_target": "pisang jeruk pepaya",
-        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "petunjuk": "Baca teks dengan jelas. Kamu boleh mencoba kembali sebelum mengirim.",
         "penilaian": {
           "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
           "skor_maksimal": 100
@@ -554,7 +554,7 @@
         "tipe": "baca_lisan",
         "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: di atas meja di bawah kursi",
         "teks_target": "di atas meja di bawah kursi",
-        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "petunjuk": "Baca teks dengan jelas. Kamu boleh mencoba kembali sebelum mengirim.",
         "penilaian": {
           "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
           "skor_maksimal": 100
@@ -574,7 +574,7 @@
         "tipe": "baca_lisan",
         "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: menunggu giliran merapikan buku",
         "teks_target": "menunggu giliran merapikan buku",
-        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "petunjuk": "Baca teks dengan jelas. Kamu boleh mencoba kembali sebelum mengirim.",
         "penilaian": {
           "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
           "skor_maksimal": 100
@@ -594,7 +594,7 @@
         "tipe": "baca_lisan",
         "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: memotong kertas memakai gunting",
         "teks_target": "memotong kertas memakai gunting",
-        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "petunjuk": "Baca teks dengan jelas. Kamu boleh mencoba kembali sebelum mengirim.",
         "penilaian": {
           "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
           "skor_maksimal": 100
@@ -614,7 +614,7 @@
         "tipe": "baca_lisan",
         "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: Sari menyapu. Bima membaca.",
         "teks_target": "Sari menyapu. Bima membaca.",
-        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "petunjuk": "Baca teks dengan jelas. Kamu boleh mencoba kembali sebelum mengirim.",
         "penilaian": {
           "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
           "skor_maksimal": 100
@@ -634,7 +634,7 @@
         "tipe": "baca_lisan",
         "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: Ini tas Nia. Tas Nia biru.",
         "teks_target": "Ini tas Nia. Tas Nia biru.",
-        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "petunjuk": "Baca teks dengan jelas. Kamu boleh mencoba kembali sebelum mengirim.",
         "penilaian": {
           "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
           "skor_maksimal": 100
@@ -654,7 +654,7 @@
         "tipe": "baca_lisan",
         "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: Di mana buku Raka? Buku itu ada di meja.",
         "teks_target": "Di mana buku Raka? Buku itu ada di meja.",
-        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "petunjuk": "Baca teks dengan jelas. Kamu boleh mencoba kembali sebelum mengirim.",
         "penilaian": {
           "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
           "skor_maksimal": 100
@@ -674,7 +674,7 @@
         "tipe": "baca_lisan",
         "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: Ambil kain, lalu lap meja. Simpan kain setelah dipakai.",
         "teks_target": "Ambil kain, lalu lap meja. Simpan kain setelah dipakai.",
-        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "petunjuk": "Baca teks dengan jelas. Kamu boleh mencoba kembali sebelum mengirim.",
         "penilaian": {
           "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
           "skor_maksimal": 100
@@ -694,7 +694,7 @@
         "tipe": "baca_lisan",
         "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: Dina duduk di teras. Di dekatnya ada pot bunga.",
         "teks_target": "Dina duduk di teras. Di dekatnya ada pot bunga.",
-        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "petunjuk": "Baca teks dengan jelas. Kamu boleh mencoba kembali sebelum mengirim.",
         "penilaian": {
           "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
           "skor_maksimal": 100
@@ -714,7 +714,7 @@
         "tipe": "baca_lisan",
         "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: Beni mengambil apel. Ia mencuci apel, lalu memakannya.",
         "teks_target": "Beni mengambil apel. Ia mencuci apel, lalu memakannya.",
-        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "petunjuk": "Baca teks dengan jelas. Kamu boleh mencoba kembali sebelum mengirim.",
         "penilaian": {
           "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
           "skor_maksimal": 100
@@ -734,7 +734,7 @@
         "tipe": "baca_lisan",
         "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: Hujan turun sejak pagi. Rani memakai jas hujan agar bajunya tidak basah.",
         "teks_target": "Hujan turun sejak pagi. Rani memakai jas hujan agar bajunya tidak basah.",
-        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "petunjuk": "Baca teks dengan jelas. Kamu boleh mencoba kembali sebelum mengirim.",
         "penilaian": {
           "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
           "skor_maksimal": 100
@@ -754,7 +754,7 @@
         "tipe": "baca_lisan",
         "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: Tono membawa sapu. Ia membersihkan teras. Daun kering dikumpulkannya di satu tempat.",
         "teks_target": "Tono membawa sapu. Ia membersihkan teras. Daun kering dikumpulkannya di satu tempat.",
-        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "petunjuk": "Baca teks dengan jelas. Kamu boleh mencoba kembali sebelum mengirim.",
         "penilaian": {
           "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
           "skor_maksimal": 100
@@ -774,7 +774,7 @@
         "tipe": "baca_lisan",
         "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: Mila menanam biji di pot. Setiap pagi ia menyiramnya. Beberapa hari kemudian, tunas kecil muncul.",
         "teks_target": "Mila menanam biji di pot. Setiap pagi ia menyiramnya. Beberapa hari kemudian, tunas kecil muncul.",
-        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "petunjuk": "Baca teks dengan jelas. Kamu boleh mencoba kembali sebelum mengirim.",
         "penilaian": {
           "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
           "skor_maksimal": 100
@@ -794,7 +794,7 @@
         "tipe": "baca_lisan",
         "pertanyaan": "Bacalah teks ini dengan suara jelas dan tempo nyaman: Dua buku ada di rak atas. Satu kotak ada di rak bawah. Rika mengambil buku dan membacanya di kursi.",
         "teks_target": "Dua buku ada di rak atas. Satu kotak ada di rak bawah. Rika mengambil buku dan membacanya di kursi.",
-        "petunjuk": "Tanda hubung memisahkan suku kata; tidak perlu disebutkan. Kamu boleh mencoba kembali sebelum mengirim.",
+        "petunjuk": "Baca teks dengan jelas. Kamu boleh mencoba kembali sebelum mengirim.",
         "penilaian": {
           "rubrik": "Guru menilai ketepatan bacaan dan kelancaran melalui evaluasi rekaman existing. Jangan mengurangi nilai hanya karena logat daerah.",
           "skor_maksimal": 100

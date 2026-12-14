@@ -1,4 +1,5 @@
 import {escape as esc,link,aspect} from './ui.js';
+import {journeyMark} from './material-library.js';
 
 export const progressAspects=['huruf','suku_kata','kata','kalimat'];
 const dates=new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'short',year:'numeric'});
@@ -13,6 +14,10 @@ export function progressScore(value){
   if(!['number','string'].includes(typeof value)||String(value).trim()==='')return null;
   const score=Number(value);
   return Number.isFinite(score)&&score>=0&&score<=100?score:null;
+}
+export function journalScoreMarkup(value){
+  const score=progressScore(value);
+  return `<svg class="journal-score-track" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="journal-score-track-base" width="100" height="8" rx="4"/><rect class="journal-score-track-fill" width="${score??0}" height="8" rx="4"/></svg><b>${score==null?'—':`${esc(score)}%`}</b>`;
 }
 export function progressRecords(response){
   return progressAspects.flatMap(code=>(Array.isArray(response?.aspek?.[code])?response.aspek[code]:[])
@@ -39,18 +44,18 @@ export function progressLabelIndices(count,width){
 }
 const fullDates=new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric'});
 const clockTimes=new Intl.DateTimeFormat('id-ID',{hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
-export const progressPointLabel=(number,point)=>`Percobaan ke-${number} · Nilai ${point.score}% · ${fullDates.format(point.date)}, ${clockTimes.format(point.date)}`;
+export const progressPointLabel=(number,point,includeAspect=false)=>`Percobaan ke-${number} · Nilai ${point.score}% · ${fullDates.format(point.date)}, ${clockTimes.format(point.date)}${includeAspect&&aspect[point.aspect]?` · ${aspect[point.aspect]}`:''}`;
 function tickMarkup(points,offset,width){
   return progressLabelIndices(points.length,width).map(i=>`<text x="${points[i].x}%" y="17" text-anchor="${i===0?'start':i===points.length-1?'end':'middle'}">Ke-${offset+i+1}</text>`).join('');
 }
 export function progressPlot(records,code){
-  if(!records.length)return `<div class="sp-chart-empty"><span class="sp-empty-mark" aria-hidden="true">${code==='huruf'?'Aa':code==='suku_kata'?'ba':code==='kata'?'buku':'abc'}</span><h3>Belum ada hasil ${esc(aspect[code])}</h3><p>Hasil yang sudah dinilai akan muncul di sini. Penilaian yang masih menunggu tidak dihitung sebagai 0%.</p>${link('/siswa/latihan','Mulai latihan','btn outline')}</div>`;
+  if(!records.length)return `<div class="sp-chart-empty aspect-visual" data-aspect="${esc(code)}"><span class="sp-empty-mark" aria-hidden="true">${journeyMark(code)}</span><h3>Belum ada hasil ${esc(aspect[code])}</h3><p>Hasil yang sudah dinilai akan muncul di sini. Penilaian yang masih menunggu tidak dihitung sebagai 0%.</p>${link('/siswa/latihan','Mulai latihan','btn outline')}</div>`;
   const details=`<details class="sp-values"><summary>Lihat ${records.length} hasil belajar</summary><table><caption class="sr-only">Hasil ${esc(aspect[code])} sesuai urutan waktu</caption><thead><tr><th scope="col">Percobaan</th><th scope="col">Tanggal</th><th scope="col">Nilai</th></tr></thead><tbody>${records.map((p,i)=>`<tr><td>${i+1}</td><td>${dateTimes.format(p.date)}</td><td>${p.score}%</td></tr>`).join('')}</tbody></table></details>`;
   if(records.length===1){const point=records[0];return `<div class="sp-single"><svg viewBox="0 0 100 100" role="img" aria-label="Hasil ${esc(aspect[code])} ${point.score} persen"><circle class="sp-ring-track" cx="50" cy="50" r="42"/><circle class="sp-ring-fill" cx="50" cy="50" r="42" pathLength="100" stroke-dasharray="${point.score} 100"/></svg><div><strong>${point.score}%</strong><p>Hasil pertama · ${dates.format(point.date)}</p><small>${point.score>=80?'Bacaanmu sudah kuat. Terus berlatih!':'Satu langkah sudah tercatat. Ayo lanjut berlatih.'}</small></div></div>${details}`;}
   const visible=records.slice(-24),offset=records.length-visible.length,points=progressPositions(visible);
   const line=points.map(p=>`${p.x},${p.y}`).join(' '),area=`4,100 ${line} 96,100`;
   const caption=`${aspect[code]}: ${records.length} hasil. Terakhir ${records.at(-1).score}% pada ${dates.format(records.at(-1).date)}. Sumbu mendatar menunjukkan urutan latihan.`;
-  return `<div class="sp-chart" role="group" aria-label="${esc(caption)}"><div class="sp-y-labels" aria-hidden="true"><span>100%</span><span>50%</span><span>0%</span></div><div class="sp-plot"><i class="sp-guide top"></i><i class="sp-guide middle"></i><i class="sp-guide bottom"></i><svg class="sp-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="${area}"/><polyline points="${line}"/></svg><svg class="sp-markers" aria-label="Pilih titik hasil belajar">${points.map((p,i)=>`<circle class="sp-point" cx="${p.x}%" cy="${p.y}%" r="6" tabindex="0" role="button" data-progress-point="${i}" aria-label="${esc(progressPointLabel(offset+i+1,p))}"></circle>`).join('')}</svg></div><svg class="sp-date-labels" height="24" aria-hidden="true">${tickMarkup(points,offset,320)}</svg></div><div class="sp-chart-axis"><strong>Urutan latihan</strong><span>Total: ${records.length} percobaan latihan</span>${offset?`<small>Ditampilkan ke-${offset+1}-${records.length}</small>`:''}</div><p class="sp-point-detail" aria-live="polite">Pilih titik untuk melihat nilai dan waktu pencatatan.</p>${details}`;
+  return `<div class="sp-chart" role="group" aria-label="${esc(caption)}"><div class="sp-y-labels" aria-hidden="true"><span>100%</span><span>50%</span><span>0%</span></div><div class="sp-plot"><i class="sp-guide top"></i><i class="sp-guide middle"></i><i class="sp-guide bottom"></i><svg class="sp-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="${area}"/><polyline points="${line}"/></svg><svg class="sp-markers" aria-label="Pilih titik hasil belajar">${points.map((p,i)=>`<circle class="sp-point" cx="${p.x}%" cy="${p.y}%" r="6" tabindex="0" role="button" aria-pressed="false" data-progress-point="${i}" aria-label="${esc(progressPointLabel(offset+i+1,p,true))}"></circle>`).join('')}</svg></div><svg class="sp-date-labels" height="24" aria-hidden="true">${tickMarkup(points,offset,320)}</svg></div><div class="sp-chart-axis"><strong>Urutan latihan</strong><span>Total: ${records.length} percobaan latihan</span>${offset?`<small>Ditampilkan ke-${offset+1}-${records.length}</small>`:''}</div><p class="sp-point-detail" aria-live="polite">Pilih titik untuk melihat nilai dan waktu pencatatan.</p>${details}`;
 }
 export function studyDays(practice,now=new Date()){
   const key=date=>`${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
@@ -84,8 +89,8 @@ export function bindStudentProgress(root,response){
   const selectPoint=index=>{
     const filtered=progressPeriod(records.filter(p=>p.aspect===code),period),rows=filtered.slice(-24),point=rows[index],node=root.querySelector('.sp-point-detail');
     if(!point||!node)return;
-    root.querySelectorAll('[data-progress-point]').forEach((el,i)=>el.classList.toggle('selected',i===index));
-    node.textContent=progressPointLabel(filtered.length-rows.length+index+1,point);
+    root.querySelectorAll('[data-progress-point]').forEach((el,i)=>{el.classList.toggle('selected',i===index);el.setAttribute('aria-pressed',String(i===index));});
+    node.textContent=progressPointLabel(filtered.length-rows.length+index+1,point,true);
   };
   const draw=()=>{
     root.querySelector('.sp-history').dataset.progressAspect=code;
@@ -116,5 +121,6 @@ export function bindStudentProgress(root,response){
   updateLabels();
   view.addEventListener('click',event=>{const periodButton=event.target.closest('[data-progress-period]');if(periodButton){period=periodButton.dataset.progressPeriod;draw();return;}const point=event.target.closest('[data-progress-point]');if(point)selectPoint(Number(point.dataset.progressPoint));});
   view.addEventListener('mouseover',event=>{const point=event.target.closest('[data-progress-point]');if(point)selectPoint(Number(point.dataset.progressPoint));});
-  view.addEventListener('keydown',event=>{const point=event.target.closest('[data-progress-point]');if(point&&(event.key==='Enter'||event.key===' ')){event.preventDefault();selectPoint(Number(point.dataset.progressPoint));}});
+  view.addEventListener('focusin',event=>{const point=event.target.closest('[data-progress-point]');if(point)selectPoint(Number(point.dataset.progressPoint));});
+  view.addEventListener('keydown',event=>{const point=event.target.closest('[data-progress-point]');if(!point)return;if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPoint(Number(point.dataset.progressPoint));}else if(event.key==='Escape'){root.querySelectorAll('[data-progress-point]').forEach(el=>{el.classList.remove('selected');el.setAttribute('aria-pressed','false');});root.querySelector('.sp-point-detail').textContent='Pilih titik untuk melihat nilai dan waktu pencatatan.';point.blur();}});
 }

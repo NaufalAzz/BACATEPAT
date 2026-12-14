@@ -23,7 +23,7 @@ if (Test-Path -LiteralPath $builtApk) {
     throw 'APK debug belum tersedia; build tidak dibersihkan.'
 }
 
-foreach ($relative in @('build', '.dart_tool/flutter_build')) {
+foreach ($relative in @('build', '.dart_tool/flutter_build', '.dart_tool/hooks_runner')) {
     $candidate = Join-Path $mobileRoot $relative
     if (!(Test-Path -LiteralPath $candidate -PathType Container)) { continue }
     $target = (Resolve-Path -LiteralPath $candidate).Path

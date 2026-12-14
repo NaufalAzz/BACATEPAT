@@ -26,7 +26,7 @@ export function bindMaterialAnimations(root,blocks,ctx){
       const step=steps[position],parts=Array.isArray(step.parts)?step.parts:[];
       const illustration=illustrationForStep(steps,position);
       const art=illustration==='apel'?'<img class="library-word-art" src="/assets/images/reference/apple.png" alt="Apel">':illustration?vocabularyIllustration(illustration):'';
-      scene.innerHTML=`${art?`<span class="library-animation-art">${art}</span>`:''}${parts.map((part,i)=>`<span class="library-animation-part${i===Number(step.focus)?' is-focused':''}" ${i===Number(step.focus)?'aria-current="step"':''}>${esc(String(part))}</span>`).join('<span class="library-animation-join" aria-hidden="true">→</span>')}`;
+      scene.innerHTML=`${art?`<span class="library-animation-art" data-illustration="${esc(illustration)}">${art}</span>`:''}${parts.map((part,i)=>`<span class="library-animation-part${i===Number(step.focus)?' is-focused':''}" ${i===Number(step.focus)?'aria-current="step"':''}>${esc(String(part))}</span>`).join('<span class="library-animation-join" aria-hidden="true">→</span>')}`;
       caption.textContent=String(step.caption||'');
       el.querySelector('.library-animation-progress').textContent=`Langkah ${position+1} dari ${steps.length}`;
       el.querySelector('[data-prev]').disabled=position===0;

@@ -21,7 +21,11 @@ class ClassController
 
     public function save(Request $request, ?int $id = null)
     {
-        $data = $request->validate(['nama_kelas' => 'required|string|max:30', 'tingkat' => 'required|integer|between:1,3', 'tahun_ajaran' => ['required', 'regex:/^\d{4}\/\d{4}$/']]);
+        $data = $request->validate(['nama_kelas' => 'required|string|max:30', 'tingkat' => 'required|integer|between:1,3', 'tahun_ajaran' => ['required', 'regex:/^\d{4}\/\d{4}$/', function ($attribute, $value, $fail) {
+            if (preg_match('/^(\d{4})\/(\d{4})$/', (string) $value, $years) && (int) $years[2] !== (int) $years[1] + 1) {
+                $fail('Tahun ajaran harus berurutan, misalnya 2025/2026.');
+            }
+        }]]);
         $values = ['name' => $data['nama_kelas'], 'grade' => $data['tingkat'], 'school_year' => $data['tahun_ajaran']];
         $create = $id === null;
         try {

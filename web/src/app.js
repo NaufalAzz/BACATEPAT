@@ -14,6 +14,7 @@ import {showSignature} from './welcome-motion.js';
 import {installStickyHeader} from './sticky-header.js';
 import './living-world.js';
 import {soundEffects} from './sound-runtime.js';
+import {loadingContent} from './loading-view.js';
 const app=document.querySelector('#app'),dialog=document.querySelector('#dialog');
 const cfg=await fetch('/config.json').then(r=>{if(!r.ok)throw Error();return r.json();}).then(c=>{if(typeof c.apiBase!=='string'||!c.apiBase)throw Error();return c;}).catch(()=>null);
 export const api=new Api(cfg?.apiBase);
@@ -30,7 +31,19 @@ installThemeControl(app);
 installStickyHeader();
 let activeRequest;
 export const routes=['/','/login/siswa','/login/guru','/siswa/beranda','/siswa/latihan','/siswa/baca-suara','/siswa/huruf','/siswa/materi','/siswa/materi/:id','/siswa/kerjakan','/siswa/diagnostik','/siswa/kemajuan','/siswa/riwayat','/siswa/evaluasi','/siswa/profil','/guru/ringkasan','/guru/siswa','/guru/siswa/:id','/guru/kelas','/guru/kelas/:id','/guru/materi','/guru/materi/:id','/guru/soal','/guru/soal/:id','/guru/diagnostik','/guru/diagnostik/:id','/guru/rekaman','/guru/perkembangan','/guru/laporan','/guru/pendampingan','/guru/lainnya','/guru/profil','/guru/formulir/:jenis'];
-function notice(message){const n=document.querySelector('#notice');n.textContent=message;clearTimeout(notice.timer);notice.timer=setTimeout(()=>n.textContent='',5000);if(state.user?.role==='guru'&&!document.querySelector('form[data-busy]')&&/tersimpan|diperbarui|disetujui|berhasil/i.test(message))soundEffects.event('save');else if(/gagal|tidak dapat|kesalahan/i.test(message))soundEffects.event('error');}
+function notice(message){
+  const n=document.querySelector('#notice');
+  clearTimeout(notice.timer);
+  clearTimeout(notice.clearTimer);
+  n.classList.remove('is-dismissing');
+  n.textContent=message;
+  notice.timer=setTimeout(()=>{
+    n.classList.add('is-dismissing');
+    notice.clearTimer=setTimeout(()=>{n.textContent='';n.classList.remove('is-dismissing');},300);
+  },4700);
+  if(state.user?.role==='guru'&&!document.querySelector('form[data-busy]')&&/tersimpan|diperbarui|disetujui|berhasil/i.test(message))soundEffects.event('save');
+  else if(/gagal|tidak dapat|kesalahan/i.test(message))soundEffects.event('error');
+}
 function navigate(path){if(location.hash.slice(1)===path)render();else location.hash=path;}
 async function refresh(){const token=api.token,signal=activeRequest?.signal;const r=await api.get('auth/learning-data',{signal});if(token===api.token&&!signal?.aborted)state.data=r.data;}
 function modal(heading,html){dialog.innerHTML=`<h2 id="dialog-title">${esc(heading)}</h2>${html}<button class="btn wide" data-close>Tutup</button>`;dialog.querySelector('[data-close]').onclick=()=>dialog.close();dialog.setAttribute('aria-labelledby','dialog-title');dialog.showModal();}
@@ -47,15 +60,15 @@ function teacherSidebar(){
 function layout(content,teacher=false){
   const role=teacher?'guru':'siswa',nav=teacher?[['ringkasan','Ringkasan','home'],['siswa','Siswa','students'],['kelas','Kelas','classes'],['materi','Materi','book'],['lainnya','Lainnya','more']]:[['beranda','Beranda','home'],['materi','Materi Belajar','book'],['latihan','Latihan & Tugas','book'],['kemajuan','Kemajuan','progress'],['profil','Profil','profile']];
   const active=state.route.split('?')[0].split('/')[2],current=['ringkasan','beranda'].includes(active)?'':teacher?teacherSections.flatMap(section=>section.items).find(([path])=>path===teacherNavKey(state.route))?.[1]||'':!teacher&&['latihan','baca-suara'].includes(active)?'Latihanku':!teacher&&active==='kemajuan'?'Kemajuanku':nav.find(([p])=>p===active)?.[1]||({evaluasi:'Evaluasi',riwayat:'Riwayat'}[active]||'');
+  const navActive=({tugas:'latihan','baca-suara':'latihan',diagnostik:'latihan',riwayat:'kemajuan',evaluasi:'kemajuan'})[active]||active;
   const journalPage=!teacher&&['riwayat','evaluasi'].includes(active);
-  const enter=state.epoch!==lastAnimatedEpoch&&!content.includes('class="route-loading"');
+  const enter=state.epoch!==lastAnimatedEpoch&&!content.includes('class="route-loading ');
   if(enter)lastAnimatedEpoch=state.epoch;
   const motionClass=enter?' motion-route-enter':'';
   if(teacher)return `<div class="shell teacher-shell ${teacherCollapsed?'teacher-sidebar-collapsed':''} ${teacherDrawerOpen?'teacher-drawer-open':''}">${teacherSidebar()}<button class="teacher-drawer-backdrop" type="button" data-teacher-nav="close" aria-label="Tutup menu"></button><header class="topbar"><button class="teacher-drawer-toggle" type="button" data-teacher-nav="drawer" aria-controls="teacher-sidebar" aria-expanded="${teacherDrawerOpen}" aria-label="${teacherDrawerOpen?'Tutup':'Buka'} menu guru">☰</button><span>${esc(current)}</span><div class="audio-topbar-actions"><a class="avatar" href="#/guru/profil" aria-label="Buka profil">${esc(state.user.nama[0])}</a></div></header><main id="main" class="content${motionClass}" tabindex="-1">${content}</main></div>`;
-  return `<div class="shell"><aside class="sidebar">${img(`brand-${teacher?'teacher':'student'}`,'brand','BACATEPAT')}<p class="caption">Ruang ${teacher?'guru':'belajar'}</p><p class="eyebrow">Menu utama</p><nav class="nav" aria-label="Menu utama">${nav.map(([p,label,icon])=>`<a href="#/${role}/${p}" class="${active===p?'active':''}" ${active===p?'aria-current="page"':''}>${img(`${teacher?'guru':'siswa'}-nav-${icon}`)}${label}</a>`).join('')}</nav><a class="sidebar-footer" href="#/${role}/profil"><span class="avatar">${esc(state.user.nama[0])}</span><span><strong>${esc(state.user.nama)}</strong><small>${teacher?'Guru':`Siswa · Kelas ${esc(state.user.kelas)}`}</small></span>${arrow}</a></aside><header class="topbar ${journalPage?'journal-topbar':''}">${journalPage?img('brand-student','journal-topbar-brand','BACATEPAT'):''}<span class="${journalPage?'journal-topbar-section':''}">${esc(current)}</span><div class="audio-topbar-actions">${!teacher&&['materi','latihan','baca-suara','diagnostik'].includes(active)?audioSettingsButton():''}<a class="avatar" href="#/${role}/profil" aria-label="Buka profil">${esc(state.user.nama[0])}</a></div></header><main id="main" class="content${motionClass}" tabindex="-1">${content}</main></div>`;
+  return `<div class="shell"><aside class="sidebar">${img('brand-student','brand','BACATEPAT')}<p class="caption">Ruang belajar</p><p class="eyebrow">Menu utama</p><nav class="nav" aria-label="Menu utama">${nav.map(([p,label,icon])=>`<a href="#/${role}/${p}" class="${navActive===p?'active':''}" aria-label="${esc(label)}" ${navActive===p?`aria-current="${active===p?'page':'location'}"`:''}>${img(`siswa-nav-${icon}`)}<span class="nav-label-full" aria-hidden="true">${esc(label)}</span><span class="nav-label-mobile" aria-hidden="true">${esc(({materi:'Materi',latihan:'Latihan'})[p]||label)}</span></a>`).join('')}</nav><a class="sidebar-footer" href="#/${role}/profil"><span class="avatar">${esc(state.user.nama[0])}</span><span><strong>${esc(state.user.nama)}</strong><small>Siswa · Kelas ${esc(state.user.kelas)}</small></span>${arrow}</a></aside><header class="topbar ${journalPage?'journal-topbar':''}">${journalPage?img('brand-student','journal-topbar-brand','BACATEPAT'):''}<span class="${journalPage?'journal-topbar-section':''}">${esc(current)}${active==='beranda'?'<span class="student-mobile-title">Beranda</span>':''}</span><div class="audio-topbar-actions">${['materi','latihan','baca-suara','diagnostik'].includes(active)?audioSettingsButton():''}<a class="avatar" href="#/${role}/profil" aria-label="Buka profil">${esc(state.user.nama[0])}</a></div></header><main id="main" class="content${motionClass}" tabindex="-1">${content}</main></div>`;
 }
 function welcome(){return `<main id="main" class="welcome">${img('brand-student','brand','BACATEPAT')}<div class="welcome-art" aria-hidden="true"><div class="letter-block">ba</div><div class="letter-block">ca</div><span class="orbit-dot first"></span><span class="orbit-dot second"></span></div><section class="welcome-copy"><p class="eyebrow">Belajar membaca, setahap demi setahap</p><h1>Bunyi menjadi kata.<br>Kata menjadi cerita.</h1><p>BACATEPAT menemani setiap kemajuan membaca dengan cara yang hangat dan terarah.</p><div class="welcome-actions">${link('/login/siswa',`Saya Siswa ${arrow}`,'btn primary')}${link('/login/guru',`Saya Guru ${arrow}`,'btn outline')}</div><small>Masuk dengan akun yang diberikan oleh sekolah.</small></section></main>`;}
-function loadingContent(){return `<section class="route-loading" role="status" aria-live="polite"><span class="route-loading-mark" aria-hidden="true"></span><div><strong>Memuat halaman</strong><p>Konten sedang diperbarui.</p></div><div class="route-loading-lines" aria-hidden="true"><i></i><i></i><i></i></div></section>`;}
 function login(role){const teacher=role==='guru';app.innerHTML=`<main id="main" class="login"><section class="login-intro">${link('/','‹ &nbsp; Pilih peran lain','login-back')}<div class="row between">${img(`brand-${teacher?'teacher':'student'}`,'brand','BACATEPAT')}<span class="badge eyebrow">Ruang ${role}</span></div><p class="eyebrow">Selamat datang kembali</p><h1>${teacher?'Mari dampingi<br>langkah mereka.':'Siap membaca hari<br>ini?'}</h1><p>${teacher?'Masuk untuk melihat perkembangan kelas.':'Masukkan nama pengguna dari Gurumu.'}</p></section><section class="login-zone"><div class="login-card">${formHTML(`${field('username','Nama pengguna','','text',`required autocomplete="username" maxlength="50" placeholder="Contoh: ${teacher?'rina.guru':'andi.1a'}"`)}<div class="field password-field"><label>Kata sandi<input name="password" type="password" required minlength="8" maxlength="72" autocomplete="current-password" placeholder="Masukkan kata sandi"></label><button type="button" data-password>Lihat</button></div>`,`Masuk ke ruang ${teacher?'guru':'belajar'} →`)}</div><button class="text-btn demo-link" data-account>Bantuan akun</button></section></main>`;
   const f=app.querySelector('form');app.querySelector('[data-password]').onclick=e=>{const p=f.elements.password;p.type=p.type==='password'?'text':'password';e.target.textContent=p.type==='password'?'Lihat':'Sembunyikan';};
   app.querySelector('[data-account]').onclick=()=>modal('Akses akun','<p>Gunakan akun yang diberikan sekolah. Siswa dapat meminta guru mengatur ulang kata sandi. Hubungi pengelola untuk akun guru.</p>');
@@ -65,13 +78,13 @@ async function render(){teacherDrawerOpen=false;closeMaterialMedia();closeAudioS
   if(!cfg){app.innerHTML='<main id="main" class="fullpage"><h1>Konfigurasi website belum tersedia.</h1><p>Periksa config.json dan konfigurasi API pada deployment.</p><a class="btn" href="/">Muat ulang</a></main>';return;}
   if(state.route==='/'){app.innerHTML=welcome();return;}
   if(state.route.startsWith('/login/')){login(teacher?'guru':'siswa');return;}
-  if(state.user)app.innerHTML=layout(loadingContent(),teacher);else app.innerHTML='<main id="main" class="fullpage"><p role="status">Memuat ruang belajar…</p></main>';
+  if(state.user)app.innerHTML=layout(loadingContent(state.route),teacher);else app.innerHTML='<main id="main" class="fullpage"><p role="status">Memuat ruang belajar…</p></main>';
   try{
     if(!api.token){navigate(`/login/${teacher?'guru':'siswa'}`);return;}
     if(!state.user)state.user=(await api.get('auth/me',{signal:activeRequest.signal})).data;
     if((teacher?'guru':'siswa')!==state.user.role){navigate(`/${state.user.role}/${state.user.role==='guru'?'ringkasan':'beranda'}`);return;}
     if(epoch!==state.epoch)return;
-    app.innerHTML=layout(loadingContent(),teacher);
+    app.innerHTML=layout(loadingContent(state.route),teacher);
     await refresh();if(epoch!==state.epoch)return;
     if(/^\/siswa\/tugas\/kerjakan\/\d+$/.test(state.route)){await assignmentRunner(app,ctx,Number(state.route.split('/').at(-1)));return;}
     if(/^\/(guru|siswa)\/(tugas|penilaian-tugas|penilaian-esai|hasil-tugas)(\/|\?|$)/.test(state.route)){await assignmentPage(ctx,html=>{if(epoch===state.epoch)app.innerHTML=layout(html,teacher);});return;}
@@ -95,6 +108,7 @@ window.addEventListener('hashchange',render);
 document.addEventListener('click',event=>{if(event.target.closest('.teacher-nav a')&&teacherDrawerOpen){teacherDrawerOpen=false;document.querySelector('.teacher-shell')?.classList.remove('teacher-drawer-open');}const control=event.target.closest('[data-teacher-nav]');if(!control)return;const action=control.dataset.teacherNav;if(action==='collapse'){teacherCollapsed=!teacherCollapsed;localStorage.setItem('bacatepat.teacher.sidebar.collapsed',String(teacherCollapsed));document.querySelector('.teacher-shell')?.classList.toggle('teacher-sidebar-collapsed',teacherCollapsed);control.setAttribute('aria-expanded',String(!teacherCollapsed));control.setAttribute('aria-label',teacherCollapsed?'Perluas sidebar':'Ringkas sidebar');control.title=teacherCollapsed?'Perluas sidebar':'Ringkas sidebar';control.textContent=teacherCollapsed?'›':'‹';}else{teacherDrawerOpen=action==='drawer'?!teacherDrawerOpen:false;document.querySelector('.teacher-shell')?.classList.toggle('teacher-drawer-open',teacherDrawerOpen);document.querySelector('.teacher-drawer-toggle')?.setAttribute('aria-expanded',String(teacherDrawerOpen));document.querySelector('.teacher-drawer-toggle')?.setAttribute('aria-label',teacherDrawerOpen?'Tutup menu guru':'Buka menu guru');}});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&teacherDrawerOpen){teacherDrawerOpen=false;document.querySelector('.teacher-shell')?.classList.remove('teacher-drawer-open');document.querySelector('.teacher-drawer-toggle')?.focus();}});
 window.addEventListener('pagehide',()=>{soundEffects.stop();audio.stop();mic.cancel();});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){audio.stop();if(mic.state==='recording')mic.stop();}});
+document.addEventListener('visibilitychange',()=>{document.body.classList.toggle('motion-paused',document.hidden);if(document.hidden){audio.stop();if(mic.state==='recording')mic.stop();}});
+document.body.classList.toggle('motion-paused',document.hidden);
 await render();
 if(cfg)showSignature({app,token:api.token});

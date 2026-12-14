@@ -1,8 +1,32 @@
 import {materialBlocks,hydrateMaterialMedia} from './material-library.js';
-import {escape as esc,title,field,textarea,select,link,formHTML,bindForm,aspect,errorHTML} from './ui.js';
+import {escape as esc,title,field,textarea,select,link,formHTML,bindForm,aspect,errorHTML,attachmentError} from './ui.js';
 import {questionPreviewHTML,bindQuestionPreview} from './question-preview.js';
 export const questionTypes={multiple_choice:['pilihan_ganda','Pilihan ganda'],oral_reading:['baca_lisan','Baca lisan'],short_answer:['jawaban_singkat','Jawaban singkat'],essay:['esai','Esai'],audio_comprehension:['pemahaman_audio','Pemahaman audio'],word_arrangement:['susun_kata','Susun kata'],matching:['menjodohkan','Menjodohkan'],true_false:['benar_salah','Benar atau salah']};
 export const questionLabel=type=>questionTypes[type]?.[1]||'Jenis belum dikenal';
+export function validateQuestionDraft(v,{audioId}={}){
+ const text=name=>String(v[name]??'').trim();
+ const lines=name=>text(name).split('\n').map(s=>s.trim()).filter(Boolean);
+ if(!text('pertanyaan'))return 'Isi pertanyaan sebelum menyimpan.';
+ const score=Number(v.skor_maksimal);
+ if(!Number.isFinite(score)||score<1||score>1000)return 'Skor maksimal harus antara 1 dan 1000.';
+ if(['pilihan_ganda','pemahaman_audio'].includes(v.tipe)){
+  const options=lines('opsi');
+  if(options.length<2||options.length>10)return 'Isi 2 sampai 10 pilihan jawaban.';
+  if(new Set(options.map(s=>s.toLocaleLowerCase('id-ID'))).size!==options.length)return 'Pilihan jawaban tidak boleh sama.';
+  if(!options.includes(text('kunci_jawaban')))return 'Pilih kunci yang sama persis dengan salah satu pilihan jawaban.';
+ }
+ if(v.tipe==='benar_salah'&&!['Benar','Salah'].includes(text('kunci_jawaban')))return 'Pilih kunci Benar atau Salah.';
+ if(v.tipe==='baca_lisan'&&!text('teks_target'))return 'Isi target bacaan siswa.';
+ if(v.tipe==='esai'&&(!text('contoh_jawaban')||!text('rubrik')))return 'Isi contoh jawaban dan rubrik penilaian esai.';
+ if(['jawaban_singkat','susun_kata'].includes(v.tipe)&&!lines('jawaban').length)return 'Isi jawaban yang diterima.';
+ if(v.tipe==='susun_kata'&&(lines('jawaban').length!==1||lines('jawaban')[0].split(/\s+/u).length<2))return 'Isi satu susunan kata yang benar, sedikitnya dua kata.';
+ if(v.tipe==='menjodohkan'){
+  const pairs=lines('pasangan').map(s=>s.split('|').map(x=>x.trim()));
+  if(pairs.length<2||pairs.some(p=>p.length!==2||!p[0]||!p[1]))return 'Isi sedikitnya dua pasangan dalam format kiri | kanan.';
+ }
+ if(v.tipe==='pemahaman_audio'&&!audioId)return 'Unggah audio pertanyaan sebelum menyimpan.';
+ return null;
+}
 export async function questionEditor(ctx,render){
  const id=Number(new URLSearchParams(ctx.route.split('?')[1]).get('id'))||null,epoch=ctx.epoch(),q=id?(await ctx.api.get(`guru/soal/${id}`)).data:{};if(!ctx.isCurrent(epoch))return;
  const rules=typeof q.assessment==='string'?JSON.parse(q.assessment):q.assessment||{};let audioId=rules.audio_id||null,imageId=rules.gambar_id||null;
@@ -12,6 +36,14 @@ export async function questionEditor(ctx,render){
  const host=document.createElement('aside');host.className='question-preview-desktop';host.dataset.previewHost='';layout.append(host);
  const mobileButton=document.createElement('button');mobileButton.type='button';mobileButton.className='btn outline question-preview-mobile';mobileButton.textContent='Pratinjau Soal';layout.before(mobileButton);
  const form=card.querySelector('form');
+ let dirty=false;
+ form.addEventListener('input',()=>{dirty=true;});
+ form.addEventListener('change',()=>{dirty=true;});
+ const beforeUnload=event=>{if(dirty){event.preventDefault();event.returnValue='';}};
+ const routeGuard=event=>{const anchor=event.target.closest('a[href^="#/"]');if(!anchor||!form.isConnected||!dirty)return;if(!window.confirm('Perubahan soal belum disimpan. Tinggalkan halaman?'))event.preventDefault();else dirty=false;};
+ window.addEventListener('beforeunload',beforeUnload);
+ document.addEventListener('click',routeGuard,true);
+ const removeGuards=()=>{window.removeEventListener('beforeunload',beforeUnload);document.removeEventListener('click',routeGuard,true);};
  function update(){for(const box of form.querySelectorAll('[data-types]')){const visible=box.dataset.types.split(' ').includes(form.elements.tipe.value);box.hidden=!visible;box.querySelectorAll('input,textarea').forEach(e=>e.disabled=!visible);}form.querySelector('[data-true-hint]').hidden=form.elements.tipe.value!=='benar_salah';}
  const line=name=>form.elements[name]?.value?.trim()||'';
  const list=name=>line(name).split('\n').map(x=>x.trim()).filter(Boolean);
@@ -31,12 +63,12 @@ export async function questionEditor(ctx,render){
  form.elements.tipe.onchange=()=>{update();previewUpdate();};update();previewUpdate();
  form.addEventListener('input',previewUpdate);form.addEventListener('change',previewUpdate);
  mobileButton.onclick=()=>{ctx.modal('Pratinjau Soal',`<div data-mobile-question-preview>${questionPreviewHTML(currentQuestion())}</div>`);const dialog=document.querySelector('#dialog');dialog.classList.add('question-preview-dialog');const cleanup=bindQuestionPreview(dialog,currentQuestion(),ctx);dialog.addEventListener('close',()=>{cleanup();dialog.classList.remove('question-preview-dialog');},{once:true});};
- window.addEventListener('hashchange',()=>{previewCleanup();if(previewImage)URL.revokeObjectURL(previewImage);if(previewAudio)URL.revokeObjectURL(previewAudio);},{once:true});
- let uploads=0;
- for(const kind of ['audio','image'])form.querySelector(`[data-question-${kind}]`).onchange=async e=>{const file=e.target.files[0];if(!file)return;const state=form.querySelector(`[data-${kind}-state]`),data=new FormData();data.append('file',file);uploads++;form.querySelector('[type=submit]').disabled=true;state.textContent='Mengunggah…';try{const asset=(await ctx.api.post('guru/lampiran',data)).data.id;if(kind==='audio')audioId=asset;else imageId=asset;state.textContent='Lampiran tersimpan';}catch(err){state.textContent=err.message;}finally{uploads--;form.querySelector('[type=submit]').disabled=uploads>0;}};
- bindForm(form,async v=>{const assessment={skor_maksimal:Number(v.skor_maksimal),...(imageId?{gambar_id:imageId}:{})};if(v.tipe==='esai')Object.assign(assessment,{contoh_jawaban:v.contoh_jawaban,rubrik:v.rubrik});if(['jawaban_singkat','susun_kata'].includes(v.tipe))assessment.jawaban=v.jawaban.split('\n').map(x=>x.trim()).filter(Boolean);if(v.tipe==='menjodohkan')assessment.pasangan=v.pasangan.split('\n').filter(x=>x.trim()).map(line=>{const [kiri,kanan]=line.split('|').map(x=>x.trim());return{kiri,kanan};});if(v.tipe==='pemahaman_audio')assessment.audio_id=audioId;
- const data={pertanyaan:v.pertanyaan,stimulus:v.stimulus,petunjuk:v.petunjuk,umpan_balik:v.umpan_balik,aspek:v.aspek,tipe:v.tipe,penggunaan:v.penggunaan,tingkat_kesulitan:Number(v.tingkat_kesulitan),materi_id:v.materi_id?Number(v.materi_id):null,penilaian:assessment,...(v.kunci_jawaban?{kunci_jawaban:v.kunci_jawaban}:{}),...(v.teks_target?{teks_target:v.teks_target}:{})};if(v.opsi)data.opsi_jawaban=v.opsi.split('\n').map(x=>x.trim()).filter(Boolean);
- const result=await ctx.api.request(`guru/soal${id?`/${id}`:''}`,{method:id?'PUT':'POST',data});ctx.navigate(`/guru/soal/${result.data.id}`);},{buttonText:'Simpan soal'});
+ window.addEventListener('hashchange',()=>{removeGuards();previewCleanup();if(previewImage)URL.revokeObjectURL(previewImage);if(previewAudio)URL.revokeObjectURL(previewAudio);},{once:true});
+ let uploads=0;const failedUploads=new Set();
+ for(const kind of ['audio','image'])form.querySelector(`[data-question-${kind}]`).onchange=async e=>{const file=e.target.files[0];if(!file)return;const state=form.querySelector(`[data-${kind}-state]`),issue=attachmentError(file,kind);if(issue){failedUploads.add(kind);state.textContent=issue;return;}const data=new FormData();data.append('file',file);uploads++;form.querySelector('[type=submit]').disabled=true;state.textContent='Mengunggah…';try{const asset=(await ctx.api.post('guru/lampiran',data)).data.id;if(kind==='audio')audioId=asset;else imageId=asset;failedUploads.delete(kind);state.textContent='Lampiran tersimpan';}catch(err){failedUploads.add(kind);state.textContent=`${err.message} Pilih kembali berkas untuk mencoba lagi.`;}finally{uploads--;form.querySelector('[type=submit]').disabled=uploads>0;}};
+ bindForm(form,async v=>{if(uploads)throw Error('Tunggu hingga lampiran selesai diunggah.');if(failedUploads.size)throw Error('Lampiran belum tersimpan. Pilih kembali berkas yang gagal diunggah.');const validation=validateQuestionDraft(v,{audioId});if(validation)throw Error(validation);const assessment={skor_maksimal:Number(v.skor_maksimal),...(imageId?{gambar_id:imageId}:{})};if(v.tipe==='esai')Object.assign(assessment,{contoh_jawaban:v.contoh_jawaban,rubrik:v.rubrik});if(['jawaban_singkat','susun_kata'].includes(v.tipe))assessment.jawaban=v.jawaban.split('\n').map(x=>x.trim()).filter(Boolean);if(v.tipe==='menjodohkan')assessment.pasangan=v.pasangan.split('\n').filter(x=>x.trim()).map(line=>{const [kiri,kanan]=line.split('|').map(x=>x.trim());return{kiri,kanan};});if(v.tipe==='pemahaman_audio')assessment.audio_id=audioId;
+ const data={pertanyaan:v.pertanyaan.trim(),stimulus:v.stimulus.trim(),petunjuk:v.petunjuk.trim(),umpan_balik:v.umpan_balik.trim(),aspek:v.aspek,tipe:v.tipe,penggunaan:v.penggunaan,tingkat_kesulitan:Number(v.tingkat_kesulitan),materi_id:v.materi_id?Number(v.materi_id):null,penilaian:assessment,...(v.kunci_jawaban?{kunci_jawaban:v.kunci_jawaban.trim()}:{}),...(v.teks_target?{teks_target:v.teks_target.trim()}:{})};if(v.opsi)data.opsi_jawaban=v.opsi.split('\n').map(x=>x.trim()).filter(Boolean);
+ const result=await ctx.api.request(`guru/soal${id?`/${id}`:''}`,{method:id?'PUT':'POST',data});dirty=false;removeGuards();ctx.navigate(`/guru/soal/${result.data.id}`);},{buttonText:'Simpan soal'});
 }
 
 export async function questionDetail(ctx,render){
