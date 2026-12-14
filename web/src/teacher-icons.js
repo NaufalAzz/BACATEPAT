@@ -4,6 +4,7 @@ const paths={
   'guru-nav-students':'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2H3ZM17 5a3 3 0 0 1 0 6m1 3a5 5 0 0 1 3 5v1h-3"/>',
   'guru-nav-book':'<path d="M12 6c-2-2-5-3-9-2v15c4-1 7 0 9 2 2-2 5-3 9-2V4c-4-1-7 0-9 2ZM12 6v15"/>',
   'menu-questions':'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+  'menu-studio':'<path d="M3 6c3-1 6-.8 9 1.5C15 5.2 18 5 21 6v13c-3-1-6-.8-9 1.5C9 18.2 6 18 3 19V6Z"/><path d="M12 7.5v13M6 10h3m6 0h2M6 13h3m6 0h2"/>',
   'menu-tasks':'<path d="M8 4h8m-8-1v3m8-3v3M5 5h14a2 2 0 0 1 2 2v13H3V7a2 2 0 0 1 2-2Z"/><path d="m8 13 2 2 5-5"/>',
   'menu-diagnostic':'<path d="M3 20h18M6 17V9m6 8V4m6 13v-5"/><circle cx="6" cy="6" r="1"/><circle cx="18" cy="9" r="1"/>',
   'menu-recording':'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4m-4 0h8"/>',

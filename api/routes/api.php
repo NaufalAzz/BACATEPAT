@@ -40,7 +40,10 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
         Route::get('penilaian-tugas/{id}', [\App\Http\Controllers\AssignmentController::class, 'assessment']);
         Route::put('penilaian-tugas/{id}', [\App\Http\Controllers\AssignmentController::class, 'grade']);
 
+        Route::get('ai/status', [AiDraftController::class, 'availability']);
+        Route::get('ai/permintaan', [AiDraftController::class, 'index']);
         Route::get('ai/permintaan/{id}', [AiDraftController::class, 'show']);
+        Route::post('ai/permintaan/{id}/simpan', [AiDraftController::class, 'save']);
         Route::post('ai/{kind}', [AiDraftController::class, 'create'])->whereIn('kind', ['materi', 'soal']);
 
         Route::get('dashboard', [ActivityController::class, 'dashboard']);

@@ -55,7 +55,8 @@ try {
         $forceHold = getenv('BACATEPAT_FORCE_HOLD') === '1';
         $generationReady = (bool) config('learning_audio.enabled') && (bool) (config('learning_audio.supertonic_python') || config('learning_audio.key'));
         $approved = !$forceHold && $generationReady;
-        echo json_encode(['ok' => true, 'ffmpeg' => $ffmpeg, 'ffprobe' => $ffprobe, 'origins' => config('cors.allowed_origins', []), 'generation' => $approved ? 'ENABLED' : 'HOLD',
+        $studioReady = !$forceHold && \App\Services\StudioDraft::providerReady();
+        echo json_encode(['ok' => true, 'ffmpeg' => $ffmpeg, 'ffprobe' => $ffprobe, 'origins' => config('cors.allowed_origins', []), 'generation' => $approved ? 'ENABLED' : 'HOLD', 'studio' => $studioReady ? 'ENABLED' : 'HOLD',
             'quota_day' => $quota->day, 'quota_used' => $quota->requests, 'blocked_until' => $quota->blocked_until,
             'reset_at' => App\Services\LearningNarration::nextDay()->toIso8601String()], JSON_THROW_ON_ERROR);
         exit(0);

@@ -15,19 +15,19 @@ if (getenv('BACATEPAT_INTEGRATION_TEST') !== '1') {
     throw new RuntimeException('Use the disposable integration database.');
 }
 Http::preventStrayRequests();
-config(['services.learning_ai.key' => 'test-only', 'services.learning_ai.model' => 'test-model', 'services.learning_ai.audio_model' => 'test-speech']);
+config(['services.studio.enabled' => true, 'services.studio.live_approved' => true, 'services.studio.key' => 'test-only', 'services.studio.model' => 'test-model', 'services.studio.url' => 'https://mock.deepseek.invalid', 'services.learning_ai.audio_model' => 'test-speech']);
 DB::beginTransaction();
 try {
     $teacher = DB::table('users')->where('username', 'demo.guru.rina')->value('id');
     $request = DB::table('ai_draft_requests')->insertGetId(['teacher_id' => $teacher, 'kind' => 'materi', 'parameters' => json_encode(['aspek' => 'huruf', 'tingkat' => 1, 'tema' => 'buah', 'jumlah' => 1]), 'created_at' => now(), 'updated_at' => now()]);
-    Http::fake(['*/chat/completions' => Http::response(['choices' => [['message' => ['content' => json_encode(['items' => [['judul' => 'A', 'konten' => 'Apel']]])]]]])]);
+    Http::fake(['*/chat/completions' => Http::response(['choices' => [['finish_reason' => 'stop', 'message' => ['content' => json_encode(['items' => [['judul' => 'A', 'deskripsi' => 'Baca huruf A.', 'tujuan' => 'Mengenal A.', 'blok' => [['jenis' => 'text', 'keterangan' => 'Pahami Dulu', 'teks' => 'A pada apel.'], ['jenis' => 'text', 'keterangan' => 'Rangkuman', 'teks' => 'A adalah huruf vokal.']]]]])]]]])]);
     $job = new GenerateDrafts($request);
     $job->handle();
     $job->handle();
     $row = DB::table('ai_draft_requests')->where('id', $request)->first();
-    $draft = DB::table('materials')->find(json_decode($row->result_ids)[0]);
-    if ($row->status !== 'succeeded' || $draft->status !== 'draft' || ! $draft->ai_generated) {
-        throw new RuntimeException('Expected one unpublished generated material.');
+    $preview = json_decode($row->result_payload, true);
+    if ($row->status !== 'succeeded' || count($preview['items'] ?? []) !== 1 || json_decode($row->result_ids ?? '[]') !== []) {
+        throw new RuntimeException('Expected one unpublished preview, without an automatic material insert.');
     }
     $record = DB::table('voice_recordings')->where('ai_consent_snapshot', 0)->value('id');
     $analysis = DB::table('ai_audio_analyses')->insertGetId(['recording_id' => $record, 'status' => 'queued', 'requested_at' => now()]);

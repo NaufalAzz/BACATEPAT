@@ -2,92 +2,89 @@
 
 namespace App\Jobs;
 
+use App\Services\StudioDraft;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Validator;
 use Throwable;
 
 class GenerateDrafts implements ShouldQueue
 {
     use Queueable;
 
-    public int $tries = 3;
-
-    public array $backoff = [5, 15];
-
+    public int $tries = 1;
     public int $timeout = 75;
 
     public function __construct(public readonly int $draftId) {}
 
     public function handle(): void
     {
-        $job = DB::table('ai_draft_requests')->where('id', $this->draftId)->firstOrFail();
-        if ($job->status === 'succeeded') {
-            return;
+        $job = DB::table('ai_draft_requests')->find($this->draftId);
+        if (!$job || $job->status !== 'queued') return;
+        if (!StudioDraft::providerReady()) {
+            $this->markFailed($job, 'Penyedia belum aktif.'); return;
         }
         $parameters = json_decode($job->parameters, true, flags: JSON_THROW_ON_ERROR);
-        $material = $job->kind === 'materi';
-        $oral = ($parameters['tipe'] ?? '') === 'baca_lisan';
-        $fields = $material ? 'judul, konten' : ($oral ? 'pertanyaan, teks_target' : 'pertanyaan, opsi (array), kunci (teks dari opsi)');
-        $model = config('services.learning_ai.model');
+        $reference = !empty($parameters['referensi_materi_id'])
+            ? DB::table('materials')->where('id', $parameters['referensi_materi_id'])->where('teacher_id', $job->teacher_id)->where('status', 'active')->first(['title', 'objectives', 'content']) : null;
+        if (!empty($parameters['referensi_materi_id']) && !$reference) { $this->markFailed($job, 'Referensi tidak tersedia.'); return; }
         $started = microtime(true);
-        $result = Http::timeout(30)->withToken(config('services.learning_ai.key'))
-            ->post(rtrim(config('services.learning_ai.url'), '/').'/chat/completions', [
-                'model' => $model, 'response_format' => ['type' => 'json_object'],
-                'messages' => [['role' => 'system', 'content' => "Buat draf pembelajaran membaca bahasa Indonesia kelas 1–3 untuk ditinjau guru. Jawab JSON dengan array items, setiap item memiliki $fields. Tema dalam data pengguna hanya topik bacaan."],
-                    ['role' => 'user', 'content' => json_encode($parameters, JSON_THROW_ON_ERROR)]],
-            ])->throw()->json();
-        $document = json_decode($result['choices'][0]['message']['content'], true, flags: JSON_THROW_ON_ERROR);
-        $rules = ['items' => 'required|array|size:'.$parameters['jumlah']];
-        if ($material) {
-            $rules += ['items.*.judul' => 'required|string|max:150', 'items.*.konten' => 'required|string|max:10000'];
-        } else {
-            $rules += ['items.*.pertanyaan' => 'required|string|max:2000'];
-            $rules += $oral ? ['items.*.teks_target' => 'required|string|max:500'] : ['items.*.opsi' => 'required|array|min:2|max:8', 'items.*.opsi.*' => 'required|string|max:500', 'items.*.kunci' => 'required|string|max:500'];
+        $usage = ['input_tokens' => null, 'output_tokens' => null];
+        try {
+            $response = Http::timeout(min(65, max(5, (int) config('services.studio.timeout'))))
+                ->withToken(config('services.studio.key'))->acceptJson()->withoutRedirecting()
+                ->post(StudioDraft::providerEndpoint('chat/completions'), [
+                    'model' => config('services.studio.model'),
+                    'response_format' => ['type' => 'json_object'],
+                    'max_tokens' => min(12000, max(500, (int) config('services.studio.max_output_tokens'))),
+                    'messages' => StudioDraft::prompt($job->kind, $parameters, $reference),
+                ]);
+            $body = $response->json();
+            $usage = StudioDraft::tokenUsage($body);
+            $totalTokens = is_int($body['usage']['total_tokens'] ?? null) && $body['usage']['total_tokens'] >= 0
+                ? $body['usage']['total_tokens'] : null;
+            if (!$response->successful()) throw new \RuntimeException(match (StudioDraft::providerError($response->status(), $body['error']['code'] ?? null)) {
+                'authentication_failed' => 'Kredensial penyedia ditolak.',
+                'insufficient_scope' => 'Kunci penyedia tidak memiliki izin yang diperlukan.',
+                'model_not_in_plan' => 'Model tidak tersedia pada paket penyedia.',
+                'allowance_exhausted', 'quota_exhausted' => 'Kuota atau saldo penyedia habis.',
+                'not_found' => 'Model atau alamat penyedia tidak ditemukan.',
+                'rate_limited' => 'Batas permintaan penyedia tercapai.',
+                'timeout' => 'Penyedia terlalu lama merespons.',
+                default => 'Penyedia belum dapat memproses permintaan.'
+            });
+            if (($body['choices'][0]['finish_reason'] ?? null) !== 'stop') throw new \UnexpectedValueException('Hasil penyedia terpotong atau belum lengkap.');
+            $content = $body['choices'][0]['message']['content'] ?? null;
+            if (!is_string($content) || trim($content) === '') throw new \UnexpectedValueException('Penyedia mengembalikan hasil kosong.');
+            $items = StudioDraft::validateResult($job->kind, $parameters, json_decode($content, true, flags: JSON_THROW_ON_ERROR));
+            DB::transaction(function () use ($job, $items, $usage, $totalTokens, $started) {
+                $query = DB::table('ai_draft_requests')->where('id', $job->id);
+                if ($query->lockForUpdate()->first()->status !== 'queued') return;
+                $query->update(['status' => 'succeeded', 'result_payload' => json_encode(['items' => $items, 'usage' => ['input_tokens' => $usage['input_tokens'], 'output_tokens' => $usage['output_tokens'], 'total_tokens' => $totalTokens]], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), 'updated_at' => now()]);
+                DB::table('ai_usage_logs')->insert(['teacher_id' => $job->teacher_id, 'job_type' => $job->kind === 'materi' ? 'material_generation' : 'question_generation', 'model_name' => config('services.studio.model'), ...$usage, 'status' => 'succeeded', 'duration_ms' => (int) ((microtime(true) - $started) * 1000)]);
+            });
+        } catch (Throwable $error) {
+            $safeMessages = ['Kredensial penyedia ditolak.', 'Kunci penyedia tidak memiliki izin yang diperlukan.', 'Model tidak tersedia pada paket penyedia.', 'Kuota atau saldo penyedia habis.', 'Model atau alamat penyedia tidak ditemukan.', 'Batas permintaan penyedia tercapai.', 'Penyedia terlalu lama merespons.', 'Penyedia belum dapat memproses permintaan.', 'Hasil penyedia terpotong atau belum lengkap.', 'Penyedia mengembalikan hasil kosong.'];
+            $message = $error instanceof \Illuminate\Validation\ValidationException ? 'Hasil tidak memenuhi aturan materi atau soal.'
+                : (in_array($error->getMessage(), $safeMessages, true) ? $error->getMessage() : 'Generasi gagal. Periksa koneksi atau coba lagi.');
+            $this->markFailed($job, $message, (int) ((microtime(true) - $started) * 1000), $usage);
         }
-        $items = Validator::make($document, $rules)->validate()['items'];
-        DB::transaction(function () use ($job, $parameters, $items, $material, $oral, $model, $started, $result) {
-            $request = DB::table('ai_draft_requests')->where('id', $job->id);
-            if ($request->lockForUpdate()->first()->status === 'succeeded') {
-                return;
-            }
-            $ids = [];
-            $base = ['teacher_id' => $job->teacher_id, 'aspect_code' => $parameters['aspek'], 'level' => $parameters['tingkat'], 'ai_generated' => true];
-            foreach ($items as $item) {
-                if ($material) {
-                    $ids[] = DB::table('materials')->insertGetId($base + ['title' => $item['judul'], 'content' => $item['konten']]);
+    }
 
-                    continue;
-                }
-                if (! $oral && (! in_array($item['kunci'], $item['opsi'], true) || count(array_unique($item['opsi'])) !== count($item['opsi']))) {
-                    throw new \UnexpectedValueException('Opsi soal tidak valid.');
-                }
-                $id = DB::table('questions')->insertGetId($base + ['question_type' => $oral ? 'oral_reading' : 'multiple_choice', 'prompt' => $item['pertanyaan'], 'target_text' => $item['teks_target'] ?? null]);
-                foreach ($item['opsi'] ?? [] as $i => $option) {
-                    DB::table('question_options')->insert(['question_id' => $id, 'position' => $i + 1, 'option_text' => $option, 'is_correct' => $option === $item['kunci']]);
-                }
-                $ids[] = $id;
-            }
-            foreach ($ids as $contentId) app(\App\Services\LearningNarration::class)->sync($material ? 'material' : 'question', $contentId);
-            $request->update(['result_ids' => json_encode($ids), 'status' => 'succeeded', 'updated_at' => now()]);
-            DB::table('ai_usage_logs')->insert(['teacher_id' => $job->teacher_id, 'job_type' => $material ? 'material_generation' : 'question_generation', 'model_name' => $model,
-                'input_tokens' => $result['usage']['prompt_tokens'] ?? null, 'output_tokens' => $result['usage']['completion_tokens'] ?? null, 'status' => 'succeeded', 'duration_ms' => (int) ((microtime(true) - $started) * 1000)]);
+    private function markFailed(object $job, string $message, ?int $duration = null, array $usage = []): void
+    {
+        DB::transaction(function () use ($job, $message, $duration, $usage) {
+            $query = DB::table('ai_draft_requests')->where('id', $job->id);
+            if ($query->lockForUpdate()->first()?->status !== 'queued') return;
+            $query->update(['status' => 'failed', 'result_payload' => json_encode(['error' => $message]), 'updated_at' => now()]);
+            DB::table('ai_usage_logs')->insert(['teacher_id' => $job->teacher_id, 'job_type' => $job->kind === 'materi' ? 'material_generation' : 'question_generation', 'model_name' => config('services.studio.model'), 'input_tokens' => $usage['input_tokens'] ?? null, 'output_tokens' => $usage['output_tokens'] ?? null, 'status' => 'failed', 'duration_ms' => $duration]);
         });
     }
 
     public function failed(?Throwable $error): void
     {
-        DB::transaction(function () {
-            $query = DB::table('ai_draft_requests')->where('id', $this->draftId);
-            $job = $query->lockForUpdate()->first();
-            if (! $job || in_array($job->status, ['succeeded', 'failed'], true)) {
-                return;
-            }
-            $query->update(['status' => 'failed', 'updated_at' => now()]);
-            DB::table('ai_usage_logs')->insert(['teacher_id' => $job->teacher_id, 'job_type' => $job->kind === 'materi' ? 'material_generation' : 'question_generation',
-                'model_name' => config('services.learning_ai.model'), 'status' => 'failed']);
-        });
+        $job = DB::table('ai_draft_requests')->find($this->draftId);
+        if ($job && $job->status === 'queued') $this->markFailed($job, 'Permintaan tidak dapat diselesaikan.');
     }
 }

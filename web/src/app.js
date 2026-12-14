@@ -9,6 +9,7 @@ import {escape as esc,img,arrow,link,title,errorHTML,field,button,bindForm,formH
 import {studentPage,alphabetPage,exercisePage} from './student.js';
 import {teacherPage,teacherForm,reviewPage} from './teacher.js';
 import {teacherSections,teacherNavKey} from './teacher-navigation.js';
+import {studioPage} from './studio.js';
 import {teacherIcon} from './teacher-icons.js';
 import {showSignature} from './welcome-motion.js';
 import {installStickyHeader} from './sticky-header.js';
@@ -30,7 +31,7 @@ installAudioSettings();
 installThemeControl(app);
 installStickyHeader();
 let activeRequest;
-export const routes=['/','/login/siswa','/login/guru','/siswa/beranda','/siswa/latihan','/siswa/baca-suara','/siswa/huruf','/siswa/materi','/siswa/materi/:id','/siswa/kerjakan','/siswa/diagnostik','/siswa/kemajuan','/siswa/riwayat','/siswa/evaluasi','/siswa/profil','/guru/ringkasan','/guru/siswa','/guru/siswa/:id','/guru/kelas','/guru/kelas/:id','/guru/materi','/guru/materi/:id','/guru/soal','/guru/soal/:id','/guru/diagnostik','/guru/diagnostik/:id','/guru/rekaman','/guru/perkembangan','/guru/laporan','/guru/pendampingan','/guru/lainnya','/guru/profil','/guru/formulir/:jenis'];
+export const routes=['/','/login/siswa','/login/guru','/siswa/beranda','/siswa/latihan','/siswa/baca-suara','/siswa/huruf','/siswa/materi','/siswa/materi/:id','/siswa/kerjakan','/siswa/diagnostik','/siswa/kemajuan','/siswa/riwayat','/siswa/evaluasi','/siswa/profil','/guru/ringkasan','/guru/siswa','/guru/siswa/:id','/guru/kelas','/guru/kelas/:id','/guru/materi','/guru/materi/:id','/guru/studio','/guru/soal','/guru/soal/:id','/guru/diagnostik','/guru/diagnostik/:id','/guru/rekaman','/guru/perkembangan','/guru/laporan','/guru/pendampingan','/guru/lainnya','/guru/profil','/guru/formulir/:jenis'];
 function notice(message){
   const n=document.querySelector('#notice');
   clearTimeout(notice.timer);
@@ -86,6 +87,7 @@ async function render(){teacherDrawerOpen=false;closeMaterialMedia();closeAudioS
     if(epoch!==state.epoch)return;
     app.innerHTML=layout(loadingContent(state.route),teacher);
     await refresh();if(epoch!==state.epoch)return;
+    if(state.route.split('?')[0]==='/guru/studio'){await studioPage(ctx,html=>{if(epoch===state.epoch)app.innerHTML=layout(html,true);});return;}
     if(/^\/siswa\/tugas\/kerjakan\/\d+$/.test(state.route)){await assignmentRunner(app,ctx,Number(state.route.split('/').at(-1)));return;}
     if(/^\/(guru|siswa)\/(tugas|penilaian-tugas|penilaian-esai|hasil-tugas)(\/|\?|$)/.test(state.route)){await assignmentPage(ctx,html=>{if(epoch===state.epoch)app.innerHTML=layout(html,teacher);});return;}
     if(state.route.startsWith('/guru/formulir/soal')){await questionEditor(ctx,html=>{if(epoch===state.epoch)app.innerHTML=layout(html,true);});return;}

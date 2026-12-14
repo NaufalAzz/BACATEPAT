@@ -9,5 +9,6 @@ mobile/build/
 
 # Private database snapshots (accounts, progress, and evaluations).
 database/private/
+database/backups/
 .runtime/
 tools/ffmpeg/

@@ -53,6 +53,9 @@ try {
     } else {
         Start-ServiceProcess 'worker' $settings.php @('bin/dev-services.php','worker') (Join-Path $root 'api') 'learning_audio:learning-audio (HOLD)'
     }
+    if ($settings.studio -eq 'ENABLED') {
+        Start-ServiceProcess 'studio' $settings.php @('artisan','queue:work','database','--queue=studio','--timeout=75','--tries=1') (Join-Path $root 'api') 'database:studio (DeepSeek)'
+    }
     Start-ServiceProcess 'scheduler' $settings.php @('artisan','schedule:work') (Join-Path $root 'api') 'Laravel schedule:work'
     Start-ServiceProcess 'web' $settings.node @('tool/server.mjs') (Join-Path $root 'web') "http://127.0.0.1:$($settings.webPort)"
     Wait-Http "http://127.0.0.1:$($settings.webPort)/config.json"

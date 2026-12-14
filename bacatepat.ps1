@@ -148,7 +148,7 @@ try {
         if ($Action -eq 'check') { exit 0 }
         $env:GEMINI_TTS_FFMPEG = $ready.ffmpeg
         $audioToolsDirectories = @(@($audioBinaries.ffmpeg,$audioBinaries.ffprobe) | ForEach-Object { Split-Path -Parent $_ } | Select-Object -Unique)
-        $settings = @{php=$php;node=$node;flutter=$flutter;mobile=$Mobile;apiPort=$ApiPort;webPort=$WebPort;mobilePort=$MobilePort;generation=$ready.generation;origins=@($ready.origins);adb=$adb;device=$device;connection=$Connection;apiBind=$apiBind;mobileHost=$mobileHost;ffmpegPath=$audioBinaries.ffmpeg;ffprobePath=$audioBinaries.ffprobe;audioToolsDirectories=$audioToolsDirectories}
+        $settings = @{php=$php;node=$node;flutter=$flutter;mobile=$Mobile;apiPort=$ApiPort;webPort=$WebPort;mobilePort=$MobilePort;generation=$ready.generation;studio=$ready.studio;origins=@($ready.origins);adb=$adb;device=$device;connection=$Connection;apiBind=$apiBind;mobileHost=$mobileHost;ffmpegPath=$audioBinaries.ffmpeg;ffprobePath=$audioBinaries.ffprobe;audioToolsDirectories=$audioToolsDirectories}
         $settings | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $runtime 'settings.json')
         Remove-Item -LiteralPath (Join-Path $runtime 'stop') -Force -ErrorAction SilentlyContinue
         $supervisor = Start-Process -FilePath (Get-Process -Id $PID).Path -ArgumentList @('-NoProfile','-ExecutionPolicy','Bypass','-File',('"'+(Join-Path $root 'tools/dev-supervisor.ps1')+'"')) -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $runtime 'supervisor.out.log') -RedirectStandardError (Join-Path $runtime 'supervisor.err.log')
