@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "provider": "supertonic-3",
+  "hash_algorithm": "sha256-utf8-exact",
+  "entries": [
+    {
+      "kind": "material",
+      "text_sha256": "5b3729ea4bdd085c1627889bde5d2a319ad828fb1b63847b98786bc74d8fcfe8",
+      "curriculum_id": "curriculum:mat-001+mat-006",
+      "material_text_sha256": "5b3729ea4bdd085c1627889bde5d2a319ad828fb1b63847b98786bc74d8fcfe8",
+      "step": null
+    },
+    {
+      "kind": "animation",
+      "text_sha256": "f275b677c59fa898ba57a0797c28111e4ef10c8001460be93b7e2836bfc6a8b6",
+      "curriculum_id": "curriculum:mat-001+mat-006",
+      "material_text_sha256": "5b3729ea4bdd085c1627889bde5d2a319ad828fb1b63847b98786bc74d8fcfe8",
+      "step": 1
+    },
+    {
+      "kind": "animation",
+      "text_sha256": "37b1b6b3da797f054401aed4d74916f55505423156a69026464961d24f45b8b5",
+      "curriculum_id": "curriculum:mat-001+mat-006",
+      "material_text_sha256": "5b3729ea4bdd085c1627889bde5d2a319ad828fb1b63847b98786bc74d8fcfe8",
+      "step": 2
+    },
+    {
+      "kind": "animation",
+      "text_sha256": "e49d8c8a4f25813e46480e0b1471a8aa43b7fb4eb094ba379b14b6194338a71d",
+      "curriculum_id": "curriculum:mat-001+mat-006",
+      "material_text_sha256": "5b3729ea4bdd085c1627889bde5d2a319ad828fb1b63847b98786bc74d8fcfe8",
+      "step": 3
+    },
+    {
+      "kind": "material",
+      "text_sha256": "b5ba02054049001d035a0912ceae66eff5f19fb855277d3d8c46506b92a94807",
+      "curriculum_id": "curriculum:mat-006+mat-007",
+      "material_text_sha256": "b5ba02054049001d035a0912ceae66eff5f19fb855277d3d8c46506b92a94807",
+      "step": null
+    },
+    {
+      "kind": "animation",
+      "text_sha256": "27c32b00e9e1820272725ad39f686d6c697aa7640a3a97f6e04f65cc0290ba0c",
+      "curriculum_id": "curriculum:mat-006+mat-007",
+      "material_text_sha256": "b5ba02054049001d035a0912ceae66eff5f19fb855277d3d8c46506b92a94807",
+      "step": 1
+    },
+    {
+      "kind": "animation",
+      "text_sha256": "a6cd28cceb5bc6b2a31ed1221199362e1438c173094fe8ae8eba0e70ef629543",
+      "curriculum_id": "curriculum:mat-006+mat-007",
+      "material_text_sha256": "b5ba02054049001d035a0912ceae66eff5f19fb855277d3d8c46506b92a94807",
+      "step": 2
+    },
+    {
+      "kind": "animation",
+      "text_sha256": "725e55bc93978ee973282178bf7720ebbc52677a48d78d9bdf51176c51536fe7",
+      "curriculum_id": "curriculum:mat-006+mat-007",
+      "material_text_sha256": "b5ba02054049001d035a0912ceae66eff5f19fb855277d3d8c46506b92a94807",
+      "step": 3
+    },
+    {
+      "kind": "material",
+      "text_sha256": "04cfc714a729fa1981919583b8515d74b2d7a3c2e1c90ed3d8d30924d7b96100",
+      "curriculum_id": "curriculum:mat-011",
+      "material_text_sha256": "04cfc714a729fa1981919583b8515d74b2d7a3c2e1c90ed3d8d30924d7b96100",
+      "step": null
+    },
+    {
+      "kind": "animation",
+      "text_sha256": "8b97e8d678e486235819bb4cc220a97efe934aed2e28bc46cc43d433bd6857ea",
+      "curriculum_id": "curriculum:mat-011",
+      "material_text_sha256": "04cfc714a729fa1981919583b8515d74b2d7a3c2e1c90ed3d8d30924d7b96100",
+      "step": 1
+    },
+    {
+      "kind": "animation",
+      "text_sha256": "e4283bad898ef64bc0d22a1c50d5988c8b38089105f242e7115237e8a3a29748",
+      "curriculum_id": "curriculum:mat-011",
+      "material_text_sha256": "04cfc714a729fa1981919583b8515d74b2d7a3c2e1c90ed3d8d30924d7b96100",
+      "step": 2
+    },
+    {
+      "kind": "animation",
+      "text_sha256": "f5ab05409507dcc5c2a722b19fdf5b743358b94d5def6dec7dd517d2d250a4cd",
+      "curriculum_id": "curriculum:mat-011",
+      "material_text_sha256": "04cfc714a729fa1981919583b8515d74b2d7a3c2e1c90ed3d8d30924d7b96100",
+      "step": 3
+    },
+    {
+      "kind": "material",
+      "text_sha256": "ec16d81c77d3f3bdbb28f1e31a04581b2c06d18aacb4d23827a8e52135a99583",
+      "curriculum_id": "curriculum:mat-014",
+      "material_text_sha256": "ec16d81c77d3f3bdbb28f1e31a04581b2c06d18aacb4d23827a8e52135a99583",
+      "step": null
+    },
+    {
+      "kind": "animation",
+      "text_sha256": "c8b71726ae4376f9253bc51456df31467ce0addb511bee5f4816b0a2b01fba42",
+      "curriculum_id": "curriculum:mat-014",
+      "material_text_sha256": "ec16d81c77d3f3bdbb28f1e31a04581b2c06d18aacb4d23827a8e52135a99583",
+      "step": 1
+    },
+    {
+      "kind": "animation",
+      "text_sha256": "8a4498166f9c97dde86fb48d93d96275c51b1612eae94c03eb4c0f42d21f9ef9",
+      "curriculum_id": "curriculum:mat-014",
+      "material_text_sha256": "ec16d81c77d3f3bdbb28f1e31a04581b2c06d18aacb4d23827a8e52135a99583",
+      "step": 2
+    },
+    {
+      "kind": "animation",
+      "text_sha256": "87a557572ae1a7c0091700bb6e41d2fc320d92e8f8d358e5316c69c5e27eecad",
+      "curriculum_id": "curriculum:mat-014",
+      "material_text_sha256": "ec16d81c77d3f3bdbb28f1e31a04581b2c06d18aacb4d23827a8e52135a99583",
+      "step": 3
+    },
+    {
+      "kind": "material",
+      "text_sha256": "83e7f2d4e228b4f1d6da9e1a49fbdab9fb9f1a5df019a6dc37a8472901aa7d11",
+      "curriculum_id": "curriculum:mat-021+mat-022",
+      "material_text_sha256": "83e7f2d4e228b4f1d6da9e1a49fbdab9fb9f1a5df019a6dc37a8472901aa7d11",
+      "step": null
+    },
+    {
+      "kind": "animation",
+      "text_sha256": "fe911c357badfc19314cc22543495ddcdb64ce781f1d7b16f0038cb6f1a0b995",
+      "curriculum_id": "curriculum:mat-021+mat-022",
+      "material_text_sha256": "83e7f2d4e228b4f1d6da9e1a49fbdab9fb9f1a5df019a6dc37a8472901aa7d11",
+      "step": 1
+    },
+    {
+      "kind": "animation",
+      "text_sha256": "593329c22f2b15840d80aa1eaafd8fd10643564a217c95205cb99e7e2ed007e8",
+      "curriculum_id": "curriculum:mat-021+mat-022",
+      "material_text_sha256": "83e7f2d4e228b4f1d6da9e1a49fbdab9fb9f1a5df019a6dc37a8472901aa7d11",
+      "step": 2
+    },
+    {
+      "kind": "animation",
+      "text_sha256": "80e60def8b7b27f679c3954d8343b6a8319a506560a6f7e322c35730f37373af",
+      "curriculum_id": "curriculum:mat-021+mat-022",
+      "material_text_sha256": "83e7f2d4e228b4f1d6da9e1a49fbdab9fb9f1a5df019a6dc37a8472901aa7d11",
+      "step": 3
+    },
+    {
+      "kind": "material",
+      "text_sha256": "7c0a6697a3493a5243cc0878c5bf7d6944ac50a6b701d61a9837b993cd8a5a17",
+      "curriculum_id": "curriculum:mat-029+mat-030",
+      "material_text_sha256": "7c0a6697a3493a5243cc0878c5bf7d6944ac50a6b701d61a9837b993cd8a5a17",
+      "step": null
+    },
+    {
+      "kind": "animation",
+      "text_sha256": "6fb1e97c1394bc24c34ea3ea982e5814ce53f58f876a11633602730a8853897c",
+      "curriculum_id": "curriculum:mat-029+mat-030",
+      "material_text_sha256": "7c0a6697a3493a5243cc0878c5bf7d6944ac50a6b701d61a9837b993cd8a5a17",
+      "step": 1
+    },
+    {
+      "kind": "animation",
+      "text_sha256": "b1c9afdefb10803e6ba1fbcbd69310238bca4584ca8500f2df4302226da302fc",
+      "curriculum_id": "curriculum:mat-029+mat-030",
+      "material_text_sha256": "7c0a6697a3493a5243cc0878c5bf7d6944ac50a6b701d61a9837b993cd8a5a17",
+      "step": 2
+    },
+    {
+      "kind": "animation",
+      "text_sha256": "7a55a2284f52b0d981b79b3495933893eebe3317a551c0581a528e1a4b442fb5",
+      "curriculum_id": "curriculum:mat-029+mat-030",
+      "material_text_sha256": "7c0a6697a3493a5243cc0878c5bf7d6944ac50a6b701d61a9837b993cd8a5a17",
+      "step": 3
+    },
+    {
+      "kind": "material",
+      "text_sha256": "54692fc014883b34a48795cffe60bab524bb7584c508b08c37e1696cf7a18397",
+      "curriculum_id": "curriculum:mat-031+mat-032",
+      "material_text_sha256": "54692fc014883b34a48795cffe60bab524bb7584c508b08c37e1696cf7a18397",
+      "step": null
+    },
+    {
+      "kind": "animation",
+      "text_sha256": "fd1eeaf81dafaeb8c40701469ea5c9b53964cde63d9f22224a92813c01c62eef",
+      "curriculum_id": "curriculum:mat-031+mat-032",
+      "material_text_sha256": "54692fc014883b34a48795cffe60bab524bb7584c508b08c37e1696cf7a18397",
+      "step": 1
+    },
+    {
+      "kind": "animation",
+      "text_sha256": "3d261571b22af0e9acc9de9d4fa6e32477aae4d24e5fd7b956bec4caf3398a61",
+      "curriculum_id": "curriculum:mat-031+mat-032",
+      "material_text_sha256": "54692fc014883b34a48795cffe60bab524bb7584c508b08c37e1696cf7a18397",
+      "step": 2
+    },
+    {
+      "kind": "animation",
+      "text_sha256": "75bdfc9b9dd6385a490ffb390a6a64c66c1b6cb4b9fcdd8a4df85d53a617c493",
+      "curriculum_id": "curriculum:mat-031+mat-032",
+      "material_text_sha256": "54692fc014883b34a48795cffe60bab524bb7584c508b08c37e1696cf7a18397",
+      "step": 3
+    },
+    {
+      "kind": "material",
+      "text_sha256": "2907a2e2d9d26986a38ca2a8aa2c869b52daad7fe75b59df0f2b3b73b8c2d40e",
+      "curriculum_id": "curriculum:mat-034+mat-036",
+      "material_text_sha256": "2907a2e2d9d26986a38ca2a8aa2c869b52daad7fe75b59df0f2b3b73b8c2d40e",
+      "step": null
+    },
+    {
+      "kind": "animation",
+      "text_sha256": "58855053068b3fabf9a9e16b08fe11258b8dedacd37f185406cd4effc537e837",
+      "curriculum_id": "curriculum:mat-034+mat-036",
+      "material_text_sha256": "2907a2e2d9d26986a38ca2a8aa2c869b52daad7fe75b59df0f2b3b73b8c2d40e",
+      "step": 1
+    },
+    {
+      "kind": "animation",
+      "text_sha256": "a037ea5b0748664aa3304559e88e3669b35b90100ce7a3ddbc4e49ee1f0e4426",
+      "curriculum_id": "curriculum:mat-034+mat-036",
+      "material_text_sha256": "2907a2e2d9d26986a38ca2a8aa2c869b52daad7fe75b59df0f2b3b73b8c2d40e",
+      "step": 2
+    },
+    {
+      "kind": "animation",
+      "text_sha256": "208a7504a76d63666d2b9497a02125070a29cbf73c37ff9eb1faabdd99986f83",
+      "curriculum_id": "curriculum:mat-034+mat-036",
+      "material_text_sha256": "2907a2e2d9d26986a38ca2a8aa2c869b52daad7fe75b59df0f2b3b73b8c2d40e",
+      "step": 3
+    },
+    {
+      "kind": "material",
+      "text_sha256": "764a2ffc13c0e2ab8c0486c36e9d43381acb2b0a479865d0e3549aea5be15eac",
+      "curriculum_id": "curriculum:mat-015+mat-016",
+      "material_text_sha256": "764a2ffc13c0e2ab8c0486c36e9d43381acb2b0a479865d0e3549aea5be15eac",
+      "step": null
+    },
+    {
+      "kind": "animation",
+      "text_sha256": "75348730ac8ea9cbb15a62a10d62702d1d479a5804627e3d577d88102aa1227a",
+      "curriculum_id": "curriculum:mat-015+mat-016",
+      "material_text_sha256": "764a2ffc13c0e2ab8c0486c36e9d43381acb2b0a479865d0e3549aea5be15eac",
+      "step": 1
+    },
+    {
+      "kind": "animation",
+      "text_sha256": "4ca326f2dae29fe8854a4c03969c0e300626be2df32e535d31c3b109ec876424",
+      "curriculum_id": "curriculum:mat-015+mat-016",
+      "material_text_sha256": "764a2ffc13c0e2ab8c0486c36e9d43381acb2b0a479865d0e3549aea5be15eac",
+      "step": 2
+    },
+    {
+      "kind": "animation",
+      "text_sha256": "618bdfee779b3b236a68a01a54ae7c1b8a188cdd38d232be7f8a7ed3ac1b443a",
+      "curriculum_id": "curriculum:mat-015+mat-016",
+      "material_text_sha256": "764a2ffc13c0e2ab8c0486c36e9d43381acb2b0a479865d0e3549aea5be15eac",
+      "step": 3
+    },
+    {
+      "kind": "material",
+      "text_sha256": "5d991783eb0028e0ef7b684b9a40140e3c018515b4779d4f986378e5db6430a5",
+      "curriculum_id": "curriculum:mat-026+mat-027",
+      "material_text_sha256": "5d991783eb0028e0ef7b684b9a40140e3c018515b4779d4f986378e5db6430a5",
+      "step": null
+    },
+    {
+      "kind": "animation",
+      "text_sha256": "916d0754278b126f5856fcf1c77cdc3afedc5cd308f9c1f632ebdfe2e03ade96",
+      "curriculum_id": "curriculum:mat-026+mat-027",
+      "material_text_sha256": "5d991783eb0028e0ef7b684b9a40140e3c018515b4779d4f986378e5db6430a5",
+      "step": 1
+    },
+    {
+      "kind": "animation",
+      "text_sha256": "66d4b8eca1fb0109b70a1aff8e270081a0d18eb3a32fa1ad51f5786fdd70cdb7",
+      "curriculum_id": "curriculum:mat-026+mat-027",
+      "material_text_sha256": "5d991783eb0028e0ef7b684b9a40140e3c018515b4779d4f986378e5db6430a5",
+      "step": 2
+    },
+    {
+      "kind": "animation",
+      "text_sha256": "2288220ba7f7951ba2514d14c2ba2a6479e490afd589ca32059db152187f38ad",
+      "curriculum_id": "curriculum:mat-026+mat-027",
+      "material_text_sha256": "5d991783eb0028e0ef7b684b9a40140e3c018515b4779d4f986378e5db6430a5",
+      "step": 3
+    },
+    {
+      "kind": "material",
+      "text_sha256": "0e6578af2483d518bb058d71635eb327eada18c308154702a0c2fd2b003d55fc",
+      "curriculum_id": "curriculum:mat-033+mat-035",
+      "material_text_sha256": "0e6578af2483d518bb058d71635eb327eada18c308154702a0c2fd2b003d55fc",
+      "step": null
+    },
+    {
+      "kind": "animation",
+      "text_sha256": "51ae50f226e9d8d8257021d869fdeba83670f5c13e1b97220c45c3b4695a5452",
+      "curriculum_id": "curriculum:mat-033+mat-035",
+      "material_text_sha256": "0e6578af2483d518bb058d71635eb327eada18c308154702a0c2fd2b003d55fc",
+      "step": 1
+    },
+    {
+      "kind": "animation",
+      "text_sha256": "476b068d149de57b9c048fd6670409188db925d3877e5faabd75d99997b6588d",
+      "curriculum_id": "curriculum:mat-033+mat-035",
+      "material_text_sha256": "0e6578af2483d518bb058d71635eb327eada18c308154702a0c2fd2b003d55fc",
+      "step": 2
+    },
+    {
+      "kind": "animation",
+      "text_sha256": "2bdd9b49be7fbb2a7c655002278e5d5263b467cbb9016a97875224dacbf0a949",
+      "curriculum_id": "curriculum:mat-033+mat-035",
+      "material_text_sha256": "0e6578af2483d518bb058d71635eb327eada18c308154702a0c2fd2b003d55fc",
+      "step": 3
+    },
+    {
+      "kind": "material",
+      "text_sha256": "394d24fab5214c67d1e2883513dfc67a04ff387bea7ad22156ac25c0362bb362",
+      "curriculum_id": "curriculum:mat-002+mat-010",
+      "material_text_sha256": "394d24fab5214c67d1e2883513dfc67a04ff387bea7ad22156ac25c0362bb362",
+      "step": null
+    },
+    {
+      "kind": "animation",
+      "text_sha256": "0613e30558b9713104dd47c4fa79ffd95159422b27ce3325a99e7b48b1697cad",
+      "curriculum_id": "curriculum:mat-002+mat-010",
+      "material_text_sha256": "394d24fab5214c67d1e2883513dfc67a04ff387bea7ad22156ac25c0362bb362",
+      "step": 3
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import 'package:mobile/app/app_router.dart';
 import 'package:mobile/app/app_session.dart';
 import 'package:mobile/app/learning_route_observer.dart';
 import 'package:mobile/app/role_selection_page.dart';
+import 'package:mobile/core/theme/theme_palette.dart';
 
 void main() {
   setUp(() => SignatureWelcome.hasPlayed = false);
@@ -18,6 +19,40 @@ void main() {
             const Scaffold(body: Text('Tujuan existing')),
       ),
     ),
+  );
+
+  testWidgets(
+    'dark role screen uses the dark wordmark and transparent artwork',
+    (t) async {
+      await t.pumpWidget(
+        MaterialApp(
+          theme: ThemeData(extensions: const [ThemePalette(dark: true)]),
+          home: const RoleSelectionPage(),
+        ),
+      );
+      final images = t.widgetList<Image>(find.byType(Image));
+      expect(
+        images.any(
+          (image) =>
+              image.image is ExactAssetImage &&
+              (image.image as ExactAssetImage).assetName.endsWith(
+                'brand-student-dark.png',
+              ),
+        ),
+        isTrue,
+      );
+      expect(
+        images.any(
+          (image) =>
+              image.image is ExactAssetImage &&
+              (image.image as ExactAssetImage).assetName.endsWith(
+                'welcome-books.png',
+              ),
+        ),
+        isFalse,
+      );
+      expect(t.takeException(), isNull);
+    },
   );
 
   testWidgets('first entry completes once and repeat entry bypasses', (
@@ -65,7 +100,7 @@ void main() {
   });
 
   testWidgets(
-    'shared destination is measured and keeps state; login timer starts after arrival',
+    'shared destination keeps state and waits for explicit role selection',
     (t) async {
       await t.pumpWidget(
         MaterialApp(
@@ -93,9 +128,9 @@ void main() {
       expect(find.text('Login existing'), findsNothing);
       await t.pump(const Duration(seconds: 4));
       expect(find.text('Login existing'), findsNothing);
-      await t.pump(const Duration(seconds: 1));
+      await t.pump(const Duration(seconds: 6));
       await t.pumpAndSettle();
-      expect(find.text('Login existing'), findsOneWidget);
+      expect(find.text('Login existing'), findsNothing);
       expect(t.takeException(), isNull);
     },
   );

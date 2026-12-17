@@ -1,4 +1,4 @@
--- BacaTepat bootstrap schema for MySQL 8.0+
+-- BacaTepat bootstrap schema for MySQL 8.0+ and MariaDB 10.2.7+.
 -- Import this file into a new development database. It creates no accounts,
 -- sample student records, credentials, or audio files.
 -- Audio content belongs in Laravel private storage; only its metadata is here.
@@ -156,10 +156,9 @@ INSERT INTO learning_aspects (code, label, sequence_no, prerequisite_code) VALUE
   ('suku_kata','Suku kata',2,'huruf'),
   ('kata','Kata',3,'suku_kata'),
   ('kalimat','Kalimat',4,'kata')
-AS incoming_aspect
 ON DUPLICATE KEY UPDATE
-  label = incoming_aspect.label, sequence_no = incoming_aspect.sequence_no,
-  prerequisite_code = incoming_aspect.prerequisite_code;
+  label = VALUES(label), sequence_no = VALUES(sequence_no),
+  prerequisite_code = VALUES(prerequisite_code);
 
 CREATE TABLE IF NOT EXISTS materials (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,

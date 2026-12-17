@@ -6,6 +6,135 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Schedule;
 use Illuminate\Support\Facades\Validator;
 
+Artisan::command('supertonic:activate-reviewed {--execute}', function () {
+    $root = dirname(base_path());
+    $reviewDir = $root.'/.runtime/supertonic/review-pending';
+    $manifestPath = $reviewDir.'/manifest.json';
+    $decisionsPath = $reviewDir.'/review-decisions.json';
+    if (!is_file($manifestPath) || !is_file($decisionsPath)) {
+        $this->error('Manifest atau keputusan review lokal belum tersedia.');
+        return 1;
+    }
+    try {
+        $manifest = json_decode(file_get_contents($manifestPath), true, 512, JSON_THROW_ON_ERROR);
+        $decisions = json_decode(file_get_contents($decisionsPath), true, 512, JSON_THROW_ON_ERROR);
+    } catch (Throwable) {
+        $this->error('Manifest atau keputusan review tidak dapat dibaca.');
+        return 1;
+    }
+    if (($manifest['provider'] ?? null) !== 'supertonic-3') {
+        $this->error('Provider manifest tidak sesuai.');
+        return 1;
+    }
+      $pending = collect($manifest['items'] ?? [])->filter(fn ($item) => in_array($item['kind'] ?? null, ['material', 'animation'], true) && empty($item['ready_reference']));
+      $approved = $pending->filter(fn ($item) => ($decisions[$item['kind'].':'.$item['id'].':'.($item['step'] ?? 0)]['status'] ?? null) === 'approved');
+      $storage = Illuminate\Support\Facades\Storage::disk('local');
+      $prepared = [];
+      foreach ($approved as $item) {
+          $text = (string) ($item['text'] ?? '');
+          $decision = $decisions[$item['kind'].':'.$item['id'].':'.($item['step'] ?? 0)];
+          $clip = $reviewDir.'/clips/'.($item['sha256'] ?? '').'.mp3';
+          if ($text === '' || !preg_match('/^[a-f0-9]{64}$/D', (string) ($item['sha256'] ?? '')) ||
+              !hash_equals((string) $item['sha256'], hash('sha256', $text)) || !is_file($clip) ||
+              !hash_equals((string) ($decision['sha256'] ?? ''), (string) $item['sha256']) ||
+              !hash_equals((string) ($decision['audio_sha256'] ?? ''), hash_file('sha256', $clip))) {
+              $this->error('Teks, keputusan manual, atau checksum klip tidak cocok; tidak ada perubahan diterapkan.');
+              return 1;
+          }
+          $entry = ['kind' => $item['kind'], 'id' => (int) $item['id'], 'step' => (int) ($item['step'] ?? 0),
+              'text' => $text, 'clip' => $clip, 'hash' => \App\Services\LearningNarration::supertonicHash($text)];
+          $material = DB::table('materials')->where('id', $entry['id'])->first(['content', 'content_blocks']);
+          if (!$material) {
+              $this->error('Materi '.$entry['id'].' tidak ditemukan; tidak ada perubahan diterapkan.');
+              return 1;
+          }
+          if ($entry['kind'] === 'material') {
+              if (!hash_equals((string) $material->content, $text)) {
+                  $this->error('Isi materi berubah atau tidak cocok untuk ID '.$entry['id'].'; tidak ada perubahan diterapkan.');
+                  return 1;
+              }
+          } else {
+              try { $blocks = json_decode($material->content_blocks ?? '[]', true, 512, JSON_THROW_ON_ERROR); }
+              catch (Throwable) { $blocks = null; }
+              $steps = [];
+              foreach (is_array($blocks) ? $blocks : [] as $blockIndex => $block) {
+                  if (($block['jenis'] ?? null) !== 'animation' || !is_array($block['steps'] ?? null)) continue;
+                  foreach ($block['steps'] as $stepIndex => $step) $steps[] = ['block' => $blockIndex, 'step' => $stepIndex, 'data' => $step];
+              }
+              $target = $steps[$entry['step'] - 1] ?? null;
+              if (!$target || !hash_equals((string) ($target['data']['caption'] ?? ''), $text)) {
+                  $this->error('Caption animasi tidak cocok untuk materi '.$entry['id'].' langkah '.$entry['step'].'; tidak ada perubahan diterapkan.');
+                  return 1;
+              }
+              $existing = $target['data']['audio_ref'] ?? null;
+              if ($existing && (($existing['provider'] ?? null) !== 'supertonic-3' || ($existing['hash'] ?? null) !== $entry['hash'])) {
+                  $this->error('Referensi audio berbeda telah dipasang pada langkah '.$entry['step'].'; tidak ada perubahan diterapkan.');
+                  return 1;
+              }
+              $entry['block_index'] = $target['block'];
+              $entry['step_index'] = $target['step'];
+          }
+          $relative = 'learning-audio/'.$entry['hash'].'/audio.mp3';
+          $absolute = $storage->path($relative);
+          if (is_file($absolute) && !hash_equals(hash_file('sha256', $absolute), hash_file('sha256', $clip))) {
+              $this->error('File provider yang sudah ada berbeda; tidak ada perubahan diterapkan.');
+              return 1;
+          }
+          if (DB::table('jobs')->where('queue', 'learning-audio')->where('payload', 'like', '%'.$entry['hash'].'%')->exists()) {
+              $this->error('Klip ini masih memiliki job antrean; tidak ada job yang disentuh dan aktivasi dibatalkan.');
+              return 1;
+          }
+          $prepared[] = $entry;
+      }
+      $materialCount = $prepared ? count(array_filter($prepared, fn ($entry) => $entry['kind'] === 'material')) : 0;
+      $animationCount = count($prepared) - $materialCount;
+      $this->line(($this->option('execute') ? 'Mode aktivasi' : 'Dry-run').': '.$materialCount.' narasi materi dan '.$animationCount.' langkah animasi disetujui manual; '.($pending->count() - $approved->count()).' belum disetujui/ditolak.');
+      if (!$prepared || !$this->option('execute')) {
+          if ($prepared) $this->comment('Belum ada perubahan. Tambahkan --execute setelah meninjau keputusan manual.');
+          return 0;
+      }
+      $createdFiles = [];
+      try {
+          DB::transaction(function () use ($prepared, $storage, &$createdFiles) {
+              foreach ($prepared as $entry) {
+                  $relative = 'learning-audio/'.$entry['hash'].'/audio.mp3';
+                  $absolute = $storage->path($relative);
+                  $rowQuery = DB::table('learning_audio')->where('hash', $entry['hash']);
+                  $row = $rowQuery->lockForUpdate()->first();
+                  if ($row && (!hash_equals((string) $row->text, $entry['text']) || $row->status === 'processing' || ($row->lease_until && now()->parse($row->lease_until)->isFuture()))) {
+                      throw new RuntimeException('Provider row sedang diproses atau teksnya berbeda.');
+                  }
+                  if (!is_file($absolute)) {
+                      if (!$storage->put($relative, file_get_contents($entry['clip']))) throw new RuntimeException('Penyimpanan audio gagal.');
+                      $createdFiles[] = $relative;
+                  }
+                  $values = ['text' => $entry['text'], 'status' => 'ready', 'error_code' => null,
+                      'available_at' => null, 'queued_at' => null, 'updated_at' => now()];
+                  if ($row) $rowQuery->update($values);
+                  else DB::table('learning_audio')->insert($values + ['hash' => $entry['hash'], 'created_at' => now()]);
+                  if ($entry['kind'] === 'animation') {
+                      $materialQuery = DB::table('materials')->where('id', $entry['id']);
+                      $material = $materialQuery->lockForUpdate()->first(['content_blocks']);
+                      $blocks = json_decode($material->content_blocks ?? '[]', true, 512, JSON_THROW_ON_ERROR);
+                      $step = &$blocks[$entry['block_index']]['steps'][$entry['step_index']];
+                      if (!hash_equals((string) ($step['caption'] ?? ''), $entry['text'])) throw new RuntimeException('Caption berubah saat aktivasi.');
+                      $oldRef = $step['audio_ref'] ?? null;
+                      if ($oldRef && (($oldRef['provider'] ?? null) !== 'supertonic-3' || ($oldRef['hash'] ?? null) !== $entry['hash'])) throw new RuntimeException('Referensi langkah berubah saat aktivasi.');
+                      $step['audio_ref'] = ['provider' => 'supertonic-3', 'hash' => $entry['hash']];
+                      unset($step);
+                      $materialQuery->update(['content_blocks' => json_encode($blocks, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), 'updated_at' => now()]);
+                  }
+              }
+          });
+      } catch (Throwable $error) {
+          foreach ($createdFiles as $file) $storage->delete($file);
+          $this->error('Aktivasi dibatalkan tanpa mengubah antrean: '.$error->getMessage());
+          return 1;
+      }
+      $this->info('Aktif: '.$materialCount.' narasi materi dan '.$animationCount.' langkah animasi. Antrean lama tidak dihapus atau diproses.');
+    return 0;
+  })->purpose('Aktifkan hanya audio Supertonic yang disetujui manual; default dry-run.');
+
 Artisan::command('learning-audio:queue {--backfill} {--retry-errors}', function () {
     $service = app(\App\Services\LearningNarration::class);
     if ($this->option('backfill')) {
@@ -13,7 +142,11 @@ Artisan::command('learning-audio:queue {--backfill} {--retry-errors}', function 
             foreach (DB::table($table)->orderBy('id')->cursor() as $row) $service->sync($kind, $row->id);
         }
         foreach (['practice', 'diagnostic'] as $kind) {
-            foreach (DB::table($kind.'_attempt_answers')->cursor() as $row) {
+            foreach (DB::table($kind.'_attempt_answers as answers')
+                ->join($kind.'_attempts as attempts', 'attempts.id', '=', 'answers.'.$kind.'_attempt_id')
+                ->join('classes', 'classes.id', '=', 'attempts.class_id')
+                ->whereNotIn('classes.teacher_id', DB::table('users')->where('username', 'like', 'public-demo-%')->select('id'))
+                ->select('answers.*')->cursor() as $row) {
                 $service->ensure($row->prompt_snapshot);
                 $service->ensure($row->stimulus_text_snapshot ?? '');
             }
@@ -27,6 +160,20 @@ Schedule::command('learning-audio:queue')->everyMinute()->withoutOverlapping();
 
 Artisan::command('learning-audio:cleanup {--execute}', function () {
     $references = [];
+    $hasAnimationReference = static function (string $hash): bool {
+        foreach (DB::table('materials')->select('content_blocks')->cursor() as $material) {
+            try { $blocks = json_decode($material->content_blocks ?? '[]', true, 512, JSON_THROW_ON_ERROR); }
+            catch (Throwable) { continue; }
+            foreach (is_array($blocks) ? $blocks : [] as $block) {
+                if (($block['jenis'] ?? null) !== 'animation') continue;
+                foreach ($block['steps'] ?? [] as $step) {
+                    $ref = $step['audio_ref'] ?? null;
+                    if (($ref['provider'] ?? null) === 'supertonic-3' && ($ref['hash'] ?? null) === $hash) return true;
+                }
+            }
+        }
+        return false;
+    };
     $fields = ['materials' => ['content'], 'questions' => ['prompt', 'stimulus_text'],
         'practice_attempt_answers' => ['prompt_snapshot', 'stimulus_text_snapshot'],
         'diagnostic_attempt_answers' => ['prompt_snapshot', 'stimulus_text_snapshot']];
@@ -35,17 +182,29 @@ Artisan::command('learning-audio:cleanup {--execute}', function () {
             foreach ($columns as $column) $references[\App\Services\LearningNarration::hash($row->$column ?? '')] = true;
         }
     }
+    foreach (DB::table('materials')->select('content_blocks')->cursor() as $material) {
+        try { $blocks = json_decode($material->content_blocks ?? '[]', true, 512, JSON_THROW_ON_ERROR); }
+        catch (Throwable) { continue; }
+        foreach (is_array($blocks) ? $blocks : [] as $block) {
+            if (($block['jenis'] ?? null) !== 'animation') continue;
+            foreach ($block['steps'] ?? [] as $step) {
+                $ref = $step['audio_ref'] ?? null;
+                if (($ref['provider'] ?? null) === 'supertonic-3' && is_string($ref['hash'] ?? null)) $references[$ref['hash']] = true;
+            }
+        }
+    }
     $count = 0;
     foreach (DB::table('learning_audio')->where('updated_at', '<', now()->subDays(7))->whereIn('status', ['ready', 'error'])->cursor() as $row) {
         if (isset($references[$row->hash])) continue;
         if ($this->option('execute')) {
-            DB::transaction(function () use ($row, $fields) {
+            DB::transaction(function () use ($row, $fields, $hasAnimationReference) {
                 $query = DB::table('learning_audio')->where('hash', $row->hash);
                 $locked = $query->lockForUpdate()->first();
                 if (!$locked || $locked->lease) return;
                 foreach ($fields as $table => $columns) {
                     foreach ($columns as $column) if (DB::table($table)->where($column, $locked->text)->exists()) return;
                 }
+                if ($hasAnimationReference($locked->hash)) return;
                 if (!preg_match('/^[a-f0-9]{64}$/D', $row->hash)) throw new RuntimeException('Invalid audio hash.');
                 if (!\Illuminate\Support\Facades\Storage::disk('local')->deleteDirectory('learning-audio/'.$row->hash)) throw new RuntimeException('Audio cleanup failed.');
                 $query->delete();
@@ -153,3 +312,10 @@ Artisan::command('materi:menyimak {username}', function () {
     });
     $this->info($added ? 'Materi dan 3 soal menyimak ditambahkan sebagai draf.' : 'Materi sudah ada; tidak diubah.');
 })->purpose('Tambahkan latihan menyimak suku kata awal untuk satu guru.');
+
+Artisan::command('demo:cleanup {--limit=20}', function () {
+    $limit = max(1, min(100, (int) $this->option('limit')));
+    $this->info('Sesi demo kedaluwarsa dibersihkan: '.app(\App\Services\DemoWorkspace::class)->cleanup($limit));
+})->purpose('Bersihkan hanya ruang demo yang telah kedaluwarsa.');
+
+Schedule::command('demo:cleanup --limit=20')->hourly()->withoutOverlapping();

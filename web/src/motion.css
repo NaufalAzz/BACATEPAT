@@ -38,8 +38,6 @@ body.teacher .teacher-shell{transition:padding-left var(--motion-medium) var(--m
 .toggle:active{transform:scale(.96)}
 :is(input[type="checkbox"],input[type="radio"]):active{transform:scale(.88)}
 
-.shell .content.motion-route-enter>:first-child{animation:motion-content-enter var(--motion-slow) var(--motion-enter) both}
-.login-intro,.login-card{animation:motion-content-enter var(--motion-slow) var(--motion-enter) both}
 details[open]>:not(summary){animation:motion-feedback var(--motion-medium) var(--motion-enter) both}
 .route-error,.error,.success,.form-error:not(:empty),.library-check-feedback:not(:empty),.library-practice-feedback:not(:empty){animation:motion-feedback var(--motion-medium) var(--motion-enter) both}
 #notice:not(:empty){animation:motion-toast var(--motion-slow) var(--motion-enter) both}
@@ -51,7 +49,6 @@ dialog[open],.audio-settings-panel[open]{animation:motion-dialog var(--motion-me
 body:not(.teacher) :is(.library-demo-pair,.library-demo-syllable,.library-demo-vocabulary,.library-letter-pair,.library-summary-example){animation:motion-learning-enter var(--motion-slow) var(--motion-enter) both}
 .exercise .option[aria-pressed="true"]{animation:motion-select var(--motion-medium) var(--motion-enter)}
 .exercise-feedback:not(:empty){animation:motion-feedback var(--motion-medium) var(--motion-enter)}
-.completion-hero,.completion-result{animation:motion-content-enter var(--motion-slow) var(--motion-enter) both}
 .completion-result{animation-delay:90ms}
 progress::-webkit-progress-value,.t-meter,.chart .bar,.exercise-progress-track .done{transition:width var(--motion-slow) var(--motion-ease),transform var(--motion-slow) var(--motion-ease),background-color var(--motion-fast) ease}
 
@@ -69,17 +66,6 @@ body.reduced-motion{--motion-fast:0ms;--motion-medium:0ms;--motion-slow:0ms}
 body.reduced-motion *,body.reduced-motion *::before,body.reduced-motion *::after{animation-duration:0ms!important;animation-delay:0ms!important;transition-duration:0ms!important;scroll-behavior:auto!important}
 @media(prefers-reduced-motion:reduce){:is(.btn,.text-btn,.account-btn,.audio-settings-toggle,.theme-toggle,.option,.alphabet-grid button,.library-study-tiles button,.home-grid a,.voice-reading-card,.t-row,.t-material,.t-menu-item,.t-tabs button,.tabs button,.review-tab):is(:hover,:active){transform:none!important}}
 body.reduced-motion :is(.btn,.text-btn,.account-btn,.audio-settings-toggle,.theme-toggle,.option,.alphabet-grid button,.library-study-tiles button,.home-grid a,.voice-reading-card,.t-row,.t-material,.t-menu-item,.t-tabs button,.tabs button,.review-tab):is(:hover,:active){transform:none!important}
-
-/* Route entrances run once after navigation; local card and filter updates stay still. */
-.motion-route-enter :is(.home-grid > *,.assignment-reminder,.library-categories,.library-continue,.t-dash-grid > *){
-  animation:motion-content-enter var(--motion-slow) var(--motion-enter) both;
-}
-.motion-route-enter :is(.home-grid > :nth-child(2),.t-dash-grid > :nth-child(2)){animation-delay:var(--motion-stagger)}
-.motion-route-enter .t-dash-grid > :nth-child(3){animation-delay:calc(var(--motion-stagger) * 2)}
-.motion-route-enter .library-material-card:nth-child(-n+4){animation:motion-learning-enter var(--motion-slow) var(--motion-enter) both}
-.motion-route-enter .library-material-card:nth-child(2){animation-delay:var(--motion-stagger)}
-.motion-route-enter .library-material-card:nth-child(3){animation-delay:calc(var(--motion-stagger) * 2)}
-.motion-route-enter .library-material-card:nth-child(4){animation-delay:calc(var(--motion-stagger) * 3)}
 
 @media(hover:hover) and (pointer:fine){
   .library-material-card,.library-category,.t-dash-grid a{transition:transform var(--motion-medium) var(--motion-ease),border-color var(--motion-fast) ease,background-color var(--motion-fast) ease}
@@ -189,11 +175,6 @@ body.reduced-motion :is(.btn,.text-btn,.account-btn,.audio-settings-toggle,.them
 @keyframes motion-audio-breathe{to{transform:scale(1.08)}}
 @keyframes motion-wave{to{transform:scaleY(.55)}}
 
-.motion-route-enter .sp-lines polyline{animation:motion-chart-reveal var(--motion-chart) var(--motion-enter) both}
-.motion-route-enter .sp-lines polygon{animation:motion-chart-area var(--motion-chart) ease-out both}
-.motion-route-enter .sp-point{animation:motion-chart-area var(--motion-medium) ease-out both;animation-delay:180ms}
-.motion-route-enter .t-detail-chart .t-chart-line{animation:motion-chart-reveal var(--motion-chart) var(--motion-enter) both}
-.motion-route-enter .t-detail-chart circle{animation:motion-chart-area var(--motion-medium) ease-out both;animation-delay:180ms}
 @keyframes motion-chart-reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes motion-chart-area{from{opacity:0}to{opacity:1}}
 

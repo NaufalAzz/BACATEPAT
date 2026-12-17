@@ -73,6 +73,7 @@ try {
     Http::fake(['generativelanguage.googleapis.com/*' => Http::response(['steps' => [['content' => [['type' => 'audio', 'data' => base64_encode($sourceWav)]]]]])]);
     $run($hash);
     check($service->status('Baca buku bersama ibu.')['status'] === 'ready', 'mock generation and real FFmpeg MP3 encoding');
+    check($service->status('Baca buku bersama ibu.')['provider'] === null, 'provider metadata does not mislabel non-Supertonic audio');
     $captured = Http::recorded()[0][0]->data();
     check($captured['model'] === GeminiNarrator::MODEL && $captured['generation_config']['speech_config'][0]['voice'] === 'Achernar' && $captured['input'][0]['content'][0]['annotations'][0]['style'] === GeminiNarrator::STYLE, 'Original model voice style');
     $run($hash);
@@ -110,6 +111,24 @@ try {
     check($controller->show($read, 'material', $id, 'content', $service)['data']['status'] === 'pending', 'authorized student and shared state');
     $read->setUserResolver(fn () => $teacher);
     check($controller->show($read, 'material', $id, 'content', $service)['data']['status'] === 'pending', 'teacher sees shared audio state');
+    $animationCaption = 'Baca kata bola.';
+    $animationHash = LearningNarration::supertonicHash($animationCaption);
+    $animationBlocks = [['jenis' => 'animation', 'animation_type' => 'kata', 'steps' => [[
+        'caption' => $animationCaption, 'parts' => ['bo', 'la'], 'focus' => 0,
+        'audio_ref' => ['provider' => 'supertonic-3', 'hash' => $animationHash],
+    ]]]];
+    DB::table('materials')->where('id', $id)->update(['content_blocks' => json_encode($animationBlocks, JSON_UNESCAPED_UNICODE)]);
+    DB::table('learning_audio')->insert(['hash' => $animationHash, 'text' => $animationCaption, 'status' => 'ready', 'created_at' => now(), 'updated_at' => now()]);
+    Storage::disk('local')->put('learning-audio/'.$animationHash.'/audio.mp3', 'qa-mp3-bytes');
+    check($service->status($animationCaption)['provider'] === 'supertonic-3', 'ready Supertonic audio reports disclosure provider metadata');
+    $read->setUserResolver(fn () => $student);
+    $read->query->set('ref', $animationHash);
+    check($controller->show($read, 'material', $id, 'animation', $service)['data'] === ['status' => 'ready', 'version' => $animationHash], 'reviewed animation reference resolves only its exact caption and provider hash');
+    $read->query->set('file', '1'); $read->query->set('version', $animationHash);
+    check($controller->show($read, 'material', $id, 'animation', $service)->getStatusCode() === 200, 'authorized animation MP3 served from private storage');
+    $read->query->remove('file'); $read->query->remove('version'); $read->query->set('ref', str_repeat('a', 64));
+    try { $controller->show($read, 'material', $id, 'animation', $service); check(false, 'unattached animation ref denied'); } catch (Symfony\Component\HttpKernel\Exception\HttpException $e) { check($e->getStatusCode() === 404, 'unattached animation ref denied'); }
+    $read->query->set('ref', $animationHash);
     $other = new User; $other->forceFill(['id' => 999999, 'role' => 'guru', 'status' => 'aktif']);
     $read->setUserResolver(fn () => $other);
     try { $controller->show($read, 'material', $id, 'content', $service); check(false, 'cross teacher access'); } catch (Illuminate\Database\RecordNotFoundException) { check(true, 'cross teacher denied'); }
@@ -132,6 +151,9 @@ try {
     DB::table('learning_audio')->where('hash', $protectedHash)->update(['status' => 'ready', 'updated_at' => now()->subDays(8)]);
     Artisan::call('learning-audio:cleanup', ['--execute' => true]);
     check(DB::table('learning_audio')->where('hash', $protectedHash)->exists(), 'cleanup protects current material revision');
+    DB::table('learning_audio')->where('hash', $animationHash)->update(['updated_at' => now()->subDays(8)]);
+    Artisan::call('learning-audio:cleanup', ['--execute' => true]);
+    check(DB::table('learning_audio')->where('hash', $animationHash)->exists() && Storage::disk('local')->exists('learning-audio/'.$animationHash.'/audio.mp3'), 'cleanup preserves approved animation audio references and private media');
     echo "$passed checks PASS; all provider requests mocked.\n";
 } finally {
     DB::rollBack(); CarbonImmutable::setTestNow();

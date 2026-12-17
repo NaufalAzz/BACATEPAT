@@ -3,6 +3,7 @@ import '../../library/question_editor_page.dart' show structuredQuestionTypes;
 import '../../../core/theme/theme_palette.dart';
 import '../../../core/api/learning_session.dart';
 import '../../../core/api/bacatepat_api.dart';
+import '../../../core/api/public_question_data.dart';
 import '../../../core/components/api_action.dart';
 import '../../../core/audio/recording_request.dart';
 import '../../../core/feedback/feedback_manager.dart';
@@ -75,9 +76,11 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
               aspect: row['aspek'] ?? '',
               level: row['tingkat'] ?? 1,
               picture: studentStimulus(row['stimulus'], row['tipe']),
-              type: structuredQuestionTypes[row['tipe']]?.$2 ?? 'Jenis belum dikenal',
-              assessment: Map<String, dynamic>.from(row['penilaian'] as Map? ?? {}),
-          response: row['jawaban'] as String?,
+              type:
+                  structuredQuestionTypes[row['tipe']]?.$2 ??
+                  'Jenis belum dikenal',
+              assessment: publicQuestionRules(row['penilaian']),
+              response: row['jawaban'] as String?,
               targetText: row['teks_target'],
               choices: List<String>.from(row['opsi']),
             ),
@@ -171,7 +174,12 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
             return ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                StudentEmptyState(message: '${snapshot.error}'),
+                StudentEmptyState(
+                  message: studentRequestMessage(
+                    snapshot.error!,
+                    action: 'memuat tes diagnostik',
+                  ),
+                ),
                 TextButton(
                   onPressed: () => setState(() => _loading = _loadRemote()),
                   child: const Text('Coba lagi'),
@@ -267,6 +275,9 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
           const SizedBox(height: AppTokens.space16),
           LearningNarrationButton(
             key: ValueKey('diagnostic-audio-$_index'),
+            autoPlay:
+                item.type != 'Baca lisan' &&
+                item.assessment['allow_audio_instruction'] != false,
             path: _remoteId == null
                 ? null
                 : 'learning-audio/diagnostic/${item.id}/instruction?attempt=$_remoteId',
@@ -302,7 +313,9 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
                     child: Text(
                       item.picture,
                       style: TextStyle(
-                        fontSize: isNeutralAudioInstruction(item.picture) ? 16 : 44,
+                        fontSize: isNeutralAudioInstruction(item.picture)
+                            ? 16
+                            : 44,
                         height: 1.2,
                       ),
                     ),
@@ -310,11 +323,20 @@ class _StudentDiagnosticPageState extends State<StudentDiagnosticPage> {
                 ],
                 const SizedBox(height: AppTokens.space16),
                 QuestionAttachments(question: item),
-                if (LearningSession.enabled && structuredAnswerTypes.contains(item.type))
-                  StructuredAnswer(key: ValueKey(item.id), question: item, submitted: _answers[_index] != null, onSubmit: (response) async {
-                    await LearningSession.api.request('siswa/diagnostik/hasil/$_remoteId/jawaban', body: {'soal_id': item.id, 'jawaban': response});
-                    if(mounted) setState(() => _answers[_index] = 0);
-                  }),
+                if (LearningSession.enabled &&
+                    structuredAnswerTypes.contains(item.type))
+                  StructuredAnswer(
+                    key: ValueKey(item.id),
+                    question: item,
+                    submitted: _answers[_index] != null,
+                    onSubmit: (response) async {
+                      await LearningSession.api.request(
+                        'siswa/diagnostik/hasil/$_remoteId/jawaban',
+                        body: {'soal_id': item.id, 'jawaban': response},
+                      );
+                      if (mounted) setState(() => _answers[_index] = 0);
+                    },
+                  ),
                 if (LearningSession.enabled && item.type == 'Baca lisan') ...[
                   Text(
                     item.targetText ?? '',
@@ -669,7 +691,9 @@ class _SummaryBadge extends StatelessWidget {
     decoration: BoxDecoration(
       color: ThemePalette.of(context).fill(ThemePalette.of(context).sunshine),
       borderRadius: BorderRadius.circular(AppTokens.radiusRound),
-      border: Border.all(color: ThemePalette.of(context).strokeTone(0xFFEBD78D)),
+      border: Border.all(
+        color: ThemePalette.of(context).strokeTone(0xFFEBD78D),
+      ),
     ),
     child: Text(
       label.toUpperCase(),

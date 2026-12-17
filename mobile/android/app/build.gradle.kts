@@ -20,6 +20,12 @@ val releaseKeysComplete = listOf("storeFile", "storePassword", "keyAlias", "keyP
     .all { !releaseKeys.getProperty(it).isNullOrBlank() }
 val productionApplicationId = providers.gradleProperty("BACATEPAT_APPLICATION_ID").orNull
     ?: providers.environmentVariable("BACATEPAT_APPLICATION_ID").orNull
+val dartDefines = (findProperty("dart-defines") as? String).orEmpty()
+    .split(',').filter { it.isNotBlank() }
+    .map { String(Base64.getDecoder().decode(it), Charsets.UTF_8) }
+val lanBuild = "BACATEPAT_LAN_BUILD=true" in dartDefines
+val apiUrl = dartDefines.firstOrNull { it.startsWith("API_BASE_URL=") }
+    ?.substringAfter('=')?.let { runCatching { URI(it) }.getOrNull() }
 
 android {
     namespace = "com.example.mobile"
@@ -33,7 +39,9 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = productionApplicationId ?: "com.example.mobile"
+        applicationId = if (lanBuild) "id.bacatepat.lantest" else productionApplicationId ?: "com.example.mobile"
+        manifestPlaceholders["networkSecurityConfig"] =
+            if (lanBuild) "@xml/lan_network_security" else "@xml/prod_network_security"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -76,21 +84,25 @@ gradle.taskGraph.whenReady {
             "Release blocked: configure private android/key.properties with the owner's signing credentials. Debug signing is prohibited."
         }
         check(rootProject.file(releaseKeys.getProperty("storeFile")).isFile &&
+            !rootProject.file(releaseKeys.getProperty("storeFile")).name.equals("debug.keystore", ignoreCase = true) &&
             releaseKeys.getProperty("keyAlias") != "androiddebugkey") {
             "Release blocked: an existing non-debug signing key is required."
         }
-        check(!productionApplicationId.isNullOrBlank() && !productionApplicationId.startsWith("com.example.")) {
+        check(lanBuild || (!productionApplicationId.isNullOrBlank() && !productionApplicationId.startsWith("com.example."))) {
             "Release blocked: set -PBACATEPAT_APPLICATION_ID to the approved application ID."
         }
-        val defines = (findProperty("dart-defines") as? String).orEmpty()
-            .split(',').filter { it.isNotBlank() }
-            .map { String(Base64.getDecoder().decode(it), Charsets.UTF_8) }
-        val apiUrl = defines.firstOrNull { it.startsWith("API_BASE_URL=") }
-            ?.substringAfter('=')?.let { URI(it) }
-        check(apiUrl != null && apiUrl.scheme == "https" && !apiUrl.host.isNullOrBlank() &&
-            apiUrl.host !in listOf("localhost", "127.0.0.1", "10.0.2.2", "::1") &&
+        val apiHost = apiUrl?.host?.lowercase().orEmpty()
+        val privateIpv4 = Regex("^(10|127|0|169\\.254|192\\.168|172\\.(1[6-9]|2[0-9]|3[01])|100\\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7]))\\.")
+        val validLanUrl = apiUrl?.toString() == "http://192.168.18.49:8000/api/v1"
+        val validProductionUrl = apiUrl != null && apiUrl.scheme == "https" && apiHost.isNotBlank() &&
+            !privateIpv4.containsMatchIn(apiHost) &&
+            apiHost !in listOf("localhost", "::1", "[::1]") &&
+            !listOf(".local", ".internal", ".lan", ".home", ".localhost").any { apiHost.endsWith(it) } &&
+            !(apiHost.contains(':') && (apiHost.startsWith("fc") || apiHost.startsWith("fd") || apiHost.startsWith("fe80:"))) &&
             apiUrl.userInfo == null && apiUrl.query == null && apiUrl.fragment == null &&
-            apiUrl.path.trimEnd('/').endsWith("/api/v1") && "BACATEPAT_DEMO=true" !in defines) {
+            apiUrl.path.trimEnd('/').endsWith("/api/v1")
+        check((lanBuild && validLanUrl || !lanBuild && validProductionUrl) &&
+            "BACATEPAT_DEMO=true" !in dartDefines) {
             "Release blocked: supply a live HTTPS API_BASE_URL ending /api/v1; demo and loopback origins are prohibited."
         }
     }

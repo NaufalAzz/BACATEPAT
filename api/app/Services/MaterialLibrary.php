@@ -76,6 +76,9 @@ class MaterialLibrary
             'blok.*.steps.*.focus'=>'required|integer|min:0|max:11',
             'blok.*.steps.*.illustration'=>'nullable|in:apel,buku,ikan,bola,pensil,sapu,mata,pintu',
             'blok.*.steps.*.audio_path'=>'nullable|string|regex:/^assets\/audio\/alphabet\/(letters|words)\/[a-z]\.mp3$/',
+            'blok.*.steps.*.audio_ref'=>'sometimes|array:provider,hash',
+            'blok.*.steps.*.audio_ref.provider'=>'required_with:blok.*.steps.*.audio_ref|in:supertonic-3',
+            'blok.*.steps.*.audio_ref.hash'=>'required_with:blok.*.steps.*.audio_ref|string|size:64|regex:/^[a-f0-9]{64}$/D',
         ]);
         $blocks = $data['blok'] ?? null;
         foreach ($blocks ?? [] as $position => $block) {
@@ -105,12 +108,43 @@ class MaterialLibrary
             if ($id) {
                 $query=DB::table('materials')->where('id',$id)->where('teacher_id',$owner);
                 $current=$query->lockForUpdate()->firstOrFail();
+                if ($blocks !== null) {
+                    $knownRefs = [];
+                    try { $oldBlocks = json_decode($current->content_blocks ?? '[]', true, 512, JSON_THROW_ON_ERROR); }
+                    catch (\JsonException) { $oldBlocks = []; }
+                    foreach (is_array($oldBlocks) ? $oldBlocks : [] as $oldBlock) {
+                        if (($oldBlock['jenis'] ?? null) !== 'animation') continue;
+                        foreach ($oldBlock['steps'] ?? [] as $oldStep) {
+                            $ref = $oldStep['audio_ref'] ?? null;
+                            if (($ref['provider'] ?? null) === 'supertonic-3' && is_string($ref['hash'] ?? null)) {
+                                $knownRefs[$ref['hash']] = (string) ($oldStep['caption'] ?? '');
+                            }
+                        }
+                    }
+                    foreach ($blocks as $block) {
+                        if (($block['jenis'] ?? null) !== 'animation') continue;
+                        foreach ($block['steps'] ?? [] as $step) {
+                            $ref = $step['audio_ref'] ?? null;
+                            if (!$ref) continue;
+                            $caption = (string) ($step['caption'] ?? '');
+                            abort_unless(isset($knownRefs[$ref['hash'] ?? '']) &&
+                                hash_equals($knownRefs[$ref['hash']], $caption) &&
+                                hash_equals(\App\Services\LearningNarration::supertonicHash($caption), $ref['hash']),
+                                422, 'Referensi audio langkah tidak cocok dengan caption yang disetujui.');
+                        }
+                    }
+                }
                 if (isset($data['revision'])) {
                     $classes=DB::table('material_classes')->where('material_id',$id)->pluck('class_id');
                     abort_unless(hash_equals(self::revision($current,$classes), $data['revision']), 409, 'Materi telah diubah di tempat lain. Muat ulang sebelum menyimpan.');
                 }
                 $query->update($values);
-            } else $id=DB::table('materials')->insertGetId($values+['teacher_id'=>$owner]);
+            } else {
+                foreach ($blocks ?? [] as $block) {
+                    foreach ($block['steps'] ?? [] as $step) abort_unless(empty($step['audio_ref']), 422, 'Referensi audio hanya dapat dipasang melalui proses review Supertonic.');
+                }
+                $id=DB::table('materials')->insertGetId($values+['teacher_id'=>$owner]);
+            }
             if (isset($data['kelas'])) {
                 DB::table('material_classes')->where('material_id',$id)->delete();
                 foreach ($data['kelas'] as $class) DB::table('material_classes')->insert(['material_id'=>$id,'class_id'=>$class]);

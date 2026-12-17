@@ -14,7 +14,7 @@ class StudentShell extends StatelessWidget {
   const StudentShell({required this.screen, this.arguments, super.key});
   final PlannedScreen screen;
   final Object? arguments;
-  static const _ids = ['S2', 'S4', 'S9', 'S10'];
+  static const _ids = ['S2', 'S13', 'S4', 'S9', 'S10'];
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
     animation: StudentDemoStore.instance,
@@ -22,11 +22,13 @@ class StudentShell extends StatelessWidget {
       final id = screen.id;
       final primary = screen.placement == NavigationPlacement.primary;
       final selected = id == 'S10'
-          ? 3
+          ? 4
           : ['S8', 'S9'].contains(id)
-          ? 2
-          : ['S4', 'S5', 'S6', 'S7', 'S11', 'S12'].contains(id)
+          ? 3
+          : id == 'S13'
           ? 1
+          : ['S4', 'S5', 'S6', 'S7', 'S11', 'S12', 'S14'].contains(id)
+          ? 2
           : 0;
       final original = MediaQuery.textScalerOf(context);
       return MediaQuery(
@@ -107,13 +109,14 @@ class StudentShell extends StatelessWidget {
               ? null
               : ReferenceNavigation(
                   key: const ValueKey('student-navigation'),
-                  labels: const ['Beranda', 'Latihan', 'Kemajuan', 'Profil'],
+                  labels: const ['Beranda', 'Materi', 'Latihan', 'Kemajuan', 'Profil'],
                   itemKeys: [
                     for (final id in _ids) ValueKey('student-tab-$id'),
                   ],
                   icons: const [
                     Icons.home_outlined,
                     Icons.menu_book_outlined,
+                    Icons.auto_stories_outlined,
                     Icons.trending_up,
                     Icons.person_outline,
                   ],

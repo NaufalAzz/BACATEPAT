@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 
 import '../../core/api/learning_session.dart';
+import '../../core/api/public_question_data.dart';
 import '../../core/audio/recording_service.dart';
 import '../../core/components/theme_toggle.dart';
 import '../../core/theme/theme_palette.dart';
@@ -14,10 +15,7 @@ import 'question_editor_page.dart';
 import 'structured_answer.dart';
 
 DemoQuestion questionPreviewFromApi(Map<String, dynamic> q) {
-  final raw = q['assessment'];
-  final a = raw is String
-      ? Map<String, dynamic>.from(jsonDecode(raw) as Map)
-      : Map<String, dynamic>.from(raw as Map? ?? {});
+  final a = publicQuestionRules(q['assessment']);
   final answers = List<String>.from(a['jawaban'] as List? ?? const []);
   final pairs = List<Map<String, dynamic>>.from(
     a['pasangan'] as List? ?? const [],

@@ -20,6 +20,7 @@ class AuthController
             'role' => 'sometimes|in:guru,siswa',
         ]);
         $user = User::where('username', $data['username'])->first();
+        abort_if($user && str_starts_with($user->username, 'public-demo-'), 401, 'Gunakan tombol mode demo untuk masuk.');
         abort_unless($user && Hash::check($data['password'], $user->password_hash), 401, 'Nama pengguna atau kata sandi salah.');
         abort_if(isset($data['role']) && $user->role !== $data['role'], 403, 'Peran akun tidak sesuai.');
         abort_unless($user->status === 'aktif', 403, 'Akun nonaktif.');
@@ -41,6 +42,12 @@ class AuthController
 
     public function logout(Request $request)
     {
+        if (str_starts_with($request->user()->username, 'public-demo-')) {
+            $session = app(\App\Services\DemoWorkspace::class)->sessionFor($request->user()->id);
+            if ($session) app(\App\Services\DemoWorkspace::class)->purge($session);
+            else $request->user()->currentAccessToken()->delete();
+            return ['success' => true];
+        }
         $request->user()->currentAccessToken()->delete();
 
         return ['success' => true];
@@ -70,9 +77,14 @@ class AuthController
         return ['success' => true];
     }
 
-    private function profile(User $user): array
+    public function profile(User $user): array
     {
         $profile = ['id' => $user->id, 'nama' => $user->name, 'username' => $user->username, 'role' => $user->role];
+        if (str_starts_with($user->username, 'public-demo-')) {
+            $session = app(\App\Services\DemoWorkspace::class)->sessionFor($user->id);
+            $profile['demo'] = ['active' => true,
+                'expires_at' => $session ? \Illuminate\Support\Carbon::parse($session->expires_at)->toIso8601String() : null];
+        }
         if ($user->role === 'guru') {
             $profile += ['email' => $user->email, 'retensi_audio_hari' => $user->audio_retention_days];
         }

@@ -3,7 +3,8 @@ import {questionLabel} from './question-bank.js';
 import {structuredAnswer,bindStructuredAnswer} from './structured-answer.js';
 import {materialBlocks,hydrateMaterialMedia,closeMaterialMedia} from './material-library.js';
 import {audioSettingsButton} from './audio-settings.js';
-import {narrationControl,bindNarration} from './narration.js';
+import {audioPreferences} from './audio-preferences.js';
+import {narrationControl,bindNarration,shouldAutoReadQuestion} from './narration.js';
 import {studentStimulus} from './student-question-text.js';
 const labels={draft:'Draf',scheduled:'Terjadwal',active:'Aktif',closed:'Ditutup',archived:'Diarsipkan',in_progress:'Sedang dikerjakan',waiting_teacher:'Menunggu penilaian',completed:'Sudah dinilai'};
 const date=value=>value?new Date(/[Z+]\d|Z$/.test(value)?value:value.replace(' ','T')+'Z').toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}):'Tanpa tenggat';
@@ -64,7 +65,7 @@ export async function assignmentRunner(app,ctx,id){
  if(snapshot.status!=='in_progress'){ctx.navigate(`/siswa/hasil-tugas/${id}`);return;}
  const task=(await ctx.api.get(`siswa/tugas/${snapshot.tugas_id}`)).data;if(!ctx.isCurrent(epoch))return;
  const offset=new Date(snapshot.waktu_server).getTime()-Date.now(),expires=snapshot.batas_waktu?new Date(snapshot.batas_waktu).getTime():null;
- let index=0,busy=false,timer,saveTimer;const drafts=new Map(snapshot.soal.map(q=>[q.soal_id,q.jawaban||''])),saved=new Map(drafts),pending=new Map();
+ let index=0,busy=false,timer,saveTimer,lastAutoReadIndex=-1;const drafts=new Map(snapshot.soal.map(q=>[q.soal_id,q.jawaban||''])),saved=new Map(drafts),pending=new Map();
  const expired=()=>expires!=null&&Date.now()+offset>=expires;
  const status=(text,q)=>{if(ctx.isCurrent(epoch)&&snapshot.soal[index]===q){const out=app.querySelector('[data-save-state]');if(out)out.textContent=text;}};
  async function save(q){
@@ -88,7 +89,8 @@ export async function assignmentRunner(app,ctx,id){
   app.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{app.querySelectorAll('[data-choice]').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));changed(q,q.opsi[Number(b.dataset.choice)]);});
   bindStructuredAnswer(app,{...q,terkirim:false,jawaban:value},v=>changed(q,v),{draft:true});
   if(q.stimulus && !q.penilaian.audio_id)app.querySelector('.exercise-prompt').insertAdjacentHTML('beforeend',narrationControl('question','Dengarkan bunyinya'));
-  bindNarration(app,ctx,{instruction:`learning-audio/practice/${q.soal_id}/instruction?attempt=${id}`,question:`learning-audio/practice/${q.soal_id}/question?attempt=${id}`});void hydrateMaterialMedia(app.querySelector('.exercise-prompt'),ctx);
+  const narration=bindNarration(app,ctx,{instruction:`learning-audio/practice/${q.soal_id}/instruction?attempt=${id}`,question:`learning-audio/practice/${q.soal_id}/question?attempt=${id}`});void hydrateMaterialMedia(app.querySelector('.exercise-prompt'),ctx);
+  if(shouldAutoReadQuestion(q,audioPreferences.autoReadQuestions,lastAutoReadIndex,index,expired())){lastAutoReadIndex=index;void narration.instruction();}
   app.querySelector('[data-previous]').onclick=()=>move(-1);app.querySelector('[data-next]')?.addEventListener('click',()=>move(1));app.querySelectorAll('[data-review]').forEach(b=>b.onclick=review);
   app.querySelectorAll('a[href="#/siswa/tugas"]').forEach(a=>a.onclick=async e=>{e.preventDefault();try{await flush();ctx.navigate('/siswa/tugas');}catch(error){status(error.message,q);}});
   if(q.tipe==='oral_reading'){

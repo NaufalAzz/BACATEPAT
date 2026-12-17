@@ -20,7 +20,7 @@ class AudioPreferences extends ChangeNotifier {
   Future<void>? _loading;
   Future<void> _saving = Future.value();
   double volume = 1, speed = 1;
-  bool muted = false;
+  bool muted = false, autoReadQuestions = true;
   String error = '';
   int _revision = 0;
   double get effectiveVolume => muted ? 0 : volume;
@@ -36,21 +36,31 @@ class AudioPreferences extends ChangeNotifier {
       if (v is num && v.isFinite) volume = v.toDouble().clamp(0, 1);
       if (s is num && speeds.contains(s)) speed = s.toDouble();
       if (value['muted'] is bool) muted = value['muted'];
+      if (value['autoReadQuestions'] is bool) {
+        autoReadQuestions = value['autoReadQuestions'];
+      }
       notifyListeners();
     } catch (_) {
       /* Defaults remain usable if local storage is unavailable. */
     }
   }
 
-  void update({double? volume, double? speed, bool? muted}) {
+  void update({
+    double? volume,
+    double? speed,
+    bool? muted,
+    bool? autoReadQuestions,
+  }) {
     if (volume != null && volume.isFinite) this.volume = volume.clamp(0, 1);
     if (speed != null && speeds.contains(speed)) this.speed = speed;
     if (muted != null) this.muted = muted;
+    if (autoReadQuestions != null) this.autoReadQuestions = autoReadQuestions;
     final revision = ++_revision;
     final value = jsonEncode({
       'volume': this.volume,
       'speed': this.speed,
       'muted': this.muted,
+      'autoReadQuestions': this.autoReadQuestions,
     });
     error = '';
     notifyListeners();
@@ -69,6 +79,7 @@ class AudioPreferences extends ChangeNotifier {
   void toggleMute() => effectiveVolume == 0
       ? update(muted: false, volume: volume == 0 ? 1 : volume)
       : update(muted: true);
-  void reset() => update(volume: 1, speed: 1, muted: false);
+  void reset() =>
+      update(volume: 1, speed: 1, muted: false, autoReadQuestions: true);
   Future<void> get saved => _saving;
 }

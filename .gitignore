@@ -12,3 +12,4 @@ database/private/
 database/backups/
 .runtime/
 tools/ffmpeg/
+deployment/artifacts/

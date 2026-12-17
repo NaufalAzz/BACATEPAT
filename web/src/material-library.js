@@ -251,7 +251,7 @@ export async function materialLibrary(ctx,render){
     const root=document.querySelector('.library-reader');
     if(!teacher)organizeStudentReader(root,m,blocks);
     if(teacher)root.querySelector('footer.actions').insertAdjacentHTML('afterbegin',link(`/guru/formulir/materi?id=${id}`,'Ubah materi','btn primary'));
-    bindMaterialChecks(root);bindMaterialAnimations(root,blocks,ctx);bindNarration(root,ctx,{material:`learning-audio/material/${id}/content`});
+    bindMaterialChecks(root);bindMaterialAnimations(root,blocks,ctx,id);bindNarration(root,ctx,{material:`learning-audio/material/${id}/content`});
     const audioBox=root.querySelector('.library-narration'),audioNote=audioBox.querySelector('.library-audio-note');
     ctx.api.get(`learning-audio/material/${id}/content`).then(({data})=>{if(!root.isConnected||!ctx.isCurrent(epoch))return;if(data.status!=='ready'){audioBox.querySelector('[data-narration]').hidden=true;audioNote.hidden=false;audioNote.textContent=data.status==='pending'?'Audio bacaan sedang disiapkan. Kamu tetap bisa membaca.':'Audio bacaan belum tersedia. Kamu tetap bisa membaca.';}audioBox.dataset.audioState=data.status;}).catch(()=>{if(!root.isConnected||!ctx.isCurrent(epoch))return;audioBox.querySelector('[data-narration]').hidden=true;audioNote.hidden=false;audioNote.textContent='Audio bacaan belum tersedia. Kamu tetap bisa membaca.';});
     root.querySelector('[data-publish]')?.addEventListener('click',async e=>{e.target.disabled=true;try{await ctx.api.patch(`guru/materi/${id}/status`,{status:m.status==='active'?'arsip':'aktif'});ctx.navigate('/guru/materi');}catch(err){root.querySelector('[data-library-error]').innerHTML=errorHTML(err);e.target.disabled=false;}});

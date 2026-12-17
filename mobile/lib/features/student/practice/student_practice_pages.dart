@@ -11,6 +11,7 @@ import 'dart:async';
 
 import '../../../core/api/learning_session.dart';
 import '../../../core/api/bacatepat_api.dart';
+import '../../../core/api/public_question_data.dart';
 
 import 'package:flutter/material.dart';
 
@@ -1043,7 +1044,7 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
           aspect: material.aspect,
           level: material.level,
           type: structuredQuestionTypes[r['tipe']]?.$2 ?? 'Jenis belum dikenal',
-          assessment: Map<String, dynamic>.from(r['penilaian'] as Map? ?? {}),
+          assessment: publicQuestionRules(r['penilaian']),
           response: r['jawaban'] as String?,
           targetText: r['teks_target'],
           choices: List<String>.from(r['opsi']),
@@ -1096,8 +1097,13 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
         if (!mounted) return;
         _correctSelection = result['benar'] == true;
         if (result['benar'] is bool) {
-          unawaited(MobileFeedback.instance.emit(
-            result['benar'] == true ? FeedbackCue.correct : FeedbackCue.incorrect));
+          unawaited(
+            MobileFeedback.instance.emit(
+              result['benar'] == true
+                  ? FeedbackCue.correct
+                  : FeedbackCue.incorrect,
+            ),
+          );
         } else {
           unawaited(MobileFeedback.instance.emit(FeedbackCue.select));
         }
@@ -1130,8 +1136,13 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
         _correctSelection = result['benar'] == true;
       });
       if (result['benar'] is bool) {
-        unawaited(MobileFeedback.instance.emit(
-          result['benar'] == true ? FeedbackCue.correct : FeedbackCue.incorrect));
+        unawaited(
+          MobileFeedback.instance.emit(
+            result['benar'] == true
+                ? FeedbackCue.correct
+                : FeedbackCue.incorrect,
+          ),
+        );
       }
     }
   }
@@ -1293,7 +1304,10 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
                     ),
                     const SizedBox(height: AppTokens.space8),
                     Text(
-                      '${state.error}',
+                      studentRequestMessage(
+                        state.error!,
+                        action: 'memuat latihan',
+                      ),
                       style: TextStyle(
                         fontSize: 13,
                         color: ThemePalette.of(context).mutedText,
@@ -1577,6 +1591,9 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
             const SizedBox(width: 8),
             LearningNarrationButton(
               key: ValueKey('exercise-instruction-audio-$_questionIndex'),
+              autoPlay:
+                  question.type != 'Baca lisan' &&
+                  question.assessment['allow_audio_instruction'] != false,
               path: _remoteId == null
                   ? null
                   : 'learning-audio/practice/${question.id}/instruction?attempt=$_remoteId',
@@ -1589,6 +1606,11 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
       if (!_stimulusClips.containsKey(question.id)) ...[
         const SizedBox(height: 12),
         LearningNarrationButton(
+          key: ValueKey('exercise-main-audio-$_questionIndex'),
+          autoPlay:
+              question.type != 'Baca lisan' &&
+              question.picture.isEmpty &&
+              question.assessment['allow_audio_instruction'] != false,
           path: _remoteId == null
               ? null
               : 'learning-audio/practice/${question.id}/${question.picture.isNotEmpty ? 'question' : 'instruction'}?attempt=$_remoteId',
@@ -1832,8 +1854,13 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
               .firstOrNull;
           setState(() => _finished = true);
           if (!_waitingTeacher && _attempt != null) {
-            unawaited(MobileFeedback.instance.emit(
-              _attempt!.score >= 80 ? FeedbackCue.exercise : FeedbackCue.notification));
+            unawaited(
+              MobileFeedback.instance.emit(
+                _attempt!.score >= 80
+                    ? FeedbackCue.exercise
+                    : FeedbackCue.notification,
+              ),
+            );
           }
         } on ApiError catch (e) {
           if (mounted) {
@@ -1872,8 +1899,13 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
       );
       setState(() => _finished = _attempt != null);
       if (_attempt != null) {
-        unawaited(MobileFeedback.instance.emit(
-          _attempt!.score >= 80 ? FeedbackCue.exercise : FeedbackCue.notification));
+        unawaited(
+          MobileFeedback.instance.emit(
+            _attempt!.score >= 80
+                ? FeedbackCue.exercise
+                : FeedbackCue.notification,
+          ),
+        );
       }
       return;
     }

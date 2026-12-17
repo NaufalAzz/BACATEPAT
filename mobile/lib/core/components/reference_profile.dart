@@ -3,6 +3,8 @@ import '../../core/theme/theme_palette.dart';
 import 'package:flutter/material.dart';
 
 import 'reference_design.dart';
+import 'device_permission_section.dart';
+import '../audio/device_permissions.dart';
 
 class ReferenceProfile extends StatelessWidget {
   const ReferenceProfile({
@@ -204,6 +206,10 @@ class ReferenceProfile extends StatelessWidget {
             ],
           ),
         ),
+        if (DevicePermissions.isAndroid) ...[
+          const SizedBox(height: 16),
+          ReferencePanel(child: DevicePermissionSection(teacher: teacher)),
+        ],
         const SizedBox(height: 16),
         ReferencePanel(
           padding: const EdgeInsets.fromLTRB(20, 20, 20, 14),

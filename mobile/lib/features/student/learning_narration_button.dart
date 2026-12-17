@@ -78,6 +78,7 @@ class LearningNarrationButton extends StatefulWidget {
     this.prominent = false,
     this.wide = false,
     this.compact = false,
+    this.autoPlay = false,
     this.api,
     this.playback,
   });
@@ -86,6 +87,7 @@ class LearningNarrationButton extends StatefulWidget {
   final bool prominent;
   final bool wide;
   final bool compact;
+  final bool autoPlay;
   final BacaTepatApi? api;
   final NarrationPlayback? playback;
 
@@ -105,6 +107,8 @@ class _LearningNarrationButtonState extends State<LearningNarrationButton>
   int _serial = 0;
   String _state = 'idle', _message = '';
   bool _loaded = false;
+  bool _aiGenerated = false;
+  bool _autoStarted = false;
 
   @override
   void initState() {
@@ -119,6 +123,17 @@ class _LearningNarrationButtonState extends State<LearningNarrationButton>
           _message = 'Bacaan selesai.';
         });
       }
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted ||
+          _autoStarted ||
+          !widget.autoPlay ||
+          !AudioPreferences.instance.autoReadQuestions ||
+          widget.path == null) {
+        return;
+      }
+      _autoStarted = true;
+      unawaited(_toggle());
     });
   }
 
@@ -139,6 +154,7 @@ class _LearningNarrationButtonState extends State<LearningNarrationButton>
     if (oldWidget.path != widget.path) {
       unawaited(_stop());
       _loaded = false;
+      _autoStarted = false;
     }
   }
 
@@ -205,6 +221,7 @@ class _LearningNarrationButtonState extends State<LearningNarrationButton>
         final data = response['data'] as Map<String, dynamic>;
         if (data['status'] != 'ready') {
           setState(() {
+            _aiGenerated = false;
             _state = data['status'] as String? ?? 'unavailable';
             _message = _state == 'pending'
                 ? 'Audio sedang antre. Kamu tetap bisa belajar; periksa kembali nanti.'
@@ -214,6 +231,7 @@ class _LearningNarrationButtonState extends State<LearningNarrationButton>
           });
           return;
         }
+        _aiGenerated = data['provider'] == 'supertonic-3';
         final bytes = await _api.download(
           '$path${path.contains('?') ? '&' : '?'}file=1&version=${Uri.encodeQueryComponent(data['version'] as String)}',
         );
@@ -281,7 +299,7 @@ class _LearningNarrationButtonState extends State<LearningNarrationButton>
         ? 'Lanjutkan bacaan'
         : widget.label;
     if (widget.compact) {
-      return IconButton(
+      final control = IconButton(
         tooltip: label,
         onPressed: _state == 'loading'
             ? null
@@ -304,6 +322,18 @@ class _LearningNarrationButtonState extends State<LearningNarrationButton>
                     ? Icons.pause_rounded
                     : Icons.volume_up_outlined,
               ),
+      );
+      if (!_aiGenerated) return control;
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          control,
+          Text(
+            'Audio dihasilkan menggunakan teknologi AI. Supertonic 3 · OpenRAIL-M.',
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.labelSmall,
+          ),
+        ],
       );
     }
     return Column(
@@ -468,6 +498,16 @@ class _LearningNarrationButtonState extends State<LearningNarrationButton>
             child: Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(_message),
+            ),
+          ),
+        if (_aiGenerated)
+          Semantics(
+            child: Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                'Audio dihasilkan menggunakan teknologi AI. Supertonic 3 · OpenRAIL-M.',
+                style: Theme.of(context).textTheme.labelSmall,
+              ),
             ),
           ),
       ],

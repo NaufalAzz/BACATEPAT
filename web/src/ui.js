@@ -35,8 +35,8 @@ export function attachmentError(file,kind){
   if(!allowed[kind]?.test(file.name)||file.type&&!mime[kind]?.test(file.type))return 'Jenis berkas tidak sesuai. Pilih format yang didukung.';
   return null;
 }
-export function bindForm(form,save,{after,buttonText='Simpan data'}={}) {
-  form.addEventListener('submit',async e=>{e.preventDefault();if(form.dataset.busy)return;const out=form.querySelector('.form-error');const blank=Array.from(form.elements).find(control=>control.required&&!control.disabled&&['text','textarea','search'].includes(control.type)&&!control.value.trim());if(blank){out.innerHTML=errorHTML(new Error('Isi kolom wajib sebelum menyimpan.'));blank.focus();return;}form.dataset.busy='1';const b=submitButton(form);b.disabled=true;b.textContent='Menyimpan…';out.innerHTML='';let saved=false;
+export function bindForm(form,save,{after,buttonText='Simpan data',loadingText='Menyimpan…'}={}) {
+  form.addEventListener('submit',async e=>{e.preventDefault();if(form.dataset.busy)return;const out=form.querySelector('.form-error');const blank=Array.from(form.elements).find(control=>control.required&&!control.disabled&&['text','textarea','search'].includes(control.type)&&!control.value.trim());if(blank){out.innerHTML=errorHTML(new Error('Isi kolom wajib sebelum menyimpan.'));blank.focus();return;}form.dataset.busy='1';const b=submitButton(form);b.disabled=true;b.textContent=loadingText;out.innerHTML='';let saved=false;
     try{await save(Object.fromEntries(new FormData(form)),form);saved=true;await after?.();if(document.body.classList.contains('teacher')&&!form.closest('.login'))soundEffects.event('save');}catch(error){if(!saved)soundEffects.event('error');out.innerHTML=saved?errorHTML(new Error('Data tersimpan, tetapi tampilan belum dapat diperbarui. Muat ulang halaman untuk melihatnya.')):errorHTML(error);out.scrollIntoView({block:'nearest'});}finally{delete form.dataset.busy;b.disabled=false;b.textContent=buttonText;}
   });
 }

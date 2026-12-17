@@ -1,0 +1,982 @@
+﻿[
+    {
+        "geometry":  {
+                         "viewport":  360,
+                         "scrollWidth":  360,
+                         "scrollHeight":  999,
+                         "zone":  {
+                                      "x":  0,
+                                      "y":  337.171875,
+                                      "width":  360,
+                                      "height":  661.5
+                                  },
+                         "card":  {
+                                      "x":  14,
+                                      "y":  361.171875,
+                                      "width":  332,
+                                      "height":  597.5
+                                  },
+                         "intro":  {
+                                       "x":  0,
+                                       "y":  0,
+                                       "width":  360,
+                                       "height":  337.171875
+                                   },
+                         "demoInside":  true,
+                         "demoRole":  "siswa",
+                         "demoEnabled":  true,
+                         "oldPanel":  false,
+                         "title":  "Login Siswa",
+                         "theme":  "light"
+                     },
+        "width":  360,
+        "file":  "C:\\laragon\\www\\BACATEPAT\\web\\review\\login-final\\siswa-light-360.png",
+        "theme":  "light",
+        "role":  "siswa"
+    },
+    {
+        "geometry":  {
+                         "viewport":  390,
+                         "scrollWidth":  390,
+                         "scrollHeight":  999,
+                         "zone":  {
+                                      "x":  0,
+                                      "y":  337.171875,
+                                      "width":  390,
+                                      "height":  661.5
+                                  },
+                         "card":  {
+                                      "x":  14,
+                                      "y":  361.171875,
+                                      "width":  362,
+                                      "height":  597.5
+                                  },
+                         "intro":  {
+                                       "x":  0,
+                                       "y":  0,
+                                       "width":  390,
+                                       "height":  337.171875
+                                   },
+                         "demoInside":  true,
+                         "demoRole":  "siswa",
+                         "demoEnabled":  true,
+                         "oldPanel":  false,
+                         "title":  "Login Siswa",
+                         "theme":  "light"
+                     },
+        "width":  390,
+        "file":  "C:\\laragon\\www\\BACATEPAT\\web\\review\\login-final\\siswa-light-390.png",
+        "theme":  "light",
+        "role":  "siswa"
+    },
+    {
+        "geometry":  {
+                         "viewport":  768,
+                         "scrollWidth":  768,
+                         "scrollHeight":  900,
+                         "zone":  {
+                                      "x":  330.234375,
+                                      "y":  0,
+                                      "width":  437.75,
+                                      "height":  900
+                                  },
+                         "card":  {
+                                      "x":  354.234375,
+                                      "y":  141.75,
+                                      "width":  389.75,
+                                      "height":  616.5
+                                  },
+                         "intro":  {
+                                       "x":  0,
+                                       "y":  0,
+                                       "width":  330.234375,
+                                       "height":  900
+                                   },
+                         "demoInside":  true,
+                         "demoRole":  "siswa",
+                         "demoEnabled":  true,
+                         "oldPanel":  false,
+                         "title":  "Login Siswa",
+                         "theme":  "light"
+                     },
+        "width":  768,
+        "file":  "C:\\laragon\\www\\BACATEPAT\\web\\review\\login-final\\siswa-light-768.png",
+        "theme":  "light",
+        "role":  "siswa"
+    },
+    {
+        "geometry":  {
+                         "viewport":  1024,
+                         "scrollWidth":  1024,
+                         "scrollHeight":  900,
+                         "zone":  {
+                                      "x":  440.3125,
+                                      "y":  0,
+                                      "width":  583.6875,
+                                      "height":  900
+                                  },
+                         "card":  {
+                                      "x":  482.15625,
+                                      "y":  139.03125,
+                                      "width":  500,
+                                      "height":  621.9375
+                                  },
+                         "intro":  {
+                                       "x":  0,
+                                       "y":  0,
+                                       "width":  440.3125,
+                                       "height":  900
+                                   },
+                         "demoInside":  true,
+                         "demoRole":  "siswa",
+                         "demoEnabled":  true,
+                         "oldPanel":  false,
+                         "title":  "Login Siswa",
+                         "theme":  "light"
+                     },
+        "width":  1024,
+        "file":  "C:\\laragon\\www\\BACATEPAT\\web\\review\\login-final\\siswa-light-1024.png",
+        "theme":  "light",
+        "role":  "siswa"
+    },
+    {
+        "geometry":  {
+                         "viewport":  1280,
+                         "scrollWidth":  1280,
+                         "scrollHeight":  900,
+                         "zone":  {
+                                      "x":  550.390625,
+                                      "y":  0,
+                                      "width":  729.609375,
+                                      "height":  900
+                                  },
+                         "card":  {
+                                      "x":  665.1875,
+                                      "y":  128.703125,
+                                      "width":  500,
+                                      "height":  642.59375
+                                  },
+                         "intro":  {
+                                       "x":  0,
+                                       "y":  0,
+                                       "width":  550.390625,
+                                       "height":  900
+                                   },
+                         "demoInside":  true,
+                         "demoRole":  "siswa",
+                         "demoEnabled":  true,
+                         "oldPanel":  false,
+                         "title":  "Login Siswa",
+                         "theme":  "light"
+                     },
+        "width":  1280,
+        "file":  "C:\\laragon\\www\\BACATEPAT\\web\\review\\login-final\\siswa-light-1280.png",
+        "theme":  "light",
+        "role":  "siswa"
+    },
+    {
+        "geometry":  {
+                         "viewport":  1440,
+                         "scrollWidth":  1440,
+                         "scrollHeight":  900,
+                         "zone":  {
+                                      "x":  619.1875,
+                                      "y":  0,
+                                      "width":  820.8125,
+                                      "height":  900
+                                  },
+                         "card":  {
+                                      "x":  779.59375,
+                                      "y":  123.546875,
+                                      "width":  500,
+                                      "height":  652.890625
+                                  },
+                         "intro":  {
+                                       "x":  0,
+                                       "y":  0,
+                                       "width":  619.1875,
+                                       "height":  900
+                                   },
+                         "demoInside":  true,
+                         "demoRole":  "siswa",
+                         "demoEnabled":  true,
+                         "oldPanel":  false,
+                         "title":  "Login Siswa",
+                         "theme":  "light"
+                     },
+        "width":  1440,
+        "file":  "C:\\laragon\\www\\BACATEPAT\\web\\review\\login-final\\siswa-light-1440.png",
+        "theme":  "light",
+        "role":  "siswa"
+    },
+    {
+        "geometry":  {
+                         "viewport":  1920,
+                         "scrollWidth":  1920,
+                         "scrollHeight":  900,
+                         "zone":  {
+                                      "x":  825.59375,
+                                      "y":  0,
+                                      "width":  1094.40625,
+                                      "height":  900
+                                  },
+                         "card":  {
+                                      "x":  1122.796875,
+                                      "y":  123.546875,
+                                      "width":  500,
+                                      "height":  652.890625
+                                  },
+                         "intro":  {
+                                       "x":  0,
+                                       "y":  0,
+                                       "width":  825.59375,
+                                       "height":  900
+                                   },
+                         "demoInside":  true,
+                         "demoRole":  "siswa",
+                         "demoEnabled":  true,
+                         "oldPanel":  false,
+                         "title":  "Login Siswa",
+                         "theme":  "light"
+                     },
+        "width":  1920,
+        "file":  "C:\\laragon\\www\\BACATEPAT\\web\\review\\login-final\\siswa-light-1920.png",
+        "theme":  "light",
+        "role":  "siswa"
+    },
+    {
+        "geometry":  {
+                         "viewport":  360,
+                         "scrollWidth":  360,
+                         "scrollHeight":  999,
+                         "zone":  {
+                                      "x":  0,
+                                      "y":  337.171875,
+                                      "width":  360,
+                                      "height":  661.5
+                                  },
+                         "card":  {
+                                      "x":  14,
+                                      "y":  361.171875,
+                                      "width":  332,
+                                      "height":  597.5
+                                  },
+                         "intro":  {
+                                       "x":  0,
+                                       "y":  0,
+                                       "width":  360,
+                                       "height":  337.171875
+                                   },
+                         "demoInside":  true,
+                         "demoRole":  "siswa",
+                         "demoEnabled":  true,
+                         "oldPanel":  false,
+                         "title":  "Login Siswa",
+                         "theme":  "dark"
+                     },
+        "width":  360,
+        "file":  "C:\\laragon\\www\\BACATEPAT\\web\\review\\login-final\\siswa-dark-360.png",
+        "theme":  "dark",
+        "role":  "siswa"
+    },
+    {
+        "geometry":  {
+                         "viewport":  390,
+                         "scrollWidth":  390,
+                         "scrollHeight":  999,
+                         "zone":  {
+                                      "x":  0,
+                                      "y":  337.171875,
+                                      "width":  390,
+                                      "height":  661.5
+                                  },
+                         "card":  {
+                                      "x":  14,
+                                      "y":  361.171875,
+                                      "width":  362,
+                                      "height":  597.5
+                                  },
+                         "intro":  {
+                                       "x":  0,
+                                       "y":  0,
+                                       "width":  390,
+                                       "height":  337.171875
+                                   },
+                         "demoInside":  true,
+                         "demoRole":  "siswa",
+                         "demoEnabled":  true,
+                         "oldPanel":  false,
+                         "title":  "Login Siswa",
+                         "theme":  "dark"
+                     },
+        "width":  390,
+        "file":  "C:\\laragon\\www\\BACATEPAT\\web\\review\\login-final\\siswa-dark-390.png",
+        "theme":  "dark",
+        "role":  "siswa"
+    },
+    {
+        "geometry":  {
+                         "viewport":  768,
+                         "scrollWidth":  768,
+                         "scrollHeight":  900,
+                         "zone":  {
+                                      "x":  330.234375,
+                                      "y":  0,
+                                      "width":  437.75,
+                                      "height":  900
+                                  },
+                         "card":  {
+                                      "x":  354.234375,
+                                      "y":  141.75,
+                                      "width":  389.75,
+                                      "height":  616.5
+                                  },
+                         "intro":  {
+                                       "x":  0,
+                                       "y":  0,
+                                       "width":  330.234375,
+                                       "height":  900
+                                   },
+                         "demoInside":  true,
+                         "demoRole":  "siswa",
+                         "demoEnabled":  true,
+                         "oldPanel":  false,
+                         "title":  "Login Siswa",
+                         "theme":  "dark"
+                     },
+        "width":  768,
+        "file":  "C:\\laragon\\www\\BACATEPAT\\web\\review\\login-final\\siswa-dark-768.png",
+        "theme":  "dark",
+        "role":  "siswa"
+    },
+    {
+        "geometry":  {
+                         "viewport":  1024,
+                         "scrollWidth":  1024,
+                         "scrollHeight":  900,
+                         "zone":  {
+                                      "x":  440.3125,
+                                      "y":  0,
+                                      "width":  583.6875,
+                                      "height":  900
+                                  },
+                         "card":  {
+                                      "x":  482.15625,
+                                      "y":  139.03125,
+                                      "width":  500,
+                                      "height":  621.9375
+                                  },
+                         "intro":  {
+                                       "x":  0,
+                                       "y":  0,
+                                       "width":  440.3125,
+                                       "height":  900
+                                   },
+                         "demoInside":  true,
+                         "demoRole":  "siswa",
+                         "demoEnabled":  true,
+                         "oldPanel":  false,
+                         "title":  "Login Siswa",
+                         "theme":  "dark"
+                     },
+        "width":  1024,
+        "file":  "C:\\laragon\\www\\BACATEPAT\\web\\review\\login-final\\siswa-dark-1024.png",
+        "theme":  "dark",
+        "role":  "siswa"
+    },
+    {
+        "geometry":  {
+                         "viewport":  1280,
+                         "scrollWidth":  1280,
+                         "scrollHeight":  900,
+                         "zone":  {
+                                      "x":  550.390625,
+                                      "y":  0,
+                                      "width":  729.609375,
+                                      "height":  900
+                                  },
+                         "card":  {
+                                      "x":  665.1875,
+                                      "y":  128.703125,
+                                      "width":  500,
+                                      "height":  642.59375
+                                  },
+                         "intro":  {
+                                       "x":  0,
+                                       "y":  0,
+                                       "width":  550.390625,
+                                       "height":  900
+                                   },
+                         "demoInside":  true,
+                         "demoRole":  "siswa",
+                         "demoEnabled":  true,
+                         "oldPanel":  false,
+                         "title":  "Login Siswa",
+                         "theme":  "dark"
+                     },
+        "width":  1280,
+        "file":  "C:\\laragon\\www\\BACATEPAT\\web\\review\\login-final\\siswa-dark-1280.png",
+        "theme":  "dark",
+        "role":  "siswa"
+    },
+    {
+        "geometry":  {
+                         "viewport":  1440,
+                         "scrollWidth":  1440,
+                         "scrollHeight":  900,
+                         "zone":  {
+                                      "x":  619.1875,
+                                      "y":  0,
+                                      "width":  820.8125,
+                                      "height":  900
+                                  },
+                         "card":  {
+                                      "x":  779.59375,
+                                      "y":  123.546875,
+                                      "width":  500,
+                                      "height":  652.890625
+                                  },
+                         "intro":  {
+                                       "x":  0,
+                                       "y":  0,
+                                       "width":  619.1875,
+                                       "height":  900
+                                   },
+                         "demoInside":  true,
+                         "demoRole":  "siswa",
+                         "demoEnabled":  true,
+                         "oldPanel":  false,
+                         "title":  "Login Siswa",
+                         "theme":  "dark"
+                     },
+        "width":  1440,
+        "file":  "C:\\laragon\\www\\BACATEPAT\\web\\review\\login-final\\siswa-dark-1440.png",
+        "theme":  "dark",
+        "role":  "siswa"
+    },
+    {
+        "geometry":  {
+                         "viewport":  1920,
+                         "scrollWidth":  1920,
+                         "scrollHeight":  900,
+                         "zone":  {
+                                      "x":  825.59375,
+                                      "y":  0,
+                                      "width":  1094.40625,
+                                      "height":  900
+                                  },
+                         "card":  {
+                                      "x":  1122.796875,
+                                      "y":  123.546875,
+                                      "width":  500,
+                                      "height":  652.890625
+                                  },
+                         "intro":  {
+                                       "x":  0,
+                                       "y":  0,
+                                       "width":  825.59375,
+                                       "height":  900
+                                   },
+                         "demoInside":  true,
+                         "demoRole":  "siswa",
+                         "demoEnabled":  true,
+                         "oldPanel":  false,
+                         "title":  "Login Siswa",
+                         "theme":  "dark"
+                     },
+        "width":  1920,
+        "file":  "C:\\laragon\\www\\BACATEPAT\\web\\review\\login-final\\siswa-dark-1920.png",
+        "theme":  "dark",
+        "role":  "siswa"
+    },
+    {
+        "geometry":  {
+                         "viewport":  360,
+                         "scrollWidth":  360,
+                         "scrollHeight":  1008,
+                         "zone":  {
+                                      "x":  0,
+                                      "y":  362.390625,
+                                      "width":  360,
+                                      "height":  645.5
+                                  },
+                         "card":  {
+                                      "x":  14,
+                                      "y":  386.390625,
+                                      "width":  332,
+                                      "height":  581.5
+                                  },
+                         "intro":  {
+                                       "x":  0,
+                                       "y":  0,
+                                       "width":  360,
+                                       "height":  362.390625
+                                   },
+                         "demoInside":  true,
+                         "demoRole":  "guru",
+                         "demoEnabled":  true,
+                         "oldPanel":  false,
+                         "title":  "Login Guru",
+                         "theme":  "light"
+                     },
+        "width":  360,
+        "file":  "C:\\laragon\\www\\BACATEPAT\\web\\review\\login-final\\guru-light-360.png",
+        "theme":  "light",
+        "role":  "guru"
+    },
+    {
+        "geometry":  {
+                         "viewport":  390,
+                         "scrollWidth":  390,
+                         "scrollHeight":  982,
+                         "zone":  {
+                                      "x":  0,
+                                      "y":  336.890625,
+                                      "width":  390,
+                                      "height":  645.5
+                                  },
+                         "card":  {
+                                      "x":  14,
+                                      "y":  360.890625,
+                                      "width":  362,
+                                      "height":  581.5
+                                  },
+                         "intro":  {
+                                       "x":  0,
+                                       "y":  0,
+                                       "width":  390,
+                                       "height":  336.890625
+                                   },
+                         "demoInside":  true,
+                         "demoRole":  "guru",
+                         "demoEnabled":  true,
+                         "oldPanel":  false,
+                         "title":  "Login Guru",
+                         "theme":  "light"
+                     },
+        "width":  390,
+        "file":  "C:\\laragon\\www\\BACATEPAT\\web\\review\\login-final\\guru-light-390.png",
+        "theme":  "light",
+        "role":  "guru"
+    },
+    {
+        "geometry":  {
+                         "viewport":  768,
+                         "scrollWidth":  768,
+                         "scrollHeight":  900,
+                         "zone":  {
+                                      "x":  330.234375,
+                                      "y":  0,
+                                      "width":  437.75,
+                                      "height":  900
+                                  },
+                         "card":  {
+                                      "x":  354.234375,
+                                      "y":  149.75,
+                                      "width":  389.75,
+                                      "height":  600.5
+                                  },
+                         "intro":  {
+                                       "x":  0,
+                                       "y":  0,
+                                       "width":  330.234375,
+                                       "height":  900
+                                   },
+                         "demoInside":  true,
+                         "demoRole":  "guru",
+                         "demoEnabled":  true,
+                         "oldPanel":  false,
+                         "title":  "Login Guru",
+                         "theme":  "light"
+                     },
+        "width":  768,
+        "file":  "C:\\laragon\\www\\BACATEPAT\\web\\review\\login-final\\guru-light-768.png",
+        "theme":  "light",
+        "role":  "guru"
+    },
+    {
+        "geometry":  {
+                         "viewport":  1024,
+                         "scrollWidth":  1024,
+                         "scrollHeight":  900,
+                         "zone":  {
+                                      "x":  440.3125,
+                                      "y":  0,
+                                      "width":  583.6875,
+                                      "height":  900
+                                  },
+                         "card":  {
+                                      "x":  482.15625,
+                                      "y":  147.03125,
+                                      "width":  500,
+                                      "height":  605.9375
+                                  },
+                         "intro":  {
+                                       "x":  0,
+                                       "y":  0,
+                                       "width":  440.3125,
+                                       "height":  900
+                                   },
+                         "demoInside":  true,
+                         "demoRole":  "guru",
+                         "demoEnabled":  true,
+                         "oldPanel":  false,
+                         "title":  "Login Guru",
+                         "theme":  "light"
+                     },
+        "width":  1024,
+        "file":  "C:\\laragon\\www\\BACATEPAT\\web\\review\\login-final\\guru-light-1024.png",
+        "theme":  "light",
+        "role":  "guru"
+    },
+    {
+        "geometry":  {
+                         "viewport":  1280,
+                         "scrollWidth":  1280,
+                         "scrollHeight":  900,
+                         "zone":  {
+                                      "x":  550.390625,
+                                      "y":  0,
+                                      "width":  729.609375,
+                                      "height":  900
+                                  },
+                         "card":  {
+                                      "x":  665.1875,
+                                      "y":  136.703125,
+                                      "width":  500,
+                                      "height":  626.59375
+                                  },
+                         "intro":  {
+                                       "x":  0,
+                                       "y":  0,
+                                       "width":  550.390625,
+                                       "height":  900
+                                   },
+                         "demoInside":  true,
+                         "demoRole":  "guru",
+                         "demoEnabled":  true,
+                         "oldPanel":  false,
+                         "title":  "Login Guru",
+                         "theme":  "light"
+                     },
+        "width":  1280,
+        "file":  "C:\\laragon\\www\\BACATEPAT\\web\\review\\login-final\\guru-light-1280.png",
+        "theme":  "light",
+        "role":  "guru"
+    },
+    {
+        "geometry":  {
+                         "viewport":  1440,
+                         "scrollWidth":  1440,
+                         "scrollHeight":  900,
+                         "zone":  {
+                                      "x":  619.1875,
+                                      "y":  0,
+                                      "width":  820.8125,
+                                      "height":  900
+                                  },
+                         "card":  {
+                                      "x":  779.59375,
+                                      "y":  131.546875,
+                                      "width":  500,
+                                      "height":  636.890625
+                                  },
+                         "intro":  {
+                                       "x":  0,
+                                       "y":  0,
+                                       "width":  619.1875,
+                                       "height":  900
+                                   },
+                         "demoInside":  true,
+                         "demoRole":  "guru",
+                         "demoEnabled":  true,
+                         "oldPanel":  false,
+                         "title":  "Login Guru",
+                         "theme":  "light"
+                     },
+        "width":  1440,
+        "file":  "C:\\laragon\\www\\BACATEPAT\\web\\review\\login-final\\guru-light-1440.png",
+        "theme":  "light",
+        "role":  "guru"
+    },
+    {
+        "geometry":  {
+                         "viewport":  1920,
+                         "scrollWidth":  1920,
+                         "scrollHeight":  900,
+                         "zone":  {
+                                      "x":  825.59375,
+                                      "y":  0,
+                                      "width":  1094.40625,
+                                      "height":  900
+                                  },
+                         "card":  {
+                                      "x":  1122.796875,
+                                      "y":  131.546875,
+                                      "width":  500,
+                                      "height":  636.890625
+                                  },
+                         "intro":  {
+                                       "x":  0,
+                                       "y":  0,
+                                       "width":  825.59375,
+                                       "height":  900
+                                   },
+                         "demoInside":  true,
+                         "demoRole":  "guru",
+                         "demoEnabled":  true,
+                         "oldPanel":  false,
+                         "title":  "Login Guru",
+                         "theme":  "light"
+                     },
+        "width":  1920,
+        "file":  "C:\\laragon\\www\\BACATEPAT\\web\\review\\login-final\\guru-light-1920.png",
+        "theme":  "light",
+        "role":  "guru"
+    },
+    {
+        "geometry":  {
+                         "viewport":  360,
+                         "scrollWidth":  360,
+                         "scrollHeight":  1008,
+                         "zone":  {
+                                      "x":  0,
+                                      "y":  362.390625,
+                                      "width":  360,
+                                      "height":  645.5
+                                  },
+                         "card":  {
+                                      "x":  14,
+                                      "y":  386.390625,
+                                      "width":  332,
+                                      "height":  581.5
+                                  },
+                         "intro":  {
+                                       "x":  0,
+                                       "y":  0,
+                                       "width":  360,
+                                       "height":  362.390625
+                                   },
+                         "demoInside":  true,
+                         "demoRole":  "guru",
+                         "demoEnabled":  true,
+                         "oldPanel":  false,
+                         "title":  "Login Guru",
+                         "theme":  "dark"
+                     },
+        "width":  360,
+        "file":  "C:\\laragon\\www\\BACATEPAT\\web\\review\\login-final\\guru-dark-360.png",
+        "theme":  "dark",
+        "role":  "guru"
+    },
+    {
+        "geometry":  {
+                         "viewport":  390,
+                         "scrollWidth":  390,
+                         "scrollHeight":  982,
+                         "zone":  {
+                                      "x":  0,
+                                      "y":  336.890625,
+                                      "width":  390,
+                                      "height":  645.5
+                                  },
+                         "card":  {
+                                      "x":  14,
+                                      "y":  360.890625,
+                                      "width":  362,
+                                      "height":  581.5
+                                  },
+                         "intro":  {
+                                       "x":  0,
+                                       "y":  0,
+                                       "width":  390,
+                                       "height":  336.890625
+                                   },
+                         "demoInside":  true,
+                         "demoRole":  "guru",
+                         "demoEnabled":  true,
+                         "oldPanel":  false,
+                         "title":  "Login Guru",
+                         "theme":  "dark"
+                     },
+        "width":  390,
+        "file":  "C:\\laragon\\www\\BACATEPAT\\web\\review\\login-final\\guru-dark-390.png",
+        "theme":  "dark",
+        "role":  "guru"
+    },
+    {
+        "geometry":  {
+                         "viewport":  768,
+                         "scrollWidth":  768,
+                         "scrollHeight":  900,
+                         "zone":  {
+                                      "x":  330.234375,
+                                      "y":  0,
+                                      "width":  437.75,
+                                      "height":  900
+                                  },
+                         "card":  {
+                                      "x":  354.234375,
+                                      "y":  149.75,
+                                      "width":  389.75,
+                                      "height":  600.5
+                                  },
+                         "intro":  {
+                                       "x":  0,
+                                       "y":  0,
+                                       "width":  330.234375,
+                                       "height":  900
+                                   },
+                         "demoInside":  true,
+                         "demoRole":  "guru",
+                         "demoEnabled":  true,
+                         "oldPanel":  false,
+                         "title":  "Login Guru",
+                         "theme":  "dark"
+                     },
+        "width":  768,
+        "file":  "C:\\laragon\\www\\BACATEPAT\\web\\review\\login-final\\guru-dark-768.png",
+        "theme":  "dark",
+        "role":  "guru"
+    },
+    {
+        "geometry":  {
+                         "viewport":  1024,
+                         "scrollWidth":  1024,
+                         "scrollHeight":  900,
+                         "zone":  {
+                                      "x":  440.3125,
+                                      "y":  0,
+                                      "width":  583.6875,
+                                      "height":  900
+                                  },
+                         "card":  {
+                                      "x":  482.15625,
+                                      "y":  147.03125,
+                                      "width":  500,
+                                      "height":  605.9375
+                                  },
+                         "intro":  {
+                                       "x":  0,
+                                       "y":  0,
+                                       "width":  440.3125,
+                                       "height":  900
+                                   },
+                         "demoInside":  true,
+                         "demoRole":  "guru",
+                         "demoEnabled":  true,
+                         "oldPanel":  false,
+                         "title":  "Login Guru",
+                         "theme":  "dark"
+                     },
+        "width":  1024,
+        "file":  "C:\\laragon\\www\\BACATEPAT\\web\\review\\login-final\\guru-dark-1024.png",
+        "theme":  "dark",
+        "role":  "guru"
+    },
+    {
+        "geometry":  {
+                         "viewport":  1280,
+                         "scrollWidth":  1280,
+                         "scrollHeight":  900,
+                         "zone":  {
+                                      "x":  550.390625,
+                                      "y":  0,
+                                      "width":  729.609375,
+                                      "height":  900
+                                  },
+                         "card":  {
+                                      "x":  665.1875,
+                                      "y":  136.703125,
+                                      "width":  500,
+                                      "height":  626.59375
+                                  },
+                         "intro":  {
+                                       "x":  0,
+                                       "y":  0,
+                                       "width":  550.390625,
+                                       "height":  900
+                                   },
+                         "demoInside":  true,
+                         "demoRole":  "guru",
+                         "demoEnabled":  true,
+                         "oldPanel":  false,
+                         "title":  "Login Guru",
+                         "theme":  "dark"
+                     },
+        "width":  1280,
+        "file":  "C:\\laragon\\www\\BACATEPAT\\web\\review\\login-final\\guru-dark-1280.png",
+        "theme":  "dark",
+        "role":  "guru"
+    },
+    {
+        "geometry":  {
+                         "viewport":  1440,
+                         "scrollWidth":  1440,
+                         "scrollHeight":  900,
+                         "zone":  {
+                                      "x":  619.1875,
+                                      "y":  0,
+                                      "width":  820.8125,
+                                      "height":  900
+                                  },
+                         "card":  {
+                                      "x":  779.59375,
+                                      "y":  131.546875,
+                                      "width":  500,
+                                      "height":  636.890625
+                                  },
+                         "intro":  {
+                                       "x":  0,
+                                       "y":  0,
+                                       "width":  619.1875,
+                                       "height":  900
+                                   },
+                         "demoInside":  true,
+                         "demoRole":  "guru",
+                         "demoEnabled":  true,
+                         "oldPanel":  false,
+                         "title":  "Login Guru",
+                         "theme":  "dark"
+                     },
+        "width":  1440,
+        "file":  "C:\\laragon\\www\\BACATEPAT\\web\\review\\login-final\\guru-dark-1440.png",
+        "theme":  "dark",
+        "role":  "guru"
+    },
+    {
+        "geometry":  {
+                         "viewport":  1920,
+                         "scrollWidth":  1920,
+                         "scrollHeight":  900,
+                         "zone":  {
+                                      "x":  825.59375,
+                                      "y":  0,
+                                      "width":  1094.40625,
+                                      "height":  900
+                                  },
+                         "card":  {
+                                      "x":  1122.796875,
+                                      "y":  131.546875,
+                                      "width":  500,
+                                      "height":  636.890625
+                                  },
+                         "intro":  {
+                                       "x":  0,
+                                       "y":  0,
+                                       "width":  825.59375,
+                                       "height":  900
+                                   },
+                         "demoInside":  true,
+                         "demoRole":  "guru",
+                         "demoEnabled":  true,
+                         "oldPanel":  false,
+                         "title":  "Login Guru",
+                         "theme":  "dark"
+                     },
+        "width":  1920,
+        "file":  "C:\\laragon\\www\\BACATEPAT\\web\\review\\login-final\\guru-dark-1920.png",
+        "theme":  "dark",
+        "role":  "guru"
+    }
+]

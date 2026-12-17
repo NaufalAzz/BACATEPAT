@@ -32,7 +32,35 @@ export function config(env=process.env) {
       if(key==='PUBLIC_API_BASE'&&u.pathname.replace(/\/$/,'')!=='/api/v1')throw Error('PUBLIC_API_BASE harus berakhir tepat pada /api/v1.');
     }
   }
-  return {apiBase:base, environment:env.APP_ENV||'development'};
+  const releaseVersion=env.ANDROID_RELEASE_VERSION?.trim()||'';
+  const releaseNotes=(env.ANDROID_RELEASE_NOTES||'').trim().slice(0,1000);
+  const releaseDefinitions=[['ANDROID_RELEASE_ARM64','arm64-v8a'],['ANDROID_RELEASE_ARMV7','armeabi-v7a']];
+  const releaseEntries=releaseDefinitions.flatMap(([prefix,abi])=>{
+    const releaseUrl=env[`${prefix}_URL`]?.trim()||'';
+    if(!releaseUrl)return [];
+    let url;try{url=new URL(releaseUrl);}catch{throw Error(`${prefix}_URL wajib URL GitHub Releases HTTPS yang valid.`);}
+    const filename=env[`${prefix}_FILENAME`]?.trim()||'';
+    const size=Number(env[`${prefix}_SIZE_BYTES`]);
+    const sha256=env[`${prefix}_SHA256`]?.trim()||'';
+    const parts=url.pathname.split('/').filter(Boolean);
+    if(url.protocol!=='https:'||url.hostname!=='github.com'||url.username||url.password||url.search||url.hash||parts.length!==6||parts[2]!=='releases'||parts[3]!=='download'||!parts[4]||!/^[a-zA-Z0-9][a-zA-Z0-9._-]*\.apk$/.test(filename)||decodeURIComponent(parts[5])!==filename||!/^\d+\.\d+\.\d+(?:[+-][a-zA-Z0-9._-]+)?$/.test(releaseVersion)||!Number.isSafeInteger(size)||size<=0||!/^[a-fA-F0-9]{64}$/.test(sha256))throw Error(`Metadata ${prefix} belum lengkap atau tidak cocok dengan URL aset GitHub.`);
+    return [{url:url.href,filename,version:releaseVersion,abi,sizeBytes:size,sha256:sha256.toLowerCase()}];
+  });
+  const legacyUrl=env.ANDROID_RELEASE_URL?.trim()||'';
+  if(!releaseEntries.length&&legacyUrl){
+    let url;try{url=new URL(legacyUrl);}catch{throw Error('ANDROID_RELEASE_URL wajib URL GitHub Releases HTTPS yang valid.');}
+    const filename=env.ANDROID_RELEASE_FILENAME?.trim()||'';
+    const abi=env.ANDROID_RELEASE_ABI?.trim()||'';
+    const size=Number(env.ANDROID_RELEASE_SIZE_BYTES);
+    const sha256=env.ANDROID_RELEASE_SHA256?.trim()||'';
+    const parts=url.pathname.split('/').filter(Boolean);
+    if(url.protocol!=='https:'||url.hostname!=='github.com'||url.username||url.password||url.search||url.hash||parts.length!==6||parts[2]!=='releases'||parts[3]!=='download'||!parts[4]||!/^[a-zA-Z0-9][a-zA-Z0-9._-]*\.apk$/.test(filename)||decodeURIComponent(parts[5])!==filename||!/^\d+\.\d+\.\d+(?:[+-][a-zA-Z0-9._-]+)?$/.test(releaseVersion)||!['universal','arm64-v8a','armeabi-v7a','x86_64'].includes(abi)||!Number.isSafeInteger(size)||size<=0||!/^[a-fA-F0-9]{64}$/.test(sha256))throw Error('Metadata Android Release belum lengkap atau tidak cocok dengan URL aset GitHub.');
+    releaseEntries.push({url:url.href,filename,version:releaseVersion,abi,sizeBytes:size,sha256:sha256.toLowerCase()});
+  }
+  const approved=env.ANDROID_RELEASE_APPROVED==='true';
+  const androidRelease={available:approved&&releaseEntries.length>0,releases:releaseEntries,version:releaseVersion,notes:releaseNotes};
+  if(approved&&releaseEntries.length===1)Object.assign(androidRelease,releaseEntries[0]);
+  return {apiBase:base, environment:env.APP_ENV||'development',androidRelease};
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)) {
   const cfg=config(); const dist=path.join(root,'dist');

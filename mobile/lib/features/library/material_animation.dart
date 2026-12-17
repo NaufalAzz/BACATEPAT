@@ -5,12 +5,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../app/learning_route_observer.dart';
+import '../../core/api/learning_session.dart';
 import '../../core/audio/audio_focus.dart';
 import '../../core/audio/audio_preferences.dart';
 
 class MaterialAnimation extends StatefulWidget {
-  const MaterialAnimation({super.key, required this.block});
+  const MaterialAnimation({super.key, required this.block, this.materialId});
   final Map<String, dynamic> block;
+  final int? materialId;
   @override
   State<MaterialAnimation> createState() => _MaterialAnimationState();
 }
@@ -25,6 +27,7 @@ class _MaterialAnimationState extends State<MaterialAnimation>
   LocalHistoryEntry? history;
   int index = 0, audioTicket = 0;
   bool playing = false;
+  bool audioLoading = false;
   String audioError = '';
   Duration remaining = Duration.zero;
   DateTime? deadline;
@@ -46,7 +49,9 @@ class _MaterialAnimationState extends State<MaterialAnimation>
       stop();
       await audio.stop();
     });
-    audio.onPlayerComplete.listen((_) => LearningAudioFocus.setActive(this, false));
+    audio.onPlayerComplete.listen(
+      (_) => LearningAudioFocus.setActive(this, false),
+    );
     AudioPreferences.instance.addListener(updateAudio);
   }
 
@@ -146,11 +151,26 @@ class _MaterialAnimationState extends State<MaterialAnimation>
 
   Future<void> playStepAudio() async {
     final ticket = ++audioTicket;
-    final path = (steps[index] as Map)['audio_path'];
-    if (path is! String ||
-        !RegExp(r'^assets/audio/alphabet/(letters|words)/[a-z]\.mp3$')
-            .hasMatch(path)) {
+    audioLoading = true;
+    final step = steps[index] is Map
+        ? Map<String, dynamic>.from(steps[index] as Map)
+        : <String, dynamic>{};
+    final path = step['audio_path'];
+    final validAsset =
+        path is String &&
+        RegExp(r'^assets/audio/alphabet/(letters|words)/[a-z]\.mp3$')
+            .hasMatch(path);
+    final reference = step['audio_ref'];
+    final validReference =
+        reference is Map &&
+        reference['provider'] == 'supertonic-3' &&
+        reference['hash'] is String &&
+        RegExp(r'^[a-f0-9]{64}$').hasMatch(reference['hash'] as String) &&
+        widget.materialId != null &&
+        LearningSession.enabled;
+    if (!validAsset && !validReference) {
       LearningAudioFocus.setActive(this, false);
+      audioLoading = false;
       await audio.stop();
       return;
     }
@@ -159,10 +179,45 @@ class _MaterialAnimationState extends State<MaterialAnimation>
       if (ticket != audioTicket || !mounted) return;
       await audio.stop();
       if (ticket != audioTicket || !mounted) return;
-      await audio.play(
-        AssetSource(path.replaceFirst('assets/', '')),
-        volume: AudioPreferences.instance.effectiveVolume,
-      );
+      if (validReference) {
+        final hash = (reference['hash'] as String);
+        final route =
+            'learning-audio/material/${widget.materialId}/animation?ref=$hash';
+        final state = await LearningSession.api.request(route);
+        if (ticket != audioTicket || !mounted) return;
+        final data = state['data'];
+        if (data is Map &&
+            data['status'] == 'ready' &&
+            data['version'] == hash) {
+          final bytes = await LearningSession.api.download(
+            '$route&file=1&version=$hash',
+          );
+          if (ticket != audioTicket || !mounted) return;
+          if (bytes.isEmpty) throw const FormatException('Audio kosong.');
+          await audio.play(
+            BytesSource(bytes, mimeType: 'audio/mpeg'),
+            volume: AudioPreferences.instance.effectiveVolume,
+          );
+        } else if (validAsset) {
+          audioError = 'Audio daring belum tersedia; memakai audio lokal.';
+          await audio.play(
+            AssetSource(path.replaceFirst('assets/', '')),
+            volume: AudioPreferences.instance.effectiveVolume,
+          );
+        } else {
+          LearningAudioFocus.setActive(this, false);
+          audioError = data is Map && data['status'] == 'pending'
+              ? 'Audio langkah sedang disiapkan. Kamu tetap bisa membaca.'
+              : 'Audio langkah belum tersedia. Kamu tetap bisa membaca.';
+          refresh();
+          return;
+        }
+      } else {
+        await audio.play(
+          AssetSource(path.replaceFirst('assets/', '')),
+          volume: AudioPreferences.instance.effectiveVolume,
+        );
+      }
       LearningAudioFocus.setActive(this, true);
       if (ticket != audioTicket || !mounted) return;
       await audio.setPlaybackRate(AudioPreferences.instance.speed);
@@ -171,10 +226,29 @@ class _MaterialAnimationState extends State<MaterialAnimation>
         refresh();
       }
     } catch (_) {
-      LearningAudioFocus.setActive(this, false);
-      audioError =
-          'Audio langkah belum dapat diputar. Lanjutkan membaca teksnya.';
+      if (ticket != audioTicket || !mounted) return;
+      if (validAsset) {
+        try {
+          await audio.stop();
+          await audio.play(
+            AssetSource(path.replaceFirst('assets/', '')),
+            volume: AudioPreferences.instance.effectiveVolume,
+          );
+          LearningAudioFocus.setActive(this, true);
+          audioError = 'Audio daring belum dapat dimuat; memakai audio lokal.';
+        } catch (_) {
+          LearningAudioFocus.setActive(this, false);
+          audioError =
+              'Audio langkah belum dapat diputar. Lanjutkan membaca teksnya.';
+        }
+      } else {
+        LearningAudioFocus.setActive(this, false);
+        audioError =
+            'Audio langkah belum dapat diputar. Lanjutkan membaca teksnya.';
+      }
       refresh();
+    } finally {
+      if (ticket == audioTicket) audioLoading = false;
     }
   }
 
@@ -193,6 +267,10 @@ class _MaterialAnimationState extends State<MaterialAnimation>
     timer = Timer(duration, () {
       timer = null;
       if (!mounted) return;
+      if (audioLoading || audio.state == PlayerState.playing) {
+        schedule(const Duration(milliseconds: 300));
+        return;
+      }
       if (index >= steps.length - 1) {
         playing = false;
         remaining = Duration.zero;
@@ -218,6 +296,7 @@ class _MaterialAnimationState extends State<MaterialAnimation>
       playing = false;
       audioTicket++;
       unawaited(audio.pause());
+      LearningAudioFocus.setActive(this, false);
       refresh();
       return;
     }
@@ -230,6 +309,7 @@ class _MaterialAnimationState extends State<MaterialAnimation>
     if (remaining == Duration.zero) {
       unawaited(playStepAudio());
     } else if (audio.state == PlayerState.paused) {
+      LearningAudioFocus.setActive(this, true);
       unawaited(audio.resume());
     }
     schedule(
@@ -430,6 +510,16 @@ class _MaterialAnimationState extends State<MaterialAnimation>
             '${step['caption'] ?? ''}',
             style: Theme.of(context).textTheme.bodyLarge,
           ),
+          if (step['audio_ref'] is Map &&
+              (step['audio_ref'] as Map)['provider'] == 'supertonic-3')
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                'Audio dihasilkan menggunakan teknologi AI. Supertonic 3 · OpenRAIL-M.',
+                style: Theme.of(context).textTheme.labelSmall
+                    ?.copyWith(color: colors.onSurfaceVariant),
+              ),
+            ),
           if (audioError.isNotEmpty)
             Text(audioError, style: TextStyle(color: colors.error)),
           const SizedBox(height: 12),

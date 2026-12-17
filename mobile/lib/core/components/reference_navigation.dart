@@ -89,7 +89,7 @@ class ReferenceNavigation extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Image.asset(
-                                'assets/images/reference/${teacher ? 'guru' : 'siswa'}-nav-${(teacher ? ['home', 'students', 'classes', 'book', 'more'] : ['home', 'book', 'progress', 'profile'])[i]}.png',
+                                'assets/images/reference/${teacher ? 'guru' : 'siswa'}-nav-${(teacher ? ['home', 'students', 'classes', 'book', 'more'] : ['home', 'book', 'book', 'progress', 'profile'])[i]}.png',
                                 width: 22,
                                 height: 24,
                                 color: selected == i

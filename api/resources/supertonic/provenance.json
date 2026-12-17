@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "provider": "Supertonic 3",
+  "model_repository": "Supertone/supertonic-3",
+  "model_revision": "aafc6e32416a594460b32413efc49d7fe4ce6d46",
+  "model_license": {
+    "name": "BigScience OpenRAIL-M",
+    "url": "https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE",
+    "local_snapshot_sha256": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f",
+    "sections": ["5", "6", "Attachment A(e)"]
+  },
+  "voice": {
+    "style": "F1",
+    "asset": "voice_styles/F1.json",
+    "asset_sha256": "bbdec6ee00231c2c742ad05483df5334cab3b52fda3ba38e6a07059c4563dbc2",
+    "source": "Bundled fixed preset in the pinned model snapshot; no reference-person voice cloning used.",
+    "rights_limit": "Official public materials identify F1 as a bundled preset but do not name a performer or provide a separate performer release. This record covers the model-license scope and is not independent performer-rights clearance."
+  },
+  "synthesis": {
+    "language": "id",
+    "speed": 0.85,
+    "steps": 10,
+    "runtime": "Local only; hosting synthesis remains disabled."
+  },
+  "outputs": {
+    "approved_clip_count": 46,
+    "mapping": "Exact UTF-8 text SHA-256 plus stable curriculum identifiers in curriculum-index.json.",
+    "disclosure": "Audio dihasilkan menggunakan teknologi AI.",
+    "model_weights_in_distribution_package": false,
+    "release_gate": "Do not activate or serve clips until the updated web frontend and Android APK with this disclosure are deployed and verified."
+  },
+  "rights_scope": "OpenRAIL-M Section 6 states the licensor claims no rights in generated output, while retaining user responsibility and applicable restrictions. Attachment A(e) is addressed by the playback disclosure. This records license review, not a warranty of third-party non-infringement."
+}

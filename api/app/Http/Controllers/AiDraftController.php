@@ -12,6 +12,7 @@ class AiDraftController
 {
     public function availability()
     {
+        if (str_starts_with(request()->user()?->username ?? '', 'public-demo-')) return ['data' => ['available' => false, 'web_research' => false, 'demo' => true]];
         return ['data' => ['available' => StudioDraft::providerReady(), 'web_research' => false]];
     }
 

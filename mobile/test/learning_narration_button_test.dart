@@ -6,6 +6,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/core/api/bacatepat_api.dart';
 import 'package:mobile/features/student/learning_narration_button.dart';
 import 'package:mobile/app/learning_route_observer.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:mobile/core/audio/audio_preferences.dart';
 
 class FakePlayback implements NarrationPlayback {
   final events = StreamController<void>.broadcast();
@@ -41,6 +43,7 @@ class FakePlayback implements NarrationPlayback {
 
 class FakeApi extends BacaTepatApi {
   String status = 'ready';
+  String? provider;
   int requests = 0, downloads = 0;
   Completer<Map<String, dynamic>>? pending;
   bool fail = false;
@@ -54,7 +57,11 @@ class FakeApi extends BacaTepatApi {
     if (fail) throw const ApiError('offline', 0);
     if (pending != null) return pending!.future;
     return {
-      'data': {'status': status, 'version': 'abc'},
+      'data': {
+        'status': status,
+        'version': 'abc',
+        if (provider != null) 'provider': provider,
+      },
     };
   }
 
@@ -67,6 +74,7 @@ class FakeApi extends BacaTepatApi {
 }
 
 void main() {
+  setUp(() => FlutterSecureStorage.setMockInitialValues({}));
   Widget screen(
     FakeApi api,
     FakePlayback player, {
@@ -107,6 +115,23 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await tester.pumpAndSettle();
     expect(player.calls.last, 'dispose');
+  });
+
+  testWidgets('Supertonic playback shows accessible AI disclosure', (
+    tester,
+  ) async {
+    final api = FakeApi()..provider = 'supertonic-3', player = FakePlayback();
+    await tester.pumpWidget(screen(api, player));
+    await tester.tap(find.byType(InkWell).first);
+    await tester.pumpAndSettle();
+    expect(
+      find.text(
+        'Audio dihasilkan menggunakan teknologi AI. Supertonic 3 · OpenRAIL-M.',
+      ),
+      findsOneWidget,
+    );
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpAndSettle();
   });
 
   testWidgets('pending unavailable and error never download or block reading', (
@@ -185,4 +210,33 @@ void main() {
     expect(first.calls.last, 'stop');
     expect(second.calls, contains('play'));
   });
+
+  testWidgets(
+    'automatic question reading starts once and does not restart on rebuild',
+    (tester) async {
+      AudioPreferences.instance.update(autoReadQuestions: true);
+      final api = FakeApi(), player = FakePlayback();
+      Widget page() => MaterialApp(
+        home: Scaffold(
+          body: LearningNarrationButton(
+            key: const ValueKey('question-1'),
+            path: 'learning-audio/practice/1/instruction?attempt=2',
+            autoPlay: true,
+            api: api,
+            playback: player,
+          ),
+        ),
+      );
+      await tester.pumpWidget(page());
+      await tester.pumpAndSettle();
+      expect(api.requests, 1);
+      expect(player.calls.where((x) => x == 'play').length, 1);
+      await tester.pumpWidget(page());
+      await tester.pumpAndSettle();
+      expect(api.requests, 1);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpAndSettle();
+      AudioPreferences.instance.reset();
+    },
+  );
 }

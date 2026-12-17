@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:web/web.dart' as web;
 
-Widget youtubeEmbed(String id) => LayoutBuilder(builder: (context, constraints) {
+Widget youtubeEmbed(String id, {Future<void> Function()? onStart, VoidCallback? onStop}) => LayoutBuilder(builder: (context, constraints) {
   return SizedBox(
     height: (constraints.maxWidth * 9 / 16).clamp(200.0, 540.0),
     child: HtmlElementView.fromTagName(

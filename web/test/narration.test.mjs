@@ -1,7 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {LocalAudio} from '../src/audio.js';
-import {bindNarration,narrationControl,readQuestion} from '../src/narration.js';
+import {bindNarration,narrationControl,readQuestion,shouldAutoReadQuestion} from '../src/narration.js';
+
+test('autoplay is limited to eligible unanswered question displays',()=>{
+  for(const tipe of ['multiple_choice','short_answer','essay','audio_comprehension','word_arrangement','matching','true_false']){
+    assert.equal(shouldAutoReadQuestion({tipe,terkirim:false},true,-1,0),true,tipe);
+  }
+  assert.equal(shouldAutoReadQuestion({tipe:'oral_reading',terkirim:false},true,-1,0),false);
+  assert.equal(shouldAutoReadQuestion({tipe:'multiple_choice',terkirim:true},true,-1,0),false);
+  assert.equal(shouldAutoReadQuestion({tipe:'multiple_choice',terkirim:false},true,0,0),false);
+  assert.equal(shouldAutoReadQuestion({tipe:'multiple_choice',terkirim:false},false,-1,0),false);
+  assert.equal(shouldAutoReadQuestion({tipe:'multiple_choice',terkirim:false,penilaian:{allow_audio_instruction:false}},true,-1,0),false);
+  assert.equal(shouldAutoReadQuestion({tipe:'multiple_choice',terkirim:false},true,-1,0,true),false);
+});
 
 test('automatic reading waits for instruction and cancels on navigation',async()=>{
   const f=fixture(async(_,options)=>options?.blob?new Blob(['mp3']):{data:{status:'ready',version:'v1'}});
@@ -22,7 +34,7 @@ test('automatic reading waits for instruction and cancels on navigation',async()
 function fixture(get, inline = false) {
   const players=[];
   const audio=new LocalAudio(()=>{const player={playCount:0,pauseCount:0,async play(){this.playCount++;},pause(){this.pauseCount++;},removeAttribute(){},load(){}};players.push(player);return player;});
-  const box=()=>({isConnected:true,play:{setAttribute(){},classList:{toggle(){}}},replay:inline?null:{},status:{},querySelector(s){return s.endsWith('play]')&&!s.endsWith('replay]')?this.play:s.endsWith('replay]')?this.replay:this.status;}});
+  const box=()=>({isConnected:true,play:{setAttribute(){},classList:{toggle(){}}},replay:inline?null:{},status:{},disclosure:{hidden:true},querySelector(s){return s.includes('ai-disclosure')?this.disclosure:s.endsWith('play]')&&!s.endsWith('replay]')?this.play:s.endsWith('replay]')?this.replay:this.status;}});
   const a=box(), b=box();let epoch=1;
   const ctx={audio,api:{get},epoch:()=>epoch,isCurrent:n=>n===epoch};
   bindNarration({querySelector:s=>s.includes('"a"')?a:b},ctx,{a:'learning-audio/material/1/content',b:'learning-audio/question/2/instruction?attempt=3'});
@@ -45,6 +57,18 @@ test('stored narration playback pause resume replay',async()=>{
   await f.a.play.onclick();assert.equal(f.audio.state,'playing');assert.equal(downloads,1);
   await f.a.replay.onclick();assert.equal(downloads,2);assert.equal(metadata,2);
   f.navigate();assert.equal(f.audio.player,null);
+});
+
+test('Supertonic playback presents the AI disclosure only for ready audio',async()=>{
+  const f=fixture(async(_,options)=>options?.blob?new Blob(['mp3']):{data:{status:'ready',version:'v1',provider:'supertonic-3'}});
+  await f.a.play.onclick();
+  assert.equal(f.a.disclosure.hidden,false);
+  assert.match(narrationControl('ai-audio'),/Audio dihasilkan menggunakan teknologi AI\./);
+  f.navigate();
+  const pending=fixture(async()=>({data:{status:'pending',provider:'supertonic-3'}}));
+  await pending.a.play.onclick();
+  assert.equal(pending.a.disclosure.hidden,true);
+  pending.navigate();
 });
 
 test('pending unavailable error never request audio bytes',async()=>{

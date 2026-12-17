@@ -29,6 +29,7 @@ class _SignatureWelcomeState extends State<SignatureWelcome>
   ModalRoute<void>? _route;
   ImageStream? _stream;
   ImageStreamListener? _listener;
+  String? _logoAsset;
   ui.Image? _logo;
   Rect? _target;
   Timer? _deadline;
@@ -68,24 +69,36 @@ class _SignatureWelcomeState extends State<SignatureWelcome>
     if (!_started && !_finished) {
       _started = true;
       if (_quiet) _motion.duration = const Duration(milliseconds: 650);
-      _stream = const AssetImage('assets/images/reference/brand-student.png')
-          .resolve(createLocalImageConfiguration(context));
-      _listener = ImageStreamListener(
-        (info, synchronous) {
-          if (mounted && !_finished) {
-            _logo?.dispose();
-            _logo = info.image.clone();
-          }
-          info.dispose();
-        },
-        onError: (Object error, StackTrace? stack) {
-          WidgetsBinding.instance.addPostFrameCallback((_) => _finish());
-        },
-      );
-      _stream!.addListener(_listener!);
       _motion.forward();
       _deadline = Timer(const Duration(seconds: 5), _finish);
     }
+    if (!_finished) _loadThemeLogo();
+  }
+
+  void _loadThemeLogo() {
+    final asset = ThemePalette.of(context).dark
+        ? 'assets/images/reference/brand-student-dark.png'
+        : 'assets/images/reference/brand-student.png';
+    if (_logoAsset == asset) return;
+    if (_listener != null) _stream?.removeListener(_listener!);
+    _logoAsset = asset;
+    _logo?.dispose();
+    _logo = null;
+    _stream = AssetImage(asset).resolve(createLocalImageConfiguration(context));
+    _listener = ImageStreamListener(
+      (info, synchronous) {
+        if (mounted && !_finished && _logoAsset == asset) {
+          _logo?.dispose();
+          _logo = info.image.clone();
+          if (!synchronous) setState(() {});
+        }
+        info.dispose();
+      },
+      onError: (Object error, StackTrace? stack) {
+        WidgetsBinding.instance.addPostFrameCallback((_) => _finish());
+      },
+    );
+    _stream!.addListener(_listener!);
   }
 
   void _measure() {
@@ -296,14 +309,18 @@ class _JourneyPainter extends CustomPainter {
             Rect.fromLTWH(-44 * plate, -49 * plate, 88 * plate, 98 * plate),
             Radius.circular(28 * plate),
           ),
-          Paint()..color = AppTokens.accent,
+          Paint()
+            ..color = palette.dark ? palette.featuredGold : AppTokens.accent,
         );
         canvas.drawRRect(
           RRect.fromRectAndRadius(
             Rect.fromLTWH(-44 * plate, -49 * plate, 88 * plate, 88 * plate),
             Radius.circular(28 * plate),
           ),
-          Paint()..color = const Color(0xff187164),
+          Paint()
+            ..color = palette.dark
+                ? const Color(0xFF214A50)
+                : const Color(0xff187164),
         );
         canvas.restore();
       }
@@ -381,7 +398,7 @@ class _JourneyPainter extends CustomPainter {
           )
           ..close();
         final color = Color.lerp(
-          AppTokens.primary,
+          palette.primary,
           palette.background,
           _phase(t, .44, .56),
         )!;
@@ -394,7 +411,7 @@ class _JourneyPainter extends CustomPainter {
       canvas.drawCircle(
         const Offset(0, 28.5),
         6.5 * seed,
-        Paint()..color = AppTokens.accent,
+        Paint()..color = palette.dark ? palette.featuredGold : AppTokens.accent,
       );
       canvas.restore();
     }
@@ -440,5 +457,6 @@ class _JourneyPainter extends CustomPainter {
       logo != old.logo ||
       target != old.target ||
       quiet != old.quiet ||
+      palette != old.palette ||
       safeArea != old.safeArea;
 }

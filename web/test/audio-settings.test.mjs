@@ -10,9 +10,10 @@ test('volume, mute, five speeds, persistence and reset',()=>{
   assert.deepEqual(audioSpeeds,[.5,.75,1,1.25,1.5]);
   p.apply({volume:.42,speed:.75});p.toggleMute();assert.equal(p.effectiveVolume,0);
   const loaded=new AudioPreferences(storage);assert.equal(loaded.speed,.75);assert.equal(loaded.effectiveVolume,0);
+  loaded.apply({autoReadQuestions:false});assert.equal(new AudioPreferences(storage).autoReadQuestions,false);
   loaded.toggleMute();assert.equal(loaded.effectiveVolume,.42);
   loaded.apply({volume:0});loaded.toggleMute();assert.equal(loaded.effectiveVolume,1);
-  loaded.reset();assert.equal(new AudioPreferences(storage).speed,1);
+  loaded.reset();assert.equal(new AudioPreferences(storage).speed,1);assert.equal(new AudioPreferences(storage).autoReadQuestions,true);
 });
 test('invalid persistence, values and unavailable storage are safe',()=>{
   const p=new AudioPreferences({getItem:()=>'{broken',setItem:()=>{throw Error('blocked');}});

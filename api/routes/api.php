@@ -19,14 +19,17 @@ use Illuminate\Support\Facades\Route;
 Route::pattern('id', '[0-9]+');
 Route::get('health', fn () => ['service' => 'bacatepat', 'status' => 'ok']);
 Route::post('auth/login', [AuthController::class, 'login'])->middleware('throttle:login');
+Route::get('auth/demo/availability', [\App\Http\Controllers\DemoController::class, 'availability']);
+Route::post('auth/demo/start', [\App\Http\Controllers\DemoController::class, 'start'])->middleware('throttle:demo');
 
-Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
+Route::middleware(['auth:sanctum', \App\Http\Middleware\DemoGuard::class, 'throttle:api'])->group(function () {
     Route::get('learning-audio/{kind}/{id}/{part}', [\App\Http\Controllers\LearningAudioController::class, 'show'])
-        ->whereIn('kind', ['material', 'question', 'practice', 'diagnostic'])->whereIn('part', ['content', 'instruction', 'question']);
+        ->whereIn('kind', ['material', 'question', 'practice', 'diagnostic'])->whereIn('part', ['content', 'instruction', 'question', 'animation']);
     Route::get('lampiran/{asset}', [\App\Http\Controllers\MaterialLibraryController::class, 'attachment'])->whereUuid('asset');
     Route::get('auth/learning-data', \App\Http\Controllers\LearningDataController::class);
     Route::get('auth/me', [AuthController::class, 'me']);
     Route::post('auth/logout', [AuthController::class, 'logout']);
+    Route::post('auth/demo/reset', [\App\Http\Controllers\DemoController::class, 'reset']);
     Route::put('auth/password', [AuthController::class, 'password'])->middleware(RequireRole::class.':guru');
 
     Route::prefix('guru')->middleware(RequireRole::class.':guru')->group(function () {

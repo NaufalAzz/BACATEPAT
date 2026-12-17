@@ -21,7 +21,7 @@ export function installThemeControl(app){
  window.addEventListener('storage',event=>{if(event.key==='bacatepat.theme'){root.dataset.theme=event.newValue==='dark'?'dark':'light';sync();}});
  const place=()=>{
   root.dataset.role=location.hash.includes('/guru')?'teacher':'student';tintBrowser();
-  let host=app.querySelector('.topbar .audio-topbar-actions,.exercise-header .audio-topbar-actions,.fullbar .audio-topbar-actions');
+  let host=app.querySelector('.topbar .audio-topbar-actions,.exercise-header .audio-topbar-actions,.fullbar .audio-topbar-actions,.android-download-header .theme-header-actions');
   if(!host){const bar=app.querySelector('.topbar,.fullbar,.t-title-row');if(bar){host=bar.querySelector(':scope>.theme-header-actions');if(!host){host=document.createElement('div');host.className='theme-header-actions';const last=bar.lastElementChild;if(!bar.matches('.t-title-row')&&last&&last.tagName!=='STRONG'&&!last.classList.contains('back'))host.append(last);bar.append(host);}}}
   if(!host){host=app.querySelector('.theme-welcome-control');if(!host){host=document.createElement('div');host.className='theme-welcome-control';app.append(host);}}
   if(button.parentNode!==host)host.insertBefore(button,host.querySelector('.avatar,.text-btn'));

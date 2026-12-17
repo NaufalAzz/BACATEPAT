@@ -8,6 +8,7 @@ import 'dart:typed_data';
 
 import '../../../core/audio/recording_service.dart';
 import '../../../core/audio/recording_request.dart';
+import '../../../core/audio/device_permissions.dart';
 import '../../../core/components/api_action.dart';
 import '../../../core/components/reference_design.dart';
 import '../../../app/learning_route_observer.dart';
@@ -586,6 +587,48 @@ class _StudentRecordingPageState extends State<StudentRecordingPage>
           'Buka soal baca lisan dari latihan atau tes diagnostik sebelum merekam.',
           422,
         );
+      }
+      if (LearningSession.isDemo) {
+        throw StateError(
+          'Akun demo tidak dapat merekam suara. Masuk dengan akun siswa untuk latihan baca lisan.',
+        );
+      }
+      final permission = await DevicePermissions.microphoneStatus();
+      if (permission != 'granted' && permission != 'unsupported') {
+        if (!mounted) return;
+        final choice = await showDialog<String>(
+          context: context,
+          builder: (dialog) => AlertDialog(
+            title: const Text('Izin mikrofon'),
+            content: Text(
+              permission == 'blocked'
+                  ? 'Akses mikrofon belum diizinkan. Buka pengaturan aplikasi untuk merekam latihan membaca.'
+                  : 'Izinkan akses mikrofon agar kamu dapat merekam latihan membaca.',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialog, 'later'),
+                child: const Text('Nanti saja'),
+              ),
+              if (permission == 'blocked')
+                FilledButton(
+                  onPressed: () => Navigator.pop(dialog, 'settings'),
+                  child: const Text('Buka pengaturan'),
+                )
+              else
+                FilledButton(
+                  onPressed: () => Navigator.pop(dialog, 'retry'),
+                  child: const Text('Coba lagi'),
+                ),
+            ],
+          ),
+        );
+        if (choice == 'settings') {
+          await DevicePermissions.openSettings();
+          return;
+        }
+        if (choice != 'retry' || !mounted) return;
+        await DevicePermissions.markMicrophoneRequested();
       }
       await _audio.start().timeout(const Duration(seconds: 25));
       if (!mounted || _route?.isCurrent == false) {

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../core/api/learning_session.dart';
+import '../../core/api/public_question_data.dart';
 import '../../core/components/audio_settings_button.dart';
 import '../../core/components/theme_toggle.dart';
 import '../../core/audio/recording_request.dart';
@@ -199,7 +200,11 @@ class _AssignmentRunnerState extends State<AssignmentRunnerPage> {
       await flush();
       if (mounted) setState(() => index += delta);
     } catch (e) {
-      if (mounted) setState(() => error = '$e');
+      if (mounted) {
+        setState(
+          () => error = studentRequestMessage(e, action: 'menyimpan jawaban'),
+        );
+      }
     }
   }
 
@@ -242,6 +247,9 @@ class _AssignmentRunnerState extends State<AssignmentRunnerPage> {
       serverOffset = (assignmentDate(data['waktu_server']) ?? DateTime.now())
           .difference(DateTime.now());
       final items = assignmentRows(data['soal']);
+      for (final row in items) {
+        row['penilaian'] = publicQuestionRules(row['penilaian']);
+      }
       if (mounted) {
         setState(() {
           rows = items;
@@ -253,7 +261,7 @@ class _AssignmentRunnerState extends State<AssignmentRunnerPage> {
     } catch (e) {
       if (mounted) {
         setState(() {
-          error = '$e';
+          error = studentRequestMessage(e, action: 'memuat tugas');
           loading = false;
         });
       }
@@ -295,7 +303,11 @@ class _AssignmentRunnerState extends State<AssignmentRunnerPage> {
     try {
       await flush();
     } catch (e) {
-      if (mounted) setState(() => error = '$e');
+      if (mounted) {
+        setState(
+          () => error = studentRequestMessage(e, action: 'menyimpan jawaban'),
+        );
+      }
       return;
     }
     if (!mounted) return;
@@ -335,7 +347,11 @@ class _AssignmentRunnerState extends State<AssignmentRunnerPage> {
         );
       }
     } catch (e) {
-      if (mounted) setState(() => error = '$e');
+      if (mounted) {
+        setState(
+          () => error = studentRequestMessage(e, action: 'mengumpulkan tugas'),
+        );
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -355,9 +371,7 @@ class _AssignmentRunnerState extends State<AssignmentRunnerPage> {
                 structuredQuestionTypes[row['tipe']]?.$2 ??
                 'Jenis belum dikenal',
             choices: List<String>.from(row['opsi'] as List? ?? []),
-            assessment: Map<String, dynamic>.from(
-              row['penilaian'] as Map? ?? {},
-            ),
+            assessment: publicQuestionRules(row['penilaian']),
             response: row['jawaban'] as String?,
             targetText: row['teks_target'] as String?,
           );
@@ -418,6 +432,9 @@ class _AssignmentRunnerState extends State<AssignmentRunnerPage> {
                     QuestionAttachments(question: q),
                     LearningNarrationButton(
                       key: ValueKey('narration-${q.id}'),
+                      autoPlay:
+                          q.type != 'Baca lisan' &&
+                          q.assessment['allow_audio_instruction'] != false,
                       path:
                           'learning-audio/practice/${q.id}/instruction?attempt=${widget.id}',
                     ),
@@ -533,7 +550,16 @@ class AssignmentResultPage extends StatelessWidget {
     body: FutureBuilder<Map<String, dynamic>>(
       future: LearningSession.api.request('siswa/hasil-tugas/$id'),
       builder: (context, snapshot) {
-        if (snapshot.hasError) return Center(child: Text('${snapshot.error}'));
+        if (snapshot.hasError) {
+          return Center(
+            child: Text(
+              studentRequestMessage(
+                snapshot.error!,
+                action: 'memuat hasil tugas',
+              ),
+            ),
+          );
+        }
         if (!snapshot.hasData) {
           return const Center(child: CircularProgressIndicator());
         }
@@ -777,135 +803,185 @@ class _AssignmentListState extends State<AssignmentListPage> {
         });
       }
     } catch (e) {
-      if (mounted) setState(() => error = '$e');
+      if (mounted) {
+        setState(
+          () => error = studentRequestMessage(e, action: 'memuat daftar tugas'),
+        );
+      }
     }
   }
 
-  String _studentGroup(Map<String,dynamic> task){
-    final state=(task['latest_attempt'] as Map?)?['status'];
-    return switch(state){'in_progress'=>'Sedang dikerjakan','waiting_teacher'=>'Menunggu penilaian','completed'=>'Selesai',_=>'Perlu dikerjakan'};
+  String _studentGroup(Map<String, dynamic> task) {
+    final state = (task['latest_attempt'] as Map?)?['status'];
+    return switch (state) {
+      'in_progress' => 'Sedang dikerjakan',
+      'waiting_teacher' => 'Menunggu penilaian',
+      'completed' => 'Selesai',
+      _ => 'Perlu dikerjakan',
+    };
   }
+
   @override
-  Widget build(BuildContext context){
-    final grouped=widget.teacher?<Map<String,dynamic>>[]:[...(rows??[])];
-    grouped.sort((a,b){final left=DateTime.tryParse('${a['deadline_at']??''}')?.millisecondsSinceEpoch??253402300800000,right=DateTime.tryParse('${b['deadline_at']??''}')?.millisecondsSinceEpoch??253402300800000;return left.compareTo(right);});
-    final sections=widget.teacher?[
-      for(final status in const ['draft','scheduled','active','closed','archived'])
-        ...(rows??[]).where((task)=>task['status']==status),
-    ]:[
-      for(final name in const ['Perlu dikerjakan','Sedang dikerjakan','Menunggu penilaian','Selesai'])
-        ...grouped.where((task)=>_studentGroup(task)==name),
-    ];
+  Widget build(BuildContext context) {
+    final grouped = widget.teacher
+        ? <Map<String, dynamic>>[]
+        : [...(rows ?? [])];
+    grouped.sort((a, b) {
+      final left =
+              DateTime.tryParse('${a['deadline_at'] ?? ''}')
+                  ?.millisecondsSinceEpoch ??
+              253402300800000,
+          right =
+              DateTime.tryParse('${b['deadline_at'] ?? ''}')
+                  ?.millisecondsSinceEpoch ??
+              253402300800000;
+      return left.compareTo(right);
+    });
+    final sections = widget.teacher
+        ? [
+            for (final status in const [
+              'draft',
+              'scheduled',
+              'active',
+              'closed',
+              'archived',
+            ])
+              ...(rows ?? []).where((task) => task['status'] == status),
+          ]
+        : [
+            for (final name in const [
+              'Perlu dikerjakan',
+              'Sedang dikerjakan',
+              'Menunggu penilaian',
+              'Selesai',
+            ])
+              ...grouped.where((task) => _studentGroup(task) == name),
+          ];
     return ListView(
-    padding: const EdgeInsets.all(22),
-    children: [
-      Text(
-        widget.teacher ? 'Tugas kelas' : 'Tugas dari Guru',
-        style: Theme.of(context).textTheme.headlineMedium,
-      ),
-      const SizedBox(height: 16),
-      if (widget.teacher)
-        FilledButton.icon(
-          onPressed: () async {
-            await Navigator.push(
-              context,
-              MaterialPageRoute<void>(
-                builder: (_) => const AssignmentEditorPage(),
-              ),
-            );
-            load();
-          },
-          icon: const Icon(Icons.add),
-          label: const Text('Buat tugas'),
-        )
-      else
-        Wrap(
-          spacing: 8,
-          children: [
-            OutlinedButton(
-              onPressed: () =>
-                  Navigator.pushReplacementNamed(context, '/siswa/latihan'),
-              child: const Text('Latihan Mandiri'),
-            ),
-            const Chip(label: Text('Tugas dari Guru')),
-          ],
+      padding: const EdgeInsets.all(22),
+      children: [
+        Text(
+          widget.teacher ? 'Tugas kelas' : 'Tugas dari Guru',
+          style: Theme.of(context).textTheme.headlineMedium,
         ),
-      if (widget.teacher)
-        TextButton.icon(
-          onPressed: () => Navigator.push(
-            context,
-            MaterialPageRoute<void>(
-              builder: (_) => const EssayAssessmentListPage(),
-            ),
-          ),
-          icon: const Icon(Icons.rate_review_outlined),
-          label: const Text('Esai latihan dan diagnostik'),
-        ),
-      if (error != null) ...[
-        Text(error!),
-        TextButton(onPressed: load, child: const Text('Coba lagi')),
-      ] else if (rows == null)
-        const Center(child: CircularProgressIndicator())
-      else if (rows!.isEmpty)
-        const Padding(
-          padding: EdgeInsets.symmetric(vertical: 24),
-          child: Text('Belum ada tugas yang tersedia.'),
-        ),
-      for (final (index,task) in sections.indexed)...[
-        if(widget.teacher&&(index==0||sections[index-1]['status']!=task['status']))
-          Padding(padding:const EdgeInsets.only(top:18,bottom:5),child:Text(assignmentStates[task['status']]??'Status lain',style:Theme.of(context).textTheme.titleLarge)),
-        if(!widget.teacher&&(index==0||_studentGroup(sections[index-1])!=_studentGroup(task)))
-          Padding(padding:const EdgeInsets.only(top:18,bottom:5),child:Text(_studentGroup(task),style:Theme.of(context).textTheme.titleLarge)),
-        ListTile(
-          contentPadding: const EdgeInsets.symmetric(vertical: 12),
-          title: Text('${task['title']}'),
-          subtitle: Text(
-            '${task['question_count']} soal · ${assignmentDateLabel(task['deadline_at'])}\n${widget.teacher ? TeacherDemoStore.instance.className((task['class_id'] as num).toInt()) : (assignmentStates[(task['latest_attempt'] as Map?)?['status']] ?? 'Belum dikerjakan')}',
-          ),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: () async {
-            await Navigator.push(
-              context,
-              MaterialPageRoute<void>(
-                builder: (_) => AssignmentDetailPage(
-                  id: task['id'] as int,
-                  teacher: widget.teacher,
+        const SizedBox(height: 16),
+        if (widget.teacher)
+          FilledButton.icon(
+            onPressed: () async {
+              await Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (_) => const AssignmentEditorPage(),
                 ),
+              );
+              load();
+            },
+            icon: const Icon(Icons.add),
+            label: const Text('Buat tugas'),
+          )
+        else
+          Wrap(
+            spacing: 8,
+            children: [
+              OutlinedButton(
+                onPressed: () =>
+                    Navigator.pushReplacementNamed(context, '/siswa/latihan'),
+                child: const Text('Latihan Mandiri'),
               ),
-            );
-            load();
-          },
-        ),
-      ],
-      Wrap(
-        alignment: WrapAlignment.spaceBetween,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        spacing: 8,
-        runSpacing: 6,
-        children: [
-          TextButton(
-            onPressed: page > 1
-                ? () {
-                    page--;
-                    load();
-                  }
-                : null,
-            child: const Text('Sebelumnya'),
+              const Chip(label: Text('Tugas dari Guru')),
+            ],
           ),
-          Text('Halaman $page'),
-          TextButton(
-            onPressed: next
-                ? () {
-                    page++;
-                    load();
-                  }
-                : null,
-            child: const Text('Berikutnya'),
+        if (widget.teacher)
+          TextButton.icon(
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute<void>(
+                builder: (_) => const EssayAssessmentListPage(),
+              ),
+            ),
+            icon: const Icon(Icons.rate_review_outlined),
+            label: const Text('Esai latihan dan diagnostik'),
+          ),
+        if (error != null) ...[
+          Text(error!),
+          TextButton(onPressed: load, child: const Text('Coba lagi')),
+        ] else if (rows == null)
+          const Center(child: CircularProgressIndicator())
+        else if (rows!.isEmpty)
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 24),
+            child: Text('Belum ada tugas yang tersedia.'),
+          ),
+        for (final (index, task) in sections.indexed) ...[
+          if (widget.teacher &&
+              (index == 0 || sections[index - 1]['status'] != task['status']))
+            Padding(
+              padding: const EdgeInsets.only(top: 18, bottom: 5),
+              child: Text(
+                assignmentStates[task['status']] ?? 'Status lain',
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+            ),
+          if (!widget.teacher &&
+              (index == 0 ||
+                  _studentGroup(sections[index - 1]) != _studentGroup(task)))
+            Padding(
+              padding: const EdgeInsets.only(top: 18, bottom: 5),
+              child: Text(
+                _studentGroup(task),
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+            ),
+          ListTile(
+            contentPadding: const EdgeInsets.symmetric(vertical: 12),
+            title: Text('${task['title']}'),
+            subtitle: Text(
+              '${task['question_count']} soal · ${assignmentDateLabel(task['deadline_at'])}\n${widget.teacher ? TeacherDemoStore.instance.className((task['class_id'] as num).toInt()) : (assignmentStates[(task['latest_attempt'] as Map?)?['status']] ?? 'Belum dikerjakan')}',
+            ),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () async {
+              await Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (_) => AssignmentDetailPage(
+                    id: task['id'] as int,
+                    teacher: widget.teacher,
+                  ),
+                ),
+              );
+              load();
+            },
           ),
         ],
-      ),
-    ],
-  );
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 8,
+          runSpacing: 6,
+          children: [
+            TextButton(
+              onPressed: page > 1
+                  ? () {
+                      page--;
+                      load();
+                    }
+                  : null,
+              child: const Text('Sebelumnya'),
+            ),
+            Text('Halaman $page'),
+            TextButton(
+              onPressed: next
+                  ? () {
+                      page++;
+                      load();
+                    }
+                  : null,
+              child: const Text('Berikutnya'),
+            ),
+          ],
+        ),
+      ],
+    );
   }
 }
 
@@ -952,7 +1028,11 @@ class _AssignmentDetailState extends State<AssignmentDetailPage> {
         });
       }
     } catch (e) {
-      if (mounted) setState(() => error = '$e');
+      if (mounted) {
+        setState(
+          () => error = studentRequestMessage(e, action: 'memuat tugas'),
+        );
+      }
     }
   }
 
@@ -975,7 +1055,11 @@ class _AssignmentDetailState extends State<AssignmentDetailPage> {
       );
       load();
     } catch (e) {
-      if (mounted) setState(() => error = '$e');
+      if (mounted) {
+        setState(
+          () => error = studentRequestMessage(e, action: 'memulai tugas'),
+        );
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }

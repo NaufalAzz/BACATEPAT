@@ -15,6 +15,7 @@ abstract final class LearningSession {
   static int _generation = 0;
   static int get generation => _generation;
   static bool busy = false;
+  static bool isDemo = false;
 
   static Future<void> login(
     String username,
@@ -31,6 +32,17 @@ abstract final class LearningSession {
     }
   }
 
+  static Future<void> startDemo(String role) async {
+    if (busy) throw const ApiError('Sedang masuk.', 0);
+    busy = true;
+    try {
+      final profile = await api.startDemo(role);
+      await _start(profile);
+    } finally {
+      busy = false;
+    }
+  }
+
   static Future<void> restore() async {
     final profile = await api.restore();
     if (profile != null) await _start(profile);
@@ -38,6 +50,7 @@ abstract final class LearningSession {
 
   static Future<void> _start(Map<String, dynamic> user) async {
     try {
+      isDemo = user['demo']?['active'] == true;
       await refresh();
       if (user['role'] == 'guru') {
         AppSession.startTeacher(user: user['id'], teacher: user['id']);
@@ -71,6 +84,7 @@ abstract final class LearningSession {
 
   static void clear() {
     _generation++;
+    isDemo = false;
     AppSession.end();
     api.onExpired = null;
   }

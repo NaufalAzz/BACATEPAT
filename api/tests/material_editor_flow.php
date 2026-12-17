@@ -35,9 +35,12 @@ try {
         return json_decode($response->getContent(),true);
     };
     $block=['id'=>'qa-text-1','jenis'=>'text','teks'=>'Buku itu baru.','keterangan'=>'Pahami Dulu'];
+    $caption='Baca kata QA.';$reviewHash=\App\Services\LearningNarration::supertonicHash($caption);
+    $animation=['id'=>'qa-animation-1','jenis'=>'animation','animation_type'=>'kata','steps'=>[['parts'=>['bo','la'],'focus'=>0,'caption'=>$caption,'audio_ref'=>['provider'=>'supertonic-3','hash'=>$reviewHash]]]];
     $first=['id'=>'qa-video-1','jenis'=>'youtube','url'=>'https://youtu.be/abcdefghijk','keterangan'=>'Mengenal kata','deskripsi'=>'Perhatikan bunyi awal kata.'];
     $second=['id'=>'qa-video-2','jenis'=>'youtube','url'=>'https://www.youtube.com/shorts/lmnopqrstuv','keterangan'=>'Contoh kedua'];
     $payload=['judul'=>'Materi QA editor','aspek'=>'kata','tingkat_kesulitan'=>1,'deskripsi'=>'Deskripsi QA','tujuan'=>'Mengenal kata','durasi_menit'=>7,'status'=>'draft','kelas'=>[$class],'blok'=>[$block,$first,$second]];
+    $call('POST','guru/materi',array_replace($payload,['blok'=>[$animation]]),422,$teacher);
     $id=$call('POST','guru/materi',$payload,201,$teacher)['data']['id'];
     $detail=$call('GET',"guru/materi/$id",[],200,$teacher)['data'];
     if ($detail['status']!=='draft'||$detail['kelas']!==[$class]||strlen($detail['revision'])!==64) throw new RuntimeException('Material detail or class mapping mismatch');$checks++;
@@ -53,5 +56,13 @@ try {
     $call('PUT',"guru/materi/$id",array_replace($edited,['revision'=>$updated['revision'],'kelas'=>[$foreign]]),404,$other);
     $call('POST','guru/materi',$payload,403,$pupil);
     $call('GET',"siswa/materi/$id",[],404,$pupil);
+    DB::table('materials')->where('id',$id)->update(['content_blocks'=>json_encode([$animation],JSON_UNESCAPED_UNICODE)]);
+    $current=$call('GET',"guru/materi/$id",[],200,$teacher)['data'];
+    $preserved=$payload;$preserved['revision']=$current['revision'];$preserved['blok']=[$animation];
+    $call('PUT',"guru/materi/$id",$preserved,200,$teacher);
+    $savedBlocks=json_decode(DB::table('materials')->where('id',$id)->value('content_blocks'),true);
+    if (($savedBlocks[0]['steps'][0]['audio_ref']['hash']??null)!==$reviewHash) throw new RuntimeException('Reviewed audio reference was not preserved by edit');$checks++;
+    $changed=$preserved;$changed['revision']=$call('GET',"guru/materi/$id",[],200,$teacher)['data']['revision'];$changed['blok'][0]['steps'][0]['caption']='Caption berubah.';
+    $call('PUT',"guru/materi/$id",$changed,422,$teacher);
     echo "PASS $checks; FAIL 0; QA transaction rolled back\n";
 } finally {DB::rollBack();Auth::forgetGuards();}

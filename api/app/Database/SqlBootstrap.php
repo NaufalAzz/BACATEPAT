@@ -14,7 +14,7 @@ class SqlBootstrap
         // use its configured database, including isolated test databases.
         $start = strpos($sql, 'SET NAMES utf8mb4');
         if ($start === false || DB::connection()->getDriverName() !== 'mysql') {
-            throw new RuntimeException('Bootstrap BacaTepat memerlukan MySQL 8.');
+            throw new RuntimeException('Bootstrap BacaTepat memerlukan driver PDO MySQL (MySQL 8 atau MariaDB 10.2.7+).');
         }
         $pdo = DB::connection()->getPdo();
         $emulated = $pdo->getAttribute(\PDO::ATTR_EMULATE_PREPARES);

@@ -5,6 +5,11 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 import android.media.MediaPlayer
 import android.media.AudioAttributes
+import android.Manifest
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.provider.Settings
 
 class MainActivity : FlutterActivity() {
     private var reportExport: ReportExport? = null
@@ -25,6 +30,32 @@ class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         reportExport = ReportExport(this, flutterEngine.dartExecutor.binaryMessenger)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "bacatepat/device_permissions")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "microphoneStatus" -> {
+                        val granted = android.os.Build.VERSION.SDK_INT < 23 ||
+                            checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+                        val asked = getPreferences(MODE_PRIVATE).getBoolean("microphone_requested", false)
+                        result.success(when {
+                            granted -> "granted"
+                            !asked -> "not_requested"
+                            shouldShowRequestPermissionRationale(Manifest.permission.RECORD_AUDIO) -> "denied"
+                            else -> "blocked"
+                        })
+                    }
+                    "markMicrophoneRequested" -> {
+                        getPreferences(MODE_PRIVATE).edit().putBoolean("microphone_requested", true).apply()
+                        result.success(null)
+                    }
+                    "openAppSettings" -> {
+                        startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                            Uri.parse("package:$packageName")))
+                        result.success(null)
+                    }
+                    else -> result.notImplemented()
+                }
+            }
         val channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "bacatepat/alphabet_audio")
         channel.setMethodCallHandler { call, result ->
             when (call.method) {

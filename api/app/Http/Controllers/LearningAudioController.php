@@ -39,6 +39,39 @@ class LearningAudioController
                     ->whereIn('material_id', app(\App\Services\MaterialLibrary::class)->accessible(DB::table('students')->where('user_id',$user->id)->value('id'))->select('id'));
             }
             $row = $query->where('id', $id)->firstOrFail();
+            if ($kind === 'material' && $part === 'animation') {
+                $ref = (string) $request->query('ref', '');
+                abort_unless(preg_match('/^[a-f0-9]{64}$/D', $ref), 404);
+                try {
+                    $blocks = json_decode($row->content_blocks ?? '[]', true, 512, JSON_THROW_ON_ERROR);
+                } catch (\JsonException) {
+                    abort(404);
+                }
+                $step = null;
+                foreach (is_array($blocks) ? $blocks : [] as $block) {
+                    if (($block['jenis'] ?? null) !== 'animation' || !is_array($block['steps'] ?? null)) continue;
+                    foreach ($block['steps'] as $candidate) {
+                        $audioRef = $candidate['audio_ref'] ?? null;
+                        if (($audioRef['provider'] ?? null) === 'supertonic-3' &&
+                            ($audioRef['hash'] ?? null) === $ref) {
+                            $step = $candidate;
+                            break 2;
+                        }
+                    }
+                }
+                $text = is_string($step['caption'] ?? null) ? $step['caption'] : '';
+                abort_unless($text !== '' && hash_equals(LearningNarration::supertonicHash($text), $ref), 404);
+                $stored = DB::table('learning_audio')->where('hash', $ref)->first();
+                abort_unless($stored && hash_equals((string) $stored->text, $text), 404);
+                $path = 'learning-audio/'.$ref.'/audio.mp3';
+                $available = $stored->status === 'ready' && Storage::disk('local')->exists($path);
+                $state = ['status' => $available ? 'ready' : (in_array($stored->status, ['pending', 'processing']) ? 'pending' : 'unavailable')];
+                if ($available) $state['version'] = $ref;
+                if (!$request->boolean('file')) return ['data' => $state];
+                abort_unless($available && hash_equals($ref, (string) $request->query('version')), 409, 'Audio langkah belum tersedia.');
+                return response()->file(Storage::disk('local')->path($path),
+                    ['Content-Type' => 'audio/mpeg', 'Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff']);
+            }
             abort_unless($kind === 'material' ? $part === 'content' : in_array($part, ['instruction', 'question']), 404);
             $text = $kind === 'material' ? $row->content : ($part === 'instruction' ? $row->prompt : ($row->stimulus_text ?? ''));
         }

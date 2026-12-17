@@ -14,12 +14,12 @@ import 'audio_review/audio_review_page.dart';
 import 'classes/classes_page.dart';
 import 'dashboard/dashboard_page.dart';
 import 'diagnostics/diagnostics_pages.dart';
-import 'materials/materials_pages.dart';
 import 'profile/profile_page.dart';
 import 'progress/progress_page.dart';
 import 'questions/questions_pages.dart';
 import 'reports/reports_page.dart';
 import 'students/students_pages.dart';
+import 'studio/studio_page.dart';
 import 'teacher_demo_store.dart';
 
 class TeacherFeaturePage extends StatelessWidget {
@@ -56,9 +56,9 @@ class TeacherPageBody extends StatelessWidget {
         'G7' => MaterialEditorPage(
           id: arguments is int ? arguments as int : null,
         ),
-        'G8' => MaterialGeneratorPage(),
+        'G8' => const StudioPage(),
         'G9' => QuestionsPage(),
-        'G10' => QuestionGeneratorPage(),
+        'G10' => const StudioPage(initialKind: 'soal'),
         'G11' => DiagnosticsPage(),
         'G12' => DiagnosticResultsPage(
           diagnosticId: arguments is int ? arguments as int : null,

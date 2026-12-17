@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../core/motion/app_motion.dart';
-import '../core/components/reference_design.dart';
 
 import '../core/components/route_message_page.dart';
 import '../features/auth/login_page.dart';
@@ -132,20 +130,9 @@ abstract final class AppRouter {
 
 class MotionPageRoute<T> extends MaterialPageRoute<T> {
   MotionPageRoute({required super.builder, super.settings});
-
-  bool get _reduced =>
-      ReadingPreferences.instance.reducedMotion ||
-      WidgetsBinding
-          .instance
-          .platformDispatcher
-          .accessibilityFeatures
-          .disableAnimations;
+  @override
+  Duration get transitionDuration => Duration.zero;
 
   @override
-  Duration get transitionDuration =>
-      _reduced ? Duration.zero : AppMotion.standard;
-
-  @override
-  Duration get reverseTransitionDuration =>
-      _reduced ? Duration.zero : AppMotion.standard;
+  Duration get reverseTransitionDuration => Duration.zero;
 }

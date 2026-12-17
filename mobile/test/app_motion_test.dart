@@ -19,12 +19,12 @@ void main() {
     prefs.setReducedMotion(false);
     await prefs.saved;
   });
-  test('page transitions stop immediately with Kurangi gerakan', () async {
+  test('page transitions remain disabled in both motion modes', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
     final prefs = ReadingPreferences.instance;
     final route = MotionPageRoute<void>(builder: (_) => const SizedBox());
     prefs.setReducedMotion(false);
-    expect(route.transitionDuration, AppMotion.standard);
+    expect(route.transitionDuration, Duration.zero);
     prefs.setReducedMotion(true);
     expect(route.transitionDuration, Duration.zero);
     expect(route.reverseTransitionDuration, Duration.zero);

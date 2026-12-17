@@ -288,6 +288,12 @@ class TeacherShell extends StatelessWidget {
             const SizedBox(height: 26),
             for (final item in const [
               (
+                'G8',
+                'Studio Kreasi',
+                'Rancang materi dan soal sebagai draf',
+                Icons.auto_awesome_outlined,
+              ),
+              (
                 'G20',
                 'Tugas kelas',
                 'Kelola tugas dan penilaian',
@@ -334,12 +340,14 @@ class TeacherShell extends StatelessWidget {
                 minTileHeight: 78,
                 contentPadding: EdgeInsets.zero,
                 horizontalTitleGap: 14,
-                leading: Image.asset(
-                  'assets/images/reference/menu-${{'G20': 'questions', 'G11': 'diagnostic', 'G13': 'recording', 'G15': 'progress', 'G16': 'report', 'G9': 'questions'}[item.$1]}.png',
-                  width: 44,
-                  height: 44,
-                  excludeFromSemantics: true,
-                ),
+                leading: item.$1 == 'G8'
+                    ? SizedBox(width: 44, height: 44, child: Icon(item.$4, color: ThemePalette.of(context).primary))
+                    : Image.asset(
+                        'assets/images/reference/menu-${{'G20': 'questions', 'G11': 'diagnostic', 'G13': 'recording', 'G15': 'progress', 'G16': 'report', 'G9': 'questions'}[item.$1]}.png',
+                        width: 44,
+                        height: 44,
+                        excludeFromSemantics: true,
+                      ),
                 title: Text(
                   item.$2,
                   style: const TextStyle(

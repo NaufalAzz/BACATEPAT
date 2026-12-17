@@ -14,9 +14,56 @@ const responseMessage=(status,body,headers)=>{
   return `Permintaan gagal (${status}). Coba lagi.`;
 };
 export class Api {
-  constructor(base='/api/v1',storage=globalThis.sessionStorage){this.base=base.replace(/\/$/,'');this.storage=storage;this.token=storage?.getItem('bacatepat.token')||'';}
-  setToken(token){this.token=token;token?this.storage?.setItem('bacatepat.token',token):this.storage?.removeItem('bacatepat.token');}
-  async request(route,{method='GET',data,signal,blob=false}={}) {
+  constructor(base='/api/v1',storage=globalThis.sessionStorage){this.base=base.replace(/\/$/,'');this.storage=storage;this.token=storage?.getItem('bacatepat.token')||'';this.inflight=new Map();this.readCache=new Map();this.navigationSignal=null;this.cacheVersion=0;}
+  setToken(token){this.clearReadCache();this.token=token;token?this.storage?.setItem('bacatepat.token',token):this.storage?.removeItem('bacatepat.token');}
+  clearReadCache(){this.cacheVersion++;this.readCache.clear();}
+  setNavigationSignal(signal){this.navigationSignal=signal||null;}
+  request(route,options={}) {
+    const method=(options.method||'GET').toUpperCase(),signal=options.signal||(method==='GET'?this.navigationSignal:null);
+    if(method!=='GET')this.clearReadCache();
+    if(method==='GET'&&!options.blob)return this.sharedGet(route,{...options,method,signal});
+    return this.perform(route,{...options,method,signal});
+  }
+  sharedGet(route,options) {
+    const {signal}=options;
+    if(signal?.aborted)return Promise.reject(new ApiError('Permintaan halaman dibatalkan.'));
+    const key=`${this.token}\u0000${this.base}\u0000${route}`;
+    const cached=this.readCache.get(key);
+    if(cached&&cached.expires>Date.now())return Promise.resolve(this.copy(cached.value));
+    if(cached)this.readCache.delete(key);
+    let flight=this.inflight.get(key);
+    if(!flight){
+      const controller=new AbortController();
+      const cacheVersion=this.cacheVersion;
+      flight={controller,subscribers:0,settled:false,promise:null};
+      flight.promise=this.perform(route,{...options,signal:controller.signal}).then(value=>{
+        if(route==='auth/learning-data'&&this.cacheVersion===cacheVersion&&this.token===key.split('\u0000',1)[0]){
+          this.readCache.set(key,{expires:Date.now()+1200,value:this.copy(value)});
+        }
+        return value;
+      });
+      this.inflight.set(key,flight);
+      flight.promise.then(()=>{flight.settled=true;},()=>{flight.settled=true;}).finally(()=>{
+        if(this.inflight.get(key)===flight)this.inflight.delete(key);
+      });
+    }
+    return new Promise((resolve,reject)=>{
+      let done=false;
+      flight.subscribers++;
+      const finish=(fn,value)=>{
+        if(done)return;done=true;signal?.removeEventListener('abort',onAbort);flight.subscribers--;fn(value);
+      };
+      const onAbort=()=>{
+        finish(reject,new ApiError('Permintaan halaman dibatalkan.'));
+        if(!flight.settled&&flight.subscribers===0){flight.controller.abort();if(this.inflight.get(key)===flight)this.inflight.delete(key);}
+      };
+      signal?.addEventListener('abort',onAbort,{once:true});
+      if(signal?.aborted){onAbort();return;}
+      flight.promise.then(value=>finish(resolve,this.copy(value)),error=>finish(reject,error));
+    });
+  }
+  copy(value){return typeof structuredClone==='function'?structuredClone(value):JSON.parse(JSON.stringify(value));}
+  async perform(route,{method='GET',data,signal,blob=false}={}) {
     const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),30000);
     const abort=()=>controller.abort();signal?.addEventListener('abort',abort,{once:true});
     if(signal?.aborted)controller.abort();

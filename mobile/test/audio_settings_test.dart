@@ -24,6 +24,7 @@ void main() {
       );
       await prefs.load();
       prefs.update(volume: .4, speed: .75);
+      prefs.update(autoReadQuestions: false);
       prefs.toggleMute();
       expect(prefs.effectiveVolume, 0);
       await prefs.saved;
@@ -33,12 +34,14 @@ void main() {
       );
       await restored.load();
       expect(restored.speed, .75);
+      expect(restored.autoReadQuestions, false);
       restored.toggleMute();
       expect(restored.effectiveVolume, .4);
       restored.update(speed: 9, volume: double.nan);
       expect(restored.speed, .75);
       expect(restored.volume, .4);
       restored.reset();
+      expect(restored.autoReadQuestions, true);
       expect(restored.speed, 1);
       expect(restored.effectiveVolume, 1);
     },
@@ -147,7 +150,13 @@ void main() {
           ),
         ),
       );
-      expect(find.descendant(of: find.byType(AudioSettingsButton), matching: find.text('Audio')), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(AudioSettingsButton),
+          matching: find.text('Audio'),
+        ),
+        findsOneWidget,
+      );
       final buttonRect = tester.getRect(find.byType(AudioSettingsButton));
       expect(buttonRect.left, greaterThanOrEqualTo(0));
       expect(buttonRect.right, lessThanOrEqualTo(width));

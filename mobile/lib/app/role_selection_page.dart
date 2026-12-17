@@ -1,8 +1,6 @@
 import '../core/components/theme_toggle.dart';
 import '../core/theme/theme_palette.dart';
 
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 
 import '../core/components/reference_design.dart';
@@ -20,39 +18,12 @@ class RoleSelectionPage extends StatefulWidget {
 }
 
 class _RoleSelectionPageState extends State<RoleSelectionPage> {
-  Timer? _finish;
-  @override
-  void initState() {
-    super.initState();
-    if (!widget.introductionActive) _startTimer();
-  }
-
-  void _startTimer() {
-    _finish?.cancel();
-    _finish = Timer(const Duration(seconds: 5), () => _open(false));
-  }
-
-  @override
-  void didUpdateWidget(RoleSelectionPage oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.introductionActive && !widget.introductionActive) {
-      _startTimer();
-    }
-  }
-
   void _open(bool teacher) {
     if (!mounted) return;
-    _finish?.cancel();
     Navigator.pushReplacementNamed(
       context,
       teacher ? '/guru/login' : '/siswa/login',
     );
-  }
-
-  @override
-  void dispose() {
-    _finish?.cancel();
-    super.dispose();
   }
 
   @override
@@ -61,20 +32,21 @@ class _RoleSelectionPageState extends State<RoleSelectionPage> {
     body: Stack(
       fit: StackFit.expand,
       children: [
-        Positioned(
-          top: -90,
-          right: -80,
-          child: ExcludeSemantics(
-            child: Container(
-              width: 180,
-              height: 180,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: ThemePalette.of(context).fillTone(0xFFFFF2BF),
+        if (!ThemePalette.of(context).dark)
+          Positioned(
+            top: -90,
+            right: -80,
+            child: ExcludeSemantics(
+              child: Container(
+                width: 180,
+                height: 180,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: ThemePalette.of(context).fillTone(0xFFFFF2BF),
+                ),
               ),
             ),
           ),
-        ),
         SafeArea(
           child: LayoutBuilder(
             builder: (context, constraints) => SingleChildScrollView(
@@ -82,25 +54,22 @@ class _RoleSelectionPageState extends State<RoleSelectionPage> {
                 constraints: BoxConstraints(minHeight: constraints.maxHeight),
                 child: IntrinsicHeight(
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(24, 58, 24, 22),
+                    padding: const EdgeInsets.fromLTRB(24, 34, 24, 22),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         SizedBox(
-                          height: (constraints.maxHeight * .33).clamp(
-                            220.0,
-                            290.0,
+                          height: (constraints.maxHeight * .25).clamp(
+                            148.0,
+                            224.0,
                           ),
-                          child: DecoratedBox(
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: ThemePalette.of(context)
-                                  .illustrationBackdrop,
-                            ),
-                            child: Image.asset(
-                              'assets/images/reference/welcome-books.png',
-                              fit: BoxFit.contain,
-                              semanticLabel: 'Buku ba dan ca',
+                          child: Semantics(
+                            image: true,
+                            label: 'Ilustrasi suku kata ba dan ca',
+                            child: CustomPaint(
+                              painter: _WelcomeSyllables(
+                                ThemePalette.of(context),
+                              ),
                             ),
                           ),
                         ),
@@ -181,4 +150,82 @@ class _RoleSelectionPageState extends State<RoleSelectionPage> {
       ],
     ),
   );
+}
+
+class _WelcomeSyllables extends CustomPainter {
+  const _WelcomeSyllables(this.palette);
+  final ThemePalette palette;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final side = size.height.clamp(148.0, 224.0);
+    canvas.save();
+    canvas.translate((size.width - side) / 2, (size.height - side) / 2);
+    canvas.scale(side / 220);
+    final line = palette.dark
+        ? palette.controlOutline
+        : const Color(0xFFCEE0D9);
+    for (final radius in [87.0, 109.0]) {
+      canvas.drawCircle(
+        const Offset(110, 110),
+        radius,
+        Paint()
+          ..color = line.withValues(alpha: palette.dark ? .48 : .8)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.2,
+      );
+    }
+    canvas.drawCircle(
+      const Offset(37, 112),
+      5,
+      Paint()..color = palette.featuredGold,
+    );
+    canvas.drawCircle(
+      const Offset(181, 65),
+      5,
+      Paint()..color = palette.featuredGold,
+    );
+    final cards = [
+      (
+        const Rect.fromLTWH(35, 77, 80, 82),
+        palette.dark ? const Color(0xFF356F67) : const Color(0xFF197668),
+        'ba',
+      ),
+      (
+        const Rect.fromLTWH(108, 68, 80, 82),
+        palette.dark ? const Color(0xFF214A50) : const Color(0xFF183C41),
+        'ca',
+      ),
+    ];
+    for (final (rect, color, label) in cards) {
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(rect, const Radius.circular(14)),
+        Paint()..color = color,
+      );
+      final text = TextPainter(
+        text: TextSpan(
+          text: label,
+          style: TextStyle(
+            color: palette.dark ? palette.text : const Color(0xFFF8F7EF),
+            fontSize: 37,
+            fontWeight: FontWeight.w700,
+            fontFamily: 'Arimo',
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      text.paint(
+        canvas,
+        Offset(
+          rect.center.dx - text.width / 2,
+          rect.center.dy - text.height / 2,
+        ),
+      );
+      text.dispose();
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_WelcomeSyllables old) => old.palette != palette;
 }

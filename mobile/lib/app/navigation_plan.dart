@@ -85,7 +85,7 @@ abstract final class NavigationPlan {
     ),
     PlannedScreen(
       id: 'G8',
-      title: 'Generator Materi AI',
+      title: 'Studio Kreasi',
       path: '/guru/materi/generator',
       role: AppRole.teacher,
       group: 'Materi',
@@ -102,7 +102,7 @@ abstract final class NavigationPlan {
     ),
     PlannedScreen(
       id: 'G10',
-      title: 'Generator Soal AI',
+      title: 'Studio Kreasi',
       path: '/guru/soal/generator',
       role: AppRole.teacher,
       group: 'Soal',
@@ -210,7 +210,7 @@ abstract final class NavigationPlan {
       path: '/siswa/bacaan',
       role: AppRole.student,
       group: 'Belajar',
-      placement: NavigationPlacement.detail,
+      placement: NavigationPlacement.primary,
     ),
     PlannedScreen(
       id: 'S11',

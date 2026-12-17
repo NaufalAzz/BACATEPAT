@@ -54,6 +54,7 @@ class LearningNarration
         try {
             $row = DB::table($kind === 'material' ? 'materials' : 'questions')->find($id);
             if (!$row) return;
+            if (DB::table('users')->where('id', $row->teacher_id)->where('username', 'like', 'public-demo-%')->exists()) return;
             foreach ($kind === 'material' ? [$row->content] : [$row->prompt, $row->stimulus_text ?? ''] as $text) $this->ensure($text);
         } catch (\Throwable) {
             Log::warning('Learning audio scheduling unavailable', ['kind' => $kind, 'id' => $id]);
@@ -113,14 +114,20 @@ class LearningNarration
     {
         if (trim($text) === '') return ['status' => 'unavailable'];
         $row = DB::table('learning_audio')->where('hash', self::hash($text))->first();
-        if ((!$row || $row->status !== 'ready') && config('learning_audio.supertonic_python')) {
-            $legacy = DB::table('learning_audio')->where('hash', self::geminiHash($text))->where('status', 'ready')->first();
-            if ($legacy && Storage::disk('local')->exists('learning-audio/'.$legacy->hash.'/audio.mp3')) $row = $legacy;
+        if (!$row || $row->status !== 'ready') {
+            foreach ([self::supertonicHash($text), self::geminiHash($text)] as $candidateHash) {
+                $candidate = DB::table('learning_audio')->where('hash', $candidateHash)->where('status', 'ready')->first();
+                if ($candidate && Storage::disk('local')->exists('learning-audio/'.$candidate->hash.'/audio.mp3')) {
+                    $row = $candidate;
+                    break;
+                }
+            }
         }
         if (!$row) return ['status' => 'unavailable'];
         $status = $row->status;
         if ($status === 'ready' && !Storage::disk('local')->exists('learning-audio/'.$row->hash.'/audio.mp3')) $status = 'error';
         return ['status' => $status === 'processing' ? 'pending' : $status, 'version' => $row->hash,
+            'provider' => hash_equals(self::supertonicHash($text), $row->hash) ? 'supertonic-3' : null,
             'available_at' => $row->available_at, 'error_code' => $status === 'error' ? ($row->error_code ?? 'file_missing') : null];
     }
 }

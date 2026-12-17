@@ -66,17 +66,6 @@ class AppPageTransitions extends PageTransitionsBuilder {
     Animation<double> secondaryAnimation,
     Widget child,
   ) {
-    if (route.isFirst || MediaQuery.disableAnimationsOf(context)) return child;
-    final curved = animation.drive(CurveTween(curve: AppMotion.curve));
-    return FadeTransition(
-      opacity: curved,
-      child: SlideTransition(
-        position: Tween<Offset>(
-          begin: const Offset(.045, 0),
-          end: Offset.zero,
-        ).animate(curved),
-        child: child,
-      ),
-    );
+    return child;
   }
 }

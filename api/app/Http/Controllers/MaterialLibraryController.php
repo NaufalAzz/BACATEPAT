@@ -33,7 +33,10 @@ class MaterialLibraryController
         $data=$r->validate(['q'=>'sometimes|string|max:150','aspek'=>'sometimes|exists:learning_aspects,code']);
         $student = $this->student($r);
         $page = app(MaterialLibrary::class)->accessible($student)
-            ->select('materials.*')
+            // List cards only need their summary metadata. In particular, omit
+            // structured lesson blocks until the student opens a lesson.
+            ->select(['materials.id', 'materials.title', 'materials.description', 'materials.content',
+                'materials.aspect_code', 'materials.level', 'materials.estimated_minutes', 'materials.status'])
             ->selectSub(DB::table('material_completions')
                 ->select('completed_at')
                 ->whereColumn('material_id', 'materials.id')

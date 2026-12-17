@@ -25,6 +25,10 @@ class _LoginPageState extends State<LoginPage> {
   final _passwordController = TextEditingController();
   late bool _isTeacher;
   bool _obscurePassword = true;
+  bool _working = false;
+  bool _demoAvailable = false;
+  bool _demoChecking = LearningSession.enabled;
+  String _demoMessage = '';
 
   String get _homePath => _isTeacher ? '/guru' : '/siswa';
 
@@ -32,6 +36,31 @@ class _LoginPageState extends State<LoginPage> {
   void initState() {
     super.initState();
     _isTeacher = widget.role == AppRole.teacher;
+    if (LearningSession.enabled) _checkDemoAvailability();
+  }
+
+  Future<void> _checkDemoAvailability() async {
+    try {
+      final response = await LearningSession.api.request('auth/demo/availability');
+      if (mounted) setState(() => _demoAvailable = response['data']?['available'] == true);
+    } on ApiError {
+      if (mounted) setState(() => _demoMessage = 'Mode demo belum dapat dihubungi.');
+    } finally {
+      if (mounted) setState(() => _demoChecking = false);
+    }
+  }
+
+  Future<void> _enterDemo() async {
+    if (!_demoAvailable || _working || LearningSession.busy) return;
+    setState(() { _working = true; _demoMessage = ''; });
+    try {
+      await LearningSession.startDemo(_isTeacher ? 'guru' : 'siswa');
+      if (mounted) Navigator.pushNamedAndRemoveUntil(context, _homePath, (_) => false);
+    } on ApiError catch (error) {
+      if (mounted) setState(() => _demoMessage = error.message);
+    } finally {
+      if (mounted) setState(() => _working = false);
+    }
   }
 
   @override
@@ -42,6 +71,7 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   Future<void> _enterPreview() async {
+    if (_working) return;
     if (!_formKey.currentState!.validate()) return;
     final store = TeacherDemoStore.instance;
     final username = _usernameController.text.trim();
@@ -49,6 +79,7 @@ class _LoginPageState extends State<LoginPage> {
     if (LearningSession.enabled) {
       if (LearningSession.busy) return;
       final path = _homePath;
+      setState(() => _working = true);
       try {
         await LearningSession.login(
           username,
@@ -63,6 +94,8 @@ class _LoginPageState extends State<LoginPage> {
           ScaffoldMessenger.of(context)
               .showSnackBar(SnackBar(content: Text(e.message)));
         }
+      } finally {
+        if (mounted) setState(() => _working = false);
       }
       return;
     }
@@ -96,11 +129,6 @@ class _LoginPageState extends State<LoginPage> {
         content: Text('Nama pengguna atau kata sandi tidak sesuai.'),
       ),
     );
-  }
-
-  void _simulateExpiredSession() {
-    AppSession.end();
-    Navigator.pushNamedAndRemoveUntil(context, '/welcome', (_) => false);
   }
 
   @override
@@ -298,7 +326,7 @@ class _LoginPageState extends State<LoginPage> {
           constraints: const BoxConstraints(minHeight: 56),
           child: FilledButton(
             key: const ValueKey('login-submit'),
-            onPressed: _enterPreview,
+            onPressed: _working ? null : _enterPreview,
             style: FilledButton.styleFrom(
               backgroundColor: _isTeacher
                   ? ThemePalette.of(context)
@@ -317,7 +345,7 @@ class _LoginPageState extends State<LoginPage> {
               children: [
                 Flexible(
                   child: Text(
-                    _isTeacher
+                    _working ? 'Sedang masuk…' : _isTeacher
                         ? 'Masuk ke ruang guru'
                         : 'Masuk ke ruang belajar',
                     style: const TextStyle(
@@ -332,65 +360,31 @@ class _LoginPageState extends State<LoginPage> {
             ),
           ),
         ),
-        const SizedBox(height: 10),
-        TextButton(
-          onPressed: LearningSession.enabled
-              ? null
-              : () {
-                  _usernameController.text = _isTeacher
-                      ? 'guru-demo'
-                      : 'andi.1a';
-                  _passwordController.text = 'demo';
-                  _enterPreview();
-                },
-          child: Text(
-            LearningSession.enabled
-                ? 'Gunakan akun dari pengelola'
-                : 'Gunakan akun demo',
-            style: TextStyle(
-              color: _isTeacher
-                  ? ThemePalette.of(context).resolve(ReferenceDesign.teacher)
-                  : ThemePalette.of(context).primary,
-              decoration: TextDecoration.underline,
-              fontWeight: FontWeight.w800,
-            ),
+        const SizedBox(height: 18),
+        Row(children: [
+          const Expanded(child: Divider()),
+          Padding(padding: const EdgeInsets.symmetric(horizontal: 12), child: Text('atau', style: TextStyle(color: ThemePalette.of(context).mutedText))),
+          const Expanded(child: Divider()),
+        ]),
+        const SizedBox(height: 14),
+        OutlinedButton(
+          key: const ValueKey('login-demo'),
+          onPressed: _demoAvailable && !_working ? _enterDemo : null,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: Text(_working ? 'Menyiapkan akun demo…' : _isTeacher
+                ? 'Login dengan akun demo guru' : 'Login dengan akun demo siswa'),
           ),
         ),
-        const SizedBox(height: 200),
-        Wrap(
-          alignment: WrapAlignment.center,
-          spacing: 4,
-          runSpacing: 0,
-          children: [
-            TextButton(
-              onPressed: _showInvalidLogin,
-              style: TextButton.styleFrom(
-                foregroundColor: ThemePalette.of(context).secondary,
-                padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 2),
-                minimumSize: const Size(30, 28),
-                textStyle: const TextStyle(
-                  fontSize: 9,
-                  decoration: TextDecoration.underline,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              child: const Text('Simulasi kredensial salah'),
-            ),
-            TextButton(
-              onPressed: _simulateExpiredSession,
-              style: TextButton.styleFrom(
-                foregroundColor: ThemePalette.of(context).secondary,
-                padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 2),
-                minimumSize: const Size(30, 28),
-                textStyle: const TextStyle(
-                  fontSize: 9,
-                  decoration: TextDecoration.underline,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              child: const Text('Simulasi sesi berakhir'),
-            ),
-          ],
+        const SizedBox(height: 8),
+        Text(
+          _demoMessage.isNotEmpty ? _demoMessage : _demoChecking
+              ? 'Memeriksa mode demo…' : !_demoAvailable
+              ? 'Mode demo belum diaktifkan pada server ini.' : _isTeacher
+              ? 'Jelajahi fitur guru tanpa perlu mendaftar.'
+              : 'Coba BACATEPAT tanpa perlu mendaftar.',
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 12, color: ThemePalette.of(context).mutedText),
         ),
         const SizedBox(height: 12),
         Divider(height: 1, color: ThemePalette.of(context).tone(0xFFDDE5E2)),
@@ -418,7 +412,7 @@ class _LoginPageState extends State<LoginPage> {
                   minimumSize: const Size(48, 36),
                 ),
                 child: Text(
-                  _isTeacher ? 'Buka demo Siswa  ›' : 'Buka demo Guru  ›',
+                  _isTeacher ? 'Login Siswa  ›' : 'Login Guru  ›',
                   style: TextStyle(
                     color: ThemePalette.of(context).secondary,
                     fontSize: 11,

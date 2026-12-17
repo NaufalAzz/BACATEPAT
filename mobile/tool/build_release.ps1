@@ -3,6 +3,7 @@ param(
     [string]$Config = 'config/production.local.json',
     [string]$BuildName,
     [int]$BuildNumber = 0,
+    [switch]$Arm64,
     [switch]$CheckOnly
 )
 $ErrorActionPreference = 'Stop'
@@ -21,8 +22,18 @@ if (![Uri]::TryCreate([string]$settings.API_BASE_URL, [UriKind]::Absolute, [ref]
 if ($Target -ne 'web' -and !$env:BACATEPAT_APPLICATION_ID -and !$env:ORG_GRADLE_PROJECT_BACATEPAT_APPLICATION_ID) {
     throw 'Production build blocked: the owner-approved application ID is required.'
 }
+if ($Arm64 -and $Target -ne 'apk') { throw '-Arm64 hanya berlaku untuk target apk.' }
+if ($Target -ne 'web') {
+    try {
+        $probe = Invoke-RestMethod -Method Get -Uri ($apiUri.ToString().TrimEnd('/') + '/health') -TimeoutSec 10
+        if ($probe.service -ne 'bacatepat' -or $probe.status -ne 'ok') { throw 'respons health tidak sesuai' }
+    } catch {
+        throw 'Production APK blocked: API HTTPS belum terverifikasi pada /api/v1/health.'
+    }
+}
 if ($CheckOnly) { Write-Output 'Production build input validation passed. Signing, hosting and device readiness require separate verification.'; exit 0 }
 $arguments = @('build', $Target, '--release', "--dart-define-from-file=$configFile")
+if ($Arm64) { $arguments += @('--split-per-abi', '--target-platform', 'android-arm64') }
 if ($BuildName) { $arguments += "--build-name=$BuildName" }
 if ($BuildNumber -gt 0) { $arguments += "--build-number=$BuildNumber" }
 Push-Location $mobileRoot

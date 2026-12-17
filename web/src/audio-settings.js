@@ -16,6 +16,10 @@ export function installAudioSettings(){
   panel=document.createElement('dialog');panel.className='audio-settings-panel';panel.setAttribute('aria-labelledby','audio-settings-title');
   panel.innerHTML=`<div class="audio-settings-grip" aria-hidden="true"></div><header><div><p>SESUAIKAN UNTUKMU</p><h2 id="audio-settings-title">Atur suara</h2></div><button type="button" data-settings-close aria-label="Tutup pengaturan suara">×</button></header><p class="audio-settings-intro">Pilih suara yang nyaman untukmu.</p><section class="audio-volume-section"><div class="audio-settings-label"><h3>Volume</h3><output data-volume-value for="learning-volume">100%</output></div><div class="audio-volume-control"><button type="button" data-audio-mute aria-label="Matikan suara">${speaker(false)}</button><div class="audio-volume-slider"><svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="audio-volume-track" width="100" height="8" rx="4"/><rect data-volume-fill width="100" height="8" rx="4"/></svg><input id="learning-volume" type="range" min="0" max="100" step="1" value="100" aria-label="Volume audio"></div>${speaker(false)}</div><p data-mute-status class="audio-settings-hint">Suara aktif</p></section><section class="audio-speed-section"><div class="audio-settings-label"><h3>Kecepatan membaca</h3><span data-speed-label>Biasa</span></div><div class="audio-speed-options" role="group" aria-label="Kecepatan membaca">${audioSpeeds.map((speed,i)=>`<button type="button" data-audio-speed="${speed}" aria-pressed="${speed===1}"><strong>${speed}×</strong><span>${labels[i]}</span><i aria-hidden="true">✓</i></button>`).join('')}</div></section><footer><button type="button" data-audio-reset><span aria-hidden="true">↺</span>Kembalikan ke default</button><p>Rekamanmu tetap memakai suara asli.</p><p class="audio-settings-error" data-settings-error role="status"></p></footer>`;
   document.body.append(panel);
+  const autoRead=document.createElement('label');
+  autoRead.className='audio-auto-read';
+  autoRead.innerHTML='<input type="checkbox" data-audio-auto-read><span>Baca soal otomatis<small>Satu kali saat soal ditampilkan.</small></span>';
+  panel.querySelector('footer').before(autoRead);
   const sync=()=>{
     const percent=Math.round(preferences.effectiveVolume*100),muted=percent===0;
     panel.querySelector('[data-volume-value]').textContent=`${percent}%`;
@@ -27,10 +31,12 @@ export function installAudioSettings(){
     panel.querySelector('[data-speed-label]').textContent=labels[audioSpeeds.indexOf(preferences.speed)];
     panel.querySelectorAll('[data-audio-speed]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.audioSpeed)===preferences.speed)));
     panel.querySelector('[data-settings-error]').textContent=preferences.error;
+    panel.querySelector('[data-audio-auto-read]').checked=preferences.autoReadQuestions;
   };
   preferences.addEventListener('change',sync);sync();
   panel.querySelector('input').addEventListener('input',e=>preferences.apply({volume:Number(e.target.value)/100,muted:false}));
   panel.querySelector('[data-audio-mute]').onclick=()=>preferences.toggleMute();
+  panel.querySelector('[data-audio-auto-read]').onchange=e=>preferences.apply({autoReadQuestions:e.target.checked});
   panel.querySelector('[data-audio-reset]').onclick=()=>preferences.reset();
   panel.querySelectorAll('[data-audio-speed]').forEach(b=>b.onclick=()=>preferences.apply({speed:Number(b.dataset.audioSpeed)}));
   panel.querySelector('[data-settings-close]').onclick=()=>closeAudioSettings();

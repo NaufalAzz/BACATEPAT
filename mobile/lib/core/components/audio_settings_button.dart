@@ -108,7 +108,9 @@ class AudioSettingsButton extends StatelessWidget {
         minimumSize: const Size(44, 44),
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         padding: const EdgeInsets.symmetric(horizontal: 11),
-        side: BorderSide(color: ThemePalette.of(context).strokeTone(0xFFC5D9CF)),
+        side: BorderSide(
+          color: ThemePalette.of(context).strokeTone(0xFFC5D9CF),
+        ),
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.only(
             topLeft: Radius.circular(18),
@@ -150,7 +152,9 @@ class _AudioSettingsPanel extends StatelessWidget {
       return Material(
         color: ThemePalette.of(context).fill(ThemePalette.of(context).surface),
         shape: RoundedRectangleBorder(
-          side: BorderSide(color: ThemePalette.of(context).strokeTone(0xFFC5D9CF)),
+          side: BorderSide(
+            color: ThemePalette.of(context).strokeTone(0xFFC5D9CF),
+          ),
           borderRadius: sheet
               ? const BorderRadius.only(
                   topLeft: Radius.circular(32),
@@ -457,7 +461,15 @@ class _AudioSettingsPanel extends StatelessWidget {
                       );
                     }),
                   ),
-                  const SizedBox(height: 22),
+                  const SizedBox(height: 16),
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: const Text('Baca soal otomatis'),
+                    subtitle: const Text('Satu kali saat soal ditampilkan.'),
+                    value: preferences.autoReadQuestions,
+                    onChanged: (value) =>
+                        preferences.update(autoReadQuestions: value),
+                  ),
                   Divider(height: 1, color: ThemePalette.of(context).outline),
                   const SizedBox(height: 8),
                   TextButton.icon(

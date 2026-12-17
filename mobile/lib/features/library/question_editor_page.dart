@@ -1,4 +1,4 @@
-import 'dart:convert';
+import '../../core/api/public_question_data.dart';
 
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
@@ -85,10 +85,7 @@ class _QuestionEditorState extends State<QuestionEditorPage> {
                   'guru/soal/${widget.id}',
                 ))['data']
                 as Map<String, dynamic>;
-        final raw = q['assessment'];
-        final a = raw is String
-            ? jsonDecode(raw) as Map<String, dynamic>
-            : raw as Map<String, dynamic>? ?? {};
+        final a = publicQuestionRules(q['assessment']);
         type = structuredQuestionTypes[q['question_type']]!.$1;
         aspect = q['aspect_code'] as String;
         level = q['level'] as int;

@@ -215,6 +215,18 @@ class BacaTepatApi {
     return result['data']['user'] as Map<String, dynamic>;
   }
 
+  Future<Map<String, dynamic>> startDemo(String role) async {
+    final result = await request('auth/demo/start', body: {'role': role});
+    final data = result['data'] as Map<String, dynamic>;
+    final user = data['user'] as Map<String, dynamic>;
+    if (user['role'] != role || user['demo']?['active'] != true) {
+      throw const ApiError('Peran akun demo tidak sesuai.', 0);
+    }
+    _token = data['token'] as String;
+    await storage.write(key: storageKey, value: _token);
+    return user;
+  }
+
   Future<void> logout() async {
     try {
       await request('auth/logout', body: {});
