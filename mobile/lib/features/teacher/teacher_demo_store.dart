@@ -780,7 +780,10 @@ final class TeacherDemoStore extends ChangeNotifier {
     return student != null && canTeacherAccessClass(teacherId, student.classId);
   }
 
-  List<DemoQuestion> practiceQuestionsForMaterial(int materialId) {
+  List<DemoQuestion> practiceQuestionsForMaterial(
+    int materialId, {
+    String questionType = 'Pilihan ganda',
+  }) {
     final material = materialById(materialId);
     if (material == null || material.status != 'aktif') return const [];
     return questions
@@ -789,7 +792,7 @@ final class TeacherDemoStore extends ChangeNotifier {
               question.materialId == material.id &&
               question.aspect == material.aspect &&
               question.level == material.level &&
-              question.type == 'Pilihan ganda' &&
+              question.type == questionType &&
               question.canBeUsedFor('latihan', materials: materials),
         )
         .toList(growable: false);

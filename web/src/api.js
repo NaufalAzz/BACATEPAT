@@ -14,8 +14,8 @@ const responseMessage=(status,body,headers)=>{
   return `Permintaan gagal (${status}). Coba lagi.`;
 };
 export class Api {
-  constructor(base='/api/v1',storage=globalThis.sessionStorage){this.base=base.replace(/\/$/,'');this.storage=storage;this.token=storage?.getItem('bacatepat.token')||'';this.inflight=new Map();this.readCache=new Map();this.navigationSignal=null;this.cacheVersion=0;}
-  setToken(token){this.clearReadCache();this.token=token;token?this.storage?.setItem('bacatepat.token',token):this.storage?.removeItem('bacatepat.token');}
+  constructor(base='/api/v1',storage=globalThis.sessionStorage){this.base=base.replace(/\/$/,'');this.storage=storage;this.token=storage?.getItem('bacatepat.token')||'';this.inflight=new Map();this.readCache=new Map();this.navigationSignal=null;this.cacheVersion=0;this.cacheScope=0;}
+  setToken(token){this.clearReadCache();this.cacheScope++;this.token=token;token?this.storage?.setItem('bacatepat.token',token):this.storage?.removeItem('bacatepat.token');}
   clearReadCache(){this.cacheVersion++;this.readCache.clear();}
   setNavigationSignal(signal){this.navigationSignal=signal||null;}
   request(route,options={}) {
@@ -27,7 +27,7 @@ export class Api {
   sharedGet(route,options) {
     const {signal}=options;
     if(signal?.aborted)return Promise.reject(new ApiError('Permintaan halaman dibatalkan.'));
-    const key=`${this.token}\u0000${this.base}\u0000${route}`;
+    const cacheScope=this.cacheScope,key=`${cacheScope}\u0000${this.base}\u0000${route}`;
     const cached=this.readCache.get(key);
     if(cached&&cached.expires>Date.now())return Promise.resolve(this.copy(cached.value));
     if(cached)this.readCache.delete(key);
@@ -37,7 +37,7 @@ export class Api {
       const cacheVersion=this.cacheVersion;
       flight={controller,subscribers:0,settled:false,promise:null};
       flight.promise=this.perform(route,{...options,signal:controller.signal}).then(value=>{
-        if(route==='auth/learning-data'&&this.cacheVersion===cacheVersion&&this.token===key.split('\u0000',1)[0]){
+        if(route==='auth/learning-data'&&this.cacheVersion===cacheVersion&&this.cacheScope===cacheScope){
           this.readCache.set(key,{expires:Date.now()+1200,value:this.copy(value)});
         }
         return value;

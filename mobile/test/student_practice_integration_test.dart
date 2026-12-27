@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter/services.dart';
+import 'package:mobile/app/learning_route_observer.dart';
 import 'package:mobile/features/student/practice/student_practice_pages.dart';
+import 'package:mobile/features/student/audio/student_audio_page.dart';
 import 'package:mobile/features/student/student_demo_store.dart';
 import 'package:mobile/features/teacher/teacher_demo_store.dart';
 import 'package:mobile/app/app_session.dart';
+import 'package:mobile/core/api/learning_session.dart';
 
 void main() {
   test('audio latihan memakai rekaman kata dari katalog lokal', () {
@@ -16,9 +20,148 @@ void main() {
   final studentStore = StudentDemoStore.instance;
 
   setUp(() {
+    LearningSession.isDemo = false;
+    LearningSession.demoExpiresAt = null;
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('bacatepat/device_permissions'),
+          null,
+        );
     studentStore.resetForTests();
     AppSession.startStudent(user: 101, student: 1);
   });
+
+  testWidgets(
+    'demo oral-reading opens the real local recorder behind separate guardian consent',
+    (tester) async {
+      final material = teacherStore.materials.firstWhere(
+        (item) => item.status == 'aktif',
+      );
+      final questionId = teacherStore.saveQuestion(
+        prompt: 'Baca kalimat pendek.',
+        aspect: material.aspect,
+        level: material.level,
+        type: 'Baca lisan',
+        materialId: material.id,
+        targetText: 'Budi baca buku.',
+        usage: 'latihan',
+        status: 'disetujui',
+      );
+      expect(teacherStore.setQuestionStatus(questionId, 'disetujui'), isTrue);
+      final historyCount = studentStore.practiceHistory.length;
+      LearningSession.isDemo = true;
+      LearningSession.demoExpiresAt = DateTime.now().add(
+        const Duration(hours: 1),
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: StudentExercisePage(
+              materialId: material.id,
+              oralReadingOnly: true,
+            ),
+          ),
+          navigatorObservers: [learningRouteObserver],
+          onGenerateRoute: (settings) {
+            if (settings.name == '/siswa/rekaman') {
+              return MaterialPageRoute<void>(
+                settings: settings,
+                builder: (_) => Scaffold(
+                  body: StudentRecordingPage(
+                    demoQuestion: settings.arguments as DemoQuestion,
+                  ),
+                ),
+              );
+            }
+            return null;
+          },
+        ),
+      );
+      expect(find.textContaining('BACA LISAN'), findsOneWidget);
+      expect(find.text('Budi baca buku.'), findsOneWidget);
+      await tester.ensureVisible(find.text('Rekam bacaan'));
+      expect(find.text('Rekam bacaan'), findsOneWidget);
+      await tester.tap(find.text('Rekam bacaan'));
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey('oral-reading-demo-notice')),
+        findsOneWidget,
+      );
+      expect(
+        find.text(
+          'Mode Demo \u2014 Rekaman hanya digunakan sementara di perangkat ini dan tidak dikirim ke server.',
+        ),
+        findsOneWidget,
+      );
+      var permissionChecks = 0;
+      var microphonePermission = 'denied';
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(
+            const MethodChannel('bacatepat/device_permissions'),
+            (call) async {
+              permissionChecks++;
+              return call.method == 'microphoneStatus'
+                  ? microphonePermission
+                  : null;
+            },
+          );
+      await tester.tap(find.byKey(const ValueKey('record-start')));
+      await tester.pumpAndSettle();
+      expect(find.text('Persetujuan orang tua atau wali'), findsOneWidget);
+      expect(find.text('Setujui dan lanjutkan'), findsOneWidget);
+      expect(
+        tester
+            .widget<FilledButton>(
+              find.widgetWithText(FilledButton, 'Setujui dan lanjutkan'),
+            )
+            .onPressed,
+        isNull,
+      );
+      expect(
+        permissionChecks,
+        0,
+        reason: 'device permission must wait for guardian confirmation',
+      );
+      await tester.tap(find.byType(CheckboxListTile));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Setujui dan lanjutkan'));
+      await tester.pumpAndSettle();
+      expect(find.text('Izin mikrofon'), findsOneWidget);
+      expect(permissionChecks, 1);
+      await tester.tap(find.text('Nanti saja'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Wali menyetujui rekaman lokal untuk halaman ini'),
+        findsOneWidget,
+        reason: 'dialog routes must not clear guardian consent',
+      );
+      expect(find.byKey(const ValueKey('record-start')), findsOneWidget);
+      expect(find.text('Coba Rekam Lagi'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('record-start')));
+      await tester.pumpAndSettle();
+      expect(find.text('Izin mikrofon'), findsOneWidget);
+      await tester.tap(find.text('Nanti saja'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('record-start')), findsOneWidget);
+      expect(find.text('Coba Rekam Lagi'), findsOneWidget);
+      microphonePermission = 'blocked';
+      await tester.tap(find.byKey(const ValueKey('record-start')));
+      await tester.pumpAndSettle();
+      expect(find.text('Buka pengaturan'), findsOneWidget);
+      await tester.tap(find.text('Buka pengaturan'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('record-start')), findsOneWidget);
+      expect(find.text('Coba Rekam Lagi'), findsOneWidget);
+      expect(find.textContaining('Akses mikrofon diblokir.'), findsOneWidget);
+      expect(studentStore.practiceHistory.length, historyCount);
+      expect(
+        find.byKey(const ValueKey('oral-reading-demo-notice')),
+        findsOneWidget,
+      );
+      expect(teacherStore.deleteQuestion(questionId), isTrue);
+      LearningSession.isDemo = false;
+    },
+  );
 
   test(
     'approved teacher questions are filtered for the exact material and use',

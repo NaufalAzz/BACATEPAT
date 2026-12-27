@@ -15,6 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
         App\Console\Commands\ActivateReviewedSupertonicAudio::class,
     ])
     ->withMiddleware(function ($middleware): void {
+        $middleware->api(append: [App\Http\Middleware\PrivateApiResponses::class]);
         $middleware->redirectGuestsTo(
             fn (Request $request) => $request->is('api/*') ? null : route('login'),
         );

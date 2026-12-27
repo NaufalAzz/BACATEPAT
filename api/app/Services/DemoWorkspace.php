@@ -19,19 +19,21 @@ class DemoWorkspace
     {
         abort_unless(config('demo.enabled'), 503, 'Mode demo belum tersedia.');
         abort_unless(in_array($role, ['guru', 'siswa'], true), 422);
-        $locked = DB::selectOne("SELECT GET_LOCK('bacatepat_demo_create', 3) AS acquired");
+        // This lock protects only the short capacity reservation transaction, not fixture seeding.
+        $locked = DB::selectOne("SELECT GET_LOCK('bacatepat_demo_create', 20) AS acquired");
         abort_unless((int) ($locked->acquired ?? 0) === 1, 503, 'Ruang demo sedang disiapkan. Coba lagi.');
+        $sessionId = (string) Str::uuid();
+        $suffix = Str::lower(Str::random(18));
+        $expiresAt = now()->addMinutes(config('demo.ttl_minutes'));
+        $unusablePasswordHash = Hash::make(Str::random(64));
         try {
-            $this->cleanup(3);
             abort_if(DB::table('demo_sessions')->where('expires_at', '>', now())->count() >= config('demo.max_active_sessions'),
                 503, 'Ruang demo sedang penuh. Coba lagi nanti.');
-            return DB::transaction(function () use ($role) {
-                $sessionId = (string) Str::uuid();
-                $suffix = Str::lower(Str::random(18));
-                // These generated accounts are reachable only through this session's
-                // bearer token. Their shared, unexposed random password is never used
-                // for login; hash it once instead of doing sixteen CPU-expensive hashes.
-                $unusablePasswordHash = Hash::make(Str::random(64));
+            [$teacher, $studentUser, $student, $classes, $studentsByClass] = DB::transaction(function () use (
+                $role, $sessionId, $suffix, $expiresAt, $unusablePasswordHash,
+            ) {
+                // Reserve capacity atomically, then release the global lock before
+                // building the independent workspace so concurrent demos can seed safely.
                 $teacher = DB::table('users')->insertGetId([
                     'name' => 'Maya Puspita', 'username' => 'public-demo-g-'.$suffix,
                     'password_hash' => $unusablePasswordHash, 'role' => 'guru', 'status' => 'aktif',
@@ -58,7 +60,7 @@ class DemoWorkspace
                 DB::table('demo_sessions')->insert([
                     'id' => $sessionId, 'role' => $role, 'teacher_user_id' => $teacher,
                     'student_user_id' => $studentUser,
-                    'expires_at' => now()->addMinutes(config('demo.ttl_minutes')),
+                    'expires_at' => $expiresAt,
                     'created_at' => now(), 'updated_at' => now(),
                 ]);
                 $roster = [
@@ -72,30 +74,63 @@ class DemoWorkspace
                     ['Salsa Amelia', 3, 'Rani Amelia'],
                 ];
                 $studentsByClass = [1 => [$student], 2 => [], 3 => []];
+                $rosterUsers = [];
+                foreach (array_slice($roster, 1) as $index => [$name]) $rosterUsers[] = [
+                    'name' => $name, 'username' => 'public-demo-s-'.$suffix.'-'.($index + 2),
+                    'password_hash' => $unusablePasswordHash, 'role' => 'siswa', 'status' => 'aktif',
+                ];
+                DB::table('users')->insert($rosterUsers);
+                $rosterUserByName = DB::table('users')->whereIn('username', array_column($rosterUsers, 'username'))
+                    ->get(['id', 'username'])->keyBy('username');
+                $rosterProfiles = [];
                 foreach (array_slice($roster, 1) as $index => [$name, $grade, $guardian]) {
-                    $userId = DB::table('users')->insertGetId([
-                        'name' => $name, 'username' => 'public-demo-s-'.$suffix.'-'.($index + 2),
-                        'password_hash' => $unusablePasswordHash, 'role' => 'siswa', 'status' => 'aktif',
-                    ]);
-                    $studentId = DB::table('students')->insertGetId([
-                        'user_id' => $userId, 'current_class_id' => $classes[$grade],
+                    $userId = (int) $rosterUserByName->get($rosterUsers[$index]['username'])->id;
+                    $rosterProfiles[] = ['user_id' => $userId, 'current_class_id' => $classes[$grade],
                         'guardian_name' => $guardian, 'parent_consent' => 0, 'ai_consent' => 0,
-                        'teacher_support_required' => in_array($name, ['Bima Aditya', 'Dimas Saputra', 'Farhan Akbar'], true),
-                    ]);
-                    DB::table('student_class_memberships')->insert([
-                        'student_id' => $studentId, 'class_id' => $classes[$grade],
-                        'started_at' => now()->startOfYear(), 'recorded_by_teacher_id' => $teacher,
-                    ]);
+                        'teacher_support_required' => in_array($name, ['Bima Aditya', 'Dimas Saputra', 'Farhan Akbar'], true)];
+                }
+                DB::table('students')->insert($rosterProfiles);
+                $rosterStudentByUser = DB::table('students')->whereIn('user_id', array_column($rosterProfiles, 'user_id'))
+                    ->get(['id', 'user_id'])->keyBy('user_id');
+                $memberships = [];
+                foreach (array_slice($roster, 1) as $index => [$name, $grade]) {
+                    $studentId = (int) $rosterStudentByUser->get($rosterProfiles[$index]['user_id'])->id;
+                    $memberships[] = ['student_id' => $studentId, 'class_id' => $classes[$grade],
+                        'started_at' => now()->startOfYear(), 'recorded_by_teacher_id' => $teacher];
                     $studentsByClass[$grade][] = $studentId;
                 }
-                $this->seed($teacher, $student, $classes, $studentsByClass, $role === 'guru');
-                $user = User::findOrFail($role === 'guru' ? $teacher : $studentUser);
-                $token = $user->createToken('BACATEPAT Demo Website', ['demo'], now()->addMinutes(config('demo.ttl_minutes')));
-                return ['token' => $token->plainTextToken, 'user' => $user,
-                    'expires_at' => DB::table('demo_sessions')->where('id', $sessionId)->value('expires_at')];
+                DB::table('student_class_memberships')->insert($memberships);
+                return [$teacher, $studentUser, $student, $classes, $studentsByClass];
             });
         } finally {
             DB::select("SELECT RELEASE_LOCK('bacatepat_demo_create')");
+        }
+
+        try {
+            // Demo fixtures are isolated per session. Retry only bounded InnoDB
+            // serialization/deadlock failures; never retry validation or capacity errors.
+            for ($attempt = 1; ; $attempt++) {
+                try {
+                    DB::transaction(fn () => $this->seed($teacher, $student, $classes, $studentsByClass, $role === 'guru'), 1);
+                    break;
+                } catch (\Illuminate\Database\QueryException $failure) {
+                    $state = $failure->errorInfo[0] ?? $failure->getCode();
+                    $driverCode = (int) ($failure->errorInfo[1] ?? 0);
+                    $retryable = $state === '40001' || $driverCode === 1213;
+                    if (! $retryable || $attempt >= 6) throw $failure;
+                    usleep(($attempt * 40_000) + random_int(10_000, 90_000));
+                }
+            }
+                $user = User::findOrFail($role === 'guru' ? $teacher : $studentUser);
+                $token = $user->createToken('BACATEPAT Demo Website', ['demo'], now()->addMinutes(config('demo.ttl_minutes')));
+            return ['token' => $token->plainTextToken, 'user' => $user, 'expires_at' => $expiresAt];
+        } catch (\Throwable $failure) {
+            $session = DB::table('demo_sessions')->where('id', $sessionId)->first();
+            if ($session) {
+                try { $this->purge($session); }
+                catch (\Throwable $cleanupFailure) { report($cleanupFailure); }
+            }
+            throw $failure;
         }
     }
 

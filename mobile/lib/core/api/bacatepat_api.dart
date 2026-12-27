@@ -91,6 +91,10 @@ class BacaTepatApi {
       throw const ApiError('Server belum merespons. Coba lagi.', 0);
     }
     await _checkSession(response.statusCode);
+    if (response.statusCode >= 400) {
+      // Keep diagnostics useful without logging tokens, query values, or payloads.
+      debugPrint('BACATEPAT API ${method ?? (body == null ? 'GET' : 'POST')} ${uri.path} HTTP ${response.statusCode}');
+    }
     if (response.statusCode >= 500 && response.statusCode != 503) {
       throw const ApiError('Terjadi gangguan pada server.', 500);
     }

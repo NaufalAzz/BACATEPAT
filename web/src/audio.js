@@ -6,6 +6,8 @@ export class LocalAudio extends EventTarget {
   stop(){this.serial++;this.request?.abort();this.request=null;if(this.player){this.player.pause();this.player.removeAttribute('src');this.player.load();this.player=null;}if(this.url){URL.revokeObjectURL(this.url);this.url=null;}this.update('idle');}
   async play(src,key=src){this.stop();const id=this.serial;this.key=key;const p=this.factory();this.player=p;p.preload='metadata';p.src=src;this.applyPreferences();this.update('loading');
     p.onended=()=>{if(id===this.serial)this.update('replay');};
+    p.onplay=()=>{if(id===this.serial)this.update('playing');};
+    p.onpause=()=>{if(id===this.serial&&p.currentTime>0&&!p.ended)this.update('paused');};
     p.onerror=()=>{if(id===this.serial)this.update('error',`Audio gagal dimuat (kode ${p.error?.code||'tidak diketahui'}). Coba ulang.`);};
     try{await p.play();if(id===this.serial)this.update('playing');}catch(e){if(id===this.serial)this.update('error',e.name==='NotAllowedError'?'Tekan tombol untuk memutar audio.':p.error?.code?`Audio gagal dimuat (kode ${p.error.code}). Coba ulang.`:`Audio tidak dapat diputar: ${e.message}`);}
   }

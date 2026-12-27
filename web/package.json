@@ -7,7 +7,7 @@
     "dev": "node tool/server.mjs",
     "build": "node tool/build.mjs",
     "preview": "node tool/server.mjs --release",
-    "test": "node test/core.test.mjs && node test/narration.test.mjs && node test/theme.test.mjs && node test/api-performance.test.mjs",
+    "test": "node test/core.test.mjs && node test/narration.test.mjs && node test/theme.test.mjs && node test/api-performance.test.mjs && node test/deployment-bundle.test.mjs && node test/oral-reading.test.mjs",
     "lint": "node tool/check.mjs"
   },
   "engines": { "node": ">=20" }

@@ -3,12 +3,16 @@ import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {existsSync} from 'node:fs';
+import {validateDist} from './validate-dist.mjs';
+import {qrSvg} from './qr-svg.mjs';
 export const root = path.resolve(fileURLToPath(new URL('../', import.meta.url)));
 if(existsSync(path.join(root,'.env')))process.loadEnvFile(path.join(root,'.env'));
 export async function assets(target = path.join(root, 'public')) {
   const mobile = path.join(root, '../mobile/assets');
   await mkdir(target, {recursive:true});
   for (const dir of ['fonts','images/reference']) await cp(path.join(mobile,dir),path.join(target,'assets',dir),{recursive:true});
+  await cp(path.join(root,'assets'),path.join(target,'assets'),{recursive:true});
+  await writeFile(path.join(target,'assets/android-download-qr.svg'),qrSvg('https://bacatepat.web.id/unduh/android'));
   for(const kind of ['letters','words'])await mkdir(path.join(target,'assets/audio/alphabet',kind),{recursive:true});
   for(const file of ['catalog.json','DISTRIBUTION.md','NOTICE.txt','LICENSE-Libra-TTS.txt']) {
     try{await cp(path.join(mobile,'audio/alphabet',file),path.join(target,'assets/audio/alphabet',file));}catch(e){if(e.code!=='ENOENT')throw e;}
@@ -60,7 +64,7 @@ export function config(env=process.env) {
   const approved=env.ANDROID_RELEASE_APPROVED==='true';
   const androidRelease={available:approved&&releaseEntries.length>0,releases:releaseEntries,version:releaseVersion,notes:releaseNotes};
   if(approved&&releaseEntries.length===1)Object.assign(androidRelease,releaseEntries[0]);
-  return {apiBase:base, environment:env.APP_ENV||'development',androidRelease};
+  return {apiBase:base,siteUrl:env.PUBLIC_SITE_URL?.trim()||'https://bacatepat.web.id/',environment:env.APP_ENV||'development',androidRelease};
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)) {
   const cfg=config(); const dist=path.join(root,'dist');
@@ -74,6 +78,7 @@ if(process.argv[1]===fileURLToPath(import.meta.url)) {
   const hashes=await assets(dist);
   await writeFile(path.join(dist,'config.json'),JSON.stringify(cfg));
   await writeFile(path.join(dist,'asset-version.json'),JSON.stringify({codeVersion,version:createHash('sha256').update(JSON.stringify(hashes)).digest('hex')}));
+  await validateDist(dist);
   const oldBundles=(await readdir(dist,{withFileTypes:true}))
     .filter(entry=>entry.isDirectory()&&/^src-[a-f0-9]{16}$/.test(entry.name)&&entry.name!==bundle);
   const previous=await Promise.all(oldBundles.map(async entry=>({name:entry.name,modified:(await stat(path.join(dist,entry.name))).mtimeMs})));

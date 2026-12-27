@@ -122,7 +122,7 @@ function login(role){const teacher=role==='guru';app.innerHTML=`<main id="main" 
 async function render(){teacherDrawerOpen=false;closeMaterialMedia();closeAudioSettings(true);soundEffects.stop();const epoch=++state.epoch;activeRequest?.abort();activeRequest=new AbortController();api.setNavigationSignal(activeRequest.signal);audio.stop();mic.cancel();if(dialog.open)dialog.close();state.route=location.hash.slice(1)||'/';const teacher=state.route.startsWith('/guru')||state.route==='/login/guru';document.body.classList.toggle('teacher',teacher);document.title='BACATEPAT';
   if(!cfg){app.innerHTML='<main id="main" class="fullpage"><h1>Konfigurasi website belum tersedia.</h1><p>Periksa config.json dan konfigurasi API pada deployment.</p><a class="btn" href="/">Muat ulang</a></main>';return;}
   if(state.route==='/'){app.innerHTML=welcome();return;}
-  if(state.route==='/unduh/android'){document.title='Unduh BACATEPAT untuk Android';app.innerHTML=androidDownloadPage(cfg.androidRelease);return;}
+  if(state.route==='/unduh/android'){document.title='Unduh BACATEPAT untuk Android';app.innerHTML=androidDownloadPage(cfg.androidRelease,cfg.siteUrl);return;}
   if(state.route.startsWith('/login/')){login(teacher?'guru':'siswa');return;}
   if(state.user){if(!app.querySelector('.shell'))mountPage(loadingContent(state.route),teacher);}else app.innerHTML='<main id="main" class="fullpage"><p role="status">Memuat ruang belajar…</p></main>';
   try{

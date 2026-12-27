@@ -16,6 +16,7 @@ abstract final class LearningSession {
   static int get generation => _generation;
   static bool busy = false;
   static bool isDemo = false;
+  static DateTime? demoExpiresAt;
 
   static Future<void> login(
     String username,
@@ -51,6 +52,10 @@ abstract final class LearningSession {
   static Future<void> _start(Map<String, dynamic> user) async {
     try {
       isDemo = user['demo']?['active'] == true;
+      final expiry = user['demo']?['expires_at'];
+      demoExpiresAt = isDemo && expiry is String
+          ? DateTime.tryParse(expiry.replaceFirst(' ', 'T'))
+          : null;
       await refresh();
       if (user['role'] == 'guru') {
         AppSession.startTeacher(user: user['id'], teacher: user['id']);
@@ -85,6 +90,7 @@ abstract final class LearningSession {
   static void clear() {
     _generation++;
     isDemo = false;
+    demoExpiresAt = null;
     AppSession.end();
     api.onExpired = null;
   }

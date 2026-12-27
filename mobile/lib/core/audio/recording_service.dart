@@ -58,7 +58,9 @@ class RecordingService {
       await cancel();
       if (interrupted) onInterrupted?.call();
     });
-    playback.onPlayerComplete.listen((_) => LearningAudioFocus.setActive(this, false));
+    playback.onPlayerComplete.listen(
+      (_) => LearningAudioFocus.setActive(this, false),
+    );
   }
   final recorder = AudioRecorder();
   final playback = AudioPlayer();
@@ -187,6 +189,10 @@ class RecordingService {
     LearningAudioFocus.setActive(this, false);
     return playback.stop();
   }
+
+  Future<void> pausePlayback() => playback.pause();
+
+  Future<void> resumePlayback() => playback.resume();
   Future<void> cancel() async {
     _generation++;
     _capturing = false;

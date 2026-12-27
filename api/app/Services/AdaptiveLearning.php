@@ -47,15 +47,19 @@ class AdaptiveLearning
             ->where('status', 'waiting_teacher')->pluck('aspect_code')->all();
         $pendingDiagnostic = DB::table('diagnostic_attempts')->where('student_id', $student->id)
             ->where('status', 'waiting_teacher')->exists();
+        $recentHistory = DB::table('mastery_history as h')
+            ->leftJoin('practice_attempts as p', 'p.id', '=', 'h.practice_attempt_id')
+            ->where('h.student_id', $student->id)
+            ->select(['h.id', 'h.aspect_code', 'h.score', 'h.observed_level', 'h.source_type',
+                'h.practice_attempt_id', 'h.diagnostic_attempt_id', 'h.audio_evaluation_revision_id',
+                'h.recorded_at', 'p.material_id'])
+            ->selectRaw('ROW_NUMBER() OVER (PARTITION BY h.aspect_code ORDER BY h.recorded_at DESC, h.id DESC) AS history_rank');
+        $historyByAspect = DB::query()->fromSub($recentHistory, 'recent_history')
+            ->where('history_rank', '<=', 40)->orderBy('aspect_code')->orderBy('history_rank')->get()
+            ->groupBy('aspect_code');
         $aspects = [];
         foreach (self::ASPECTS as $aspect) {
-            $history = DB::table('mastery_history as h')
-                ->leftJoin('practice_attempts as p', 'p.id', '=', 'h.practice_attempt_id')
-                ->where('h.student_id', $student->id)->where('h.aspect_code', $aspect)
-                ->orderByDesc('h.recorded_at')->orderByDesc('h.id')->limit(40)
-                ->get(['h.id', 'h.aspect_code', 'h.score', 'h.observed_level', 'h.source_type',
-                    'h.practice_attempt_id', 'h.diagnostic_attempt_id', 'h.audio_evaluation_revision_id',
-                    'h.recorded_at', 'p.material_id']);
+            $history = $historyByAspect->get($aspect, collect());
             $seen = []; $perMaterial = []; $rows = [];
             foreach ($history as $row) {
                 if (! is_numeric($row->score) || $row->score < 0 || $row->score > 100) continue;

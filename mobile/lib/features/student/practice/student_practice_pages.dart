@@ -1021,6 +1021,7 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
   bool _busy = false;
   bool _correctSelection = false;
   bool _resumedAnswer = false;
+  bool _localOralSimulation = false;
   Future<void>? _loading;
   Future<void> _startRemote() async {
     final material = _material!;
@@ -1072,6 +1073,15 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
 
   Future<void> _recordOral() async {
     final q = _questions[_questionIndex];
+    if (_localOralSimulation) {
+      final completed = await Navigator.pushNamed(
+        context,
+        '/siswa/rekaman',
+        arguments: q,
+      );
+      if (completed == true && mounted) setState(() => _selected = 0);
+      return;
+    }
     final sent = await Navigator.pushNamed(
       context,
       '/siswa/rekaman',
@@ -1174,14 +1184,21 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
     final eligible = _material == null || _material.status != 'aktif'
         ? <DemoQuestion>[]
         : store
-              .practiceQuestionsForMaterial(_material.id)
-              .where((q) => !widget.oralReadingOnly || q.type == 'Baca lisan')
+              .practiceQuestionsForMaterial(
+                _material.id,
+                questionType: widget.oralReadingOnly
+                    ? 'Baca lisan'
+                    : 'Pilihan ganda',
+              )
               .toList();
     eligible.shuffle(Random());
     _questions = eligible
         .map((item) => item.copyWithIdAndStatus(item.id, item.status))
         .toList(growable: false);
-    if (LearningSession.enabled && _material != null) _loading = _startRemote();
+    _localOralSimulation = LearningSession.isDemo && widget.oralReadingOnly;
+    if (LearningSession.enabled && _material != null && !_localOralSimulation) {
+      _loading = _startRemote();
+    }
     _startedAt = DateTime.now();
     _completionToken = '${_startedAt.microsecondsSinceEpoch}-$hashCode';
     final recommendation = StudentDemoStore.instance.activeRecommendation;
@@ -1238,6 +1255,25 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
                     MediaQuery.textScalerOf(context).scale(14) > 18) {
                   return Column(
                     children: [
+                      if (_localOralSimulation) ...[
+                        Container(
+                          key: const ValueKey('oral-reading-demo-notice'),
+                          padding: const EdgeInsets.all(14),
+                          decoration: BoxDecoration(
+                            color: ThemePalette.of(context)
+                                .fillTone(0xFFFFF4D6),
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(
+                              color: ThemePalette.of(context)
+                                  .strokeTone(0xFFE8C977),
+                            ),
+                          ),
+                          child: const Text(
+                            'Mode Demo \u2014 Rekaman hanya digunakan sementara di perangkat ini dan tidak dikirim ke server.',
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                      ],
                       Row(
                         children: [
                           back,
@@ -1531,8 +1567,12 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
                   );
                   final status = Text(
                     answered
-                        ? 'Jawaban siap diperiksa.'
-                        : 'Pilih satu jawaban untuk melanjutkan.',
+                        ? (_localOralSimulation
+                              ? 'Rekaman demo siap dilanjutkan.'
+                              : 'Jawaban siap diperiksa.')
+                        : (_localOralSimulation
+                              ? 'Rekam bacaanmu secara lokal untuk melanjutkan.'
+                              : 'Pilih satu jawaban untuk melanjutkan.'),
                     textAlign: compact ? TextAlign.center : TextAlign.start,
                     style: TextStyle(
                       fontSize: 12,
@@ -1564,7 +1604,9 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
     children: [
       ReferenceEyebrow(
         question.type == 'Baca lisan'
-            ? 'BACA DAN REKAM'
+            ? (_localOralSimulation
+                  ? 'BACA LISAN · DEMO LOKAL'
+                  : 'BACA DAN REKAM')
             : _stimulusClips.containsKey(question.id)
             ? 'DENGARKAN DAN PILIH'
             : 'BACA DAN PILIH',
@@ -1586,8 +1628,9 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
               ),
             ),
           ),
-          if (_stimulusClips.containsKey(question.id) ||
-              question.picture.isNotEmpty) ...[
+          if (!_localOralSimulation &&
+              (_stimulusClips.containsKey(question.id) ||
+                  question.picture.isNotEmpty)) ...[
             const SizedBox(width: 8),
             LearningNarrationButton(
               key: ValueKey('exercise-instruction-audio-$_questionIndex'),
@@ -1603,7 +1646,8 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
           ],
         ],
       ),
-      if (!_stimulusClips.containsKey(question.id)) ...[
+      if (!_localOralSimulation &&
+          !_stimulusClips.containsKey(question.id)) ...[
         const SizedBox(height: 12),
         LearningNarrationButton(
           key: ValueKey('exercise-main-audio-$_questionIndex'),
@@ -1621,14 +1665,15 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
           wide: true,
         ),
       ],
-      if (_stimulusClips[question.id] case final clip?) ...[
+      if (!_localOralSimulation && _stimulusClips.containsKey(question.id)) ...[
         const SizedBox(height: 12),
         _PracticeAudioButton(
           key: ValueKey('exercise-audio-$_questionIndex'),
-          clip: clip,
+          clip: _stimulusClips[question.id]!,
         ),
       ],
-      if (LearningSession.enabled && question.type == 'Baca lisan') ...[
+      if ((LearningSession.enabled || _localOralSimulation) &&
+          question.type == 'Baca lisan') ...[
         const SizedBox(height: 20),
         Container(
           width: double.infinity,
@@ -1646,7 +1691,7 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'BACAANMU',
+                _localOralSimulation ? 'TARGET BACAAN' : 'BACAANMU',
                 style: TextStyle(
                   color: ThemePalette.of(context).tone(0xFF176F63),
                   fontWeight: FontWeight.w800,
@@ -1665,11 +1710,28 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
                 ),
               ),
               const SizedBox(height: 12),
+              if (_localOralSimulation) ...[
+                Text(
+                  'Rekaman hanya sementara di perangkat ini. Tidak ada nilai atau evaluasi guru.',
+                  style: TextStyle(color: ThemePalette.of(context).mutedText),
+                ),
+                const SizedBox(height: 10),
+              ],
               FilledButton.icon(
                 onPressed: _selected == null ? _recordOral : null,
-                icon: const Icon(Icons.mic_none_rounded),
+                icon: Icon(
+                  _localOralSimulation
+                      ? Icons.check_circle_outline_rounded
+                      : Icons.mic_none_rounded,
+                ),
                 label: Text(
-                  _selected != null ? 'Rekaman terkirim' : 'Rekam bacaan',
+                  _localOralSimulation
+                      ? (_selected != null
+                            ? 'Rekaman demo siap'
+                            : 'Rekam bacaan')
+                      : (_selected != null
+                            ? 'Rekaman terkirim'
+                            : 'Rekam bacaan'),
                 ),
               ),
             ],
@@ -1836,6 +1898,19 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
     final material = _material;
     if (material == null) return;
     final question = _questions[_questionIndex];
+    if (_localOralSimulation) {
+      if (_questionIndex == _questions.length - 1) {
+        setState(() => _finished = true);
+        unawaited(MobileFeedback.instance.emit(FeedbackCue.exercise));
+      } else {
+        setState(() {
+          _questionIndex++;
+          _selected = null;
+          _resumedAnswer = false;
+        });
+      }
+      return;
+    }
     final selected = _selected!;
     if (LearningSession.enabled) {
       if (_busy) return;
@@ -1918,6 +1993,34 @@ class _StudentExercisePageState extends State<StudentExercisePage> {
   }
 
   Widget _result(BuildContext context) {
+    if (_localOralSimulation) {
+      return ListView(
+        padding: const EdgeInsets.all(24),
+        children: [
+          const SizedBox(height: 28),
+          Icon(
+            Icons.menu_book_rounded,
+            size: 68,
+            color: ThemePalette.of(context).primary,
+          ),
+          const SizedBox(height: 20),
+          const StudentPageHeading(
+            title: 'Latihan baca lisan selesai',
+            subtitle: 'Kamu sudah berlatih membaca dengan suaramu sendiri.',
+          ),
+          const SizedBox(height: 14),
+          const Text(
+            'Rekaman sementara sudah dihapus. Tidak ada nilai atau penilaian guru yang dibuat.',
+          ),
+          const SizedBox(height: 24),
+          StudentAction(
+            label: 'Kembali ke latihan',
+            icon: Icons.arrow_back,
+            onPressed: () => Navigator.pop(context),
+          ),
+        ],
+      );
+    }
     if (_waitingTeacher) {
       return ListView(
         padding: const EdgeInsets.all(24),

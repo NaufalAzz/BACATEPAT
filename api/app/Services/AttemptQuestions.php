@@ -10,23 +10,42 @@ enum AttemptQuestions: string
     case Diagnostic = 'diagnostic';
     case Practice = 'practice';
 
-    public function snapshot(int $id, Collection $questions): void
+    public function snapshot(int $id, Collection $questions): array
     {
+        if ($questions->isEmpty()) return [];
+
+        $attemptKey = $this->value.'_attempt_id';
+        $rows = [];
+        $optionRows = [];
         foreach ($questions as $q) {
             $options = property_exists($q, 'snapshot_options') ? collect($q->snapshot_options) : DB::table('question_options')->where('question_id', $q->id)->orderBy('position')->get();
-            $answer = DB::table($this->value.'_attempt_answers')->insertGetId([
-                $this->value.'_attempt_id' => $id, 'question_id' => $q->id, 'aspect_code' => $q->aspect_code,
+            $rows[] = [
+                $attemptKey => $id, 'question_id' => $q->id, 'aspect_code' => $q->aspect_code,
                 'level_snapshot' => $q->level, 'question_type' => $q->question_type, 'prompt_snapshot' => $q->prompt,
                 'stimulus_text_snapshot' => $q->stimulus_text, 'stimulus_asset_key_snapshot' => $q->stimulus_asset_key,
                 ...(property_exists($q, 'assessment') ? ['assessment_snapshot' => $q->assessment] : []),
                 'target_text_snapshot' => $q->target_text, 'correct_answer_snapshot' => $options->firstWhere('is_correct', 1)?->option_text,
-            ]);
-            foreach ($options as $option) {
-                DB::table($this->value.'_answer_options')->insert([$this->value.'_answer_id' => $answer,
-                    'position' => $option->position, 'option_text_snapshot' => $option->option_text,
-                    'option_asset_key_snapshot' => $option->option_asset_key, 'is_correct_snapshot' => $option->is_correct]);
-            }
+            ];
+            foreach ($options as $option) $optionRows[(string) $q->id][] = [
+                'position' => $option->position, 'option_text_snapshot' => $option->option_text,
+                'option_asset_key_snapshot' => $option->option_asset_key, 'is_correct_snapshot' => $option->is_correct];
         }
+
+        $answersTable = $this->value.'_attempt_answers';
+        DB::table($answersTable)->insert($rows);
+        $answerIds = DB::table($answersTable)->where($attemptKey, $id)
+            ->whereIn('question_id', $questions->pluck('id'))->pluck('id', 'question_id');
+        abort_unless($answerIds->count() === $questions->count(), 500, 'Snapshot soal tidak lengkap.');
+
+        $optionTable = $this->value.'_answer_options';
+        $snapshotRows = [];
+        foreach ($optionRows as $questionId => $options) {
+            $answerId = $answerIds->get($questionId);
+            foreach ($options as $option) $snapshotRows[] = [$this->value.'_answer_id' => $answerId] + $option;
+        }
+        if ($snapshotRows) DB::table($optionTable)->insert($snapshotRows);
+
+        return $answerIds->all();
     }
 
     public function saveChoice(int $id, int $questionId, string $choice, bool $draft = false): bool

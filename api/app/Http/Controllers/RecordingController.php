@@ -9,7 +9,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\Process\Process;
-use Symfony\Component\Process\ExecutableFinder;
 
 class RecordingController
 {
@@ -24,7 +23,7 @@ class RecordingController
         $studentQuery = DB::table('students')->where('user_id', $request->user()->id)->where('status', 'aktif');
         abort_unless((clone $studentQuery)->value('parent_consent'), 403, 'Persetujuan wali diperlukan.');
         $file = $request->file('file');
-        $binary = (new ExecutableFinder)->find('ffprobe');
+        $binary = app(\App\Services\AudioProbe::class)->binary();
         abort_unless($binary, 503, 'Layanan pemeriksaan audio belum tersedia.');
         $probe = new Process([$binary, '-v', 'error', '-protocol_whitelist', 'file', '-show_entries', 'stream=codec_type:format=duration', '-of', 'json', $file->getRealPath()]);
         $probe->setTimeout(8)->run();

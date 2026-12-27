@@ -19,9 +19,11 @@ import 'package:flutter/material.dart';
 
 import '../../../core/api/learning_session.dart';
 import '../../../core/api/bacatepat_api.dart';
+import '../../../core/api/public_question_data.dart';
 
 import '../../../app/app_session.dart';
 import '../../../core/theme/app_tokens.dart';
+import '../../../core/motion/app_motion.dart';
 import '../../teacher/teacher_demo_store.dart';
 import '../student_demo_store.dart';
 import '../student_widgets.dart';
@@ -29,9 +31,15 @@ import '../../../core/components/reference_profile.dart';
 import '../../../core/feedback/feedback_settings.dart';
 
 class StudentRecordingPage extends StatefulWidget {
-  const StudentRecordingPage({this.targetText, this.request, super.key});
+  const StudentRecordingPage({
+    this.targetText,
+    this.request,
+    this.demoQuestion,
+    super.key,
+  });
   final RecordingRequest? request;
   final String? targetText;
+  final DemoQuestion? demoQuestion;
 
   @override
   State<StudentRecordingPage> createState() => _StudentRecordingPageState();
@@ -40,11 +48,19 @@ class StudentRecordingPage extends StatefulWidget {
 class _StudentRecordingPageState extends State<StudentRecordingPage>
     with WidgetsBindingObserver, RouteAware {
   Timer? _timer;
+  Timer? _demoExpiryTimer;
   int _seconds = 0;
   bool _recording = false;
   bool _readyToPlay = false;
   bool _playing = false;
   bool _sent = false;
+  bool _demoGuardianConfirmed = false;
+  bool _demoCompleted = false;
+  bool _demoExpired = false;
+  bool _paused = false;
+  bool _playbackCompleted = false;
+  bool _consentDialogOpen = false;
+  bool _permissionRequestInFlight = false;
 
   RecordingService? _service;
   AlphabetAudioController? _exampleAudio;
@@ -56,12 +72,36 @@ class _StudentRecordingPageState extends State<StudentRecordingPage>
   ModalRoute<void>? _route;
   StreamSubscription<void>? _ended;
   StreamSubscription<PlayerState>? _playerStates;
+
+  String get _recordButtonLabel {
+    if (_busy) return 'Menyiapkan';
+    if (_recording) return 'Hentikan Rekaman';
+    if (_readyToPlay) return 'Rekam Ulang';
+    if (_permissionDenied || _error != null) return 'Coba Rekam Lagi';
+    return 'Mulai Rekaman';
+  }
+
   @override
   void initState() {
     super.initState();
     _request = widget.request;
     WidgetsBinding.instance.addObserver(this);
-    if (LearningSession.enabled && _request == null) {
+    final expiry = LearningSession.demoExpiresAt;
+    if (LearningSession.isDemo) {
+      if (expiry == null) {
+        _demoExpired = true;
+      } else {
+        final remaining = expiry.difference(DateTime.now());
+        if (remaining <= Duration.zero) {
+          _demoExpired = true;
+        } else {
+          _demoExpiryTimer = Timer(remaining, _expireDemo);
+        }
+      }
+    }
+    if (LearningSession.enabled &&
+        !LearningSession.isDemo &&
+        _request == null) {
       _busy = true;
       unawaited(_prepare());
     }
@@ -108,7 +148,14 @@ class _StudentRecordingPageState extends State<StudentRecordingPage>
         );
       }
     } catch (error) {
-      if (mounted) setState(() => _error = '$error');
+      if (mounted) {
+        setState(
+          () => _error = studentRequestMessage(
+            error,
+            action: 'menyiapkan bacaan lisan',
+          ),
+        );
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -126,10 +173,22 @@ class _StudentRecordingPageState extends State<StudentRecordingPage>
         }
       };
       _playerStates = service.playback.onPlayerStateChanged.listen((state) {
-        if (mounted) setState(() => _playing = state == PlayerState.playing);
+        if (mounted) {
+          setState(() {
+            _playing = state == PlayerState.playing;
+            _paused = state == PlayerState.paused;
+            if (state == PlayerState.completed) _playbackCompleted = true;
+          });
+        }
       });
       _ended = service.playback.onPlayerComplete.listen((_) {
-        if (mounted) setState(() => _playing = false);
+        if (mounted) {
+          setState(() {
+            _playing = false;
+            _paused = false;
+            _playbackCompleted = true;
+          });
+        }
       });
     }
     return _service!;
@@ -157,19 +216,32 @@ class _StudentRecordingPageState extends State<StudentRecordingPage>
         _playing = false;
         _readyToPlay = false;
         _seconds = 0;
+        _paused = false;
+        _playbackCompleted = false;
+        if (LearningSession.isDemo) _demoGuardianConfirmed = false;
       });
     }
   }
 
+  void _expireDemo() {
+    if (!mounted || !LearningSession.isDemo) return;
+    _cancel();
+    setState(() => _demoExpired = true);
+  }
+
   @override
-  void didPushNext() => _cancel();
+  void didPushNext() {
+    if (!_consentDialogOpen) _cancel();
+  }
+
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     // Android briefly reports `inactive` while showing the microphone
     // permission prompt. Cancelling there races the pending recorder start.
-    if (state == AppLifecycleState.paused ||
-        state == AppLifecycleState.hidden ||
-        state == AppLifecycleState.detached) {
+    if (!_permissionRequestInFlight &&
+        (state == AppLifecycleState.paused ||
+            state == AppLifecycleState.hidden ||
+            state == AppLifecycleState.detached)) {
       _cancel();
     }
   }
@@ -177,7 +249,8 @@ class _StudentRecordingPageState extends State<StudentRecordingPage>
   @override
   void didUpdateWidget(covariant StudentRecordingPage oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (LearningSession.enabled &&
+    if (!LearningSession.isDemo &&
+        LearningSession.enabled &&
         AppSession.studentId != null &&
         !StudentDemoStore.instance.student.parentConsent) {
       _cancel();
@@ -189,6 +262,7 @@ class _StudentRecordingPageState extends State<StudentRecordingPage>
     WidgetsBinding.instance.removeObserver(this);
     learningRouteObserver.unsubscribe(this);
     _timer?.cancel();
+    _demoExpiryTimer?.cancel();
     _exampleAudio?.dispose();
     _ended?.cancel();
     _playerStates?.cancel();
@@ -206,253 +280,327 @@ class _StudentRecordingPageState extends State<StudentRecordingPage>
         (LearningSession.enabled
             ? 'Pilih soal baca lisan dari latihan atau tes diagnostik.'
             : 'Ibu baca buku.');
-    final blush = ThemePalette.of(context).fillTone(0xFFFBF8F0);
-    return ColoredBox(
-      color: blush,
-      child: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-        children: [
-          Container(
-            height: 36,
-            decoration: BoxDecoration(
-              color: ThemePalette.of(context).fillTone(0xFFFFFFFF),
-              border: Border.all(
-                color: ThemePalette.of(context).strokeTone(0xFFD5E0DD),
+    final isDemo = LearningSession.isDemo;
+    if (isDemo && !_demoQuestionAuthorized) {
+      return const Center(
+        child: StudentEmptyState(
+          message: 'Soal baca lisan demo ini tidak tersedia atau tidak disetujui. Buka dari latihan demo yang tersedia.',
+        ),
+      );
+    }
+    if (isDemo && _demoExpired) {
+      return const Center(
+        child: StudentEmptyState(
+          message: 'Sesi demo berakhir. Rekaman sementara telah dihapus dari perangkat.',
+        ),
+      );
+    }
+    if (isDemo && _demoCompleted) {
+      return ColoredBox(
+        color: ThemePalette.of(context).fillTone(0xFFFBF8F0),
+        child: ListView(
+          padding: const EdgeInsets.all(24),
+          children: [
+            const SizedBox(height: 34),
+            TweenAnimationBuilder<double>(
+              tween: Tween(begin: .75, end: 1),
+              duration: AppMotion.duration(context, AppMotion.entrance),
+              builder: (context, scale, child) =>
+                  Transform.scale(scale: scale, child: child),
+              child: Icon(
+                Icons.check_circle_rounded,
+                size: 78,
+                color: ThemePalette.of(context).primary,
               ),
-              borderRadius: BorderRadius.circular(9),
             ),
-            child: Row(
-              children: [
-                _ConsentState(
-                  label: 'Siap',
-                  selected: student.parentConsent && !_permissionDenied,
-                ),
-                _ConsentState(
-                  label: 'Izin ditolak',
-                  selected: _permissionDenied,
-                ),
-                _ConsentState(
-                  label: 'Belum disetujui',
-                  selected: !student.parentConsent,
-                ),
-              ],
+            const SizedBox(height: 18),
+            const StudentPageHeading(
+              title: 'Bacaan selesai!',
+              subtitle: 'Kamu sudah berlatih membaca dengan suaramu sendiri.',
+            ),
+            const SizedBox(height: 14),
+            const Text(
+              'Rekaman sementara telah dihapus. Tidak ada nilai atau penilaian guru yang dibuat.',
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 24),
+            StudentAction(
+              label: 'Kembali ke latihan',
+              icon: Icons.arrow_back,
+              onPressed: () => Navigator.of(context).maybePop(true),
+            ),
+          ],
+        ),
+      );
+    }
+    final palette = ThemePalette.of(context);
+    final status = isDemo
+        ? _demoGuardianConfirmed
+              ? 'Wali menyetujui rekaman lokal untuk halaman ini'
+              : 'Persetujuan wali belum diberikan'
+        : _permissionDenied
+        ? 'Izin mikrofon ditolak'
+        : student.parentConsent
+        ? _recording
+              ? 'Sedang merekam'
+              : _readyToPlay
+              ? 'Rekaman siap diputar'
+              : 'Persetujuan wali tersedia'
+        : 'Persetujuan wali belum tersedia';
+    final targetCard = Container(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+      decoration: BoxDecoration(
+        color: palette.fillTone(0xFFFFFFFF),
+        border: Border.all(color: palette.strokeTone(0xFFC8DED4)),
+        borderRadius: BorderRadius.circular(22),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'BACAANMU',
+            style: TextStyle(
+              fontSize: 11,
+              letterSpacing: 1,
+              color: palette.primary,
+              fontWeight: FontWeight.w800,
             ),
           ),
           const SizedBox(height: 12),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(
-                student.parentConsent
-                    ? Icons.lock_outline
-                    : Icons.lock_open_outlined,
-                size: 15,
-                color: student.parentConsent
-                    ? ThemePalette.of(context).primary
-                    : ThemePalette.of(context).accent,
-              ),
-              const SizedBox(width: 5),
-              Flexible(
-                child: Text(
-                  student.parentConsent
-                      ? 'Rekaman diizinkan oleh wali'
-                      : 'Persetujuan wali belum tersedia',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 11,
-                    color: student.parentConsent
-                        ? ThemePalette.of(context).primary
-                        : ThemePalette.of(context).accent,
-                  ),
-                ),
-              ),
-            ],
+          Text(
+            target,
+            textAlign: TextAlign.start,
+            style: TextStyle(
+              fontSize: 24,
+              height: 1.35,
+              color: palette.text,
+              fontWeight: FontWeight.w700,
+            ),
           ),
           const SizedBox(height: 16),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-            decoration: BoxDecoration(
-              color: ThemePalette.of(context).fillTone(0xFFFFFFFF),
-              border: Border.all(
-                color: ThemePalette.of(context).strokeTone(0xFFF0D8D2),
+          OutlinedButton.icon(
+            onPressed: _recording || _busy ? null : _example,
+            icon: const Icon(Icons.play_arrow_rounded, size: 20),
+            label: const Text('Dengarkan contoh'),
+          ),
+        ],
+      ),
+    );
+    final recorderPanel = Container(
+      padding: const EdgeInsets.fromLTRB(20, 20, 20, 18),
+      decoration: BoxDecoration(
+        color: palette.fillTone(0xFFEAF5EF),
+        border: Border.all(color: palette.strokeTone(0xFFC8DED4)),
+        borderRadius: BorderRadius.circular(24),
+      ),
+      child: Column(
+        children: [
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Text(
+              'REKAM BACAAN',
+              style: TextStyle(
+                fontSize: 11,
+                letterSpacing: 1,
+                color: palette.primary,
+                fontWeight: FontWeight.w800,
               ),
-              borderRadius: BorderRadius.circular(18),
             ),
-            child: Column(
+          ),
+          const SizedBox(height: 12),
+          Semantics(
+            liveRegion: true,
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Row(
+                children: [
+                  Icon(
+                    _permissionDenied || (!isDemo && !student.parentConsent)
+                        ? Icons.lock_open_outlined
+                        : Icons.lock_outline,
+                    size: 16,
+                    color: _permissionDenied ? palette.accent : palette.primary,
+                  ),
+                  const SizedBox(width: 7),
+                  Expanded(
+                    child: Text(
+                      status,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontSize: 12, color: palette.mutedText),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            _recording
+                ? 'Hentikan rekaman setelah selesai membaca.'
+                : _readyToPlay
+                ? 'Dengarkan hasilnya atau rekam ulang.'
+                : 'Siap merekam? Tekan tombol mikrofon untuk mulai.',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 14,
+              color: palette.text,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 5),
+          Text(
+            'Maksimal 60 detik${_seconds > 0 ? ' \u00b7 $_seconds detik' : ''}',
+            style: TextStyle(fontSize: 12, color: palette.mutedText),
+          ),
+          const SizedBox(height: 14),
+          SizedBox(
+            width: 176,
+            height: 176,
+            child: Stack(
+              alignment: Alignment.center,
               children: [
-                Text(
-                  'Baca teks ini',
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: ThemePalette.of(context).mutedText,
+                AnimatedContainer(
+                  duration: AppMotion.duration(context, AppMotion.quick),
+                  width: 176,
+                  height: 176,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: _recording
+                        ? palette.fillTone(0xFFF9E3DD)
+                        : palette.fillTone(0xFFDCEEE5),
                   ),
                 ),
-                const SizedBox(height: 5),
-                Text(
-                  target,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 24,
-                    color: ThemePalette.of(context).text,
-                    fontWeight: FontWeight.w600,
+                Container(
+                  width: 138,
+                  height: 138,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: palette.strokeTone(0xFFAACFC1)),
                   ),
                 ),
-                const SizedBox(height: 9),
-                Material(
-                  color: ThemePalette.of(context).fillTone(0xFFE8F3F9),
-                  borderRadius: BorderRadius.circular(25),
-                  child: InkWell(
-                    onTap: _recording || _busy ? null : _example,
-                    borderRadius: BorderRadius.circular(25),
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 9,
+                Container(
+                  width: 104,
+                  height: 104,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: palette.strokeTone(0xFF82B8A8)),
+                  ),
+                ),
+                SizedBox(
+                  width: 88,
+                  height: 88,
+                  child: FilledButton(
+                    key: const ValueKey('record-start'),
+                    onPressed:
+                        _busy ||
+                            !(isDemo
+                                ? _demoQuestionAuthorized && !_demoExpired
+                                : student.parentConsent)
+                        ? null
+                        : _recording
+                        ? _stop
+                        : _readyToPlay
+                        ? _reset
+                        : _start,
+                    style: FilledButton.styleFrom(
+                      backgroundColor: _recording
+                          ? palette.actionFillTone(0xFFDE6A51)
+                          : palette.actionFillTone(0xFF176F63),
+                      foregroundColor: palette.onPrimaryAction,
+                      disabledBackgroundColor: palette.actionFillTone(
+                        0xFF93BDB5,
                       ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            Icons.play_arrow_rounded,
-                            color: ThemePalette.of(context).tone(0xFF3878A4),
-                            size: 19,
+                      shape: const CircleBorder(),
+                      padding: EdgeInsets.zero,
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          _recording
+                              ? Icons.stop_rounded
+                              : _readyToPlay ||
+                                    _permissionDenied ||
+                                    _error != null
+                              ? Icons.refresh_rounded
+                              : Icons.mic_none_rounded,
+                          size: 30,
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          _recordButtonLabel,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            fontSize: 9,
+                            fontWeight: FontWeight.w700,
                           ),
-                          SizedBox(width: 4),
-                          Flexible(
-                            child: Text(
-                              'Dengarkan contoh',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                color: ThemePalette.of(context)
-                                    .tone(0xFF3878A4),
-                                fontSize: 13,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 38),
-          Center(
-            child: Column(
-              children: [
-                Text(
-                  _recording
-                      ? 'Sedang merekam…'
-                      : _readyToPlay
-                      ? 'Rekaman siap'
-                      : 'Siap merekam?',
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: ThemePalette.of(context).text,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                const SizedBox(height: 9),
-                Text(
-                  'maks. 60 detik${_seconds > 0 ? ' · $_seconds detik' : ''}',
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: ThemePalette.of(context).mutedText,
-                  ),
-                ),
-                const SizedBox(height: 18),
-                SizedBox(
-                  width: 194,
-                  height: 194,
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      Container(
-                        width: 194,
-                        height: 194,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: ThemePalette.of(context).fillTone(0xFFDCEEE5),
-                        ),
-                      ),
-                      Container(
-                        width: 152,
-                        height: 152,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: ThemePalette.of(context)
-                                .strokeTone(0xFFAACFC1),
-                          ),
-                        ),
-                      ),
-                      Container(
-                        width: 112,
-                        height: 112,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: ThemePalette.of(context)
-                                .strokeTone(0xFF82B8A8),
-                          ),
-                        ),
-                      ),
-                      SizedBox(
-                        width: 88,
-                        height: 88,
-                        child: FilledButton(
-                          key: const ValueKey('record-start'),
-                          onPressed: _busy || !student.parentConsent
-                              ? null
-                              : _recording
-                              ? _stop
-                              : _readyToPlay
-                              ? _reset
-                              : _start,
-                          style: FilledButton.styleFrom(
-                            backgroundColor: ThemePalette.of(context)
-                                .actionFillTone(0xFF176F63),
-                            foregroundColor: ThemePalette.of(context)
-                                .onPrimaryAction,
-                            disabledBackgroundColor: ThemePalette.of(context)
-                                .actionFillTone(0xFF93BDB5),
-                            shape: const CircleBorder(),
-                            padding: EdgeInsets.zero,
-                          ),
-                          child: Icon(
-                            _recording
-                                ? Icons.stop_rounded
-                                : _readyToPlay
-                                ? Icons.refresh_rounded
-                                : Icons.mic_none_rounded,
-                            size: 32,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+          const SizedBox(height: 10),
+          if (_readyToPlay && !_sent) ...[
+            StreamBuilder<Duration>(
+              stream: _service?.playback.onPositionChanged,
+              builder: (context, snapshot) {
+                final total = _seconds * 1000;
+                final position = snapshot.data?.inMilliseconds ?? 0;
+                final value = _playbackCompleted
+                    ? 1.0
+                    : total > 0
+                    ? (position / total).clamp(0.0, 1.0)
+                    : 0.0;
+                return Semantics(
+                  label: 'Kemajuan putar rekaman',
+                  value: '${(value * 100).round()} persen',
+                  child: LinearProgressIndicator(value: value),
+                );
+              },
             ),
-          ),
-          const SizedBox(height: 48),
+            const SizedBox(height: 7),
+            TextButton.icon(
+              key: const ValueKey('record-play'),
+              onPressed: _togglePlayback,
+              icon: Icon(
+                _playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
+              ),
+              label: Text(
+                _playing
+                    ? 'Jeda'
+                    : _paused
+                    ? 'Lanjutkan'
+                    : _playbackCompleted
+                    ? 'Putar ulang'
+                    : 'Putar rekaman',
+              ),
+            ),
+          ],
+          if (_recording)
+            TextButton(
+              onPressed: _cancel,
+              child: const Text('Batalkan rekaman'),
+            ),
+          const SizedBox(height: 8),
           SizedBox(
             width: double.infinity,
             child: FilledButton(
-              key: const ValueKey('record-submit'),
+              key: ValueKey(isDemo ? 'demo-record-finish' : 'record-submit'),
               onPressed:
-                  !_busy && !_sent && student.parentConsent && _readyToPlay
-                  ? _send
+                  !_busy &&
+                      !_sent &&
+                      (isDemo
+                          ? _readyToPlay && _clip != null
+                          : student.parentConsent && _readyToPlay)
+                  ? (isDemo ? _completeDemo : _send)
                   : null,
               style: FilledButton.styleFrom(
-                foregroundColor: ThemePalette.of(context).dark
-                    ? ThemePalette.of(context).background
-                    : null,
-                backgroundColor: ThemePalette.of(context)
-                    .actionFillTone(0xFF93BDB5),
+                foregroundColor: palette.dark ? palette.background : null,
+                backgroundColor: palette.actionFillTone(0xFF93BDB5),
                 minimumSize: const Size.fromHeight(52),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
@@ -461,6 +609,8 @@ class _StudentRecordingPageState extends State<StudentRecordingPage>
               child: Text(
                 _busy
                     ? 'Mohon tunggu...'
+                    : isDemo
+                    ? 'Selesaikan Latihan'
                     : _sent
                     ? 'Rekaman terkirim'
                     : 'Kirim rekaman',
@@ -468,33 +618,14 @@ class _StudentRecordingPageState extends State<StudentRecordingPage>
               ),
             ),
           ),
-          if (_readyToPlay && !_sent) ...[
-            const SizedBox(height: 8),
-            TextButton.icon(
-              key: const ValueKey('record-play'),
-              onPressed: _togglePlayback,
-              icon: Icon(
-                _playing ? Icons.stop_rounded : Icons.play_arrow_rounded,
-              ),
-              label: Text(_playing ? 'Hentikan pratinjau' : 'Putar pratinjau'),
-            ),
-          ],
           if (_sent)
             Padding(
-              padding: EdgeInsets.only(top: 10),
+              padding: const EdgeInsets.only(top: 10),
               child: Text(
                 'Rekaman tersimpan untuk dinilai Guru.',
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 12,
-                  color: ThemePalette.of(context).primary,
-                ),
+                style: TextStyle(fontSize: 12, color: palette.primary),
               ),
-            ),
-          if (_recording)
-            TextButton(
-              onPressed: _cancel,
-              child: const Text('Batalkan rekaman'),
             ),
           if (_error != null && _request == null && LearningSession.enabled)
             TextButton(
@@ -514,37 +645,110 @@ class _StudentRecordingPageState extends State<StudentRecordingPage>
                 child: Text(
                   _error!,
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: ThemePalette.of(context).accent),
+                  style: TextStyle(color: palette.accent),
                 ),
               ),
             ),
-          if (!student.parentConsent)
+          if (!isDemo && !student.parentConsent)
             Padding(
-              padding: EdgeInsets.only(top: 12),
+              padding: const EdgeInsets.only(top: 12),
               child: Text(
                 'Minta Guru mengaktifkan persetujuan wali terlebih dahulu.',
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 12,
-                  color: ThemePalette.of(context).mutedText,
-                ),
+                style: TextStyle(fontSize: 12, color: palette.mutedText),
               ),
             ),
-          if (!student.aiConsent)
+          if (!isDemo && !student.aiConsent)
             Padding(
-              padding: EdgeInsets.only(top: 8),
+              padding: const EdgeInsets.only(top: 8),
               child: Text(
                 'Analisis AI tidak tersedia. Guru dapat memberi penilaian manual.',
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 11,
-                  color: ThemePalette.of(context).mutedText,
-                ),
+                style: TextStyle(fontSize: 11, color: palette.mutedText),
               ),
             ),
         ],
       ),
     );
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final desktop = constraints.maxWidth >= 900;
+        final sections = desktop
+            ? Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(child: targetCard),
+                  const SizedBox(width: 20),
+                  Expanded(child: recorderPanel),
+                ],
+              )
+            : Column(
+                children: [
+                  targetCard,
+                  const SizedBox(height: 16),
+                  recorderPanel,
+                ],
+              );
+        return ColoredBox(
+          color: palette.fillTone(0xFFFBF8F0),
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 1120),
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
+                children: [
+                  if (isDemo) ...[
+                    Container(
+                      key: const ValueKey('oral-reading-demo-notice'),
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: palette.fillTone(0xFFFFF4D6),
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(
+                          color: palette.strokeTone(0xFFE8C977),
+                        ),
+                      ),
+                      child: const Text(
+                        'Mode Demo \u2014 Rekaman hanya digunakan sementara di perangkat ini dan tidak dikirim ke server.',
+                        style: TextStyle(fontSize: 12, height: 1.45),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Minta orang tua/wali mendampingi dan memberi izin sebelum mikrofon digunakan. Izin perangkat diberikan secara terpisah.',
+                      style: TextStyle(fontSize: 12, color: palette.mutedText),
+                    ),
+                    const SizedBox(height: 14),
+                  ],
+                  sections,
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  bool get _demoQuestionAuthorized {
+    final candidate = widget.demoQuestion;
+    if (!LearningSession.isDemo || candidate == null) return false;
+    final source = TeacherDemoStore.instance.questionById(candidate.id);
+    final material = candidate.materialId == null
+        ? null
+        : TeacherDemoStore.instance.materialById(candidate.materialId!);
+    return source != null &&
+        source.status == 'disetujui' &&
+        source.type == 'Baca lisan' &&
+        source.canBeUsedFor(
+          'latihan',
+          materials: TeacherDemoStore.instance.materials,
+        ) &&
+        material?.status == 'aktif' &&
+        source.materialId == material?.id &&
+        source.targetText?.trim().isNotEmpty == true &&
+        source.targetText!.trim() == candidate.targetText?.trim();
   }
 
   Future<void> _example() async {
@@ -582,56 +786,148 @@ class _StudentRecordingPageState extends State<StudentRecordingPage>
       _permissionDenied = false;
     });
     try {
-      if (LearningSession.enabled && _request == null) {
+      if (LearningSession.enabled &&
+          !LearningSession.isDemo &&
+          _request == null) {
         throw const ApiError(
           'Buka soal baca lisan dari latihan atau tes diagnostik sebelum merekam.',
           422,
         );
       }
       if (LearningSession.isDemo) {
-        throw StateError(
-          'Akun demo tidak dapat merekam suara. Masuk dengan akun siswa untuk latihan baca lisan.',
-        );
+        if (!_demoQuestionAuthorized) {
+          throw const ApiError(
+            'Soal baca lisan demo tidak lagi tersedia.',
+            403,
+          );
+        }
+        if (!_demoGuardianConfirmed) {
+          var checked = false;
+          _consentDialogOpen = true;
+          bool? accepted;
+          try {
+            accepted = await showDialog<bool>(
+              context: context,
+              builder: (dialog) => StatefulBuilder(
+                builder: (context, update) => AlertDialog(
+                  title: const Text('Persetujuan orang tua atau wali'),
+                  content: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Text(
+                        'Minta orang tua/wali mendampingi dan memberi izin sebelum mikrofon digunakan. Persetujuan ini hanya berlaku selama halaman demo terbuka dan tidak menggantikan izin mikrofon perangkat.',
+                      ),
+                      CheckboxListTile(
+                        value: checked,
+                        onChanged: (value) =>
+                            update(() => checked = value == true),
+                        contentPadding: EdgeInsets.zero,
+                        title: const Text(
+                          'Saya orang tua/wali dan mengizinkan rekaman demo lokal ini.',
+                        ),
+                      ),
+                    ],
+                  ),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.pop(dialog, false),
+                      child: const Text('Belum, kembali'),
+                    ),
+                    FilledButton(
+                      onPressed: checked
+                          ? () => Navigator.pop(dialog, true)
+                          : null,
+                      child: const Text('Setujui dan lanjutkan'),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          } finally {
+            _consentDialogOpen = false;
+          }
+          if (accepted != true || !mounted) return;
+          if (!_demoQuestionAuthorized || _demoExpired) {
+            throw const ApiError(
+              'Sesi demo berakhir. Mulai kembali untuk merekam.',
+              401,
+            );
+          }
+          setState(() => _demoGuardianConfirmed = true);
+        }
+      }
+      if (LearningSession.isDemo &&
+          (!_demoQuestionAuthorized || _demoExpired)) {
+        throw const ApiError('Soal atau sesi demo sudah tidak tersedia.', 401);
       }
       final permission = await DevicePermissions.microphoneStatus();
       if (permission != 'granted' && permission != 'unsupported') {
         if (!mounted) return;
-        final choice = await showDialog<String>(
-          context: context,
-          builder: (dialog) => AlertDialog(
-            title: const Text('Izin mikrofon'),
-            content: Text(
-              permission == 'blocked'
-                  ? 'Akses mikrofon belum diizinkan. Buka pengaturan aplikasi untuk merekam latihan membaca.'
-                  : 'Izinkan akses mikrofon agar kamu dapat merekam latihan membaca.',
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(dialog, 'later'),
-                child: const Text('Nanti saja'),
+        _consentDialogOpen = true;
+        String? choice;
+        try {
+          choice = await showDialog<String>(
+            context: context,
+            builder: (dialog) => AlertDialog(
+              title: const Text('Izin mikrofon'),
+              content: Text(
+                permission == 'blocked'
+                    ? 'Akses mikrofon belum diizinkan. Buka pengaturan aplikasi untuk merekam latihan membaca.'
+                    : 'Izinkan akses mikrofon agar kamu dapat merekam latihan membaca.',
               ),
-              if (permission == 'blocked')
-                FilledButton(
-                  onPressed: () => Navigator.pop(dialog, 'settings'),
-                  child: const Text('Buka pengaturan'),
-                )
-              else
-                FilledButton(
-                  onPressed: () => Navigator.pop(dialog, 'retry'),
-                  child: const Text('Coba lagi'),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(dialog, 'later'),
+                  child: const Text('Nanti saja'),
                 ),
-            ],
-          ),
-        );
+                if (permission == 'blocked')
+                  FilledButton(
+                    onPressed: () => Navigator.pop(dialog, 'settings'),
+                    child: const Text('Buka pengaturan'),
+                  )
+                else
+                  FilledButton(
+                    onPressed: () => Navigator.pop(dialog, 'retry'),
+                    child: const Text('Coba lagi'),
+                  ),
+              ],
+            ),
+          );
+        } finally {
+          _consentDialogOpen = false;
+        }
         if (choice == 'settings') {
+          if (mounted) {
+            setState(() {
+              _permissionDenied = true;
+              _error = 'Akses mikrofon diblokir. Izinkan mikrofon melalui pengaturan aplikasi, lalu coba lagi.';
+            });
+          }
           await DevicePermissions.openSettings();
           return;
         }
-        if (choice != 'retry' || !mounted) return;
+        if (choice != 'retry' || !mounted) {
+          if (mounted && choice == 'later') {
+            setState(() {
+              _permissionDenied = true;
+              _error = 'Izin mikrofon belum diberikan. Kamu dapat mencoba lagi atau mengubahnya di pengaturan aplikasi.';
+            });
+          }
+          return;
+        }
         await DevicePermissions.markMicrophoneRequested();
       }
-      await _audio.start().timeout(const Duration(seconds: 25));
-      if (!mounted || _route?.isCurrent == false) {
+      _permissionRequestInFlight = true;
+      try {
+        await _audio.start().timeout(const Duration(seconds: 25));
+      } finally {
+        _permissionRequestInFlight = false;
+      }
+      if (!mounted ||
+          _route?.isCurrent == false ||
+          _demoExpired ||
+          (widget.demoQuestion != null && !LearningSession.isDemo) ||
+          WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) {
         await _audio.cancel();
         return;
       }
@@ -693,20 +989,72 @@ class _StudentRecordingPageState extends State<StudentRecordingPage>
   Future<void> _togglePlayback() async {
     if (_busy || _clip == null) return;
     if (_playing) {
-      await _audio.stopPlayback();
-      if (mounted) setState(() => _playing = false);
+      await _audio.pausePlayback();
+      if (mounted) {
+        setState(() {
+          _playing = false;
+          _paused = true;
+        });
+      }
+      return;
+    }
+    if (_paused) {
+      await _audio.resumePlayback();
+      if (mounted) {
+        setState(() {
+          _playing = true;
+          _paused = false;
+        });
+      }
       return;
     }
     setState(() => _busy = true);
     try {
       await _audio.play(_clip!);
-      if (mounted) setState(() => _playing = true);
+      if (mounted) {
+        setState(() {
+          _playing = true;
+          _paused = false;
+          _playbackCompleted = false;
+        });
+      }
     } catch (error) {
       if (mounted) {
         setState(() => _error = 'Pratinjau gagal diputar. Coba lagi.');
       }
     } finally {
       if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _completeDemo() async {
+    if (!_demoQuestionAuthorized ||
+        !_demoGuardianConfirmed ||
+        !_readyToPlay ||
+        _clip == null ||
+        _busy ||
+        _demoExpired) {
+      return;
+    }
+    setState(() => _busy = true);
+    try {
+      _clip = null;
+      await _service?.cancel();
+      if (!mounted || _demoExpired) return;
+      setState(() {
+        _readyToPlay = false;
+        _playing = false;
+        _paused = false;
+        _demoCompleted = true;
+        _busy = false;
+      });
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          _busy = false;
+          _error = 'Rekaman sementara tidak dapat dihapus. Tutup halaman ini dan coba kembali.';
+        });
+      }
     }
   }
 
@@ -769,38 +1117,6 @@ class _StudentRecordingPageState extends State<StudentRecordingPage>
       if (mounted) Navigator.pop(context, true);
     }
   }
-}
-
-class _ConsentState extends StatelessWidget {
-  const _ConsentState({required this.label, required this.selected});
-  final String label;
-  final bool selected;
-
-  @override
-  Widget build(BuildContext context) => Expanded(
-    child: Container(
-      alignment: Alignment.center,
-      margin: const EdgeInsets.all(3),
-      decoration: BoxDecoration(
-        color: selected
-            ? ThemePalette.of(context).fillTone(0xFF183B4D)
-            : Colors.transparent,
-        borderRadius: BorderRadius.circular(6),
-      ),
-      child: Text(
-        label,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: TextStyle(
-          fontSize: 9,
-          fontWeight: FontWeight.w700,
-          color: selected
-              ? ThemePalette.of(context).tone(0xFFFFFFFF)
-              : ThemePalette.of(context).mutedText,
-        ),
-      ),
-    ),
-  );
 }
 
 class StudentEvaluationPage extends StatefulWidget {

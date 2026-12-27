@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'ffprobe_binary' => env('RECORDINGS_FFPROBE_BINARY'),
     'policy_approved' => env('RECORDING_RETENTION_APPROVED', false),
     'delete_enabled' => env('RECORDING_RETENTION_DELETE_ENABLED', false),
     'notify_enabled' => env('RECORDING_RETENTION_NOTIFY_ENABLED', false),

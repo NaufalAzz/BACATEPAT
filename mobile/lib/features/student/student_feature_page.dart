@@ -62,6 +62,9 @@ class StudentFeatureBody extends StatelessWidget {
           ),
           'S7' => StudentRecordingPage(
             targetText: arguments is String ? arguments as String : null,
+            demoQuestion: arguments is DemoQuestion
+                ? arguments as DemoQuestion
+                : null,
             request: arguments is RecordingRequest
                 ? arguments as RecordingRequest
                 : null,

@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/core/api/public_question_data.dart';
+import 'package:mobile/core/api/bacatepat_api.dart';
 import 'package:mobile/features/library/youtube_url.dart';
 
 void main() {
@@ -41,5 +42,16 @@ void main() {
       expect(youtubeId('https://www.youtube.com/watch?v=$id'), id);
     }
     expect(youtubeId('https://example.com/watch?v=GOwCWhNCkTQ'), isNull);
+  });
+
+  test('recording-consent and other 403 failures get accurate guidance', () {
+    expect(
+      studentRequestMessage(const ApiError('Persetujuan wali diperlukan.', 403)),
+      contains('Persetujuan wali belum tersedia'),
+    );
+    expect(
+      studentRequestMessage(const ApiError('Forbidden', 403)),
+      contains('status akun'),
+    );
   });
 }

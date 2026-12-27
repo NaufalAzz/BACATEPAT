@@ -37,7 +37,7 @@ try {
         if ($token) $server['HTTP_AUTHORIZATION'] = 'Bearer '.$token;
         $request = Request::create('/api/v1/'.$path, $method, $body, [], [], $server);
         $response = $app->make(Kernel::class)->handle($request);
-        return [$response->getStatusCode(), json_decode($response->getContent(), true)];
+        return [$response->getStatusCode(), json_decode($response->getContent(), true), $response->headers->get('Cache-Control')];
     };
     $sentinelTeacher = DB::table('users')->insertGetId([
         'name' => 'Guru QA Tetap', 'username' => 'qa.demo.sentinel',
@@ -130,12 +130,34 @@ try {
         'role' => 'siswa', 'device_name' => 'Demo QA',
     ]);
     $check($code === 200 && ($normalStudent['data']['user']['role'] ?? '') === 'siswa', 'Normal student login regressed.');
+    $demoInitQueries = 0;
+    $demoQueryTables = [];
+    $measuringDemoInit = false;
+    $demoInitPhase = 'teacher';
+    $demoPhaseQueries = ['teacher' => 0, 'student' => 0];
+    DB::listen(function ($query) use (&$demoInitQueries, &$demoQueryTables, &$measuringDemoInit, &$demoInitPhase, &$demoPhaseQueries) {
+        if (! $measuringDemoInit) return;
+        $demoInitQueries++;
+        $demoPhaseQueries[$demoInitPhase]++;
+        if (preg_match('/(?:from|into|update|join)\s+`?([a-z][a-z0-9_]*)/i', $query->sql, $match)) {
+            $demoQueryTables[$match[1]] = ($demoQueryTables[$match[1]] ?? 0) + 1;
+        }
+    });
     $demoInitStarted = microtime(true);
-    [$code, $first] = $call('POST', 'auth/demo/start', ['role' => 'guru']);
+    $measuringDemoInit = true;
+    $phaseStarted = hrtime(true);
+    [$code, $first, $demoCacheHeader] = $call('POST', 'auth/demo/start', ['role' => 'guru']);
+    $demoPhaseMs = ['teacher' => round((hrtime(true) - $phaseStarted) / 1e6, 1)];
+    $demoInitPhase = 'student';
+    $phaseStarted = hrtime(true);
     $check($code === 201 && ($first['data']['user']['demo']['active'] ?? false), 'Teacher demo login failed: '.$code.' '.($first['message'] ?? 'unknown'));
+    $check(str_contains($demoCacheHeader ?? '', 'private') && str_contains($demoCacheHeader ?? '', 'no-store'),
+        'Authenticated API responses must not be publicly cached.');
     $teacherToken = $first['data']['token'];
     $teacher = $first['data']['user']['id'];
     [$code, $second] = $call('POST', 'auth/demo/start', ['role' => 'siswa']);
+    $demoPhaseMs['student'] = round((hrtime(true) - $phaseStarted) / 1e6, 1);
+    $measuringDemoInit = false;
     $demoInitMs = round((microtime(true) - $demoInitStarted) * 1000, 1);
     $check($code === 201 && ($second['data']['user']['role'] ?? '') === 'siswa',
         'Student demo login failed: '.$code.' '.($second['message'] ?? 'unknown'));
@@ -143,6 +165,34 @@ try {
     $studentUser = $second['data']['user']['id'];
     $studentTeacher = DB::table('students as s')->join('classes as c', 'c.id', '=', 's.current_class_id')
         ->where('s.user_id', $studentUser)->value('c.teacher_id');
+    $profileQueryCount = 0;
+    $measureProfile = false;
+    DB::listen(function () use (&$profileQueryCount, &$measureProfile) {
+        if ($measureProfile) $profileQueryCount++;
+    });
+    $apiProfile = [];
+    foreach ([
+        ['guru/dashboard', $teacherToken], ['guru/materi', $teacherToken], ['guru/soal', $teacherToken], ['guru/tugas', $teacherToken],
+        ['siswa/beranda', $studentToken], ['siswa/materi', $studentToken], ['siswa/adaptif', $studentToken], ['siswa/tugas', $studentToken],
+    ] as [$path, $token]) {
+        $profileQueryCount = 0;
+        $measureProfile = true;
+        $startedAt = hrtime(true);
+        [$profileStatus, $profileResponse] = $call('GET', $path, [], $token);
+        $durationMs = round((hrtime(true) - $startedAt) / 1e6, 1);
+        $measureProfile = false;
+        $check($profileStatus === 200, 'Profile route failed: '.$path);
+        if ($path === 'siswa/adaptif') {
+            $adaptive = $profileResponse['data'] ?? [];
+            $check(count($adaptive['aspects'] ?? []) === 4 && isset($adaptive['focus'], $adaptive['recommendation']['material_id']),
+                'Adaptive result is incomplete after the consolidated evidence query.');
+            $authorizedMaterialIds = DB::table('material_classes')->whereIn('class_id',
+                DB::table('classes')->where('teacher_id', $studentTeacher ?? 0)->pluck('id'))->pluck('material_id')->all();
+            $check(in_array($adaptive['recommendation']['material_id'] ?? null, $authorizedMaterialIds),
+                'Adaptive recommendation points outside the student class scope.');
+        }
+        $apiProfile[] = $path.':'.$profileQueryCount.'/'.strlen(json_encode($profileResponse)).'B/'.$durationMs.'ms';
+    }
     $check(DB::table('demo_sessions')->count() === 2, 'Demo sessions are not distinct.');
     $check(DB::table('materials')->count() === 37 && DB::table('questions')->count() === 188,
         'Synthetic content initialization did not clone 12 materials and 80 questions per session.');
@@ -413,7 +463,57 @@ try {
         && DB::table('questions')->count() === 28
         && DB::table('materials')->find($sentinelMaterial)->teacher_id === $sentinelTeacher,
         'Cleanup changed sentinel data or left synthetic records.');
-    echo "Demo isolated QA: $checks PASS; init_ms=$demoInitMs; material_list_bytes=$compactMaterialRowsBytes; full_material_rows_bytes=$fullMaterialRowsBytes; materials=12/session; questions=80/session; classes=3/session; students=15/session; assignments=9/session; diagnostics=15/session; practice_attempts=60/session; provider requests 0; recordings 0.\n";
+    if (getenv('BACATEPAT_QA_CONCURRENCY') === '1') {
+        if (! function_exists('proc_open')) throw new RuntimeException('proc_open is unavailable; concurrency test cannot run.');
+        $worker = __DIR__.'/demo_concurrency_worker.php';
+        $pidFile = getenv('BACATEPAT_CONCURRENCY_PIDFILE');
+        if ($pidFile) file_put_contents($pidFile, getmypid().PHP_EOL, FILE_APPEND | LOCK_EX);
+        foreach ([1, 5, 10] as $concurrentUsers) {
+            $processes = [];
+            $wallStarted = hrtime(true);
+            for ($i = 0; $i < $concurrentUsers; $i++) {
+                $pipes = [];
+                $process = proc_open([PHP_BINARY, $worker, $qa], [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+                if (! is_resource($process)) throw new RuntimeException('Could not start isolated concurrency worker.');
+                fclose($pipes[0]);
+                $status = proc_get_status($process);
+                if ($pidFile && ! empty($status['pid'])) file_put_contents($pidFile, $status['pid'].PHP_EOL, FILE_APPEND | LOCK_EX);
+                $processes[] = ['process' => $process, 'stdout' => $pipes[1], 'stderr' => $pipes[2],
+                    'pid' => $status['pid'], 'running' => $status['running'], 'initial_exit' => $status['exitcode']];
+            }
+            $results = [];
+            foreach ($processes as $entry) {
+                $stdout = stream_get_contents($entry['stdout']); fclose($entry['stdout']);
+                $stderr = stream_get_contents($entry['stderr']); fclose($entry['stderr']);
+                $closeExit = proc_close($entry['process']);
+                $exit = $entry['running'] ? $closeExit : $entry['initial_exit'];
+                $result = json_decode(trim($stdout), true);
+                if ($exit !== 0 || ! ($result['ok'] ?? false)) throw new RuntimeException('Isolated concurrent demo start failed: '.trim($stderr ?: $stdout));
+                $results[] = $result;
+            }
+            $sessions = DB::table('demo_sessions')->get(['teacher_user_id', 'student_user_id']);
+            $teacherIds = $sessions->pluck('teacher_user_id')->map(fn ($id) => (int) $id)->all();
+            $check(count($sessions) === $concurrentUsers && count(array_unique($teacherIds)) === $concurrentUsers,
+                "Concurrent demo session isolation failed at $concurrentUsers users.");
+            foreach ($teacherIds as $id) $check(DB::table('materials')->where('teacher_id', $id)->where('status', 'active')->count() === 12
+                && DB::table('questions')->where('teacher_id', $id)->where('review_status', 'approved')->count() === 80,
+                "Concurrent demo fixture count failed for user $id.");
+            $latencies = array_column($results, 'elapsed_ms'); sort($latencies);
+            $queryCounts = array_column($results, 'queries'); sort($queryCounts);
+            $queries = array_sum($queryCounts);
+            $heapBytes = array_column($results, 'peak_heap_bytes');
+            $p95 = $latencies[max(0, (int) ceil(count($latencies) * .95) - 1)];
+            $elapsed = round((hrtime(true) - $wallStarted) / 1e6, 1);
+            echo "concurrency=$concurrentUsers; wall_ms=$elapsed; latency_ms=min:{$latencies[0]},median:{$latencies[(int) floor((count($latencies)-1)/2)]},p95:$p95,max:".end($latencies)
+                .'; failures=0; queries='.$queries.'; query_count_min:'.$queryCounts[0].',median:'.$queryCounts[(int) floor((count($queryCounts)-1)/2)].',max:'.end($queryCounts)
+                .'; php_peak_heap_max='.max($heapBytes).'; php_peak_heap_sum='.array_sum($heapBytes)."\n";
+            foreach (DB::table('demo_sessions')->get() as $session) app(DemoWorkspace::class)->purge($session);
+            $check(DB::table('demo_sessions')->count() === 0, "Concurrent demo cleanup failed at $concurrentUsers users.");
+        }
+    }
+    arsort($demoQueryTables);
+    $queryHotspots = implode(',', array_map(fn ($table, $count) => "$table:$count", array_slice(array_keys($demoQueryTables), 0, 6), array_slice(array_values($demoQueryTables), 0, 6)));
+    echo "Demo isolated QA: $checks PASS; init_ms=$demoInitMs; init_queries=$demoInitQueries; role_init=teacher:{$demoPhaseMs['teacher']}ms/{$demoPhaseQueries['teacher']}q,student:{$demoPhaseMs['student']}ms/{$demoPhaseQueries['student']}q; query_hotspots=$queryHotspots; api_profile=".implode('|',$apiProfile)."; material_list_bytes=$compactMaterialRowsBytes; full_material_rows_bytes=$fullMaterialRowsBytes; materials=12/session; questions=80/session; classes=3/session; students=15/session; assignments=9/session; diagnostics=15/session; practice_attempts=60/session; provider requests 0; recordings 0.\n";
 } catch (Throwable $failure) {
     fwrite(STDERR, 'Demo isolated QA failed: '.$failure->getMessage().PHP_EOL);
     $exitCode = 1;

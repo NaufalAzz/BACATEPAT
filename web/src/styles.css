@@ -194,6 +194,31 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
 @media(max-width:760px){.voice-reading-hero{grid-template-columns:minmax(0,1fr) 92px;gap:10px;min-height:220px;padding:25px 23px;border-top-right-radius:42px}.voice-reading-hero>.voice-reading-hero-art{min-height:142px}.voice-reading-hero h1{font-size:32px}.voice-reading-hero>.voice-reading-hero-art:after{right:0;top:15px;width:82px;height:115px}.voice-reading-mic{right:24px;top:45px}.voice-reading-mic svg{width:42px;height:42px}.orbit-a{width:120px;height:120px;right:-10px;top:13px}.orbit-b{width:100px;height:100px;right:0;top:23px}.voice-reading-grid{grid-template-columns:1fr}.voice-reading-heading{margin-top:30px}.voice-target-card{padding:20px;border-radius:22px 22px 7px 22px}.voice-recorder-panel{min-height:0}.exercise-layout:has(.voice-recorder-panel){grid-template-columns:1fr}.voice-record-rings{width:178px;height:178px}}
 @media(prefers-reduced-motion:reduce){.voice-reading-card,.voice-record-rings i{transition:none;animation:none!important}}
 
+/* The local demo uses the same reading target and recorder panel as a student exercise. */
+.demo-oral-simulation .exercise-header{position:relative}
+.demo-oral-simulation .exercise-layout{grid-template-columns:minmax(0,1fr) minmax(300px,.88fr);align-items:stretch;gap:clamp(20px,4vw,48px)}
+.demo-oral-simulation .exercise-prompt{align-self:center}
+.demo-oral-simulation .exercise-prompt h1{max-width:650px;font-size:clamp(30px,4vw,46px);line-height:1.12}
+.voice-reading-guidance{margin-top:14px;color:var(--muted);font-size:15px;line-height:1.6}
+.demo-voice-recorder-panel{min-width:0;min-height:440px}
+.demo-oral-notice{align-self:stretch;margin:14px 0 0;padding:11px 13px;border:1px solid var(--palette-sand-267);border-radius:10px;background:var(--fill-palette-sand-025);color:var(--palette-sage-829);font-size:13px;line-height:1.45}
+.demo-oral-guidance{align-self:stretch;margin:8px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+.demo-voice-recorder-panel .voice-record-console{padding:18px 0 8px}
+.demo-oral-controls{width:100%;margin-top:4px}
+.demo-oral-controls .btn{min-height:44px}
+.demo-oral-controls .demo-oral-finish{flex:1 1 100%;width:100%;margin:4px 0 0}
+.demo-oral-playback-progress{display:block;width:min(100%,320px);height:6px;margin:0 auto 12px;accent-color:var(--palette-sage-737)}
+.demo-oral-exit{margin-top:15px;color:var(--muted);font-size:13px;text-align:center;text-decoration:underline;text-underline-offset:3px}
+.demo-oral-error{align-self:stretch;margin:10px 0 0;padding:10px 12px;border-radius:9px;background:var(--fill-palette-sand-025);color:var(--palette-sage-829);font-size:13px;line-height:1.45}
+.demo-oral-simulation [hidden]{display:none!important}
+.demo-oral-state{width:min(100% - 32px,620px);margin:auto;padding:clamp(28px,6vw,56px);border:1px solid var(--line);border-radius:24px 48px 20px 20px;background:var(--fill-paper);text-align:center}
+.demo-oral-state .completion-art{margin-inline:auto}
+.demo-oral-state .btn{margin-top:14px}
+@media(max-width:900px){.demo-oral-simulation .exercise-layout{grid-template-columns:1fr}.demo-oral-simulation .exercise-prompt h1{font-size:clamp(28px,5vw,38px)}.demo-voice-recorder-panel{min-height:0}}
+@media(max-width:600px){.demo-oral-notice{font-size:12px}.demo-voice-recorder-panel{padding:20px 16px}.demo-voice-recorder-panel .voice-record-rings{width:168px;height:168px}.demo-oral-controls{gap:8px}.demo-oral-controls .btn{flex:1 1 calc(50% - 8px);padding-inline:10px}}
+@media(prefers-reduced-motion:reduce){.demo-oral-simulation .voice-record-rings i{animation:none!important}}
+body.reduced-motion .demo-oral-simulation .voice-record-rings i{animation:none!important}
+
 /* Teacher workspace uses the original blue palette restored from the prior design. */
 body.teacher{--bg:var(--palette-blue-025);--fill-bg:var(--fill-palette-blue-025);--accent:var(--palette-blue-624);--fill-accent:var(--fill-palette-blue-624);--deep:var(--palette-blue-780);--fill-deep:var(--fill-palette-blue-780);--tint:var(--palette-blue-043);--fill-tint:var(--fill-palette-blue-043);--soft:var(--palette-blue-090);--fill-soft:var(--fill-palette-blue-090);--line:var(--palette-blue-116);--fill-line:var(--fill-palette-blue-116);--muted:var(--palette-blue-551);--fill-muted:var(--fill-palette-blue-551);--yellow:var(--palette-sand-359);--fill-yellow:var(--fill-palette-sand-359);--sidebar:var(--palette-blue-014);--fill-sidebar:var(--fill-palette-blue-014);--paper:var(--palette-sand-010);--fill-paper:var(--fill-palette-sand-010);background:var(--fill-bg)}
 body.teacher .sidebar{background:var(--fill-sidebar);border-color:var(--line)}
